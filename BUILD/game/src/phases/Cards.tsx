@@ -155,13 +155,13 @@ export function StartScreen() {
       />
 
       {/* 左側高反差粗獷電影排印片名 LOGO ＋ 無框純文字主選單（徹底零 AI 直線、零方框） */}
-      <div className="relative z-10 flex h-full w-[44vw] flex-col justify-between py-[10vh] pl-[6.5vw] pr-6">
+      <div className="relative z-10 flex h-full w-[48vw] flex-col justify-between pb-[9vh] pl-[6vw] pr-6 pt-[15vh]">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
         >
-          <NoirTitleLogo className="w-[min(440px,36vw)]" />
+          <NoirTitleLogo className="w-[min(520px,42vw)]" />
         </motion.div>
 
         {/* 純文字遊戲主選單：與粗獷片名匹配的暗紅／暖光高張力選單 */}
@@ -193,7 +193,7 @@ export function StartScreen() {
 function NoirTitleLogo({ className = '' }: { className?: string }) {
   return (
     <div className={`relative select-none ${className}`} aria-label="信賴區間 Confidence Interval">
-      <svg viewBox="0 0 460 198" className="h-auto w-full overflow-visible" role="img" aria-label="信賴區間">
+      <svg viewBox="0 0 460 228" className="h-auto w-full overflow-visible" role="img" aria-label="信賴區間">
         <defs>
           {/* 版畫／粗獷手刷油墨邊緣濾鏡：消除電腦網頁字體的斯文平滑感 */}
           <filter id="noir-carve" x="-8%" y="-10%" width="116%" height="125%">
@@ -214,30 +214,30 @@ function NoirTitleLogo({ className = '' }: { className?: string }) {
           </linearGradient>
         </defs>
 
-        {/* 眉題：行動代號・子午線（手刷感小字） */}
+        {/* 眉題：行動代號・子午線（與下方主片名拉開清晰呼吸距離，絕不重疊） */}
         <text
-          x="18"
-          y="22"
+          x="12"
+          y="20"
           fill="#C9A574"
-          fontSize="12.5"
-          letterSpacing="9"
+          fontSize="13.5"
+          letterSpacing="9.5"
           fontFamily='"Noto Serif TC","Songti TC",serif'
           fontWeight="700"
-          opacity="0.88"
+          opacity="0.9"
         >
           行動代號　子午線
         </text>
 
         {/* 不規則斜切暗紅乾刷油墨痕（打破工整，呼應冷戰諜報海報張力，絕非 AI 直線） */}
         <path
-          d="M 188 54 L 418 32 L 434 114 L 168 134 Z"
+          d="M 190 80 L 428 56 L 444 142 L 170 164 Z"
           fill="#7D2320"
           opacity="0.72"
           filter="url(#crimson-brush)"
         />
         {/* 細碎紅墨飛白點綴 */}
         <path
-          d="M 14 134 L 154 128 L 146 135 L 18 140 Z"
+          d="M 10 162 L 154 156 L 146 163 L 14 168 Z"
           fill="#8E2A26"
           opacity="0.55"
           filter="url(#crimson-brush)"
@@ -245,17 +245,17 @@ function NoirTitleLogo({ className = '' }: { className?: string }) {
 
         {/* 主片名：修長高反差特粗刻字（刻意做字體大小與基線高低張力，非機械排排坐；零左側直線！） */}
         <g filter="url(#noir-carve)" fill="url(#logo-ivory)" fontFamily='"Noto Serif TC","Songti TC","PMingLiU",serif' fontWeight="900">
-          <g transform="translate(8, 0) scale(0.84, 1.26)">
-            <text x="0" y="96" fontSize="94">信</text>
-            <text x="108" y="103" fontSize="82">賴</text>
-            <text x="208" y="91" fontSize="88">區</text>
-            <text x="314" y="100" fontSize="96">間</text>
+          <g transform="translate(8, 30) scale(0.86, 1.28)">
+            <text x="0" y="96" fontSize="96">信</text>
+            <text x="108" y="103" fontSize="84">賴</text>
+            <text x="208" y="91" fontSize="90">區</text>
+            <text x="314" y="100" fontSize="98">間</text>
           </g>
         </g>
 
         {/* 高濃縮冷戰海報英文副標：緊扣中文字底，單點朱紅焦點 */}
-        <g filter="url(#noir-carve)" fontFamily='"Oswald","Impact","Arial Narrow",sans-serif' fontWeight="700" fontSize="19" letterSpacing="8.5">
-          <text x="12" y="176" fill="#E6DEC9" opacity="0.92">
+        <g filter="url(#noir-carve)" fontFamily='"Oswald","Impact","Arial Narrow",sans-serif' fontWeight="700" fontSize="20" letterSpacing="9">
+          <text x="12" y="210" fill="#E6DEC9" opacity="0.92">
             CONFIDENCE <tspan fill="#C2413B">I</tspan>NTERVAL
           </text>
         </g>
