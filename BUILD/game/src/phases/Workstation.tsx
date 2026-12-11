@@ -868,31 +868,29 @@ export function Workstation() {
             <RTerminal lit={focus === 'center'} tagsFor={tagsForLabel} />
           </Column>
 
-          {/* ------------------------------------------------ 右：實體相紙奧斯卡肖像、類比時計與紙本前線行動 */}
+          {/* ------------------------------------------------ 右：頂部全寬時計 → 獨立全寬奧斯卡相紙肖像 → 前線行動與收發 */}
           <Column on={gs.bootStage >= 3} focus={focus === 'right'} label="無線電通訊" locate={booting && gs.bootStage === 3}>
-            <div className="flex shrink-0 items-end gap-3 pt-0.5" style={{ minHeight: 112 }}>
-              <OscarPortrait size={92} />
-              {phase === 'REMEDY_RT' && remedy.total !== null ? (
-                <RemedyClock remaining={gs.remedyRemaining ?? remedy.total} total={remedy.total} untimed={gs.timeMode === 'untimed'} />
-              ) : isPlatform ? (
-                <PlatformClock clockS={gs.clockS} deadline={truth.platform.deadline_s} preview={gs.previewEv ? truth.platform.evidence[gs.previewEv].cost_s : null} signal={gs.signal} />
-              ) : (
-                <SceneClock label={phase === 'CAFE_REVEAL' ? gs.arrival ?? '22:14' : '22:05'} sub={phase === 'CAFE_REVEAL' ? '抵達咖啡館' : '出站護送'} />
-              )}
-            </div>
+            {phase === 'REMEDY_RT' && remedy.total !== null ? (
+              <RemedyClock remaining={gs.remedyRemaining ?? remedy.total} total={remedy.total} untimed={gs.timeMode === 'untimed'} />
+            ) : isPlatform ? (
+              <PlatformClock clockS={gs.clockS} deadline={truth.platform.deadline_s} preview={gs.previewEv ? truth.platform.evidence[gs.previewEv].cost_s : null} signal={gs.signal} />
+            ) : (
+              <SceneClock label={phase === 'CAFE_REVEAL' ? gs.arrival ?? '22:14' : '22:05'} sub={phase === 'CAFE_REVEAL' ? '抵達咖啡館' : '出站護送'} />
+            )}
+            <OscarPortrait compact={(assessing && !gs.designation && !gs.timedOut) || phase === 'REMEDY_RT' || !!eng.choice} />
             {assessing && writingR && <div className="shrink-0 font-serif-tc text-[11px] tracking-[0.12em] text-[#8E9BA3]">寫程式時，現場時鐘會暫停</div>}
             <AnimatePresence>
               {toast && (
-                <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="shrink-0 bg-[#1B2631] px-2.5 py-1 text-[12.5px] text-[#E5DDD0] shadow-md">
+                <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="shrink-0 bg-[#1B2631] px-2.5 py-1 text-[12px] text-[#E5DDD0] shadow-md">
                   {toast}
                 </motion.div>
               )}
             </AnimatePresence>
-            <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto">
+            <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
               <ChoiceArea>
                 {assessing && !gs.designation && !gs.timedOut && !eng.choice && (
-                  <div className="space-y-2" aria-label="可請求的線索">
-                    <div className="font-serif-tc text-[11.5px] tracking-[0.18em] text-[#9EAAB2]">
+                  <div className="space-y-1.5" aria-label="可請求的線索">
+                    <div className="font-serif-tc text-[11px] tracking-[0.18em] text-[#9EAAB2]">
                       {atDeadline && untimed ? '時限已到：請在左邊監視器指定交貨人' : '可下達的前線行動'}
                     </div>
                     {REQUEST_CARDS.map((c) => {
@@ -907,21 +905,21 @@ export function Workstation() {
                             data-request={c.ev}
                             disabled={blocked}
                             onClick={() => preview(c.ev)}
-                            className={`block w-full px-3 py-2 text-left transition-all ${
-                              paper ? 'paper-sheet pr-[96px]' : 'bg-[#161F28] text-[#DDD6C8] hover:bg-[#1D2834]'
+                            className={`block w-full px-2.5 py-1.5 text-left transition-all ${
+                              paper ? 'paper-sheet pr-[92px]' : 'bg-[#161F28] text-[#DDD6C8] hover:bg-[#1D2834]'
                             } ${blocked ? 'cursor-not-allowed opacity-40' : 'cursor-pointer'}`}
                           >
-                            <div className="flex items-baseline justify-between gap-1 text-[13.5px]">
-                              <span className="font-serif-tc font-bold tracking-[0.08em]">
+                            <div className="flex items-baseline justify-between gap-1 text-[13px]">
+                              <span className="font-serif-tc font-bold tracking-[0.06em]">
                                 {paper && <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#7A2926] align-middle" />}
                                 {EV_NATURAL[c.ev]}
-                                <span className={`ml-1 font-sans text-[10.5px] font-normal ${paper ? 'text-[#5A534B]' : 'text-[#8E9BA3]'}`}>・{c.who}</span>
+                                <span className={`ml-1 font-sans text-[10px] font-normal ${paper ? 'text-[#5A534B]' : 'text-[#8E9BA3]'}`}>・{c.who}</span>
                               </span>
                               {!sel && (
-                                <span className={`shrink-0 font-mono text-[11px] ${!got && !ok ? 'text-[#D0837B]' : 'text-[#8E9BA3]'}`}>{got ? '已取得' : !ok ? '逾時' : c.cost}</span>
+                                <span className={`shrink-0 font-mono text-[10.5px] ${!got && !ok ? 'text-[#D0837B]' : 'text-[#8E9BA3]'}`}>{got ? '已取得' : !ok ? '逾時' : c.cost}</span>
                               )}
                             </div>
-                            <div className={`mt-0.5 text-[11px] leading-snug ${paper ? 'text-[#3F464D]' : 'text-[#8E9BA3]'}`}>{c.desc}</div>
+                            <div className={`mt-0.5 text-[10.5px] leading-snug ${paper ? 'text-[#3F464D]' : 'text-[#8E9BA3]'}`}>{c.desc}</div>
                           </button>
                           <AnimatePresence>
                             {paper && (
@@ -933,10 +931,10 @@ export function Workstation() {
                                 transition={{ duration: 0.2, ease: 'easeOut' }}
                                 onClick={() => void request(c.ev)}
                                 data-confirm={c.ev}
-                                className="absolute inset-y-0 right-0 flex w-[90px] flex-col items-center justify-center bg-[#7A2926] text-[#F2ECE0] transition-colors hover:bg-[#91322F]"
+                                className="absolute inset-y-0 right-0 flex w-[86px] flex-col items-center justify-center bg-[#7A2926] text-[#F2ECE0] transition-colors hover:bg-[#91322F]"
                               >
-                                <span className="font-serif-tc text-[12.5px] tracking-[0.1em]">確認 −{c.cost}</span>
-                                <span className="font-mono text-[10px] text-[#E8CFCB]">→ {clockLabel(gs.clockS + truth.platform.evidence[c.ev].cost_s)}</span>
+                                <span className="font-serif-tc text-[12px] tracking-[0.08em]">確認 −{c.cost}</span>
+                                <span className="font-mono text-[9.5px] text-[#E8CFCB]">→ {clockLabel(gs.clockS + truth.platform.evidence[c.ev].cost_s)}</span>
                               </motion.button>
                             )}
                           </AnimatePresence>
