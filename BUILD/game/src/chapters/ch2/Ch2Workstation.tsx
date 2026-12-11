@@ -22,7 +22,7 @@ import { SidePortrait } from './Plates'
 import { PPV_SIM_PLOT, playerScenarioR, taskR1, taskR2, taskR3, taskR4, taskR5, taskR6 } from './tasks'
 
 export const CH2_STEPS: DossierStep[] = [
-  { id: 0, code: '壹', label: '壹 核對入境底數' },
+  { id: 0, code: '壹', label: '壹 核對每週旅客數' },
   { id: 1, code: '貳', label: '貳 紅隼基率與信賴區間' },
   { id: 2, code: '參', label: '參 藍色筆記本分組' },
   { id: 3, code: '肆', label: '肆 校準判讀卡與登船' },
@@ -90,6 +90,8 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
   const [card, setCard] = useState<'none' | 'shown' | 'locked'>('none')
   const [callLive, setCallLive] = useState(act === 'calib')
   const [mission, setMission] = useState<'none' | 'open' | 'acked' | 'folded'>('none')
+  /** 解完 R 題、圖紙剛產出：緊接討論該圖紙的對話期間中欄維持寬敞（48fr），直到劇情要玩家操作左欄才放手 */
+  const [hold, setHold] = useState(false)
   const missionAck = useRef<(() => void) | null>(null)
 
   // 左監視器＝全螢幕動態漫畫展開起點
@@ -101,7 +103,10 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
   )
   useEffect(() => () => void (eng.monitorRef.current = null), [eng.monitorRef])
 
-  const runTask = (s: Seq, t: RTask) => s.until(labRef.current.request(t))
+  const runTask = async (s: Seq, t: RTask) => {
+    await s.until(labRef.current.request(t))
+    setHold(true)
+  }
   const onTrap = useCallback(
     (fp: number) => {
       setTrap(true)
@@ -132,6 +137,7 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
       setClock('19:40')
       setStep(1)
       await s.say('CH2_024', 'CH2_025')
+      setHold(false)
       setGridStage(1)
       await s.say('CH2_026', 'CH2_027', 'CH2_028')
       await runTask(s, taskR2((fp) => onTrap(fp)))
@@ -161,9 +167,10 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
       // R3 開場：先收掉 R2 的千次網格，圖紙只留這一題
       setGridData(null)
       await runTask(s, taskR3())
+      setHold(false)
       setSliders(true)
       setCanFinish(true)
-      showToast('左邊的網格可以拉了：我們的人、誤報率、敏感度', 3600)
+      showToast('左邊的網格可以拉了：我們的人、誤報率、辨識準確率', 3600)
       await s.until(new Promise<void>((res) => (finishRef.current = res)))
       setCanFinish(false)
       setParams(CLAIM)
@@ -172,8 +179,10 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
       const tried = triedRef.current
       if (tried) labRef.current.exec(playerScenarioR(tried.ours, tried.sens, tried.fpr), 'R 實作 3｜妳在網格上拉的情境')
       labRef.current.exec(PPV_SIM_PLOT, 'R 實作 3｜四組「如果」：名單佔比')
+      setHold(true)
       await s.say('CH2_035', 'CH2_035b', 'CH2_036', 'CH2_037', 'CH2_037b', 'CH2_038', 'CH2_039', 'CH2_040')
       setClock('20:05')
+      setHold(false)
       setRinging(true)
       audio.phoneRing()
       await s.until(new Promise<void>((res) => (answerRef.current = res)))
@@ -212,6 +221,7 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
       setCh2({ five })
       if (five === 'B') await s.say('CH2_056B_PRE')
       await s.say('CH2_056', 'CH2_057')
+      setHold(false)
       setCheckOpen(true)
       setFlash(true)
       await s.say('CH2_058')
@@ -232,8 +242,12 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
         caption: `事前三成，他說「他在說謊」之後：每 1,000 次約 ${Math.round(L.p030_point * 1000)} 次是真的`,
       })
       setCard('shown')
-      await s.say('CH2_067', 'CH2_068')
+      await s.say('CH2_067')
+      setNbPage('card')
+      await s.say('CH2_068')
       setCard('locked')
+      setNbPage('card')
+      setHold(false)
       setCh2({ partnerCard: { lying: 4.0, nervous: 1.5, gut: 1.0 } })
       // 醫院那頭掛斷：紅點熄滅＋喀噠，奧斯卡才說「另一頭好像喀噠一聲掛掉了」
       setCallLive(false)
@@ -280,7 +294,7 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
   const writing = !!lab.task
   const choosing = !!eng.choice
   const missionUp = mission === 'open' || mission === 'folded'
-  const focus = writing ? 'center' : choosing || ringing || mission === 'open' ? 'right' : 'left'
+  const focus = writing ? 'center' : choosing || ringing || mission === 'open' ? 'right' : hold ? 'center' : 'left'
   const goal =
     lab.task?.goal ??
     (act === 'kestrel'
@@ -316,8 +330,16 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
       </div>
     ) : (
       <div ref={monitorRef} className="flex min-h-0 flex-1 flex-col gap-2.5">
-        <BlueNotebook page={nbPage} onPage={setNbPage} checkOpen={checkOpen} flash={flash} group={nbGroup} onGroup={setNbGroup} />
-        <AnimatePresence>{card !== 'none' && <PartnerCard locked={card === 'locked'} />}</AnimatePresence>
+        <BlueNotebook
+          page={nbPage}
+          onPage={setNbPage}
+          checkOpen={checkOpen}
+          flash={flash}
+          group={nbGroup}
+          onGroup={setNbGroup}
+          lrRevealed={step >= 3}
+          card={card === 'none' ? null : <PartnerCard locked={card === 'locked'} />}
+        />
       </div>
     )
 
@@ -406,9 +428,10 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
 
   return (
     <WorkstationShell
-      title={act === 'kestrel' ? '霍芬 2304 室・紅隼簡報' : '霍芬 2304 室・藍色筆記本'}
+      title={act === 'kestrel' ? '2304 室・紅隼簡報' : '2304 室・藍色筆記本'}
       subtitle="十一月二十日"
       focus={focus}
+      writingR={writing || hold}
       leftLabel={act === 'kestrel' ? '紅隼網格' : '藍色筆記本'}
       left={left}
       goal={goal}

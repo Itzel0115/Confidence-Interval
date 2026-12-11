@@ -5,14 +5,17 @@ import { AnimatePresence, motion, useAnimationControls } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { audio } from '../../audio/AudioManager'
-import { ChoiceArea, SPEAKER_ZH, Subtitles } from '../../components/Comms'
+import { ChoiceArea, Subtitles } from '../../components/Comms'
 import { ASSET, MediaImage, hasMedia } from '../../components/Media'
+import { DialogueStage } from '../../components/DialogueStage'
+import { NPC_SPOT, OfficeNpc } from '../../components/OfficeNpc'
 import { TopBar } from '../../components/TopBar'
 import { ABORT, Seq, useEngine, useSequence } from '../../engine'
 import type { Ch2State } from '../../engine'
 import { CitySkyline, H, RainCanvas, RoomPlaceholder, VeraSprite, W, Y_BOTTOM, Y_TOP, dist, nearestWalkable, planPath, walkable } from '../../phases/Office25D'
 import type { P } from '../../phases/Office25D'
-import { DrawerSvg, PhoneSvg, SidePortrait } from './Plates'
+import { hasSp2, sp2 } from './data'
+import { DrawerSvg, PhoneSvg } from './Plates'
 
 interface Hotspot {
   id: string
@@ -25,7 +28,6 @@ interface Hotspot {
 
 type Modal = null | 'papers' | 'wall' | 'drawer' | 'cage' | 'tax'
 
-const PORTRAIT_OF: Partial<Record<string, 'rainer' | 'milo' | 'teodor_phone' | 'fink' | 'oscar'>> = { RAINER: 'rainer', MILO: 'milo', TEODOR: 'teodor_phone', FINK: 'fink', OSCAR: 'oscar' }
 
 export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
   const eng = useEngine()
@@ -67,6 +69,12 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
   const modalRef = useRef(false)
   modalRef.current = noteOpen || logOpen || !!modal
   const [seated, setSeated] = useState(false)
+  const [floorMark, setFloorMark] = useState<{ x: number; y: number; k: number } | null>(null)
+  useEffect(() => {
+    if (!floorMark) return
+    const t = window.setTimeout(() => setFloorMark((m) => (m && m.k === floorMark.k ? null : m)), 560)
+    return () => window.clearTimeout(t)
+  }, [floorMark])
 
   // 第一幕進度
   const [briefDone, setBriefDone] = useState(false)
@@ -96,14 +104,15 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
   }, [])
   useEffect(() => () => seqRef.current?.abort(), [])
 
-  const coatAt: Hotspot = eng.gs.tookCoat
-    ? { id: 'coat', at: { x: 560, y: 150 }, approach: { x: 570, y: 186 }, label: '椅背上的外套' }
-    : { id: 'coat', at: { x: 794, y: 470 }, approach: { x: 760, y: 522 }, label: '門口衣架上的外套' }
+  const tookCoat = !!eng.gs.tookCoat
   const chairReady = mode === 'brief' ? briefDone && ch2.wall : blue
   // 依進度高亮「下一步主目標」：desk → wall → chair／drawer → cage → chair
   const nextId = mode === 'brief' ? (!briefDone ? 'desk' : !ch2.wall ? 'wall' : 'chair') : !callDone ? null : !hasKey ? 'drawer' : !blue ? 'cage' : 'chair'
 
   const hotspots: Hotspot[] = useMemo(() => {
+    const coatAt: Hotspot = tookCoat
+      ? { id: 'coat', at: { x: 560, y: 150 }, approach: { x: 570, y: 186 }, label: '椅背上的外套' }
+      : { id: 'coat', at: { x: 794, y: 470 }, approach: { x: 760, y: 522 }, label: '門口衣架上的外套' }
     if (mode === 'brief')
       return [
         { id: 'desk', at: { x: 486, y: 442 }, approach: { x: 486, y: 528 }, label: briefDone ? '簡報桌（紙本）' : '簡報桌：處長在等', urgent: nextId === 'desk' },
@@ -112,14 +121,16 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
         { id: 'chair', at: { x: 508, y: 156 }, approach: { x: 508, y: 186 }, label: '入座', locked: !chairReady, urgent: nextId === 'chair' },
         coatAt,
         { id: 'coffee', at: { x: 96, y: 368 }, approach: { x: 146, y: 392 }, label: '咖啡機' },
+        { id: 'milo', at: { x: 822, y: 282 }, approach: NPC_SPOT.milo.approach, label: '米洛' },
       ]
     return [
       { id: 'drawer', at: { x: 600, y: 156 }, approach: { x: 600, y: 186 }, label: hasKey ? '提奧多的抽屜（已開）' : '提奧多的抽屜', locked: !callDone, urgent: nextId === 'drawer' },
       { id: 'cage', at: { x: 150, y: 292 }, approach: { x: 200, y: 360 }, label: blue ? '檔案籠（已取）' : '檔案籠第三格', locked: !callDone || !hasKey, urgent: nextId === 'cage' },
       { id: 'chair', at: { x: 508, y: 156 }, approach: { x: 508, y: 186 }, label: '入座', locked: !chairReady, urgent: nextId === 'chair' },
       { id: 'mug', at: { x: 440, y: 152 }, approach: { x: 440, y: 186 }, label: '桌上的白瓷杯' },
+      { id: 'milo', at: { x: 822, y: 282 }, approach: NPC_SPOT.milo.approach, label: '米洛' },
     ]
-  }, [mode, briefDone, ch2.wall, chairReady, coatAt, hasKey, blue, callDone, nextId])
+  }, [mode, briefDone, ch2.wall, chairReady, tookCoat, hasKey, blue, callDone, nextId])
   const nearest =
     hotspots
       .filter((h) => dist(vera, h.approach) < 44)
@@ -190,6 +201,19 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
       }
       if (id === 'coffee') {
         setInfo('咖啡機水箱上多了一張米洛的便條：「提奧多住院期間，水垢歸艾達。」')
+        return
+      }
+      if (id === 'milo') {
+        setInfo(null)
+        if (mode === 'brief') {
+          run(async (s) => {
+            await s.say(briefDone ? 'CH2_006' : 'CH2_002d')
+          })
+        } else if (blue) {
+          run(async (s) => {
+            await s.say('CH2_052')
+          })
+        } else setInfo(!hasKey ? '米洛朝提奧多的座位抬了抬下巴：鑰匙一向收在那個會卡住的抽屜裡。' : '米洛指了指西側檔案室：第三格，藍色那本。')
         return
       }
       if (id === 'mug') {
@@ -302,6 +326,8 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [hotspots, chairReady, mode, briefDone, callDone, eng, go, stageCtl, ch2.mug, setCh2, run, hasKey, drawer, blue],
   )
+  const interactRef = useRef(interact)
+  interactRef.current = interact
 
   const walkTo = useCallback((target: P, then?: string) => {
     if (lockRef.current) return
@@ -329,8 +355,10 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
         e.preventDefault()
       }
       if (k === 'e' || k === 'enter') {
-        const h = hotspots.find((x) => dist(veraRef.current, x.approach) < 44)
-        if (h) interact(h.id)
+        const h = hotspots
+          .filter((x) => dist(veraRef.current, x.approach) < 44)
+          .sort((a, b) => dist(veraRef.current, a.approach) - dist(veraRef.current, b.approach))[0]
+        if (h) interactRef.current(h.id)
       }
     }
     const up = (e: KeyboardEvent) => keys.current.delete(e.key.toLowerCase())
@@ -384,7 +412,7 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
             if (!pathRef.current.length && pendingRef.current) {
               const id = pendingRef.current
               pendingRef.current = null
-              interact(id)
+              interactRef.current(id)
             }
           } else {
             p = { x: p.x + ((tgt.x - p.x) / d) * step, y: p.y + ((tgt.y - p.y) / d) * step }
@@ -409,7 +437,7 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
     }
     raf = requestAnimationFrame(loop)
     return () => cancelAnimationFrame(raf)
-  }, [interact])
+  }, [])
 
   useEffect(() => {
     const el = stageRef.current
@@ -425,7 +453,11 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
     const p = { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }
     const hit = hotspots.find((h) => dist(p, h.at) < 45 || dist(p, h.approach) < 28)
     if (hit) walkTo(hit.approach, hit.id)
-    else walkTo(p)
+    else {
+      const t = nearestWalkable(p)
+      if (t && !lockRef.current) setFloorMark({ x: t.x, y: t.y, k: performance.now() })
+      walkTo(p)
+    }
   }
 
   const closeModal = () => {
@@ -507,9 +539,6 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
           : !blue
             ? '檔案籠第三格：藍色那本'
             : '回座位'
-  const curSpeaker = eng.line && subActive ? eng.line.speaker : null
-  // 第三幕右上已有醫院聽筒大圖：提奧多說話時不再在左下重複一張聽筒
-  const portraitId = curSpeaker && !(mode === 'notebook' && curSpeaker === 'TEODOR' && call) ? PORTRAIT_OF[curSpeaker] : undefined
   const clock = mode === 'brief' ? (briefDone ? '19:14' : '19:00') : callDone ? '20:12' : '20:05'
 
   return (
@@ -577,6 +606,8 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
               </div>
             )
           })}
+          {mode === 'brief' && <OfficeNpc kind="rainer" stageW={stageW} glow={nextId === 'desk'} onTalk={() => walkTo(NPC_SPOT.rainer.approach, 'desk')} />}
+          <OfficeNpc kind="milo" stageW={stageW} onTalk={() => walkTo(NPC_SPOT.milo.approach, 'milo')} />
           <div
             className="absolute"
             style={{
@@ -591,6 +622,26 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
             <div className="pointer-events-none absolute left-1/2 h-[8px] w-[46%] -translate-x-1/2 rounded-[50%] bg-[#0B1117]/70 blur-[3px]" style={{ top: 'calc(94% - 4px)' }} />
             <VeraSprite frame={frame} walking={walking} facing={facing} height={Math.round(stageW * 0.15)} />
           </div>
+          {/* 點地面：0.5s 黃銅菱形落點光暈（同 CH1） */}
+          <AnimatePresence>
+            {floorMark && (
+              <motion.div
+                key={floorMark.k}
+                className="pointer-events-none absolute"
+                style={{ left: `${(floorMark.x / W) * 100}%`, top: `${(floorMark.y / H) * 100}%`, zIndex: 599 }}
+                initial={{ opacity: 0.95, scale: 0.4 }}
+                animate={{ opacity: 0, scale: 1.6 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
+                data-testid="floor-mark"
+              >
+                <div
+                  className="h-[14px] w-[22px] -translate-x-1/2 -translate-y-1/2"
+                  style={{ clipPath: 'polygon(50% 0, 100% 50%, 50% 100%, 0 50%)', background: 'radial-gradient(circle, rgba(200,154,91,0.95), rgba(200,154,91,0.25) 70%)', boxShadow: '0 0 10px rgba(200,154,91,0.8)' }}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
           <div className="pointer-events-none absolute inset-0" style={{ boxShadow: 'inset 0 0 180px 50px rgba(11,17,23,0.85)', zIndex: 700 }} />
           {seated && <div className="pointer-events-none absolute inset-0 bg-[#111A22] opacity-0 animate-[fadein_0.6s_ease-in_forwards]" style={{ zIndex: 800 }} />}
         </motion.div>
@@ -624,7 +675,7 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
           {speaker && (
             <motion.div initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="flex items-center gap-2 bg-[#111A22]/92 px-3 py-1.5 shadow-lg" data-testid="speakerphone">
               <motion.span className="inline-block h-1.5 w-1.5 rounded-full bg-[#6E9481]" animate={{ opacity: [1, 0.3, 1] }} transition={{ repeat: Infinity, duration: 1.2 }} />
-              <span className="font-serif-tc text-[12.5px] tracking-[0.15em] text-[#E4DFD4]">擴音中・行李員</span>
+              <span className="font-serif-tc text-[12.5px] tracking-[0.15em] text-[#E4DFD4]">擴音中・奧斯卡</span>
               <span className="text-[11px] text-[#8E9BA3]">白鴿洗衣店樓上</span>
             </motion.div>
           )}
@@ -634,28 +685,8 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
         </AnimatePresence>
       </div>
 
-      {/* 說話者小肖像（A15–A17；缺圖顯示剪影） */}
-      <AnimatePresence>
-        {portraitId && (
-          <motion.div
-            key={portraitId}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="paper-sheet pointer-events-none absolute bottom-[104px] left-6 z-[55] w-[96px] p-1 pb-1.5 shadow-[0_10px_24px_rgba(0,0,0,0.6)]"
-            data-testid="speaker-portrait"
-            data-portrait={portraitId}
-          >
-            {portraitId === 'oscar' ? (
-              <MediaImage path={ASSET.portrait(eng.gs.expression)} alt="奧斯卡" className="h-[96px] w-full object-cover object-[50%_18%]" fallback={<div className="h-[96px] w-full bg-[#1B252E]" />} />
-            ) : (
-              <SidePortrait id={portraitId} className="h-[96px] w-full" />
-            )}
-            <div className="mt-1 text-center font-serif-tc text-[10.5px] font-bold tracking-[0.25em] text-[#262E36]">{curSpeaker ? SPEAKER_ZH[curSpeaker] : ''}</div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
+      {/* 《逆轉裁判》風左右半身大立繪對話舞台（取代左下 96px 小方框；缺圖退回肖像大相框／剪影） */}
+      <DialogueStage placeOf={(sp) => (sp === 'OSCAR' && speaker ? '擴音・洗衣店樓上' : sp === 'TEODOR' ? '市立醫院・聽筒' : sp === 'RAINER' ? '簡報桌' : sp === 'MILO' ? '技術台' : undefined)} />
       <div
         className={`pointer-events-none absolute bottom-4 left-5 z-30 text-[11.5px] leading-snug text-[#8FA1AB] transition-[opacity,transform] duration-500 ${subActive ? '-translate-y-3 opacity-0' : hasWalked ? 'opacity-40' : 'opacity-90'}`}
         data-testid="office-hint"
@@ -800,64 +831,176 @@ function Sheet({ title, tag, children, onClose, wide = false }: { title: string;
   )
 }
 
-/** 《紅隼簡報》摘要＋《拍賣價目表》 */
+/** 《紅隼簡報》摘要＋《拍賣價目表》：實體機密文件（迴紋針、獵鷹徽記、紅筆圈註、打字機附錄表；雙線框報價單＋斑駁印章） */
+const LIST_FALLBACK = [11, 14, 16, 12, 15, 13, 10, 17, 13, 14, 12, 15]
+const PEN_RED = '#A3322C'
+const GRAPHITE = '#5F6468'
+/** 印章斑駁：雜訊遮罩（不是均勻色塊） */
+const MOTTLE =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E\")"
+
 function PapersSheet({ onClose }: { onClose: () => void }) {
+  const weeks = hasSp2() ? sp2().travel_weeks.rows.map((r) => r.list_size) : LIST_FALLBACK
   return (
     <motion.div
       role="dialog"
       aria-label="紅隼簡報與價目表"
-      className="flex w-[min(900px,94vw)] gap-5"
+      className="flex w-[min(940px,94vw)] items-start gap-6"
       initial={{ y: 18, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       exit={{ y: 14, opacity: 0 }}
       onClick={(e) => e.stopPropagation()}
       data-testid="papers"
     >
-      <div className="paper-sheet flex-[1.35] px-7 py-6 text-[#242D35] shadow-[0_24px_60px_rgba(0,0,0,0.75)]" style={{ backgroundColor: '#E2DAC9', transform: 'rotate(-0.6deg)' }}>
-        <div className="flex items-baseline justify-between border-b border-[#242D35]/20 pb-2">
-          <span className="font-serif-tc text-[18px] font-bold tracking-[0.25em]">紅隼</span>
-          <span className="font-mono text-[11px] text-[#5B473C]">簡報摘要・共 12 頁</span>
+      {/* ---------------- 左頁：紅隼簡報摘要 */}
+      <div className="paper-sheet relative flex-[1.38] px-7 pb-5 pt-6 text-[#242D35] shadow-[0_24px_60px_rgba(0,0,0,0.75)]" style={{ backgroundColor: '#E4DCCB', transform: 'rotate(-0.6deg)' }} data-testid="papers-kestrel">
+        <PaperClip />
+        <div className="flex items-center gap-3.5 pb-2.5" style={{ boxShadow: 'inset 0 -1px 0 rgba(36,45,53,0.22)' }}>
+          <FalconCrest />
+          <div className="min-w-0">
+            <div className="font-serif-tc text-[22px] font-bold leading-none tracking-[0.42em]">紅隼</div>
+            <div className="mt-1 font-serif-tc text-[11.5px] tracking-[0.2em] text-[#5B473C]">商務差旅辨識系統・簡報摘要</div>
+          </div>
+          <div className="ml-auto self-start text-right">
+            <div className="inline-block px-1.5 py-[1px] font-serif-tc text-[10.5px] font-bold tracking-[0.3em]" style={{ color: '#7A2926', boxShadow: 'inset 0 0 0 1.5px rgba(122,41,38,0.75)' }}>
+              機密
+            </div>
+            <div className="mt-1 font-mono text-[10px] text-[#6C6157]">試行版・僅供評估</div>
+          </div>
         </div>
-        <dl className="mt-3 space-y-2 text-[13.5px] leading-relaxed">
-          <div className="grid grid-cols-[72px_1fr] gap-2">
-            <dt className="font-serif-tc text-[#5B473C]">第 1 頁</dt>
-            <dd>交叉比對入境、訂房與付款紀錄，每週自動標記「可能為外國情報人員」的商務旅客。</dd>
+
+        <div className="mt-3 space-y-2 text-[13px] leading-relaxed">
+          <div className="grid grid-cols-[62px_1fr] gap-2">
+            <span className="font-serif-tc text-[12px] tracking-[0.1em] text-[#6C5A4D]">第 1 頁</span>
+            <span>交叉比對入境、訂房與付款紀錄，每週自動標記「可能為外國情報人員」的商務旅客。</span>
           </div>
-          <div className="grid grid-cols-[72px_1fr] gap-2">
-            <dt className="font-serif-tc text-[#5B473C]">第 3 頁</dt>
-            <dd>試行城市：奧斯塔文。每週入境商務旅客約三千五百人。</dd>
+          <div className="grid grid-cols-[62px_1fr] gap-2">
+            <span className="font-serif-tc text-[12px] tracking-[0.1em] text-[#6C5A4D]">第 3 頁</span>
+            <span>試行地點：本市港口。每週入境商務旅客約 3,500 人。</span>
           </div>
-          <div className="grid grid-cols-[72px_1fr] gap-2">
-            <dt className="font-serif-tc text-[#5B473C]">第 5 頁</dt>
-            <dd>
-              <span className="font-bold text-[#7A2926]">敏感度 93%、誤報率 0.2%</span>（經嚴格驗證）。
-            </dd>
+        </div>
+
+        {/* 第 5 頁：醒目數據卡＋紅筆圈註＋鉛筆問號 */}
+        <div className="relative mt-3 bg-[#1D252D]/[0.05] px-4 pb-3 pt-2" data-testid="papers-p5">
+          <div className="flex items-baseline justify-between">
+            <span className="font-serif-tc text-[12px] tracking-[0.1em] text-[#6C5A4D]">第 5 頁・成效</span>
+            <span className="font-serif-tc text-[11px] text-[#5B473C]">經嚴格驗證</span>
           </div>
-          <div className="grid grid-cols-[72px_1fr] gap-2">
-            <dt className="font-serif-tc text-[#5B473C]">附錄</dt>
-            <dd>過去 12 週每週交出的名單長度：11、14、16、12、15、13、10、17、13、14、12、15。</dd>
+          <div className="mt-1.5 grid grid-cols-2 gap-4">
+            <Circled label="辨識準確率" value="93%" seed={0} />
+            <Circled label="誤報率" value="0.2%" seed={1} />
           </div>
-        </dl>
+          <span className="pointer-events-none absolute -right-1 top-1 select-none font-serif-tc text-[30px] italic leading-none" style={{ color: GRAPHITE, opacity: 0.75, transform: 'rotate(12deg)' }} aria-hidden data-testid="papers-pencil">
+            ?
+          </span>
+          <span className="pointer-events-none absolute -bottom-0.5 right-6 select-none font-serif-tc text-[11px] italic" style={{ color: GRAPHITE, opacity: 0.8, transform: 'rotate(-3deg)' }}>
+            誰驗的？
+          </span>
+        </div>
+
+        {/* 附錄：12 週名單長度，2×6 打字機等寬表 */}
+        <div className="mt-3.5">
+          <div className="font-serif-tc text-[12px] tracking-[0.1em] text-[#6C5A4D]">附錄・過去 12 週每週交出的名單長度</div>
+          <div className="mt-1.5 grid grid-cols-6 font-mono" data-testid="papers-appendix">
+            {weeks.map((v, i) => (
+              <div key={i} className="flex flex-col items-center py-1" style={{ boxShadow: `inset ${i % 6 ? '1px' : '0'} ${i >= 6 ? '1px' : '0'} 0 rgba(36,45,53,0.16)` }}>
+                <span className="text-[9.5px] tracking-[0.08em] text-[#7A6E62]">W{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-[15px] leading-tight text-[#1D252D]" style={{ textShadow: '0.4px 0 0 rgba(29,37,45,0.45)' }}>
+                  {v}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-      <div className="paper-sheet flex-1 px-7 py-6 text-[#242D35] shadow-[0_24px_60px_rgba(0,0,0,0.75)]" style={{ backgroundColor: '#D9D0BD', transform: 'rotate(0.8deg)' }}>
-        <div className="flex items-baseline justify-between border-b border-[#242D35]/20 pb-2">
-          <span className="font-serif-tc text-[18px] font-bold tracking-[0.25em]">價目表</span>
-          <span className="font-mono text-[11px] text-[#5B473C]">1 頁</span>
-        </div>
-        <div className="mt-4 grid grid-cols-[1fr_70px] gap-y-2 text-[13.5px]">
-          <span>紅隼・完整授權（含名單產生器）</span>
-          <span className="border-b border-dashed border-[#242D35]/40" />
-          <span>每週名單更新・一年</span>
-          <span className="border-b border-dashed border-[#242D35]/40" />
-        </div>
-        <p className="mt-6 font-serif-tc text-[13.5px] leading-relaxed text-[#3B454D]">完整授權僅售一份，本週日於私人場合說明。</p>
-        <div className="mt-6 text-right text-[11.5px] text-[#5B473C]">
-          <button className="underline underline-offset-4 hover:text-[#1D252D]" onClick={onClose} data-testid="papers-close">
-            放下紙本（Esc）
-          </button>
+
+      {/* ---------------- 右頁：價目表（雙線歐式邊框＋正式報價單） */}
+      <div className="paper-sheet relative mt-5 flex-1 p-3 text-[#242D35] shadow-[0_24px_60px_rgba(0,0,0,0.75)]" style={{ backgroundColor: '#DCD3C0', transform: 'rotate(0.8deg)' }} data-testid="papers-price">
+        <div className="relative px-6 pb-5 pt-5" style={{ boxShadow: 'inset 0 0 0 1px rgba(59,47,40,0.55), inset 0 0 0 4px #DCD3C0, inset 0 0 0 5px rgba(59,47,40,0.4)' }}>
+          <div className="text-center">
+            <div className="font-serif-tc text-[21px] font-bold tracking-[0.6em] pl-[0.6em]">價目表</div>
+            <svg viewBox="0 0 160 12" className="mx-auto mt-1.5 h-[10px] w-[140px]" aria-hidden>
+              <path d="M2 6 H66 M94 6 H158" stroke="#3B2F28" strokeOpacity="0.5" strokeWidth="0.8" />
+              <path d="M80 1 L86 6 L80 11 L74 6 Z" fill="#7A2926" fillOpacity="0.75" />
+              <circle cx="69" cy="6" r="1.2" fill="#3B2F28" fillOpacity="0.5" />
+              <circle cx="91" cy="6" r="1.2" fill="#3B2F28" fillOpacity="0.5" />
+            </svg>
+          </div>
+          <div className="mt-4 grid grid-cols-[1fr_auto] gap-x-2 font-serif-tc text-[10.5px] tracking-[0.18em] text-[#6C5A4D]">
+            <span>項目</span>
+            <span>價格</span>
+          </div>
+          <div className="mt-1 space-y-2.5 text-[13.5px]">
+            {['紅隼・完整授權（含名單產生器）', '每週名單更新・一年'].map((item) => (
+              <div key={item} className="grid grid-cols-[auto_1fr_auto] items-end gap-x-1.5">
+                <span>{item}</span>
+                <span className="mb-[5px] border-b border-dotted border-[#242D35]/45" />
+                <span className="whitespace-nowrap font-serif-tc text-[11px] italic text-[#242D35]/40">私人場合面議</span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 font-serif-tc text-[13.5px] leading-relaxed text-[#3B454D]">完整授權僅售一份，本週日於私人場合說明。</p>
+          <div className="mt-10 flex items-end justify-between">
+            <button className="text-[11.5px] text-[#5B473C] underline underline-offset-4 hover:text-[#1D252D]" onClick={onClose} data-testid="papers-close">
+              放下紙本（Esc）
+            </button>
+          </div>
+          <div
+            className="pointer-events-none absolute bottom-7 right-4 select-none px-2.5 py-1.5 text-center font-serif-tc text-[13px] font-bold leading-tight tracking-[0.22em]"
+            style={{ color: '#7A2926', boxShadow: 'inset 0 0 0 2px rgba(122,41,38,0.85), inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(122,41,38,0.6)', transform: 'rotate(-9deg)', opacity: 0.86, maskImage: MOTTLE, WebkitMaskImage: MOTTLE, maskSize: '160px 80px', WebkitMaskSize: '160px 80px' }}
+            data-testid="papers-stamp"
+          >
+            僅售一份
+            <br />
+            限本週日
+          </div>
         </div>
       </div>
     </motion.div>
+  )
+}
+
+/** 頂端金屬迴紋針 */
+function PaperClip() {
+  return (
+    <svg viewBox="0 0 26 64" className="pointer-events-none absolute -top-5 left-10 h-[58px] w-[24px]" aria-hidden style={{ filter: 'drop-shadow(1px 2px 1.5px rgba(0,0,0,0.45))' }}>
+      <defs>
+        <linearGradient id="clip-metal" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#7E868B" />
+          <stop offset="0.45" stopColor="#D9DDDF" />
+          <stop offset="1" stopColor="#868E93" />
+        </linearGradient>
+      </defs>
+      <path d="M8 46 V12 a5 5 0 0 1 10 0 V52 a8 8 0 0 1 -16 0 V18" fill="none" stroke="url(#clip-metal)" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+/** 簡約幾何獵鷹徽記（硬邊切面，酒紅＋墨藍） */
+function FalconCrest() {
+  return (
+    <svg viewBox="0 0 48 48" className="h-[46px] w-[46px] shrink-0" aria-hidden data-testid="papers-crest">
+      <circle cx="24" cy="24" r="22" fill="none" stroke="#1D252D" strokeWidth="1.4" />
+      <circle cx="24" cy="24" r="18.5" fill="none" stroke="#1D252D" strokeOpacity="0.35" strokeWidth="0.7" />
+      <path d="M12 30 L22 13 L30 12 L36 17 L31 19 L27 18 L24 24 L33 33 L22 30 Z" fill="#1D252D" />
+      <path d="M22 13 L30 12 L36 17 L31 19 L27 18 Z" fill="#7A2926" />
+      <path d="M24 24 L33 33 L26 33 L20 27 Z" fill="#7A2926" fillOpacity="0.85" />
+      <circle cx="29.5" cy="15.2" r="1.1" fill="#E4DCCB" />
+    </svg>
+  )
+}
+
+/** 紅筆圈註：手繪感不規則橢圓（兩圈不完全重合） */
+function Circled({ label, value, seed }: { label: string; value: string; seed: number }) {
+  const d = seed ? 'M10 34 C6 14 40 4 92 7 C134 9 152 22 146 38 C140 56 82 62 40 56 C18 53 8 46 12 30' : 'M14 30 C10 12 48 3 96 6 C140 9 154 24 148 40 C142 57 86 62 42 57 C20 54 6 44 10 26'
+  return (
+    <div className="relative flex flex-col items-center justify-center px-2 py-2" data-testid={`papers-circle-${seed}`}>
+      <span className="font-serif-tc text-[12px] tracking-[0.18em] text-[#3B454D]">{label}</span>
+      <span className="font-serif-tc text-[28px] font-bold leading-tight tracking-[0.04em]">{value}</span>
+      <svg viewBox="0 0 160 64" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
+        <path d={d} fill="none" stroke={PEN_RED} strokeWidth="2.1" strokeLinecap="round" strokeOpacity="0.82" />
+      </svg>
+    </div>
   )
 }
 
@@ -1079,7 +1222,8 @@ function NotebookSpine({ color, label, onClick, testid }: { color: string; label
 }
 
 function HospitalCall({ state }: { state: 'ringing' | 'open' | 'held' }) {
-  const big = state !== 'held'
+  // 通話接通後聽筒大圖改由對話舞台右側立繪呈現，這裡只留狀態條（不重複兩張聽筒）
+  const big = state === 'ringing'
   return (
     <motion.div
       layout

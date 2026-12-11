@@ -147,9 +147,8 @@ export function taskTram(truth: Truth): RTask {
     brief: {
       title: '基本統計量 ・ R 實作 1',
       lines: [`tram_log＝七號車過去 ${n} 天誤點紀錄（晚 2 分鐘以上算誤點；最大延誤 ${S.max_delay} 分鐘）。`, '用 R 最常用的基本統計函式，算出「誤點幾天」和「準點率」。'],
+      note: '想先看看資料？切到上方「自由試跑」打 summary(tram_log$delay_min) 或 head(tram_log$delay_min >= 2)：比較運算會把每天變成 TRUE（誤點）或 FALSE（準點）。',
     },
-    setup:
-      '# 七號車過去 90 天的延誤基本統計量（單位：分鐘）\nsummary(tram_log$delay_min)\n# 比較運算會把每天轉成 TRUE（誤點）或 FALSE（準點）：\nhead(tram_log$delay_min >= 2, 6)',
     template:
       '# 哪個函式數「有幾天」？哪個算「佔幾成」？\nlate_days <- ⟦cnt⟧(tram_log$delay_min >= 2)\nontime    <- ⟦rate⟧(tram_log$delay_min < 2)\nc("誤點天數" = late_days, "準點率" = round(ontime, 3))',
     blanks: [
@@ -392,7 +391,6 @@ export function taskDependent(truth: Truth, ev: Ev, key: string, prevKey: string
     setup: [
       defineEvidence(truth, ev),
       `clue_both <- ${vecR(truth, 'joint_employ')}   # 閘口＋鞋子一起看的合併倍率`,
-      'round(rbind("獨立連乘" = clue_gate * clue_shoes, "合併計算" = clue_both), 2)',
       `base <- ${START_R}${hasChip ? ' * clue_chip' : ''}   # 還沒算員工線索的起點`,
     ].join('\n'),
     template: `${head}\nscore <- ⟦from⟧ * ⟦lr⟧${tail}`,

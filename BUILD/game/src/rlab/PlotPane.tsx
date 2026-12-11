@@ -31,7 +31,7 @@ export function PlotStrip() {
       style={{ background: '#DFD5C0' }}
       data-testid="plot-strip"
     >
-      <span>霍芬分析科・圖紙</span>
+      <span>2304 分析科・圖紙</span>
       <span className="opacity-70">執行後繪製於此</span>
     </div>
   )
@@ -105,7 +105,7 @@ export function PlotPane({ plot, tagsFor, gridData }: { plot: PlotSpec | null; t
                 <button className="absolute right-3 top-2 font-serif-tc text-[12px] text-[#54606A] underline underline-offset-4 hover:text-[#1D252D]" onClick={() => setZoom(false)} data-testid="plot-zoom-close">
                   收起（Esc）
                 </button>
-                <div className="absolute bottom-1.5 right-3 font-serif-tc text-[10px] tracking-[0.22em] text-[#1D252D]/45">霍芬分析科</div>
+                <div className="absolute bottom-1.5 right-3 font-serif-tc text-[10px] tracking-[0.22em] text-[#1D252D]/45">2304 分析科</div>
               </motion.div>
             </motion.div>
           </AnimatePresence>,
@@ -132,7 +132,7 @@ export function PlotPane({ plot, tagsFor, gridData }: { plot: PlotSpec | null; t
           ))}
         </div>
       )}
-      <div className="absolute bottom-1 right-2.5 font-serif-tc text-[10px] tracking-[0.22em] text-[#1D252D]/45">霍芬分析科</div>
+      <div className="absolute bottom-1 right-2.5 font-serif-tc text-[10px] tracking-[0.22em] text-[#1D252D]/45">2304 分析科</div>
       {showGrid && gridData ? (
         <div className="relative z-[1] h-full w-full pt-4" data-testid="paper-icon-grid">
           <IconGrid {...gridData} paper />

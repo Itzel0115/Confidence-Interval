@@ -268,7 +268,7 @@ export function SummaryCard() {
             }}
             data-testid="next-chapter"
           >
-            繼續下一章：貳・行李員 ▸
+            繼續下一章：貳・紅隼名單 ▸
           </button>
         </div>
         {verify && <VerifyModal onClose={() => setVerify(false)} />}

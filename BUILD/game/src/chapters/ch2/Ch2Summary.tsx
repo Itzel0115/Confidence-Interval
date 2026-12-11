@@ -138,7 +138,7 @@ export function Ch2Summary() {
   const L = T.travel_weeks.list_size_summary
   const cal = T.calibration
   const cols: [string, Ch2Grade | null, string, string][] = [
-    ['給處長的一句話', result.reply, ch2.reply ? REPLY_TEXT[ch2.reply] : '—', ch2.reply === 'C' ? '名單和前提一起帶上七樓' : ch2.reply === 'A' ? '講了名單，沒講它可能吹牛' : '講了覆蓋率，處長差點把七個人叫回來'],
+    ['給處長的一句話', result.reply, ch2.reply ? REPLY_TEXT[ch2.reply] : '—', ch2.reply === 'C' ? '名單和前提一起往上報' : ch2.reply === 'A' ? '講了名單，沒講它可能吹牛' : '講了九成覆蓋，處長差點把七個人叫回來'],
     ['R 分析', result.analysis, `送出未通過 ${fails} 次`, ch2.trap ? '放反過一次，名單變電話簿——已算在未通過次數裡' : '沒有把兩個比例放反'],
     ['彩蛋', null, ch2.green ? '翻了綠色那本' : '只拿了藍色那本', ch2.green ? '提奧多的報稅草稿：「醫療費用今年會很多」。米洛當場抓包。' : '綠色那本還立在第三格，提奧多的祕密保住了。'],
     ['領帶', null, ch2.tie ? TIE_TEXT[ch2.tie] : '—', ch2.tie ? TIE_WHY[ch2.tie] : '—'],
@@ -155,7 +155,7 @@ export function Ch2Summary() {
       >
         <div className="flex items-center gap-3 pb-2" style={{ boxShadow: '0 1px 0 #2F404B' }} data-testid="ch2-debrief-header">
           <span className="font-serif-tc text-[14px] font-bold tracking-[0.35em] text-[#D6CEBE]">行動報告・第二章</span>
-          <span className="text-[12px] tracking-[0.25em] text-[#8FA1AB]">行李員 ・ 樣本與校準</span>
+          <span className="text-[12px] tracking-[0.25em] text-[#8FA1AB]">紅隼名單 ・ 樣本與校準</span>
           <span className="ml-auto px-1.5 text-[10.5px] tracking-[0.3em] text-[#D0837B]" style={{ boxShadow: 'inset 0 0 0 1px #6B2F2C' }}>
             機密
           </span>

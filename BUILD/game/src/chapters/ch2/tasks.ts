@@ -26,19 +26,28 @@ export function taskR1(): RTask {
   const S = sp2().travel_weeks.travelers_summary
   return {
     id: 'ch2_r1',
-    goal: '核對入境底數：奧斯塔文一週到底有多少商務客？',
+    goal: '核對每週旅客數：這座港口一週到底有多少商務客？',
     logTitle: 'R 實作 1｜12 週入境商務客：平均、標準差、分位數',
     brief: {
       title: '樣本摘要 ・ R 實作 1',
       lines: [
-        'travel_weeks＝奧斯塔文過去 12 週入境商務客（travelers）與紅隼名單長度（list_size）。',
-        '簡報附錄寫「一週約三千五百人」——先用這 12 週的平均和標準差，看這個數字站不站得住。',
+        'travel_weeks＝本市港口過去 12 週商務旅客人數（travelers）與紅隼名單長度（list_size）。',
+        '先摸清資料：幾週、幾個欄位、最少與最多；再用平均和標準差，看簡報的「一週約 3,500 人」站不站得住。',
       ],
+      note: '想先看看資料？切到上方「自由試跑」打 head(travel_weeks)、names(travel_weeks)、str(travel_weeks)；試跑不計分、不影響任務。',
     },
-    setup: '# 過去 12 週的入境商務客（前 4 週）與整體摘要\nhead(travel_weeks, 4)\nsummary(travel_weeks$travelers)',
     template:
-      '# 一週平均多少人？每週上下會飄多遠？\navg_w <- ⟦f1⟧(travel_weeks$travelers)\nsd_w  <- ⟦f2⟧(travel_weeks$travelers)\nq_w   <- quantile(travel_weeks$travelers, c(0.05, 0.5, 0.95))\nround(c("平均" = avg_w, "標準差" = sd_w), 2)\nq_w',
+      '# 先摸清資料（幾列幾欄、最少最多），再看一週典型多少人、每週飄多遠\nsize_w <- ⟦f0⟧(travel_weeks)\nrng_w  <- range(travel_weeks$travelers)\navg_w <- ⟦f1⟧(travel_weeks$travelers)\nsd_w  <- ⟦f2⟧(travel_weeks$travelers)\nq_w   <- quantile(travel_weeks$travelers, c(0.05, 0.5, 0.95))\nsize_w; rng_w\nround(c("平均" = avg_w, "標準差" = sd_w), 2)\nq_w',
     blanks: [
+      {
+        id: 'f0',
+        answer: 'dim',
+        chips: [
+          { v: 'dim', zh: '維度（列數與欄數）' },
+          { v: 'nrow', zh: '列數（只有週數）' },
+          { v: 'length', zh: '長度（資料框＝欄位數）' },
+        ],
+      },
       {
         id: 'f1',
         answer: 'mean',
@@ -58,10 +67,22 @@ export function taskR1(): RTask {
         ],
       },
     ],
-    freeStart: '# 目標：avg_w ＝ 每週平均入境人數；sd_w ＝ 每週人數的標準差；q_w ＝ 5% / 50% / 95% 分位數\n# 可用：travel_weeks$travelers（12 個數字）\n',
-    concept: '平均回答「典型的一週」；標準差回答「每週會離典型多遠」，和原始資料同單位（人）。',
-    syntax: '一格用平均函式、一格用標準差函式；var() 是標準差的平方，單位會變成「人²」。',
+    freeStart:
+      '# 目標：size_w ＝ 資料的列數與欄數；rng_w ＝ 旅客數最少與最多\n#       avg_w ＝ 每週平均入境人數；sd_w ＝ 每週人數的標準差；q_w ＝ 5% / 50% / 95% 分位數\n# 可用：travel_weeks（資料框）、travel_weeks$travelers（12 個數字）\n',
+    concept: '先看資料多大、最少最多，再算平均與標準差。平均回答「典型的一週」；標準差回答「每週會離典型多遠」，和原始資料同單位（人）。',
+    syntax: '第一格要同時回答列數和欄數；再來一格用平均函式、一格用標準差函式；var() 是標準差的平方，單位會變成「人²」。',
     check: (it) => {
+      const z = get(it, 'size_w')
+      const r = get(it, 'rng_w')
+      const okZ = closeVec(z, [S.n, 3])
+      if (z && !okZ) {
+        if (z.length === 1 && close(z[0], S.n)) return 'size_w 只回答了列數（12 週）。這份資料有幾個欄位也要一起看，換成同時回答兩者的函式。'
+        if (z.length === 1 && close(z[0], 3)) return 'size_w 算出 3：length() 對資料框回答的是「欄位數」，不是週數。要同時看列數與欄數。'
+        return `size_w 算出 ${z.join(' / ')}，和資料對不上。試試回答「幾列幾欄」的函式。`
+      }
+      if (!z) return '請把資料的列數與欄數存進 size_w。'
+      const tv = sp2().travel_weeks.rows.map((w) => w.travelers)
+      if (!closeVec(r, [Math.min(...tv), Math.max(...tv)])) return '請把旅客數的最小與最大存進 rng_w（range 會一次回答兩個）。'
       const a = get(it, 'avg_w')
       const s = get(it, 'sd_w')
       const q = get(it, 'q_w')
@@ -81,7 +102,7 @@ export function taskR1(): RTask {
       return '請把結果存進 avg_w（平均）、sd_w（標準差）與 q_w（分位數）。'
     },
     after:
-      '# 12 週走勢：酒紅實線＝平均，灰色虛線＝5% 與 95% 分位數\nplot(travel_weeks$week, travel_weeks$travelers, type = "b", pch = 19, col = "#1D252D",\n     ylim = c(3300, 3700), main = "奧斯塔文 12 週入境商務客", xlab = "週次", ylab = "入境商務客（人）")\nabline(h = avg_w, col = "#6B2F2C")\nabline(h = q_w[1], lty = 2, col = "#8A9095")\nabline(h = q_w[3], lty = 2, col = "#8A9095")',
+      '# 12 週走勢：酒紅實線＝平均，灰色虛線＝5% 與 95% 分位數\nplot(travel_weeks$week, travel_weeks$travelers, type = "b", pch = 19, col = "#1D252D",\n     ylim = c(3300, 3700), main = "本市港口 12 週入境商務客", xlab = "週次", ylab = "商務旅客（人）")\nabline(h = avg_w, col = "#6B2F2C")\nabline(h = q_w[1], lty = 2, col = "#8A9095")\nabline(h = q_w[3], lty = 2, col = "#8A9095")',
   }
 }
 
@@ -95,9 +116,9 @@ export function taskR2(onTrap: (fp: number, len: number) => void): RTask {
     brief: {
       title: '基率與陽性預測值 ・ R 實作 2',
       lines: ['紅隼宣稱：我們的人十個抓到九個多（0.93）；無辜旅客只有千分之二被誤標（0.002）。', '先算「期望名單」：一週約 3,500 名商務客裡，名單上會有幾個我們的人、幾個無辜旅客。'],
-      note: '敏感度＝我們的人被標記的比例；誤報率＝無辜者被標記的比例。兩個比例乘的「人群」不一樣。',
+      note: '辨識準確率（敏感度）＝抓到我們的人的比例；誤報率＝誤抓無辜者的比例。兩個比例乘的「人群」不一樣。',
     },
-    setup: '# 簡報附錄與 12 週資料：奧斯塔文每週約 3,500 名商務客；我們在那邊的人 7 位\nn_week <- 3500\nours   <- 7',
+    setup: '# 簡報附錄與 12 週資料：本市每週約 3,500 名商務客；我們在外勤的人 7 位\nn_week <- 3500\nours   <- 7',
     template:
       '# 期望名單＝被抓到的我們的人＋被誤標的無辜旅客\ntp <- ours * ⟦sens⟧\nfp <- (n_week - ours) * ⟦fpr⟧\nlist_len <- tp + fp\nppv <- tp / list_len\nround(c("我們的人" = tp, "無辜旅客" = fp, "名單長度" = list_len, "佔比" = ppv), 4)',
     blanks: [
@@ -105,7 +126,7 @@ export function taskR2(onTrap: (fp: number, len: number) => void): RTask {
         id: 'sens',
         answer: '0.93',
         chips: [
-          { v: '0.93', zh: '敏感度：我們的人被抓到的比例' },
+          { v: '0.93', zh: '辨識準確率：我們的人被抓到的比例' },
           { v: '0.002', zh: '誤報率：無辜旅客被誤標的比例' },
         ],
       },
@@ -114,13 +135,13 @@ export function taskR2(onTrap: (fp: number, len: number) => void): RTask {
         answer: '0.002',
         chips: [
           { v: '0.002', zh: '誤報率：無辜旅客被誤標的比例' },
-          { v: '0.93', zh: '敏感度：我們的人被抓到的比例' },
+          { v: '0.93', zh: '辨識準確率：我們的人被抓到的比例' },
         ],
       },
     ],
     freeStart: '# 目標：tp ＝ 名單上期望有幾個我們的人；fp ＝ 期望有幾個無辜旅客\n#       list_len ＝ 名單長度；ppv ＝ 名單上我們的人佔幾成\n# 可用：n_week（3500）、ours（7）；紅隼宣稱敏感度 0.93、誤報率 0.002\n',
-    concept: '名單上的人來自兩群：我們的人（7 位）×敏感度，加上無辜旅客（3,493 位）×誤報率。基數差了五百倍，千分之二也會長出七個人。',
-    syntax: '敏感度乘「我們的人」，誤報率乘「其餘旅客」。',
+    concept: '名單上的人來自兩群：我們的人（7 位）×辨識準確率，加上無辜旅客（3,493 位）×誤報率。基數差了五百倍，千分之二也會長出七個人。',
+    syntax: '辨識準確率乘「我們的人」，誤報率乘「其餘旅客」。',
     check: (it) => {
       const tp = get(it, 'tp')
       const fp = get(it, 'fp')
@@ -157,7 +178,7 @@ export function taskR3(): RTask {
       lines: ['x＝紅隼過去 12 週實際交出的名單長度（平均 13.5 人）。只有 12 週，平均本身也會晃。', '算出「長期平均」的 95% 信賴區間，再用 t.test() 驗算一次。'],
       note: '樣本少（12 週）、母體標準差未知 → 用 Student t；臨界值要看自由度 n − 1。',
     },
-    setup: '# 紅隼過去 12 週實際交出的名單長度\nx <- travel_weeks$list_size\nx',
+    setup: '# 紅隼過去 12 週實際交出的名單長度\nx <- travel_weeks$list_size',
     template:
       '# 標準誤＝樣本標準差 ÷ √樣本數；t 臨界值看自由度 n − 1\nse <- ⟦sd_fn⟧(x) / sqrt(length(x))\ntc <- ⟦qt_fn⟧(0.975, df = length(x) - 1)\nci_list <- mean(x) + c(-1, 1) * tc * se\nround(ci_list, 3)\nt.test(x)$conf.int',
     blanks: [
@@ -238,8 +259,9 @@ export function taskR4(): RTask {
     brief: {
       title: '分組摘要 ・ R 實作 4',
       lines: ['oscar_log＝提奧多記下的 40 次判讀：類型（說謊／緊張／直覺）與事後有沒有被證實。', '依判讀類型分組，算每一類「說了之後被證實」的比例。'],
+      note: '想先數數看？切到上方「自由試跑」打 head(oscar_log) 或 table(oscar_log$read_type, oscar_log$verified)。',
     },
-    setup: '# 藍色筆記本：奧斯卡四年 40 次判讀（前 5 筆）\nn_reads <- nrow(oscar_log)\nhead(oscar_log, 5)\ntable(oscar_log$read_type, oscar_log$verified)',
+    setup: '# 藍色筆記本：奧斯卡四年 40 次判讀\nn_reads <- nrow(oscar_log)',
     template:
       '# 依判讀類型分組，算「說了之後被證實」的比例\nhit_rate <- ⟦grp⟧(oscar_log$verified, oscar_log$read_type, ⟦fn⟧)\nhit_odds <- hit_rate / (1 - hit_rate)\nround(hit_rate, 4)\nround(hit_odds, 2)',
     blanks: [
@@ -294,7 +316,6 @@ export function taskR5(): RTask {
       lines: ['命中率 5:1 混進了「那一桌本來就有多少騙子」。核對頁把真的有事、其實沒事的人都記下來了。', '倍率＝真的有事時他說中的比例 ÷ 其實沒事時他也這麼說的比例。'],
       note: '統計學名：tpr＝真陽性率、fpr＝偽陽性率、lr＝陽性概似比（LR+）。',
     },
-    setup: '# 藍色筆記本第 3 頁：核對頁\ncheck_page',
     template:
       '# 真的有事的人裡，他說中幾成？其實沒事的人裡，他也這麼說幾成？\ntpr <- check_page$said_true / ⟦den⟧\nfpr <- check_page$said_false / check_page$n_false\nlr  <- ⟦ratio⟧\nnames(lr) <- check_page$read_type\nround(lr, 2)',
     blanks: [
@@ -351,7 +372,7 @@ export function taskR6(): RTask {
       note: 'Katz 對數法：se_log ＝ √(1/a − 1/n1 + 1/b − 1/n0)；log(lr) ± z × se_log，再 exp 還原；z＝標準常態 97.5% 分位數。',
     },
     setup:
-      '# 核對頁四個格子：a＝有事時他說了、n1＝有事的總數、b＝沒事時他也說了、n0＝沒事的總數\na  <- check_page$said_true\nn1 <- check_page$n_true\nb  <- check_page$said_false\nn0 <- check_page$n_false\n# log(倍率) 的標準誤（Katz 對數法）\nse_log <- sqrt(1/a - 1/n1 + 1/b - 1/n0)\nround(se_log, 4)',
+      '# 核對頁四個格子：a＝有事時他說了、n1＝有事的總數、b＝沒事時他也說了、n0＝沒事的總數\na  <- check_page$said_true\nn1 <- check_page$n_true\nb  <- check_page$said_false\nn0 <- check_page$n_false\n# log(倍率) 的標準誤（Katz 對數法）\nse_log <- sqrt(1/a - 1/n1 + 1/b - 1/n0)',
     template:
       'z <- ⟦z_expr⟧\nci_lo <- exp(log(lr) - z * se_log)\nci_hi <- exp(log(lr) + z * se_log)\nround(cbind(lr, ci_lo, ci_hi), 3)\n# 事前三成：先換成勝算乘倍率，再換回機率（下限、點估計、上限）\npost_odds <- 0.3 / 0.7 * c(ci_lo[1], lr[1], ci_hi[1])\npost_ci <- ⟦to_p⟧\nnames(post_ci) <- c("下限", "點估計", "上限")\nround(post_ci, 4)',
     blanks: [

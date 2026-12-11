@@ -13,6 +13,10 @@ export const ASSET = {
   /** CH2 起的配角頭像：rainer（A15）、milo（A16）、teodor_phone（A17 醫院聽筒意象） */
   portraitById: (id: 'rainer' | 'milo' | 'teodor_phone' | string) => `assets/portraits/portrait_${id}.png`,
   illustration: (id: string) => `assets/illustrations/${id}.png`,
+  /** 《逆轉裁判》風對話舞台的透明半身立繪：bust_{ada|rainer|milo|oscar|teodor}_{calm|stern|listening|weary|flustered}.png */
+  bust: (id: string, expr: string) => `assets/portraits/bust_${id}_${expr}.png`,
+  /** 2304 室 NPC 站位透明圖層（賴納坐簡報桌、米洛站技術台） */
+  npc: (id: 'rainer' | 'milo') => (id === 'rainer' ? 'assets/office/npc_rainer_briefing.png' : 'assets/office/npc_milo_tech.png'),
   officeRoom: 'assets/office/bg_office_room_clean.png',
   officeCity: 'assets/office/bg_office_city_night.png',
   veraSprite: 'assets/office/sprite_vera_walk.png',

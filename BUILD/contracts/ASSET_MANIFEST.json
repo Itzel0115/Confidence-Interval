@@ -1,8 +1,8 @@
 {
-  "manifest_version": "1.4",
+  "manifest_version": "1.5",
   "project": "信賴區間（行動代號：子午線） / Confidence Interval: Operation Meridian",
-  "scope": "Phase 1–2 (CH1《換座》＋CH2《行李員》完整正式第一章節含 Wave 6 視覺補完)",
-  "total_assets": 26,
+  "scope": "Phase 1–2 (CH1《換座》＋CH2《紅隼名單》含 Wave 6 補完與 Wave 7 辦公室 NPC／逆轉裁判半身立繪)",
+  "total_assets": 33,
   "style_bible": {
     "style_name": "Angular Painterly Espionage Noir",
     "authoritative_references": [
@@ -517,6 +517,109 @@
       "qa_checklist": [
         "藍本磨損摺角與綠本橡皮筋辨識度極高，呼應核對頁與報稅草稿劇情",
         "鐵絲網格陰影與厚塗筆觸自然，零可讀文字"
+      ]
+    },
+    {
+      "id": "A27",
+      "wave": "wave7_office_npc_and_busts",
+      "category": "office_npc",
+      "filename": "npc_rainer_briefing.png",
+      "target_path": "BUILD/game/public/assets/office/npc_rainer_briefing.png",
+      "dimensions": { "width": 682, "height": 1024 },
+      "aspect_ratio": "2:3",
+      "transparent_required": true,
+      "usage_in_game": "CH2 第一幕 2304 室簡報桌北側坐姿 NPC 透明圖層（賴納處長坐於木皮扶手椅、朝左前方看簡報桌與艾達，絕不背對玩家）",
+      "qa_checklist": [
+        "50 度斜俯視角與 7.5 頭身比例與場景.png 及米洛站姿一致",
+        "100% 真透明 Alpha PNG（無黑底白邊）"
+      ]
+    },
+    {
+      "id": "A28",
+      "wave": "wave7_office_npc_and_busts",
+      "category": "office_npc",
+      "filename": "npc_milo_tech.png",
+      "target_path": "BUILD/game/public/assets/office/npc_milo_tech.png",
+      "dimensions": { "width": 682, "height": 1024 },
+      "aspect_ratio": "2:3",
+      "transparent_required": true,
+      "usage_in_game": "CH1 收尾室與 CH2 第一、三幕 2304 室右側技術台站姿 NPC 透明圖層（米洛全身斜俯視站姿，朝左前方看房間）",
+      "qa_checklist": [
+        "7.5 頭身修長比例與艾達精靈一致、眼鏡與針織背心清晰",
+        "100% 真透明 Alpha PNG、無地面投影"
+      ]
+    },
+    {
+      "id": "A29",
+      "wave": "wave7_office_npc_and_busts",
+      "category": "dialogue_bust",
+      "filename": "bust_ada_calm.png",
+      "target_path": "BUILD/game/public/assets/portraits/bust_ada_calm.png",
+      "dimensions": { "width": 819, "height": 1024 },
+      "aspect_ratio": "4:5",
+      "transparent_required": true,
+      "usage_in_game": "2304 室《逆轉裁判》風對話舞台左側主角艾達半身立繪（朝右・冷靜表情）",
+      "qa_checklist": [
+        "100% 鎖定角色設計.png 造型（不對稱短髮、左耳耳機、酒紅領巾、識別證、酒紅資料夾）",
+        "朝右 3/4 視角、100% 真透明 Alpha PNG"
+      ]
+    },
+    {
+      "id": "A30",
+      "wave": "wave7_office_npc_and_busts",
+      "category": "dialogue_bust",
+      "filename": "bust_rainer_calm.png",
+      "target_path": "BUILD/game/public/assets/portraits/bust_rainer_calm.png",
+      "dimensions": { "width": 819, "height": 1024 },
+      "aspect_ratio": "4:5",
+      "transparent_required": true,
+      "usage_in_game": "2304 室《逆轉裁判》風對話舞台右側賴納處長半身立繪（朝左・沉穩表情）",
+      "qa_checklist": [
+        "與 portrait_rainer.png 五官一致、朝左 3/4 視角、手持鋼筆",
+        "100% 真透明 Alpha PNG"
+      ]
+    },
+    {
+      "id": "A31",
+      "wave": "wave7_office_npc_and_busts",
+      "category": "dialogue_bust",
+      "filename": "bust_milo_calm.png",
+      "target_path": "BUILD/game/public/assets/portraits/bust_milo_calm.png",
+      "dimensions": { "width": 819, "height": 1024 },
+      "aspect_ratio": "4:5",
+      "transparent_required": true,
+      "usage_in_game": "2304 室《逆轉裁判》風對話舞台右側米洛半身立繪（朝左・熱血開朗表情）",
+      "qa_checklist": [
+        "與 portrait_milo.png 五官與眼鏡一致、朝左 3/4 視角",
+        "100% 真透明 Alpha PNG"
+      ]
+    },
+    {
+      "id": "A32",
+      "wave": "wave7_office_npc_and_busts",
+      "category": "dialogue_bust",
+      "filename": "bust_ada_listening.png",
+      "target_path": "BUILD/game/public/assets/portraits/bust_ada_listening.png",
+      "dimensions": { "width": 819, "height": 1024 },
+      "aspect_ratio": "4:5",
+      "transparent_required": true,
+      "usage_in_game": "2304 室對話舞台左側艾達表情變體 #2（朝右・皺眉認真推敲）",
+      "qa_checklist": [
+        "與 A29 像素級對位、切換表情零跳動、100% 真透明 Alpha PNG"
+      ]
+    },
+    {
+      "id": "A33",
+      "wave": "wave7_office_npc_and_busts",
+      "category": "dialogue_bust",
+      "filename": "bust_rainer_listening.png",
+      "target_path": "BUILD/game/public/assets/portraits/bust_rainer_listening.png",
+      "dimensions": { "width": 819, "height": 1024 },
+      "aspect_ratio": "4:5",
+      "transparent_required": true,
+      "usage_in_game": "2304 室對話舞台右側賴納處長表情變體 #2（朝左・皺眉凝重）",
+      "qa_checklist": [
+        "與 A30 像素級對位、切換表情零跳動、100% 真透明 Alpha PNG"
       ]
     }
   ]

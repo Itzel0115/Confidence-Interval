@@ -43,7 +43,7 @@ export const CLAIM: GridParams = { ours: 7, sens: 0.93, fpr: 0.002 }
 const QUICK: [string, Partial<GridParams>][] = [
   ['20 人', { ours: 20 }],
   ['誤報 1%', { fpr: 0.01 }],
-  ['敏感 80%', { sens: 0.8 }],
+  ['準確率 80%', { sens: 0.8 }],
 ]
 
 /** 0：只有人群 1：標出我們的人 2：紅隼標記（R2 後） */
@@ -223,7 +223,7 @@ export function KestrelGrid({
         <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="shrink-0 space-y-1.5 bg-[#111820]/85 px-3 py-2" data-testid="grid-sliders">
           <Slider label="我們的人" value={params.ours} min={0} max={60} step={1} fmt={(v) => `${v} 人`} onChange={(v) => set({ ours: v })} testid="sl-ours" />
           <Slider label="誤報率" value={params.fpr} min={0} max={0.05} step={0.0005} fmt={(v) => `${(v * 100).toFixed(2)}%`} onChange={(v) => set({ fpr: v })} testid="sl-fpr" />
-          <Slider label="敏感度" value={params.sens} min={0.5} max={1} step={0.01} fmt={(v) => `${Math.round(v * 100)}%`} onChange={(v) => set({ sens: v })} testid="sl-sens" />
+          <Slider label="辨識準確率" value={params.sens} min={0.5} max={1} step={0.01} fmt={(v) => `${Math.round(v * 100)}%`} onChange={(v) => set({ sens: v })} testid="sl-sens" />
           <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
             <button className="btn !px-2 !py-0.5 !text-[11.5px]" disabled={isClaim} onClick={(e) => { e.currentTarget.blur(); onParams?.(CLAIM) }} data-testid="sl-reset">
               簡報宣稱

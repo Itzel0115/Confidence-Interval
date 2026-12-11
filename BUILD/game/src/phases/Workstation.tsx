@@ -871,7 +871,7 @@ export function Workstation() {
       bootStage={gs.bootStage}
       booting={booting}
       focus={focus}
-      writingR={writingR}
+      writingR={writingR || (phase === 'FIRST_CONTACT' && !!lab.plot && !gs.panel)}
       left={left}
       goal={goal}
       goalAction={

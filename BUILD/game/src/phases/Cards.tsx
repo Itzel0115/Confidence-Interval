@@ -40,12 +40,12 @@ const CHAPTERS: ChapterMeta[] = [
   {
     num: '貳',
     roman: 'II',
-    title: '行李員',
+    title: '紅隼名單',
     place: '2304 室・子午線簡報',
     status: 'playable',
     stamp: '已啟封',
     rTopic: 'mean / sd / quantile ・ t.test 與 qt 95% 信賴區間 ・ tapply 分組摘要 ・ 對數概似比區間森林圖',
-    brief: '籌碼牌裡的記憶卡沒有加密：一份《紅隼》簡報、一張沒有價格的價目表。艾達有二十分鐘告訴處長它危不危險；奧斯卡今晚九點十分登上子午線號之前，她還得替他四年的判讀重新記帳。',
+    brief: '籌碼牌裡的記憶卡沒有加密：一份《紅隼》簡報、一張沒有價格的價目表。艾達有 20 分鐘向處長判斷它危不危險；在奧斯卡今晚 21:10 登上子午線號前，她還得先整理好他四年的觀察紀錄。',
   },
   {
     num: '參',
@@ -431,7 +431,7 @@ function PhysicalArchive({ onClose, onLaunch, busy }: { onClose: () => void; onL
                   <span className="transition-transform group-hover:translate-x-1">▸</span>
                 </button>
               ) : (
-                <div className="font-serif-tc text-[14px] italic tracking-[0.15em] text-[#5F594F]">檔案仍待總部解密——目前開放卷宗第壹號《換座》與第貳號《行李員》。</div>
+                <div className="font-serif-tc text-[14px] italic tracking-[0.15em] text-[#5F594F]">檔案仍待總部解密，目前開放卷宗第壹號《換座》與第貳號《紅隼名單》。</div>
               )}
               <div className="font-mono text-[11px] tracking-[0.2em] text-[#665C50]/70">NO. 2304-{ch.roman}</div>
             </div>
@@ -615,7 +615,7 @@ export function ColdOpen() {
               <div className="font-serif-tc mt-2 text-[46px] font-bold tracking-[0.4em] text-[#E4DFD4]">換座</div>
               <div className="mt-2 text-[14px] tracking-[0.5em] text-[#8FA1AB]">CHANGING SEATS</div>
               <div className="mx-auto mt-6 h-px w-12 bg-[#C89A5B]/60" />
-              <div className="mt-4 font-mono text-[13px] tracking-wider text-[#D6CEBE]">11月19日 星期四 21:58 霍芬</div>
+              <div className="mt-4 font-mono text-[13px] tracking-wider text-[#D6CEBE]">11月19日 星期四 21:58 2304 室</div>
             </div>
           </motion.div>
         )}

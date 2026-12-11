@@ -104,10 +104,10 @@ export function Ch2Opening() {
           >
             <div className="text-center">
               <div className="text-[13px] tracking-[0.6em] text-[#8FA1AB]">第二章</div>
-              <div className="font-serif-tc mt-2 text-[46px] font-bold tracking-[0.4em] text-[#E4DFD4]">行李員</div>
-              <div className="mt-2 text-[14px] tracking-[0.5em] text-[#8FA1AB]">BELLHOP</div>
+              <div className="font-serif-tc mt-2 text-[46px] font-bold tracking-[0.4em] text-[#E4DFD4]">紅隼名單</div>
+              <div className="mt-2 text-[14px] tracking-[0.5em] text-[#8FA1AB]">KESTREL LIST</div>
               <div className="mx-auto mt-6 h-px w-12 bg-[#C89A5B]/60" />
-              <div className="mt-4 font-mono text-[13px] tracking-wider text-[#D6CEBE]">11月20日 星期五 19:00 霍芬・2304室</div>
+              <div className="mt-4 font-mono text-[13px] tracking-wider text-[#D6CEBE]">11月20日 星期五 19:00 ・ 2304 室</div>
             </div>
           </motion.div>
         )}

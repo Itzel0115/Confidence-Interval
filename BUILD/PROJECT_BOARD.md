@@ -25,9 +25,9 @@
 
 為避免劇本與玩法微調導致配音重複返工，並強化 R 語言由淺入深的課程展現，開發順序正式鎖定為：
 1. **共用外殼重構（架構準備）**：將 CH1 已定案之 C2 類比諜報工作站抽離為共用 `WorkstationShell`，CH2／CH3 直接掛載章節模組與 R 題庫，**絕不重做 UI**。
-2. **CH1《換座》／SP1**（✅ 已定稿收口）：向量篩選 `sum/mean/summary`＋相依貝氏向量更新＋出站風險折線＋千次網格＋收尾辦公室深化。
-3. **CH2《行李員》／SP2《樣本與校準》**（⏳ 下一階段）：分組統計與 **信賴區間**（`sd`、`qt`、`t.test` 扣題片名）＋校準異常抓漏。
-4. **CH3《潮線》／SP3《潮線賭桌》**（⏳ 第三階段）：藍廳賭桌異常偵測（二項／卡方檢定或簡單線性迴歸 `lm()`、`p.value` 與殘差異常）。
+2. **CH1《換座》／SP1**（✅ 已定稿收口）：向量篩選 `sum/mean/summary`＋相依貝氏向量更新＋出站風險折線＋千次網格＋收尾辦公室深化（已與 CH2 統一米洛站位、雙側大立繪舞台與 R1 解題留寬）。
+3. **CH2《紅隼名單》／SP2《樣本與校準》**（✅ 已定稿收口）：`dim/range/str` 探索、偽陽性率與 3,500 點即時試算、`sd/qt/t.test` 95% 信賴區間（扣題片名）、奧斯卡 40 筆校準紀錄與 2×2 對數勝算信賴區間森林圖。
+4. **CH3《潮線》／SP3《潮線賭桌》**（⏳ 下一階段）：藍廳賭桌異常偵測（二項／卡方檢定或簡單線性迴歸 `lm()`、`p.value` 與殘差異常）。
 5. **統一批次英文配音（後置）**：待 CH1–CH3 劇本全數定稿後，一次執行 `tts_batch.py`（Gemini TTS）產齊三章英文 VO＋驗收 Web Audio 無線電濾鏡與 CC0 雨聲。
 6. **2026-12-18 課程最終交付封包**：Python／R 三章重現驗算、`Gxx/` 交付包（`index.htm`、`SKILL.md`、AI 揭露與除錯紀錄、報告／PPT／影片）與 `final-v1.0` Release。
 
@@ -112,6 +112,9 @@
 | `T-12c` | **CH2 電影級美術產製（A15–A22 共 8 張）** | ChatGPT Plus | ✅ Done | **Wave 5 全部 8/8 滿分 QA 通過並已入庫！**（`media_manifest.json` 22 檔全數就緒） |
 | `T-12d` | **【QA Gate CH2】獨立 12 條預檢紅線全檢** | Antigravity | ✅ Done | 90 pytest 全過、SP1/SP2 Base R 4.3.1 雙驗過關、0 AI 視覺紅線、0 TS/chunk 警告、`ch2_script.json v2.4` 逐位元組一致 |
 | `T-12e` | **CH2《行李員》雙 AI 實機交叉審查精修＋Wave 6 視覺補完（A23–A26）** | Antigravity（合約／UI／QA）＋ Claude Code Max（程式）＋ ChatGPT Plus（美術） | ✅ Done | `ch2_script.json v2.5`（107 句）、`ch1_script.json v3.2` 專名統一、`ASSET_MANIFEST v1.4`（26 張實圖全亮）、P0 全部 10 項實機修畢、0 TS/chunk 警告、0 `border-l`、Base R 4.3.1 雙線過關 |
+| `T-12f` | **CH1–CH2 全面人話台詞＆稱呼統一精修（`ch1 v4.0`＋`ch2 v3.1`＋第二章更名《紅隼名單》）** | Antigravity（合約／劇本／UI 精修） | ✅ Done | 全 220 句零破折號、去「櫃檯／行李員／霍芬／奧斯塔文／七樓／12-13 頁／算帳」與海倫娜突兀串場、賴納去審問腔、提奧多麻藥未退搞笑升級＋UI 文案全同步、`DESIGN_LOCK` 鎖定台詞鐵律 |
+| `T-12g` | **實玩體驗大升級（2304 室 NPC＋逆轉裁判半身大立繪舞台＋機密紙本重做＋核對頁比例條＋R6 單森林圖分頁＋Wave 7 美術 A27–A33）** | Claude Code Max＋ChatGPT Plus＋Antigravity | ✅ Done | 33 張實圖全亮（含賴納坐姿／米洛站姿 NPC 與 5 張去背半身多表情立繪）、解題中欄保持寬敞、R6 去重複圖、兩頁紙本實體印刷工藝 |
+| `T-12h` | **正宗 RStudio 終端三拍節奏改造＋實玩精修（CH1/CH2 統一、賴納坐進桌後、米洛同視角重繪、CH2 滑行 Bug 根治）** | Claude Code Max＋ChatGPT Plus＋Antigravity | ✅ Done | CH1/CH2 全面同步（RStudio 上寫下看＋靜默 setup＋三拍暫停、CH1 補米洛＋雙側立繪舞台＋R1 留寬、賴納桌緣遮擋裁切、米洛 20–25° 7.5 頭身重繪、CH2 行走 RAF `acc` 重置滑行 Bug 根治＋落點光暈）；`npm run build` 33 檔 0 錯誤 0 警告、紅線 0 命中 |
 | `T-13` | **CH3《潮線》（藍廳賭桌檢定／迴歸 Base R 實作＋Python/R 雙驗）** | 下輪主協作 + Claude Code Max | ⏳ Pending | 接續 CH2，完成三章完整漸進式 R 課綱 |
 | `T-14` | **統一批次英文配音（CH1–CH3 全量 Gemini TTS）＋無線電濾鏡＆雨聲驗收** | 製作人 + 下輪主協作 | ⏳ Deferred (after CH3) | 待前三章劇本全數鎖定後一次產齊，零返工 |
 | `T-15` | **12/18 課程最終交付封包（`Gxx/` 報告／PPT／影片／`SKILL.md`／`repro/`／`final-v1.0`）** | 製作人 + 下輪主協作 | ⏳ Pending | 目標 **2026-12-18 23:59**（忽略中間里程碑） |

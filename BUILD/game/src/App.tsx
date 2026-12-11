@@ -12,7 +12,7 @@ import { ColdOpen, StartScreen, TitleCard } from './phases/Cards'
 import { Office25D } from './phases/Office25D'
 import { SummaryCard } from './phases/SummaryCard'
 import { Workstation } from './phases/Workstation'
-import { RLabProvider } from './rlab/RLab'
+import { RLabProvider, useRLab } from './rlab/RLab'
 import { DialogueLog } from './components/Comms'
 
 type Loaded = { truth: Truth; script: ScriptFile }
@@ -98,6 +98,7 @@ function Router() {
 
 function GlobalKeys() {
   const { setNoteOpen, setLogOpen, skipLine, awaiting, speaking, comic, dismissComic, gs } = useEngine()
+  const { solvedPending, confirmSolved } = useRLab()
   // 離開工作站（例如咖啡館終幕 → 標題卡）時，全螢幕動態漫畫直接淡出
   useEffect(() => {
     if (!COMIC_PHASES.includes(gs.phase)) dismissComic(true)
@@ -107,6 +108,12 @@ function GlobalKeys() {
       const el = e.target as HTMLElement | null
       // 滑桿（range）不是打字欄位：拉完後 Space 仍要能推進字幕
       const typing = !!el && ((el.tagName === 'INPUT' && (el as HTMLInputElement).type !== 'range') || el.tagName === 'TEXTAREA' || el.isContentEditable)
+      // R 三拍節奏：答對後停住看結果，Space 優先交給「繼續 ▸」（出圖、進下一段）
+      if ((e.key === ' ' || e.code === 'Space') && solvedPending && !typing) {
+        e.preventDefault()
+        if (!e.repeat) confirmSolved()
+        return
+      }
       if (e.key === 'Tab' && !typing) {
         e.preventDefault()
         setNoteOpen((v) => !v)
@@ -128,6 +135,6 @@ function GlobalKeys() {
     }
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
-  }, [setNoteOpen, setLogOpen, skipLine, awaiting, speaking, comic, dismissComic])
+  }, [setNoteOpen, setLogOpen, skipLine, awaiting, speaking, comic, dismissComic, solvedPending, confirmSolved])
   return null
 }

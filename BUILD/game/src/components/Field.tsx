@@ -496,9 +496,9 @@ export function RouteMap({ lit, step, activeCams, onRoute }: {
   const harborDirect = `M${NODES.station.join(' ')} L${NODES.harborGate.join(' ')} L${NODES.customs.join(' ')} L${NODES.laundry.join(' ')}`
   const pinNode = lit ? NODES[ROUTE_STEPS[lit][Math.min(step, ROUTE_STEPS[lit].length - 1)]] : NODES.station
   return (
-    <div className="border border-[#2F404B] bg-[#111A22] p-2" aria-label="奧斯塔文路網">
+    <div className="border border-[#2F404B] bg-[#111A22] p-2" aria-label="港區與舊城路網">
       <div className="panel-title flex justify-between">
-        <span>奧斯塔文路網（港區／舊城）</span>
+        <span>港區／舊城路網</span>
         <span className="font-mono tracking-normal text-[#8FA1AB]/60">OST-NET</span>
       </div>
       <svg viewBox="0 0 400 250" className="w-full">

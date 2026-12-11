@@ -101,6 +101,8 @@ export function listModel(ours: number, sens: number, fpr: number, nWeek = 3500)
 
 // ----------------------------------------------------------------- R 初始環境
 const numCol = (v: number[]): RVal => ({ t: 'num', v })
+/** 1:n 序號欄（R 的 data.frame 會存成 int；str() 顯示 int） */
+const intCol = (v: number[]): RVal => ({ t: 'num', v, int: true })
 const chrCol = (v: string[]): RVal => ({ t: 'chr', v })
 const lglCol = (v: boolean[]): RVal => ({ t: 'lgl', v })
 const facCol = (v: string[], levels: string[]): RVal => ({ t: 'chr', v, levels })
@@ -115,7 +117,7 @@ export function ch2Env(t: Sp2Truth = sp2()): Map<string, RVal> {
     'travel_weeks',
     df(
       [
-        ['week', numCol(tw.map((r) => r.week))],
+        ['week', intCol(tw.map((r) => r.week))],
         ['travelers', numCol(tw.map((r) => r.travelers))],
         ['list_size', numCol(tw.map((r) => r.list_size))],
       ],
@@ -127,7 +129,7 @@ export function ch2Env(t: Sp2Truth = sp2()): Map<string, RVal> {
     'oscar_log',
     df(
       [
-        ['read_id', numCol(ol.map((r) => r.read_id))],
+        ['read_id', intCol(ol.map((r) => r.read_id))],
         ['year', numCol(ol.map((r) => r.year))],
         ['op', chrCol(ol.map((r) => r.op))],
         ['read_type', facCol(ol.map((r) => r.read_type), READ_LEVELS)],
@@ -154,7 +156,8 @@ export function ch2Env(t: Sp2Truth = sp2()): Map<string, RVal> {
 }
 
 /** 最新算出的變數優先（環境條最多 5 項：第四幕一定看得到 R4–R6 的結果） */
-const ENV_ORDER = ['post_ci', 'ci_lo', 'ci_hi', 'lr', 'hit_rate', 'check_page', 'oscar_log', 'ci_list', 'ppv', 'travel_weeks']
+// 任務 setup 靜默載入的前置變數（se_log、n_reads、x、n_week、ours）也要列出：主控台不再回顯 setup
+const ENV_ORDER = ['post_ci', 'ci_lo', 'ci_hi', 'se_log', 'lr', 'hit_rate', 'n_reads', 'check_page', 'oscar_log', 'ci_list', 'x', 'ppv', 'n_week', 'ours', 'travel_weeks']
 /** R 終端頂部環境條（CH2 版） */
 export function describeCh2(env: Map<string, RVal>): string[] {
   const out: string[] = []
@@ -192,7 +195,7 @@ export function dataFramesR(t: Sp2Truth = sp2()): string {
   const cp = t.calibration
   const lv = `c(${READ_LEVELS.map(rStr).join(', ')})`
   return [
-    '# 過去 12 週：奧斯塔文入境商務客人數，與紅隼每週交出的名單長度',
+    '# 過去 12 週：本市港口入境商務客人數，與紅隼每週交出的名單長度',
     'travel_weeks <- data.frame(',
     `  week      = 1:${tw.length},`,
     `  travelers = c(${tw.map((r) => r.travelers).join(', ')}),`,
@@ -222,7 +225,7 @@ export function dataFramesR(t: Sp2Truth = sp2()): string {
 export function buildSp2Script(chunks: LogChunk[], meta: { mode: RMode; when: string; overall?: string; line?: string }): string {
   const header = [
     '# =============================================================================',
-    '# sp2_session.R — 《信賴區間》第二章《行李員》・樣本與校準：本局 R 腳本',
+    '# sp2_session.R — 《信賴區間》第二章《紅隼名單》・樣本與校準：本局 R 腳本',
     `# 匯出時間：${meta.when} ・ R 終端難度：${MODE_LABEL[meta.mode]}${meta.overall ? ` ・ 綜合評價：${meta.overall}` : ''}`,
     ...(meta.line ? [`# 本局路線：${meta.line}`] : []),
     '# 用法：Rscript sp2_session.R（圖存成 sp2_session_01.png …），或在 RStudio 中按 Source with Echo 逐段看輸出',

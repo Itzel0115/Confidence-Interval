@@ -6,6 +6,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { audio } from '../audio/AudioManager'
 import { ASSET, MediaImage, hasMedia } from '../components/Media'
 import { Subtitles } from '../components/Comms'
+import { DialogueStage } from '../components/DialogueStage'
+import { NPC_SPOT, OfficeNpc } from '../components/OfficeNpc'
 import { TopBar } from '../components/TopBar'
 import { useEngine, useSequence } from '../engine'
 
@@ -208,12 +210,15 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
             { id: 'wall', at: { x: 490, y: 300 }, approach: { x: 490, y: 370 }, label: '情報板・證物單' },
             { id: 'roster', at: { x: 205, y: 292 }, approach: { x: 280, y: 332 }, label: '夜間值勤表' },
             { id: 'coffee', at: { x: 96, y: 368 }, approach: { x: 146, y: 392 }, label: '咖啡機' },
-            { id: 'milo', at: { x: 830, y: 296 }, approach: { x: 760, y: 366 }, label: '跟米洛聊兩句' },
+            { id: 'milo', at: { x: 822, y: 282 }, approach: NPC_SPOT.milo.approach, label: '跟米洛聊兩句' },
             { id: 'elevator', at: { x: 915, y: 440 }, approach: { x: 905, y: 528 }, label: '進電梯' },
           ],
     [mode, coatTaken, phoneState],
   )
-  const nearest = hotspots.find((h) => dist(vera, h.approach) < 44) ?? null
+  const nearest =
+    hotspots
+      .filter((h) => dist(vera, h.approach) < 44)
+      .sort((a, b) => dist(vera, a.approach) - dist(vera, b.approach))[0] ?? null
 
   // ---------------------------------------------------------------- 演出
   useSequence(
@@ -289,10 +294,14 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
         return
       }
       if (id === 'coffee') {
-        setInfo('咖啡機水箱邊緣結了一圈白白的鈣質水垢——少說三個月沒清過。旁邊的咖啡罐只剩不到兩匙。')
+        setInfo('咖啡機水箱邊緣結了一圈白白的鈣質水垢，少說三個月沒清過。旁邊的咖啡罐只剩不到兩匙。')
         return
       }
       if (id === 'milo') {
+        if (mode === 'arrive') {
+          if (chairReadyRef.current) setInfo('米洛朝北側平台抬了抬下巴：「三聯螢幕都替妳開好了，快上去坐。」')
+          return
+        }
         setInfo(null)
         setMiloTopic(0)
         setDocModal('milo')
@@ -300,7 +309,7 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
       }
       if (id === 'elevator') {
         if (phoneState === 'ringing') {
-          setInfo('桌上的內線電話還在響——先接一下賴納處長再走吧。')
+          setInfo('桌上的內線電話還在響，先接一下賴納處長再走吧。')
           return
         }
         lockRef.current = true
@@ -315,8 +324,10 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
         go('SUMMARY_CARD')
       }
     },
-    [coatTaken, eng, go, patch, phoneState, say, stageCtl],
+    [coatTaken, eng, go, mode, patch, phoneState, say, stageCtl],
   )
+  const interactRef = useRef(interact)
+  interactRef.current = interact
 
   const walkTo = useCallback((target: P, then?: string) => {
     if (lockRef.current) return
@@ -344,8 +355,10 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
         e.preventDefault()
       }
       if (k === 'e' || k === 'enter') {
-        const h = hotspots.find((x) => dist(veraRef.current, x.approach) < 44)
-        if (h) void interact(h.id)
+        const h = hotspots
+          .filter((x) => dist(veraRef.current, x.approach) < 44)
+          .sort((a, b) => dist(veraRef.current, a.approach) - dist(veraRef.current, b.approach))[0]
+        if (h) void interactRef.current(h.id)
       }
     }
     const up = (e: KeyboardEvent) => keys.current.delete(e.key.toLowerCase())
@@ -398,7 +411,7 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
             if (!pathRef.current.length && pendingRef.current) {
               const id = pendingRef.current
               pendingRef.current = null
-              void interact(id)
+              void interactRef.current(id)
             }
           } else {
             p = { x: p.x + ((tgt.x - p.x) / d) * step, y: p.y + ((tgt.y - p.y) / d) * step }
@@ -424,7 +437,7 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
     }
     raf = requestAnimationFrame(loop)
     return () => cancelAnimationFrame(raf)
-  }, [interact])
+  }, [])
 
   const onStageClick = (e: React.MouseEvent) => {
     if (modalRef.current) return
@@ -457,7 +470,7 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
         ? '走上北側平台，坐到工作站前'
         : '聽米洛說明狀況'
       : phoneState === 'ringing'
-        ? '工作站的內線電話在響——接聽賴納處長來電'
+        ? '工作站的內線電話在響：接聽賴納處長來電'
         : introDone
           ? '自由看看辦公室・搭電梯結束今晚值班'
           : '值班收尾'
@@ -525,6 +538,8 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
               </div>
             )
           })}
+          {/* CH1 開場與收尾：米洛站在東側技術台旁，點他本人就能互動 */}
+          <OfficeNpc kind="milo" stageW={stageW} onTalk={() => walkTo(NPC_SPOT.milo.approach, 'milo')} />
           <div
             className="absolute"
             style={{
@@ -586,13 +601,15 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
           </motion.div>
         </AnimatePresence>
       </div>
+      {/* 《逆轉裁判》風左右半身大立繪對話舞台（與 CH2 統一） */}
+      <DialogueStage placeOf={(sp) => (sp === 'MILO' ? '技術台' : sp === 'RAINER' ? '內線來電' : undefined)} />
       <div
         className={`pointer-events-none absolute bottom-4 left-5 z-30 text-[11.5px] leading-snug text-[#8FA1AB] transition-[opacity,transform] duration-500 ${subActive ? '-translate-y-3 opacity-0' : hasWalked ? 'opacity-40' : 'opacity-90'}`}
         data-testid="office-hint"
       >
         WASD／方向鍵移動 ・ 點地面自動走過去 ・ 靠近菱形標記按 <span className="font-mono text-[#D6CEBE]">E</span>
       </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-30 flex justify-center px-4">
+      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-[55] flex justify-center px-4">
         <div className="pointer-events-auto w-[min(860px,90vw)]">
           <Subtitles variant="overlay" />
         </div>

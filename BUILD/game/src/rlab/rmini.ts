@@ -6,7 +6,7 @@
 
 export type RVal = RNum | RLgl | RChr | RDf | RMat | RNull | RList
 /** attr：額外屬性（例如 t.test()$conf.int 的 conf.level），列印時比照 R 顯示 attr(,"name")。 */
-export interface RNum { t: 'num'; v: number[]; names?: string[]; attr?: [string, RVal][] }
+export interface RNum { t: 'num'; v: number[]; names?: string[]; attr?: [string, RVal][]; /** 整數型（1:n、資料框序號欄）：str() 顯示 int */ int?: boolean }
 export interface RLgl { t: 'lgl'; v: boolean[]; names?: string[] }
 /** levels：因子（factor）的水準順序；tapply／table 依此排序（比照 R 的 factor）。 */
 export interface RChr { t: 'chr'; v: string[]; names?: string[]; levels?: string[] }
@@ -666,7 +666,7 @@ export class Interp {
       const out: number[] = []
       if (from <= to) for (let x = from; x <= to + 1e-10; x++) out.push(x)
       else for (let x = from; x >= to - 1e-10; x--) out.push(x)
-      return num(out)
+      return Number.isInteger(from) ? { t: 'num', v: out, int: true } : num(out)
     }
     const cmp: Record<string, (x: number | string, y: number | string) => boolean> = {
       '==': (x, y) => x === y,
@@ -1127,9 +1127,13 @@ function signif4(x: number): number {
   return Math.round(x * k) / k
 }
 
+/** 彙總函式的數值：資料框攤平所有欄（比照 R 的 max(df)），na.rm 不算資料。 */
+function flatNums(args: EvalArg[]): number[] {
+  return args.filter((a) => a.name !== 'na.rm').flatMap((a) => (a.val.t === 'df' ? a.val.cols.flatMap(([, v]) => asNum(v)) : asNum(a.val)))
+}
 function summaryFn(f: (xs: number[]) => number, empty?: number): Builtin {
   return (args) => {
-    const xs = args.filter((a) => a.name !== 'na.rm').flatMap((a) => asNum(a.val))
+    const xs = flatNums(args)
     if (xs.length === 0 && empty !== undefined) return num([empty])
     return num([f(xs)])
   }
@@ -1159,9 +1163,68 @@ function headTail(fromEnd: boolean): Builtin {
 function pickAny(v: RVal, idx: number[]): RVal {
   if (!isAtomic(v)) return v
   const nm = v.names ? idx.map((i) => v.names![i]) : undefined
-  if (v.t === 'num') return num(idx.map((i) => v.v[i]), nm)
+  if (v.t === 'num') {
+    const out = num(idx.map((i) => v.v[i]), nm)
+    return v.int ? { ...out, int: true } : out
+  }
   if (v.t === 'lgl') return lgl(idx.map((i) => v.v[i]), nm)
-  return chr(idx.map((i) => v.v[i]), nm)
+  const out = chr(idx.map((i) => v.v[i]), nm)
+  return v.levels ? { ...out, levels: v.levels } : out
+}
+
+// ----------------------------------------------------------------- str()（比照 R 4.3.1 str.default，vec.len = 4）
+/** format(x, digits = 3, drop0trailing = TRUE) */
+function strNums(xs: number[]): string[] {
+  const d = xs.reduce((m, x) => Math.max(m, decimalsFor(x, 3)), 0)
+  return xs.map((x) => {
+    const s = fmtFinite(x, d)
+    return s.includes('.') ? s.replace(/0+$/, '').replace(/\.$/, '') : s
+  })
+}
+function strVec(x: RVal): { type: string; cells: string[]; n: number } {
+  if (x.t === 'lgl') return { type: 'logi', cells: x.v.slice(0, 6).map((b) => (b ? 'TRUE' : 'FALSE')), n: x.v.length }
+  if (x.t === 'chr') {
+    if (x.levels) {
+      const lev = x.levels.map((l) => `"${l}"`)
+      const lenl: number[] = []
+      lev.forEach((l, i) => lenl.push((i ? lenl[i - 1] : 0) + 3 + dispWidth(l) - 2))
+      const ml = lev.length <= 1 || lenl[lev.length - 1] <= 13 ? lev.length : lenl.findIndex((w) => w > 13) + 1
+      const shown = lev.slice(0, ml).join(',') + (ml < lev.length ? ',..' : '')
+      const codes = x.v.slice(0, 10).map((s) => String(x.levels!.indexOf(s) + 1))
+      return { type: `Factor w/ ${lev.length} level${lev.length === 1 ? '' : 's'} ${shown}:`, cells: codes, n: x.v.length }
+    }
+    return { type: 'chr', cells: x.v.slice(0, 4).map((s) => `"${s}"`), n: x.v.length }
+  }
+  if (x.t === 'num') {
+    if (x.int) return { type: 'int', cells: x.v.slice(0, 10).map((v) => String(v)), n: x.v.length }
+    const first = x.v.slice(0, 10)
+    const simple = first.every((v) => v === 0 || Math.abs(v - Number(v.toPrecision(3))) <= 1e-12 * Math.max(1, Math.abs(v)))
+    return { type: 'num', cells: strNums(x.v.slice(0, simple ? 10 : 5)), n: x.v.length }
+  }
+  return { type: x.t, cells: [], n: 0 }
+}
+const more = (s: { cells: string[]; n: number }) => (s.n > s.cells.length ? ' ...' : '')
+function strLines(x: RVal): string[] {
+  if (x.t === 'null') return [' NULL']
+  if (x.t === 'df') {
+    const w = Math.max(0, ...x.cols.map(([k]) => dispWidth(k)))
+    return [
+      `'data.frame':\t${x.nrow} obs. of  ${x.cols.length} variable${x.cols.length === 1 ? '' : 's'}:`,
+      ...x.cols.map(([k, v]) => {
+        const s = strVec(v)
+        return ` $ ${padR(k, w)}: ${s.type}${s.type.startsWith('Factor') ? ' ' : '  '}${s.cells.join(' ')}${more(s)}`
+      }),
+    ]
+  }
+  if (x.t === 'mat') {
+    const s = strVec({ t: 'num', v: x.v })
+    return [` ${s.type} [1:${x.nrow}, 1:${x.ncol}] ${s.cells.join(' ')}${more(s)}`]
+  }
+  if (x.t === 'list') return [`List of ${x.items.length}`, ...x.items.map(([k, v]) => ` $ ${k}: ${strLines(v)[0].trim()}`)]
+  const s = strVec(x)
+  if (s.type.startsWith('Factor')) return [` ${s.type} ${s.cells.join(' ')}${more(s)}`]
+  const named = 'names' in x && x.names ? ' Named' : ''
+  return [`${named} ${s.type} ${s.n > 1 ? `[1:${s.n}] ` : ''}${s.cells.join(' ')}${more(s)}`]
 }
 
 function evalWithDf(it: Interp, dfNode: Arg | undefined, exprNode: Arg | undefined): { df: RDf; val: RVal } {
@@ -1249,7 +1312,8 @@ const BUILTINS: Record<string, Builtin> = {
   max: summaryFn((xs) => Math.max(...xs), -Infinity),
   min: summaryFn((xs) => Math.min(...xs), Infinity),
   range: (args) => {
-    const xs = args.flatMap((a) => asNum(a.val))
+    const xs = flatNums(args)
+    if (xs.length === 0) return num([Infinity, -Infinity])
     return num([Math.min(...xs), Math.max(...xs)])
   },
   length: (args) => num([len(args[0]?.val ?? NULLV)]),
@@ -1553,6 +1617,15 @@ const BUILTINS: Record<string, Builtin> = {
   sort: (args) => {
     const x = args[0].val
     const dec = args.find((a) => a.name === 'decreasing')
+    if (x.t === 'chr') {
+      // 字元向量依字母排序（因子依水準順序）；比照 R 保留 names
+      const lv = x.levels
+      const ord = x.v
+        .map((_, i) => i)
+        .sort((a, b) => (lv ? lv.indexOf(x.v[a]) - lv.indexOf(x.v[b]) : x.v[a] < x.v[b] ? -1 : x.v[a] > x.v[b] ? 1 : 0) || a - b)
+      if (dec && asLgl(dec.val)[0]) ord.reverse()
+      return pickAny(x, ord)
+    }
     const xs = asNum(x)
     // R 的 sort() 會保留 names（穩定排序；decreasing 時反向）
     const order = xs.map((_, i) => i).sort((a, b) => xs[a] - xs[b] || a - b)
@@ -1562,7 +1635,8 @@ const BUILTINS: Record<string, Builtin> = {
   },
   unique: (args) => {
     const x = args[0].val
-    if (x.t === 'chr') return chr([...new Set(x.v)])
+    if (x.t === 'chr') return x.levels ? { t: 'chr', v: [...new Set(x.v)], levels: x.levels } : chr([...new Set(x.v)])
+    if (x.t === 'lgl') return lgl([...new Set(x.v)])
     return num([...new Set(asNum(x))])
   },
   any: (args) => lgl([args.some((a) => asLgl(a.val).some(Boolean))]),
@@ -1665,6 +1739,16 @@ const BUILTINS: Record<string, Builtin> = {
     return { invisible: NULLV }
   },
   invisible: (args) => ({ invisible: args[0]?.val ?? NULLV }),
+  str: (args, it) => {
+    strLines(args[0]?.val ?? NULLV).forEach((t) => it.out.push({ kind: 'out', text: t }))
+    return { invisible: NULLV }
+  },
+  class: (args) => {
+    const x = args[0]?.val ?? NULLV
+    if (x.t === 'mat') return chr(['matrix', 'array'])
+    const k = x.t === 'df' ? 'data.frame' : x.t === 'list' ? 'list' : x.t === 'null' ? 'NULL' : x.t === 'lgl' ? 'logical' : x.t === 'chr' ? (x.levels ? 'factor' : 'character') : x.int ? 'integer' : 'numeric'
+    return chr([k])
+  },
   head: headTail(false),
   tail: headTail(true),
   'data.frame': (args) => {
