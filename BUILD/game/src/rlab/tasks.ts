@@ -17,7 +17,7 @@ export interface RTask {
   id: string
   goal: string
   logTitle: string
-  /** 薇拉的資料簡報（1–2 行白話；分數來源收進 note） */
+  /** 艾達的資料簡報（1–2 行白話；分數來源收進 note） */
   brief?: RBrief
   setup?: string
   warn?: string
@@ -287,7 +287,7 @@ export function taskFirstUpdate(truth: Truth, ev: Ev, key: string, prevKey: stri
     id: `upd1_${ev}`,
     goal: `把「${EV_NATURAL[ev]}」寫進 R：更新三個人的機率`,
     logTitle: `R 實作 2｜第一次機率更新（${EV_NATURAL[ev]}）`,
-    brief: { title: '薇拉的資料簡報 ・ R 實作 2', lines: [src.brief, `${vn} 是這條線索的倍率：乘上去、再除以總和，三人加起來仍是 100%。`], note: src.note },
+    brief: { title: '艾達的資料簡報 ・ R 實作 2', lines: [src.brief, `${vn} 是這條線索的倍率：乘上去、再除以總和，三人加起來仍是 100%。`], note: src.note },
     setup: defineEvidence(truth, ev),
     template: `${head}\nscore <- prob ⟦op⟧ ⟦clue⟧${tail}`,
     blocksTemplate: `${head}\nscore <- prob ⟦op⟧ ${vn}${tail}`,
@@ -323,7 +323,7 @@ export function taskOneClick(truth: Truth, ev: Ev, key: string): RTask {
     id: `updn_${ev}`,
     goal: `新線索「${EV_NATURAL[ev]}」到手——更新 prob，找出目前的頭號目標`,
     logTitle: `R 實作 2｜更新（${EV_NATURAL[ev]}）`,
-    brief: { title: '薇拉的資料簡報 ・ 線索更新', lines: [src.brief, '同樣兩步：乘上倍率、除以總和；再讓 R 直接說出誰最可能。'], note: src.note },
+    brief: { title: '艾達的資料簡報 ・ 線索更新', lines: [src.brief, '同樣兩步：乘上倍率、除以總和；再讓 R 直接說出誰最可能。'], note: src.note },
     setup: defineEvidence(truth, ev),
     template: `# ${EV_NATURAL[ev]}：同樣的步驟\nscore <- prob * ${vn}; prob <- score / sum(score)\nround(prob, 3)\nnames(⟦top⟧(prob))   # 目前的頭號目標是誰？`,
     blanks: [
@@ -371,7 +371,7 @@ export function taskDependent(truth: Truth, ev: Ev, key: string, prevKey: string
     logTitle: 'R 實作 2｜相依陷阱：閘口＋鞋子改用合併倍率',
     warn: 'Warning: 閘口與鞋子都在篩選「是不是賭場員工」，不可當成兩條獨立線索連乘',
     brief: {
-      title: '薇拉的資料簡報 ・ 相依陷阱',
+      title: '艾達的資料簡報 ・ 相依陷阱',
       lines: [
         `員工幾乎一定「港區進站＋軟底鞋」兩樣都有：直接連乘是 ×${indepB.toFixed(2)}，合併計算只有 ×${jointB.toFixed(2)} (22/7)——灌水逾 2 倍。`,
         `base＝還沒算進員工線索的起點${hasChip ? '（已含丟籌碼）' : '（只看口袋）'}。`,
@@ -462,7 +462,7 @@ export function taskExitRisk(truth: Truth, cls: 'R' | 'S'): RTask {
     goal: '和算嫌疑人一模一樣：把兩支監視器的判讀寫進 R，看被跟機率有沒有衝破 50%',
     logTitle: `出站｜CAM-01 ＋ CAM-02 判讀（${label}）`,
     brief: {
-      title: '薇拉的資料簡報 ・ 出站',
+      title: '艾達的資料簡報 ・ 出站',
       lines: [`同一套寫法：被跟 25% / 沒被跟 75% 乘上倍率、再除以總和。妳判讀為「${label}」：${lrText(lr)}。`],
       note: '重複目擊：真被跟的人 20% 會被兩支鏡頭拍到、沒被跟只有 6% → 10/3；單次可疑 0.30 ÷ 0.22 = 15/11',
     },

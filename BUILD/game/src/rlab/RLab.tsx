@@ -31,7 +31,7 @@ interface RLab {
   submit: (code: string) => boolean
   cancel: (autoFill: boolean) => void
   solvedCount: number
-  /** 薇拉的資料簡報（Preamble Card） */
+  /** 艾達的資料簡報（Preamble Card） */
   brief: RBrief | null
   setBrief: (b: RBrief | null) => void
   /** Console 頂部環境變數條 */

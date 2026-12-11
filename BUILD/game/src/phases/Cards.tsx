@@ -118,7 +118,7 @@ export function StartScreen() {
       />
       <NoirAtmosphereCanvas intensity="light" layer="back" className="opacity-55" />
 
-      {/* 左：完整未裁切的主視覺海報（精準 2:3 全高展示：同時完整看見薇拉 Base R 三螢幕＋下方雨夜街景獨行者） */}
+      {/* 左：完整未裁切的主視覺海報（精準 2:3 全高展示：同時完整看見艾達 Base R 三螢幕＋下方雨夜街景獨行者） */}
       <div
         className="relative h-full shrink-0"
         style={{ width: 'min(48vw, calc(100vh * 2 / 3))' }}

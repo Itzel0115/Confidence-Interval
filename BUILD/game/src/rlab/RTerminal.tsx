@@ -1,4 +1,4 @@
-// 中欄：薇拉的 R 分析終端。
+// 中欄：艾達的 R 分析終端。
 // v2.3 §8：零捲動大空間——上方 .r-console 專職唯讀歷史輸出、下方 <TaskCell> 永遠釘死可見（含空格、積木選卡、執行 R、回饋）；
 //          寫 R 時「寫 R 程式碼／看圖表 FIG.」智慧切換（執行成功自動亮出圖表）；無圖時 PlotPane 折疊成 28px 狀態條；
 //          預設「積木（點選）」只顯示當前聚焦那一格的 2–3 個帶中文白話副標選項；切換難度同步草稿。
@@ -82,7 +82,7 @@ export function RTerminal({ lit, tagsFor }: { lit: boolean; tagsFor?: (label: st
   }, [shownLines.length, lab.task?.id, lab.feedback, showPlotInTask, lab.showAllHistory])
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-2.5" aria-label="薇拉的 R 分析終端">
+    <div className="flex min-h-0 flex-1 flex-col gap-2.5" aria-label="艾達的 R 分析終端">
       <Brief />
       <div
         className={`relative flex min-h-0 flex-col bg-[#090E13] shadow-[inset_0_3px_14px_rgba(0,0,0,0.85)] transition-shadow duration-500 ${hasTask ? 'flex-1' : lab.plot ? 'flex-[1]' : 'flex-1'}`}
@@ -167,7 +167,7 @@ export function RTerminal({ lit, tagsFor }: { lit: boolean; tagsFor?: (label: st
   )
 }
 
-/** 薇拉的資料簡報：精簡 1–2 行，可收合；分數來源收進 inline 小提示。 */
+/** 艾達的資料簡報：精簡 1–2 行，可收合；分數來源收進 inline 小提示。 */
 function Brief() {
   const lab = useRLab()
   const [collapsed, setCollapsed] = useState(false)

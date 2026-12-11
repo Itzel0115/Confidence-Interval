@@ -1,4 +1,4 @@
-// 薇拉的 R 終端：Base R 子集直譯器（純前端、離線）。
+// 艾達的 R 終端：Base R 子集直譯器（純前端、離線）。
 // 目的：讓「自由」模式真的執行玩家寫的 R，接受多種等價寫法；輸出格式比照 R 4.x 的 print。
 // 支援：數值／邏輯／字元向量（含 names）、data.frame、rbind 矩陣、<- / = 指派、x[i] / x[i] <- v、
 //       df$col、df[["col"]]、df[i, ]、subset()/with() 非標準求值、常用彙總函式與 plot/barplot/abline。

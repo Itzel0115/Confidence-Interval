@@ -9,7 +9,7 @@
       "direction": "43yo male, warm weathered European concierge poise—unfailingly courteous under rain and danger, quiet loneliness and deep unspoken loyalty to his partner Theodore"
     },
     "VERA": {
-      "name": "Vera Coren (薇拉·柯倫)",
+      "name": "Ada Coren (艾達·柯倫)",
       "direction": "30s female, sharp and composed analyst—not robotic; carries real human hesitation when thrown into the chair unexpectedly, finding her footing through data and quiet empathy"
     },
     "MILO": {
@@ -91,9 +91,9 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "薇拉！太好了妳還沒走——提奧多剛剛盲腸破了，痛到直接倒在桌子旁邊，救護車五分鐘前才把人抬走！",
-      "en_draft": "Vera! Thank god you're still here—Theodore's appendix just burst. He collapsed right beside the desk; the ambulance only took him five minutes ago!",
-      "en_final": "Vera! Thank God you're still here. Theodore's appendix burst—he collapsed beside the desk. The ambulance took him away barely five minutes ago!",
+      "zh": "艾達！太好了妳還沒走——提奧多剛剛盲腸破了，痛到直接倒在桌子旁邊，救護車五分鐘前才把人抬走！",
+      "en_draft": "Ada! Thank god you're still here—Theodore's appendix just burst. He collapsed right beside the desk; the ambulance only took him five minutes ago!",
+      "en_final": "Ada! Thank God you're still here. Theodore's appendix burst—he collapsed beside the desk. The ambulance took him away barely five minutes ago!",
       "voice_direction": "Out of breath, genuinely shaken, rushing down the office steps"
     },
     {
@@ -119,9 +119,9 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "醫護說送得算快，應該沒大礙——可是薇拉，今晚整層樓只剩我們兩個！妳先坐上那個位置，拜託！",
-      "en_draft": "The paramedics said we caught it in time, he should pull through—but Vera, there's nobody else on this floor tonight! Please, just take the chair!",
-      "en_final": "The paramedics said we got him there in time. He should be all right—but Vera, we're the only two on this entire floor tonight. Please, just take his place. I'm begging you.",
+      "zh": "醫護說送得算快，應該沒大礙——可是艾達，今晚整層樓只剩我們兩個！妳先坐上那個位置，拜託！",
+      "en_draft": "The paramedics said we caught it in time, he should pull through—but Ada, there's nobody else on this floor tonight! Please, just take the chair!",
+      "en_final": "The paramedics said we got him there in time. He should be all right—but Ada, we're the only two on this entire floor tonight. Please, just take his place. I'm begging you.",
       "voice_direction": "Urgent, almost pleading, holding headset and notepad"
     },
     {
@@ -164,7 +164,7 @@
       "zh": "今晚要從一名賭場信差身上攔截試用品。提奧多倒下前寫的便條都在桌上，妳平常慣用的 R 分析介面我也開好了——妳先走上台坐下，跟他說句話吧。",
       "en_draft": "Tonight we're lifting a sample off a casino courier. Theodore's handwritten notes are right on the desk, and I pulled up your R console on the middle screen. Just get up to the chair and talk to him.",
       "en_final": "We're supposed to intercept a prototype from a casino courier tonight. Theodore's notes are on the desk—everything he wrote before he went down. I've brought up your usual R analysis console, too. Just... come up to the station, take the chair, and speak to him.",
-      "voice_direction": "Steadier now, trusting Vera completely"
+      "voice_direction": "Steadier now, trusting Ada completely"
     },
     {
       "id": "CH1_010",
@@ -175,9 +175,9 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "薇拉，先別管那邊了，他還在月台上等著——快上台坐到工作站前面吧。",
-      "en_draft": "Vera, leave that for later, he's still waiting on the platform—get up to the workstation chair.",
-      "en_final": "Vera, leave that for now. He's still out there waiting on the platform. Come on—take the chair at the workstation.",
+      "zh": "艾達，先別管那邊了，他還在月台上等著——快上台坐到工作站前面吧。",
+      "en_draft": "Ada, leave that for later, he's still waiting on the platform—get up to the workstation chair.",
+      "en_final": "Ada, leave that for now. He's still out there waiting on the platform. Come on—take the chair at the workstation.",
       "voice_direction": "Anxious nudge if player wanders"
     },
     {
@@ -192,7 +192,7 @@
       "zh": "好，三面螢幕全開了——左邊看月台現場，中間是妳的分析終端，右邊直接通他耳機。我就在後面幫妳調監視器。",
       "en_draft": "All right, all three screens are live—left is the platform feed, middle is your analysis console, right goes straight to his ear. I'll be right behind you on the cameras.",
       "en_final": "Right, all three screens are up. The left is the live platform feed, the middle is your analysis terminal, and the right-hand screen goes straight to his earpiece. I'll stay behind you and handle the cameras.",
-      "voice_direction": "Reassuring, standing right behind Vera as the three monitors glow to life"
+      "voice_direction": "Reassuring, standing right behind Ada as the three monitors glow to life"
     },
     {
       "id": "CH1_012",
@@ -472,7 +472,7 @@
       "zh": "哈哈，那可是老客人的一番心意，我當然會撿回來。看好囉。",
       "en_draft": "Ah, a regular guest's keepsake—of course I'm picking it back up. Watch closely.",
       "en_final": "Ha! That was a gift from a very old guest. I wouldn't dream of leaving it behind. Watch closely.",
-      "voice_direction": "Genuine warm amusement, quietly enjoying how sharp Vera is"
+      "voice_direction": "Genuine warm amusement, quietly enjoying how sharp Ada is"
     },
     {
       "id": "CH1_030",
@@ -903,9 +903,9 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": null,
-      "zh": "等等——薇拉！我看見有人跟出來了！月台樓梯一支鏡頭、站內通道又一支，拍到的是同一個人：高大灰大衣、帽簷壓得很低、肩膀超寬，走起路來沉甸甸的像在數地磚。",
-      "en_draft": "Wait—Vera! Someone followed him out! Platform stairs camera, then the concourse—same man. Big build, grey coat, hat pulled low, broad shoulders, heavy stride like he's counting floor tiles.",
-      "en_final": "Wait—Vera! Someone's come out after him. The camera on the platform stairs caught him, then the one in the concourse. Same man in both: tall, grey overcoat, hat pulled low, shoulders like a wardrobe. Heavy-footed, as if he were counting every paving stone.",
+      "zh": "等等——艾達！我看見有人跟出來了！月台樓梯一支鏡頭、站內通道又一支，拍到的是同一個人：高大灰大衣、帽簷壓得很低、肩膀超寬，走起路來沉甸甸的像在數地磚。",
+      "en_draft": "Wait—Ada! Someone followed him out! Platform stairs camera, then the concourse—same man. Big build, grey coat, hat pulled low, broad shoulders, heavy stride like he's counting floor tiles.",
+      "en_final": "Wait—Ada! Someone's come out after him. The camera on the platform stairs caught him, then the one in the concourse. Same man in both: tall, grey overcoat, hat pulled low, shoulders like a wardrobe. Heavy-footed, as if he were counting every paving stone.",
       "voice_direction": "Tense alert, clicking rapidly between camera windows"
     },
     {
@@ -1351,9 +1351,9 @@
       "audio_fx": "room",
       "expression": "calm",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "薇拉·柯倫。",
-      "en_draft": "Vera Coren.",
-      "en_final": "Vera Coren.",
+      "zh": "艾達·柯倫。",
+      "en_draft": "Ada Coren.",
+      "en_final": "Ada Coren.",
       "voice_direction": "Soft, sincere"
     },
     {
@@ -1421,9 +1421,9 @@
       "audio_fx": "phone",
       "expression": null,
       "panel": null,
-      "zh": "薇拉，剛才的經過米洛都跟我報備了。明天七點，二三零四室簡報。",
-      "en_draft": "Vera. Milo briefed me on tonight. Tomorrow at seven, Room 2304.",
-      "en_final": "Vera. Milo's given me the account of what happened tonight. Briefing tomorrow at seven. Room 2304.",
+      "zh": "艾達，剛才的經過米洛都跟我報備了。明天七點，二三零四室簡報。",
+      "en_draft": "Ada. Milo briefed me on tonight. Tomorrow at seven, Room 2304.",
+      "en_final": "Ada. Milo's given me the account of what happened tonight. Briefing tomorrow at seven. Room 2304.",
       "voice_direction": "Gruff, steady division chief over desk phone"
     },
     {
@@ -1463,9 +1463,9 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "欸薇拉！妳回來要拿的外套還掛在椅背上——",
-      "en_draft": "Hey, Vera! The coat you came back for is still on the chair—",
-      "en_final": "Vera! The coat you came back for—it's still hanging over the chair—",
+      "zh": "欸艾達！妳回來要拿的外套還掛在椅背上——",
+      "en_draft": "Hey, Ada! The coat you came back for is still on the chair—",
+      "en_final": "Ada! The coat you came back for—it's still hanging over the chair—",
       "voice_direction": "Calling out with a grin just as the elevator doors shut"
     },
     {
@@ -1477,9 +1477,9 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "外套拿好囉，外頭還在下雨。明天晚上見，薇拉。",
-      "en_draft": "Got your coat? Still pouring out there. See you tomorrow night, Vera.",
-      "en_final": "There you are. Keep your coat; it's still raining out. See you tomorrow night, Vera.",
+      "zh": "外套拿好囉，外頭還在下雨。明天晚上見，艾達。",
+      "en_draft": "Got your coat? Still pouring out there. See you tomorrow night, Ada.",
+      "en_final": "There you are. Keep your coat; it's still raining out. See you tomorrow night, Ada.",
       "voice_direction": "Warm, tired wave as elevator doors close"
     },
     {

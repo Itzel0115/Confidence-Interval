@@ -280,7 +280,7 @@ export function Workstation() {
             ],
             `被跟機率 ${pct(p, 1)}（警戒線 50%）——也可以直接點左邊路網`,
           )) as 'arcade' | 'harbor' | 'oscar'
-          flashToast(`薇拉：「${n}。${r === 'arcade' ? '走你的後門' : r === 'harbor' ? '照原路，快' : '你決定'}。」`)
+          flashToast(`艾達：「${n}。${r === 'arcade' ? '走你的後門' : r === 'harbor' ? '照原路，快' : '你決定'}。」`)
           const route = r === 'arcade' ? 'arcade' : 'harbor'
           patch({ routeChoice: r })
           const cautious = r === 'arcade' && p < truth.exit.threshold
@@ -436,7 +436,7 @@ export function Workstation() {
         return
       }
       patch({ designation: c, designatedAcq: acq, previewEv: null })
-      if (phrase) flashToast(`薇拉：「${phrase}」`)
+      if (phrase) flashToast(`艾達：「${phrase}」`)
       labRef.current.record('月台｜指定', `# 指定：${CAND_SPOKEN[c]}（當下 ${pct(posteriorFor(truth, acq)[c], 1)}）\nnames(which.max(prob))`)
       const hasE4 = acq.includes('E4')
       const s = new Seq(eng)
@@ -1169,7 +1169,7 @@ function useRemedy(active: boolean) {
       s.done = true
       s.locked = true
       patch({ plaque: true, remedyBy: by })
-      labRef.current.record('車門口補救｜籌碼牌到手', `# 籌碼牌到手（${by === 'player' ? '薇拉指揮下手' : '奧斯卡自行接手'}）\nround(prob, 3)`)
+      labRef.current.record('車門口補救｜籌碼牌到手', `# 籌碼牌到手（${by === 'player' ? '艾達指揮下手' : '奧斯卡自行接手'}）\nround(prob, 3)`)
       audio.doorBeeps()
       rerender()
       const q = new Seq(eng)

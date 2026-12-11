@@ -10,7 +10,7 @@ import { ASSET, MediaImage, Placeholder } from './Media'
 
 export const SPEAKER_ZH: Record<Speaker, string> = {
   OSCAR: '奧斯卡',
-  VERA: '薇拉',
+  VERA: '艾達',
   MILO: '米洛',
   RAINER: '賴納',
   PA: '車站廣播',

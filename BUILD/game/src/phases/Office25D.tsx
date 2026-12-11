@@ -604,7 +604,7 @@ function VeraSprite({ frame, walking, facing, height }: { frame: number; walking
     return (
       <div
         role="img"
-        aria-label="薇拉"
+        aria-label="艾達"
         data-frames={n}
         data-frame={idx}
         style={{
@@ -626,7 +626,7 @@ function VeraSprite({ frame, walking, facing, height }: { frame: number; walking
     <div
       className="relative flex flex-col items-center justify-end"
       style={{ height, transform: `translateY(${bob}px) scaleX(${facing})`, paddingBottom: '6%' }}
-      aria-label="薇拉（佔位）"
+      aria-label="艾達（佔位）"
     >
       <div className="h-4 w-4 rotate-45 border border-[#8FA1AB]/50 bg-[#202D38]" />
       <div className="mt-1.5 h-12 w-9 border border-[#E4DFD4]/60 bg-[#17222C]" />
