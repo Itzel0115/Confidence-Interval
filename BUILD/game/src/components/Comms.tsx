@@ -165,12 +165,16 @@ export function Subtitles({ variant = 'panel' }: { variant?: 'panel' | 'overlay'
         {line && active && (
           <motion.div
             key="sub"
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 4 }}
-            transition={{ duration: 0.3 }}
-            className="relative cursor-pointer px-6 pb-6 pt-3 text-center"
-            style={{ background: 'linear-gradient(180deg, rgba(17,26,34,0.55), rgba(17,26,34,0.78))', boxShadow: '0 0 0 1px rgba(47,64,75,0.6)' }}
+            exit={{ opacity: 0, y: 5 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="relative cursor-pointer px-8 pb-6 pt-3 text-center"
+            style={{
+              background: 'linear-gradient(180deg, rgba(13,20,27,0.84) 0%, rgba(11,17,23,0.94) 100%)',
+              backdropFilter: 'blur(8px)',
+              boxShadow: '0 10px 32px rgba(5,10,15,0.6), inset 0 1px 0 rgba(200,154,91,0.32), 0 0 0 1px rgba(47,64,75,0.72)',
+            }}
             onClick={(e) => {
               e.stopPropagation()
               skipLine()
@@ -178,16 +182,21 @@ export function Subtitles({ variant = 'panel' }: { variant?: 'panel' | 'overlay'
             aria-live="polite"
             data-testid="subtitle-box"
           >
-            <div className="text-[12px] tracking-[0.3em] text-[#D6CEBE]">
-              {SPEAKER_ZH[line.speaker]}
-              {line.radio && FX_LABEL[line.audio_fx] && <span className="ml-1.5 tracking-normal text-[#8FA1AB]">— {FX_LABEL[line.audio_fx]}</span>}
+            <div className="inline-flex items-center gap-2 text-[11.5px] tracking-[0.28em] text-[#D6CEBE]">
+              <span
+                className={`inline-block h-1.5 w-1.5 rotate-45 ${line.speaker === 'OSCAR' ? 'bg-[#C89A5B]' : line.speaker === 'VERA' ? 'bg-[#8EB0B8]' : 'bg-[#729684]'}`}
+              />
+              <span>{SPEAKER_ZH[line.speaker]}</span>
+              {line.radio && FX_LABEL[line.audio_fx] && (
+                <span className="font-mono text-[10px] tracking-[0.16em] text-[#8FA1AB]">// {FX_LABEL[line.audio_fx]}</span>
+              )}
             </div>
-            <div className="font-serif-tc mt-1 text-[19px] leading-[1.65] text-[#E4DFD4]" data-testid="subtitle">
+            <div className="font-serif-tc sub-balance mx-auto mt-1.5 max-w-[44em] text-[18.5px] leading-[1.68] text-[#E4DFD4]" data-testid="subtitle">
               {line.zh}
             </div>
-            {subEn && <div className="mt-1 text-[13px] italic leading-snug text-[#8FA1AB]">{line.en_final ?? line.en_draft}</div>}
+            {subEn && <div className="sub-balance mx-auto mt-1 max-w-[54em] text-[12.5px] italic leading-snug text-[#8FA1AB]">{line.en_final ?? line.en_draft}</div>}
             {awaiting && (
-              <div className="hint-pulse absolute bottom-1.5 right-3 text-[11px] tracking-wider text-[#D6CEBE]/80" data-testid="advance-hint">
+              <div className="hint-pulse absolute bottom-1.5 right-4 font-mono text-[10.5px] tracking-[0.18em] text-[#C89A5B]/90" data-testid="advance-hint">
                 點擊或按 Space 繼續 ▸
               </div>
             )}

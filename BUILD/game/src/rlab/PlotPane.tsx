@@ -205,10 +205,10 @@ function Bars({ l, sy, y0, tagsFor }: { l: Extract<PlotSpec['layers'][number], {
                     stroke={PAPER.ink}
                     strokeWidth={hot ? 2.2 : 0.8}
                     initial={false}
-                    animate={{ y: Math.min(y, base), height: Math.abs(base - y) }}
-                    transition={{ type: 'spring', stiffness: 160, damping: 22 }}
+                    animate={{ y: Math.min(y, base), height: Math.max(0, Math.abs(base - y)) }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   />
-                  <text x={x + barW / 2} y={Math.min(y, base) - 5} fontSize={series > 1 ? 9.5 : 11.5} textAnchor="middle" fill={PAPER.ink}>
+                  <text x={x + barW / 2} y={Math.max(M.t + 10, Math.min(y, base) - 5)} fontSize={series > 1 ? 9.5 : 11.5} textAnchor="middle" fill={PAPER.ink}>
                     {(h * 100).toFixed(1)}%
                   </text>
                 </g>

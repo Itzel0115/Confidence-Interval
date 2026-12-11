@@ -74,10 +74,12 @@ export function RTerminal({ lit, tagsFor }: { lit: boolean; tagsFor?: (label: st
   const hasTask = !!lab.task
   const plotTab = hasTask && !!lab.plot
   const showPlotInTask = plotTab && lab.view === 'plot'
+  const shownLines = lab.showAllHistory ? lab.lines : lab.lines.slice(lab.viewStart)
+  const hasHiddenHistory = lab.viewStart > 0
   useEffect(() => {
     const el = scroller.current
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
-  }, [lab.lines.length, lab.task?.id, lab.feedback, showPlotInTask])
+  }, [shownLines.length, lab.task?.id, lab.feedback, showPlotInTask, lab.showAllHistory])
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-1.5" aria-label="薇拉的 R 分析終端">
@@ -111,6 +113,16 @@ export function RTerminal({ lit, tagsFor }: { lit: boolean; tagsFor?: (label: st
             <span className="min-w-0 truncate whitespace-nowrap font-mono text-[11px] tracking-wider text-[#8FA1AB]" title="R Console ・ R 4.3.1">R Console ・ R 4.3.1</span>
           )}
           <span className="ml-auto" />
+          {hasHiddenHistory && (
+            <button
+              onClick={() => lab.setShowAllHistory(!lab.showAllHistory)}
+              className={`border px-1.5 py-0.5 text-[10.5px] transition-colors ${lab.showAllHistory ? 'border-[#D6CEBE]/50 bg-[#283743] text-[#D6CEBE]' : 'border-[#2F404B] text-[#8FA1AB] hover:border-[#4B616E] hover:text-[#E4DFD4]'}`}
+              title="切換顯示整局 R 歷史或僅顯示本階段"
+              data-testid="r-history-toggle"
+            >
+              {lab.showAllHistory ? '僅看本段' : `先前紀錄 (${lab.viewStart})`}
+            </button>
+          )}
           <ModeSwitch />
         </div>
         {lab.envStrip.length > 0 && (
@@ -131,12 +143,12 @@ export function RTerminal({ lit, tagsFor }: { lit: boolean; tagsFor?: (label: st
         <div className={`flex min-h-0 flex-1 flex-col ${showPlotInTask ? 'hidden' : ''}`}>
           <div
             ref={scroller}
-            className="r-console min-h-[72px] flex-1 overflow-y-auto overflow-x-hidden px-2.5 py-1.5 font-mono text-[12.5px] leading-[1.45]"
+            className="r-console min-h-[72px] flex-1 overflow-y-auto overflow-x-hidden px-3 py-2 font-mono text-[12.5px] leading-[1.5]"
             style={{ color: C_TEXT }}
             data-testid="r-history"
           >
-            {lab.lines.length === 0 && !lab.task && <div style={{ color: C_NOTE }}># 工作站待命中</div>}
-            {lab.lines.map((l, i) => (
+            {shownLines.length === 0 && !lab.task && <div style={{ color: C_NOTE }}># 工作站待命中</div>}
+            {shownLines.map((l, i) => (
               <ConsoleLineView key={i} kind={l.kind} text={l.text} />
             ))}
           </div>
@@ -300,7 +312,7 @@ function TaskCell({ task }: { task: RTask }) {
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
-      className="flex max-h-[78%] shrink-0 flex-col border-t border-dashed border-[#4B616E] bg-[#0F171E] px-2.5 pb-2 pt-1.5"
+      className="flex max-h-[78%] shrink-0 flex-col border-l-2 border-t border-l-[#C89A5B]/80 border-t-[#2F404B] bg-[#0E161E] px-3 pb-2.5 pt-2 shadow-[inset_0_1px_0_rgba(214,206,190,0.06)]"
       data-testid="r-task"
       onKeyDown={(e) => {
         if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {

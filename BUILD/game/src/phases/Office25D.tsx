@@ -1,5 +1,5 @@
-// 2304 室 2.5D 辦公室（BUILD_SPEC v2.2 §2）：全螢幕電影視口。
-// L0 雨夜城市 → L1 室內實繪底圖 → 拱窗雨絲（對齊實繪三拱窗）→ L2 透視行走層（薇拉＋菱形熱點）→ L3 冷墨藍暗角。
+// 2304 室 2.5D 辦公室（M1.8）：全螢幕電影視口。
+// L0 雨夜城市 → 窗外雨絲（置於透明拱窗後方，由室內底圖像素級自動遮擋，絕不淋到電腦螢幕！）→ L1 室內實繪底圖 → L2 透視行走層 → L3 冷墨藍暗角。
 // 浮動 HUD：透明漸層 TopBar、左上目標、左下操作提示、下中電影字幕（無人說話時完全淡出）。
 import { AnimatePresence, motion, useAnimationControls } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -32,11 +32,11 @@ const BLOCK: Rect[] = [
   { x: 796, y: 352, w: 204, h: 150 },
   { x: 780, y: 488, w: 28, h: 42 },
 ]
-// 實繪三扇拱窗（約 x 27–38%、42–58%、62–73%，頂至 y 0%）；v2.3 §10-5：高度 118＋拱頂裁切，雨絲不再溢出窗框
+// 實繪三扇拱窗覆蓋帶（置於 L1 透明拱窗後方，由實繪牆柱與螢幕自動 100% 精準遮擋，絕不淋進室內）
 const WINDOWS: Rect[] = [
-  { x: 272, y: 0, w: 110, h: 118 },
-  { x: 424, y: 0, w: 154, h: 118 },
-  { x: 620, y: 0, w: 110, h: 118 },
+  { x: 255, y: 0, w: 135, h: 136 },
+  { x: 412, y: 0, w: 176, h: 136 },
+  { x: 608, y: 0, w: 135, h: 136 },
 ]
 /** 拱窗路徑：上方半橢圓拱頂＋下方直框。 */
 function archPath(ctx: CanvasRenderingContext2D, w: Rect, sx: number, sy: number) {
@@ -438,10 +438,10 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
           <div className="absolute inset-0" style={{ transform: `translateX(${parallax}px)` }}>
             <MediaImage path={ASSET.officeCity} alt="窗外雨夜城市" className="absolute -left-[2%] top-0 h-[24%] w-[104%] object-cover" fallback={<CitySkyline />} />
           </div>
-          {/* L1 室內實繪底圖 */}
-          <MediaImage path={ASSET.officeRoom} alt="2304 室" className="absolute inset-0 h-full w-full object-cover" fallback={<RoomPlaceholder lit={lit} />} />
-          {/* 拱窗雨絲：只在實繪三扇拱窗內 */}
+          {/* 窗外雨絲：置於 L1 室內底圖後方，透過透明拱窗自然透出，螢幕與石柱 100% 遮擋不淋雨 */}
           <RainCanvas />
+          {/* L1 室內實繪底圖（三扇拱窗具真透明 Alpha） */}
+          <MediaImage path={ASSET.officeRoom} alt="2304 室" className="absolute inset-0 h-full w-full object-cover" fallback={<RoomPlaceholder lit={lit} />} />
           {lit && <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(55% 45% at 78% 62%, rgba(214,206,190,0.05), transparent 70%)' }} />}
           {/* L2 透視行走層：菱形熱點 */}
           {hotspots.map((h) => {
@@ -520,13 +520,13 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
 
       {/* ------------------------------------------------ 浮動電影 HUD */}
       <TopBar floating />
-      <div className="pointer-events-none absolute left-5 top-14 z-30 max-w-[42vw]">
-        <div className="text-[10px] tracking-[0.35em] text-[#8FA1AB]">目標</div>
+      <div className="pointer-events-none absolute left-5 top-14 z-30 max-w-[44vw] border-l-2 border-[#C89A5B]/75 bg-gradient-to-r from-[#0E161E]/85 via-[#0E161E]/55 to-transparent py-1.5 pl-3 pr-8">
+        <div className="font-mono text-[10px] tracking-[0.35em] text-[#8FA1AB]">OBJECTIVE // 當前目標</div>
         <AnimatePresence mode="wait">
           <motion.div
             key={goal}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 2 }}
+            animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             className="font-serif-tc mt-0.5 text-[15px] text-[#E4DFD4]"
             data-testid="office-goal"
@@ -536,13 +536,15 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
         </AnimatePresence>
       </div>
       <div
-        className={`pointer-events-none absolute bottom-4 left-5 z-30 text-[11.5px] leading-snug text-[#8FA1AB] transition-[opacity,transform] duration-500 ${subActive ? '-translate-y-3 opacity-0' : hasWalked ? 'opacity-35' : 'opacity-90'}`}
+        className={`pointer-events-none absolute bottom-4 left-5 z-30 text-[11.5px] leading-snug text-[#8FA1AB] transition-[opacity,transform] duration-500 ${subActive ? '-translate-y-3 opacity-0' : hasWalked ? 'opacity-40' : 'opacity-90'}`}
         data-testid="office-hint"
       >
         WASD／方向鍵移動 ・ 點地面自動走過去 ・ 靠近菱形標記按 <span className="font-mono text-[#D6CEBE]">E</span>
       </div>
-      <div className="absolute bottom-5 left-1/2 z-30 w-[min(720px,88vw)] -translate-x-1/2">
-        <Subtitles variant="overlay" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-30 flex justify-center px-4">
+        <div className="pointer-events-auto w-[min(860px,90vw)]">
+          <Subtitles variant="overlay" />
+        </div>
       </div>
       <AnimatePresence>
         {info && (

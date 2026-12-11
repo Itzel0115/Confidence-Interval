@@ -11,7 +11,7 @@ import type { ReactNode } from 'react'
 import { audio } from '../audio/AudioManager'
 import { StatsDetail } from '../components/Analysis'
 import { CctvFeed, STAIRS_CROP } from '../components/Comic'
-import { ChoiceArea, OscarPortrait, PlatformClock, RemedyClock, SceneClock, Subtitles } from '../components/Comms'
+import { ChoiceArea, OscarPortrait, PlatformClock, RemedyClock, SPEAKER_ZH, SceneClock, Subtitles } from '../components/Comms'
 import { ASSET } from '../components/Media'
 import { CandidateStrip, DualCams, MotionPanel, PlatformLive, PlatformMap, RouteMap } from '../components/Field'
 import type { PickConfirm } from '../components/Field'
@@ -40,7 +40,7 @@ const REQUEST_CARDS: { ev: Ev; who: string; cost: string; desc: ReactNode }[] = 
 ]
 
 const MEMO = [
-  ['目標', '賭場發牌員信差（拿《信使報》，摺三折）'],
+  ['目標', '賭場交貨人（暗號：拿摺三折的報紙——但月台有三人拿著）'],
   ['時限', '22:04 七號車進站，車門只開 40 秒'],
   ['出站', '被跟的機率過五成，就繞路'],
 ]
@@ -68,7 +68,7 @@ function Column({ on, focus, children, label, locate, className = '' }: { on: bo
   return (
     <motion.section
       aria-label={label}
-      className={`relative flex min-h-0 min-w-0 flex-col gap-1.5 overflow-hidden border border-[#2F404B] bg-[#17222C] p-1.5 ${focus ? 'col-focus-line' : ''} ${className}`}
+      className={`ws-panel relative flex min-h-0 min-w-0 flex-col gap-1.5 overflow-hidden border border-[#2F404B] bg-[#17222C] p-2 transition-colors ${focus ? 'col-focus-line' : ''} ${className}`}
       animate={{ opacity: on ? 1 : 0.06, filter: on ? 'brightness(1)' : 'brightness(0.3)' }}
       transition={{ duration: 0.35 }}
     >
@@ -203,6 +203,7 @@ export function Workstation() {
           await s.say('CH1_020')
           await s.comicEnd()
           patch({ acquired: ['E1'], shownAcq: ['E1'] })
+          labRef.current.clearView()
           labRef.current.setBrief(BASELINE_BRIEF)
           labRef.current.exec(platformBaseline(), 'R 實作 2｜月台起點：只看口袋')
           await s.say('CH1_020b')
@@ -235,12 +236,14 @@ export function Workstation() {
           await s.say(first === 'A' ? 'CH1_047' : 'CH1_046')
           await s.comicEnd({ autoMs: 150 })
           patch({ excluded: [first], panel: 'il_sp1_01_platform' })
+          labRef.current.clearView()
           labRef.current.exec(remedyNote(truth, first), '車門口補救｜排除')
           go('REMEDY_RT')
           return
         }
         case 'EXIT_SEG1': {
           patch({ panel: null, leftMode: 'route', exitP: truth.exit.p0, exitHist: [], routeLit: null, pinStep: 0 })
+          labRef.current.clearView()
           labRef.current.setBrief(null) // §10-6：立即清除中欄舊的相依陷阱簡報
           setEscape(null)
           // 喘息過場：1.5s 黑邊轉場卡 → 白話規則卡（按開始監控才進場）
@@ -642,11 +645,11 @@ export function Workstation() {
             ? '在左邊監視器選一句話告訴奧斯卡'
             : idleAssess
               ? atDeadline
-                ? '時間已到 22:03:30——請在左邊監視器點人物指定信差'
+                ? '時間已到 22:03:30——請在左邊監視器點人物指定交貨人'
                 : gs.acquired.length <= 1
                   ? '還有時間：先挑一條線索請求（右欄），或直接在左邊監視器點人物指定'
                   : topP >= 0.85
-                    ? '把握夠了：在左邊監視器點人物指定信差'
+                    ? '把握夠了：在左邊監視器點人物指定交貨人'
                     : '再查一條線索，或在左邊監視器點人物指定（22:03:30 前）'
               : exitStage === 'rules'
                 ? '撤離階段：看懂規則後按「開始監控」'
@@ -716,7 +719,7 @@ export function Workstation() {
           {gs.panel ? (
             <MotionPanel panel={gs.panel} />
           ) : activeCams.includes('customs') ? (
-            <CctvFeed src={ASSET.illustration('il_sp1_02_tram_lift')} crop={STAIRS_CROP} label="CAM-07 海關路口" alert className="h-full w-full" />
+            <CctvFeed src={ASSET.illustration('il_sp1_02_tram_lift')} crop={STAIRS_CROP} label="CAM-07 海關路口" baseTime="22:07" alert className="h-full w-full" />
           ) : (
             <div className="flex h-full items-center">
               <RouteMap lit={gs.routeLit} step={gs.pinStep} activeCams={activeCams} />
@@ -880,12 +883,12 @@ export function Workstation() {
                 </motion.div>
               )}
             </AnimatePresence>
-            <div className="min-h-0 flex-1 overflow-y-auto">
+            <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
               <ChoiceArea>
                 {assessing && !gs.designation && !gs.timedOut && !eng.choice && (
                   <div className="space-y-1.5" aria-label="可請求的線索">
                     <div className="text-[11px] leading-snug text-[#8FA1AB]">
-                      {atDeadline && untimed ? '時限已到：線索卡停用，請在左邊監視器指定信差' : '請求線索：點卡片看時間成本，再按右側確認'}
+                      {atDeadline && untimed ? '時限已到：線索卡停用，請在左邊監視器指定交貨人' : '請求線索：點卡片看時間成本，再按右側確認'}
                     </div>
                     {REQUEST_CARDS.map((c) => {
                       const got = gs.acquired.includes(c.ev)
@@ -935,13 +938,17 @@ export function Workstation() {
                 )}
                 {phase === 'REMEDY_RT' && remedy.panel}
               </ChoiceArea>
+              <TacticalDossier
+                phase={phase}
+                compact={(assessing && !gs.designation && !gs.timedOut) || phase === 'REMEDY_RT' || !!eng.choice}
+              />
             </div>
           </Column>
         </div>
 
-        {/* ------------------------------------------------ 電影底置字幕：橫跨左＋中欄底部，無人說話時完全淡出 */}
-        <div className="pointer-events-none absolute bottom-4 left-2 z-30 flex justify-center" style={{ width: 'calc((100% - 32px) * 0.78 + 8px)' }} data-testid="ws-subtitles">
-          <div className="pointer-events-auto w-[min(720px,96%)]">
+        {/* ------------------------------------------------ 電影底置字幕：真正全螢幕正中央置底，無人說話時完全淡出 */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-3.5 z-30 flex justify-center px-4" data-testid="ws-subtitles">
+          <div className="pointer-events-auto w-[min(880px,88vw)]">
             <Subtitles variant="overlay" />
           </div>
         </div>
@@ -962,6 +969,93 @@ export function Workstation() {
         </AnimatePresence>
       </div>
       {detail && <StatsDetail onClose={() => setDetail(false)} exit={isExit} shown={shown} excluded={gs.excluded} exitP={gs.exitP} />}
+    </div>
+  )
+}
+
+// =============================================================================
+// 右欄：前線戰術進度＋最近無線電收發速記（消滅右欄空洞感，兼顧諜報監聽沉浸感）
+// =============================================================================
+const OP_STEPS = [
+  { id: 0, code: '01', label: '核對列車準點' },
+  { id: 1, code: '02', label: '月台鎖定交貨人' },
+  { id: 2, code: '03', label: '出站反跟監撤離' },
+  { id: 3, code: '04', label: '咖啡館檢視樣本' },
+]
+
+function stageIndexOf(phase: string): number {
+  if (phase === 'WORKSTATION_BOOT' || phase === 'FIRST_CONTACT') return 0
+  if (phase === 'PLATFORM_ASSESS' || phase === 'LIFT_OK' || phase === 'LIFT_WRONG' || phase === 'REMEDY_RT') return 1
+  if (phase === 'EXIT_SEG1' || phase === 'ROUTE_DECISION' || phase === 'EXIT_ARCADE' || phase === 'EXIT_HARBOR') return 2
+  return 3
+}
+
+function TacticalDossier({ phase, compact }: { phase: string; compact: boolean }) {
+  const { transcript, setLogOpen, setNoteOpen } = useEngine()
+  const idx = stageIndexOf(phase)
+  const recent = transcript.slice(-3)
+  return (
+    <div className="mt-auto flex flex-col gap-2 pt-1" data-testid="tactical-dossier">
+      <div className="border border-[#2F404B]/80 bg-[#111A22]/90 px-2.5 py-2">
+        <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] tracking-[0.22em] text-[#8FA1AB]">
+          <span>OP // 行動進度</span>
+          <span className="text-[#C89A5B]">{idx + 1} / 4</span>
+        </div>
+        <div className={compact ? 'grid grid-cols-2 gap-x-2 gap-y-1' : 'space-y-1.5'}>
+          {OP_STEPS.map((st) => {
+            const done = st.id < idx
+            const cur = st.id === idx
+            return (
+              <div key={st.code} className={`flex items-center gap-1.5 text-[11.5px] ${cur ? 'text-[#E4DFD4]' : done ? 'text-[#729684]' : 'text-[#8FA1AB]/45'}`}>
+                <span
+                  className={`inline-block h-1.5 w-1.5 shrink-0 rotate-45 ${cur ? 'bg-[#C89A5B]' : done ? 'bg-[#6E9481]' : 'border border-[#4B616E]'}`}
+                />
+                <span className="font-mono text-[10px] opacity-70">{st.code}</span>
+                <span className="truncate">{st.label}</span>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+      {!compact && (
+        <div className="flex flex-1 flex-col border border-[#2F404B]/80 bg-[#111A22]/90 px-2.5 py-2">
+          <div className="mb-1.5 flex items-center justify-between">
+            <span className="font-mono text-[10px] tracking-[0.22em] text-[#8FA1AB]">CH-04 // 最近收發</span>
+            <button
+              className="text-[10.5px] text-[#8FA1AB] underline decoration-[#4B616E] underline-offset-2 hover:text-[#D6CEBE]"
+              onClick={() => setLogOpen(true)}
+            >
+              完整紀錄
+            </button>
+          </div>
+          {recent.length === 0 ? (
+            <div className="text-[11.5px] leading-relaxed text-[#8FA1AB]/70">
+              等待前線回報……
+              <div className="mt-1 text-[10.5px]">
+                隨時按 <kbd className="kbd">Tab</kbd> 檢視提奧多的便條
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-1.5">
+              {recent.map((l, i) => (
+                <div
+                  key={`${l.id}-${i}`}
+                  className={`border-l pl-2 text-[11.5px] leading-[1.45] ${i === recent.length - 1 ? 'border-[#C89A5B]/70 text-[#E4DFD4]' : 'border-[#2F404B] text-[#8FA1AB]/80'}`}
+                >
+                  <span className="mr-1 font-mono text-[10px] text-[#D6CEBE]/75">{SPEAKER_ZH[l.speaker]}</span>
+                  <span className="line-clamp-2">{l.zh}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          <button
+            className="mt-2.5 self-start border border-[#2F404B] bg-[#17222C] px-2 py-0.5 text-[11px] text-[#8FA1AB] transition-colors hover:border-[#4B616E] hover:text-[#E4DFD4]"
+            onClick={() => setNoteOpen(true)}
+          >
+            翻閱提奧多的便條 [Tab]
+          </button>
+        </div>
+      )}
     </div>
   )
 }

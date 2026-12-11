@@ -34,28 +34,7 @@ export function StartScreen() {
           alt="《信賴區間》主視覺"
           className="h-full w-full"
           fallback={<Placeholder className="h-full w-full" label="主視覺海報" sub="1024×1536" file="key_art_poster.png" tone="dark" />}
-        >
-          {/* §10-4 防穿幫：中央螢幕套極低調冷暗漸層（新版無 Python 字樣海報入庫後即被覆蓋） */}
-          <div
-            className="pointer-events-none absolute overflow-hidden"
-            style={{
-              left: '23.4%',
-              top: '11.6%',
-              width: '21.6%',
-              height: '17.4%',
-              background: 'linear-gradient(180deg, rgba(20,30,38,0.93), rgba(24,36,45,0.95))',
-              boxShadow: '0 0 10px 6px rgba(20,30,38,0.75)',
-            }}
-            data-testid="poster-screen-mask"
-          >
-            <div className="absolute left-[10%] top-[16%] font-mono leading-[1.9] text-[#8EB0B8]" style={{ fontSize: 'clamp(5px, 0.55vw, 9px)', opacity: 0.42 }}>
-              <div><span className="text-[#729684]"># 霍芬分析科</span></div>
-              <div>prob &lt;- c(1, 1, 3) / 5</div>
-              <div>score &lt;- prob * clue</div>
-              <div>prob &lt;- score / sum(score)</div>
-            </div>
-          </div>
-        </LivingComicFrame>
+        />
         <div className="pointer-events-none absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(17,26,34,0) 38%, rgba(17,26,34,.55) 70%, #111A22 100%)' }} />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4" style={{ background: 'linear-gradient(0deg, #111A22, rgba(17,26,34,0))' }} />
       </div>

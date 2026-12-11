@@ -13,6 +13,11 @@ const MODE_KEY = 'ci_r_mode_v17'
 
 interface RLab {
   lines: ConsoleLine[]
+  /** 目前視圖起點（換階段自動清空視覺畫面，仍完整保留於 lines 與 sp1_session.R） */
+  viewStart: number
+  showAllHistory: boolean
+  setShowAllHistory: (v: boolean) => void
+  clearView: () => void
   plot: PlotSpec | null
   task: RTask | null
   feedback: string | null
@@ -109,6 +114,9 @@ export function RLabProvider({ children }: { children: ReactNode }) {
   const { truth, gs } = useEngine()
   const interp = useRef<Interp>(new Interp(initialEnv(truth)))
   const [lines, setLines] = useState<ConsoleLine[]>([])
+  const linesLen = useRef(0)
+  const [viewStart, setViewStart] = useState(0)
+  const [showAllHistory, setShowAllHistory] = useState(false)
   const [plot, setPlot] = useState<PlotSpec | null>(null)
   const [task, setTask] = useState<RTask | null>(null)
   const [feedback, setFeedback] = useState<string | null>(null)
@@ -145,7 +153,10 @@ export function RLabProvider({ children }: { children: ReactNode }) {
     if (gs.phase !== 'COLD_OPEN' && gs.phase !== 'START') return
     interp.current = new Interp(initialEnv(truth))
     taskRef.current = null
+    linesLen.current = 0
     setLines([])
+    setViewStart(0)
+    setShowAllHistory(false)
     setPlot(null)
     setTask(null)
     setFeedback(null)
@@ -155,7 +166,24 @@ export function RLabProvider({ children }: { children: ReactNode }) {
     setEnvStrip(describeEnv(interp.current.env))
   }, [gs.phase, truth])
 
-  const push = useCallback((ls: ConsoleLine[]) => setLines((x) => [...x, ...ls].slice(-400)), [])
+  const push = useCallback((ls: ConsoleLine[]) => {
+    setLines((prev) => {
+      const merged = [...prev, ...ls]
+      if (merged.length > 400) {
+        const drop = merged.length - 400
+        linesLen.current = 400
+        setViewStart((v) => Math.max(0, v - drop))
+        return merged.slice(drop)
+      }
+      linesLen.current = merged.length
+      return merged
+    })
+  }, [])
+
+  const clearView = useCallback(() => {
+    setViewStart(linesLen.current)
+    setShowAllHistory(false)
+  }, [])
 
   const record = useCallback((title: string, code: string) => setLog((l) => [...l, { title, code }]), [])
 
@@ -203,6 +231,9 @@ export function RLabProvider({ children }: { children: ReactNode }) {
       new Promise<void>((resolve) => {
         taskRef.current = { t, resolve }
         setFeedback(null)
+        // 每進入新 R 任務自動清空可視 Console（Ctrl+L 體驗），仍可點「先前紀錄」回看
+        setViewStart(linesLen.current)
+        setShowAllHistory(false)
         if (t.brief) setBrief(t.brief)
         if (t.warn) push([{ kind: 'warn', text: t.warn }])
         if (t.setup) {
@@ -297,8 +328,34 @@ export function RLabProvider({ children }: { children: ReactNode }) {
   )
 
   const value = useMemo<RLab>(
-    () => ({ lines, plot, task, feedback, log, mode, setMode, exec, record, warn, request, submit, cancel, solvedCount, brief, setBrief, envStrip, view, setView, hoverCand, setHoverCand }),
-    [lines, plot, task, feedback, log, mode, setMode, exec, record, warn, request, submit, cancel, solvedCount, brief, envStrip, view, hoverCand],
+    () => ({
+      lines,
+      viewStart,
+      showAllHistory,
+      setShowAllHistory,
+      clearView,
+      plot,
+      task,
+      feedback,
+      log,
+      mode,
+      setMode,
+      exec,
+      record,
+      warn,
+      request,
+      submit,
+      cancel,
+      solvedCount,
+      brief,
+      setBrief,
+      envStrip,
+      view,
+      setView,
+      hoverCand,
+      setHoverCand,
+    }),
+    [lines, viewStart, showAllHistory, clearView, plot, task, feedback, log, mode, setMode, exec, record, warn, request, submit, cancel, solvedCount, brief, envStrip, view, hoverCand],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

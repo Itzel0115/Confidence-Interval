@@ -35,7 +35,7 @@ export function MotionPanel({ panel, className = '' }: { panel: string | null; c
   const info = panel ? PANEL_INFO[panel] : null
   const fx = (panel && panelFx()[panel]) || {}
   return (
-    <div className={`film-frame relative h-full overflow-hidden bg-[#111A22] ${className}`}>
+    <div className={`film-frame vf-corners relative h-full overflow-hidden bg-[#111A22] ${className}`}>
       <AnimatePresence mode="wait">
         {panel && info ? (
           <motion.div
@@ -99,7 +99,7 @@ export function PlatformLive({ post, excluded, onPick, disabled, pickLabel = '�
   const [rain] = useRainOverlay()
   const hover = lab.hoverCand
   return (
-    <div className="film-frame relative h-full overflow-hidden" data-testid="platform-live">
+    <div className="film-frame vf-corners relative h-full overflow-hidden" data-testid="platform-live">
       <LivingComicFrame
         src={PLAT}
         crop={LIVE_CROP}
@@ -293,10 +293,10 @@ export function DualCams({ children }: { children?: ReactNode }) {
   return (
     <div className="flex h-full flex-col gap-1.5" data-testid="dual-cams">
       <div className="grid min-h-0 flex-1 grid-cols-2 gap-1.5">
-        <CctvFeed src={LIFT} crop={STAIRS_CROP} label="CAM-01 月台樓梯" alert className="h-full">
+        <CctvFeed src={LIFT} crop={STAIRS_CROP} label="CAM-01 月台樓梯" baseTime="22:05" alert className="h-full">
           <div className="pointer-events-none absolute inset-x-[30%] inset-y-[14%] border border-dashed border-[#D0837B]/80" />
         </CctvFeed>
-        <CctvFeed src={LIFT} crop={{ x: 0.83, y: 0.3, w: 0.17, h: 0.34 }} label="CAM-02 站內通道" alert mirror className="h-full">
+        <CctvFeed src={LIFT} crop={{ x: 0.83, y: 0.3, w: 0.17, h: 0.34 }} label="CAM-02 站內通道" baseTime="22:05" alert mirror className="h-full">
           <div className="pointer-events-none absolute inset-x-[28%] inset-y-[16%] border border-dashed border-[#D0837B]/80" />
         </CctvFeed>
       </div>

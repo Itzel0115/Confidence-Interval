@@ -99,5 +99,6 @@
 | `T-07` | **M1.5 升級：Base R 三連擊終端＋初步 UX 改造** | Claude Code Max | ✅ Done | 83 pytest、129 列 R 比對、匯出腳本皆過；三職能 QA 轉入 M1.6 電影感與深度拋光 |
 | `T-08` | **M1.6 精品拋光：電影感劇本 v3.0＋去 Claude 橘＋全螢幕 2.5D＋R1–R3 深化＋5 Bug 修復** | Claude Code Max | ✅ Done | 83 pytest、129 列 R 比對、實機 0 console errors；三職能實機審查收斂為 M1.7 |
 | `T-09` | 海報螢幕局部改 R 語法（`key_art_poster.png`）＋2 張動態漫畫高槓桿圖層（`A11` / `A12`） | ChatGPT Plus | ✅ Done | **Wave 3 全部 3/3 滿分通過並已入庫！**（海報已改純 Base R、空椅序幕＋透明奧斯卡大衣皆 10/10） |
-| `T-10` | **M1.7 電影動態漫畫＋零捲動親民 R＋解放左欄＋出站方案 1** | Claude Code Max | ✅ Done (條件放行) | 獨立 QA 全路線通關（含 6B 補救＋拱廊＋A11/A12 正常載入）；僅餘 5 項極小微調（移海報舊遮罩、修 6B 負高度 console error、E4 標籤避字幕、CCTV 時間碼對齊、海關路溶接改雨街） |
-| `T-11` | M1.7 收尾微調（5 項）＋ M2 Gemini TTS 107 句英文配音試聽與整合 | Claude Code Max + 製作人 | ⏳ Ready | 5 項微調（約 5 分鐘）完成後立刻進入 M2 語音配音！ |
+| `T-10` | **M1.7 電影動態漫畫＋零捲動親民 R＋解放左欄＋出站方案 1** | Claude Code Max | ✅ Done | 已完成本機 Git 還原點 commit `311587d` |
+| `T-11` | **M1.8 UI/UX 視覺精修（Antigravity 直接操刀）** | Antigravity | ✅ Built (待瀏覽器實機最終試玩) | 移海報遮罩、辦公室雨絲置於透明窗後不淋螢幕、全螢幕正中平衡字幕、右欄戰術通訊台、R 換段自動清空、6B 零負高度錯誤、海關路石板街溶接、「交貨人／三折報紙暗號」自然語境；`tsc + vite build` 零錯誤通過 |
+| `T-12` | **M2 英文配音（Gemini TTS 107 句）＋無線電濾鏡驗收** | Claude Code Max + 製作人 | ⏳ Ready | M1.8 試玩滿意後即刻開跑 3 句試聽與批次產音 |

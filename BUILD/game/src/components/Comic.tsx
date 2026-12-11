@@ -329,11 +329,12 @@ export function NoirAtmosphereCanvas({ intensity = 'normal', layer = 'all', clas
 }
 
 // ---------------------------------------------------------------- CCTV 監視器畫面（冷青、低飽和；無掃描線）
-export function CctvFeed({ src, crop, label, sub, alert = false, mirror = false, className = '', children }: {
+export function CctvFeed({ src, crop, label, sub, baseTime = '22:01', alert = false, mirror = false, className = '', children }: {
   src: string
   crop: Region
   label: string
   sub?: string
+  baseTime?: string
   alert?: boolean
   mirror?: boolean
   className?: string
@@ -346,7 +347,7 @@ export function CctvFeed({ src, crop, label, sub, alert = false, mirror = false,
   }, [])
   const sec = Math.floor(t / 1000) % 60
   return (
-    <div className={`relative overflow-hidden border ${alert ? 'border-[#964641]' : 'border-[#2F404B]'} ${className}`} data-cctv={label}>
+    <div className={`vf-corners relative overflow-hidden border ${alert ? 'border-[#964641]' : 'border-[#2F404B]'} ${className}`} data-cctv={label}>
       <div className="absolute inset-0" style={{ transform: mirror ? 'scaleX(-1)' : undefined }}>
         <LivingComicFrame
           src={src}
@@ -359,12 +360,12 @@ export function CctvFeed({ src, crop, label, sub, alert = false, mirror = false,
       </div>
       <div className="pointer-events-none absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(60,110,120,0.16), rgba(17,26,34,0.3))' }} />
       <div className="film-grain pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute left-1.5 top-1 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] text-[#C9D6DA]/85">
+      <div className="pointer-events-none absolute left-2 top-1.5 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] text-[#C9D6DA]/90">
         <motion.span className="inline-block h-1.5 w-1.5 rotate-45" style={{ background: alert ? '#D0837B' : '#6E9481' }} animate={{ opacity: [1, 0.25, 1] }} transition={{ repeat: Infinity, duration: 1.2 }} />
         {label}
       </div>
-      <div className="pointer-events-none absolute bottom-1 right-1.5 font-mono text-[9.5px] tracking-wider text-[#C9D6DA]/70">
-        {sub ?? '11/19'} 22:0{sec < 30 ? 1 : 2}:{String(sec).padStart(2, '0')}
+      <div className="pointer-events-none absolute bottom-1.5 right-2 font-mono text-[9.5px] tracking-wider text-[#C9D6DA]/75">
+        {sub ?? '11/19'} {baseTime}:{String(sec).padStart(2, '0')}
       </div>
       {alert && <div className="pointer-events-none absolute inset-0" style={{ boxShadow: 'inset 0 0 0 2px rgba(150,70,65,0.85)' }} />}
       {children}
@@ -409,9 +410,11 @@ export function FullscreenComicStage() {
           aria-label="全螢幕動態漫畫"
         >
           <ComicScene c={comic} />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40" style={{ background: 'linear-gradient(0deg, rgba(13,20,26,0.85), transparent)' }} />
-          <div className="absolute bottom-6 left-1/2 z-10 w-[min(760px,90vw)] -translate-x-1/2">
-            <Subtitles variant="overlay" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44" style={{ background: 'linear-gradient(0deg, rgba(11,17,23,0.9), transparent)' }} />
+          <div className="pointer-events-none absolute inset-x-0 bottom-5 z-10 flex justify-center px-4">
+            <div className="pointer-events-auto w-[min(880px,90vw)]">
+              <Subtitles variant="overlay" />
+            </div>
           </div>
           <div className="absolute right-4 top-3 z-10 flex items-center gap-2 text-[11px] tracking-[0.2em] text-[#8FA1AB]/80">
             <span className="font-mono">LIVE ・ {SCENE_TAG[comic.id]}</span>
@@ -578,7 +581,7 @@ function ChipFlash() {
         <motion.div className="h-full w-full" initial={{ scale: 1.15 }} animate={{ scale: 1.32 }} transition={{ duration: 2.6, ease: 'easeOut' }}>
           <LivingComicFrame src={PLAT} crop={CAND_CROP.B} rain="light" className="h-full w-full" fallback={fb('綠圍巾')} />
         </motion.div>
-        <div className="absolute bottom-0 left-0 bg-[#6B2F2C] px-2 py-0.5 text-[13px] tracking-[0.2em] text-[#E4DFD4]">02 綠圍巾 — 眼神先落到地磚</div>
+        <div className="absolute left-0 top-0 bg-[#6B2F2C]/95 px-2.5 py-1 text-[13px] tracking-[0.2em] text-[#E4DFD4] shadow-md">02 綠圍巾 — 眼神先落到地磚</div>
       </Inset>
     </div>
   )
@@ -607,20 +610,39 @@ function Lift({ ok }: { ok: boolean }) {
   )
 }
 
-/** ④ 選路：路線圖展開全螢幕 → 交叉溶解成拱廊雨夜。 */
+/** ④ 選路：路線圖展開全螢幕 → 交叉溶解成實景街道（拱廊線＝拱廊雨夜；海關路線＝雨夜石板街，徹底淡出地圖零殘影）。 */
 function RouteEscape({ route }: { route: 'arcade' | 'harbor' }) {
-  const k = useAutoStep([1300])
+  const k = useAutoStep([1100])
+  const harbor = route === 'harbor'
   return (
     <div className="absolute inset-0 bg-[#111A22]">
-      <motion.div className="absolute inset-0 flex items-center justify-center p-[6%]" animate={{ opacity: k >= 1 ? 0 : 1, scale: k >= 1 ? 1.08 : 1 }} transition={{ duration: 1.6, ease: 'easeInOut' }}>
+      <motion.div
+        className="pointer-events-none absolute inset-0 flex items-center justify-center p-[6%]"
+        animate={{ opacity: k >= 1 ? 0 : 1, scale: k >= 1 ? 1.08 : 1 }}
+        transition={{ duration: 0.9, ease: 'easeOut' }}
+      >
         <div className="w-[min(900px,80vw)]">
           <RouteMap lit={route} step={1} activeCams={[]} />
         </div>
       </motion.div>
-      <motion.div className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: k >= 1 ? 1 : 0 }} transition={{ duration: 1.6, ease: 'easeInOut' }}>
-        <LivingComicFrame src={ARCADE} lights={LIGHTS.arcade} rain="heavy" fg kenBurns={0.06} className="absolute inset-0" fallback={fb('il_sp1_03_arcade_escape.png')} />
-        <div className="absolute left-[4%] top-[7%] bg-[#DBD3C3]/90 px-3 py-1 text-[13px] tracking-[0.2em] text-[#1D252D]" style={{ fontFamily: 'var(--font-serif)' }}>
-          {route === 'arcade' ? '22:06・舊城閘口 → 聖艾琳拱廊' : '22:06・港區閘口 → 海關路'}
+      <motion.div className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: k >= 1 ? 1 : 0 }} transition={{ duration: 1.35, ease: 'easeInOut' }}>
+        {harbor ? (
+          <LivingComicFrame
+            src={ASSET.poster}
+            aspect={1024 / 1536}
+            crop={{ x: 0.06, y: 0.54, w: 0.88, h: 0.44 }}
+            sway={SWAY.poster}
+            lights={[{ x: 53.6, y: 61, r: 8 }]}
+            rain="heavy"
+            kenBurns={0.06}
+            className="absolute inset-0"
+            fallback={fb('海關路雨夜石板街')}
+          />
+        ) : (
+          <LivingComicFrame src={ARCADE} lights={LIGHTS.arcade} rain="heavy" fg kenBurns={0.06} className="absolute inset-0" fallback={fb('il_sp1_03_arcade_escape.png')} />
+        )}
+        <div className="absolute left-[4%] top-[7%] border border-[#1D252D]/30 bg-[#DBD3C3]/92 px-3.5 py-1 text-[13px] tracking-[0.22em] text-[#1D252D] shadow-lg" style={{ fontFamily: 'var(--font-serif)' }}>
+          {harbor ? '22:06・港區閘口 → 海關路' : '22:06・舊城閘口 → 聖艾琳拱廊'}
         </div>
       </motion.div>
     </div>
@@ -638,7 +660,7 @@ function HarborTail() {
         </div>
       </Inset>
       <Inset show={k >= 2} className="inset-y-[14%] right-[3%] w-[44%]" dir={-1} style={{ boxShadow: '0 0 0 6px #0D141A, 0 0 0 8px #964641' }}>
-        <CctvFeed src={LIFT} crop={STAIRS_CROP} label="CAM-07 海關路口" sub="11/19" alert className="h-full w-full" />
+        <CctvFeed src={LIFT} crop={STAIRS_CROP} label="CAM-07 海關路口" sub="11/19" baseTime="22:07" alert className="h-full w-full" />
       </Inset>
     </div>
   )

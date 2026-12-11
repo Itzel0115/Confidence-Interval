@@ -114,8 +114,40 @@ html, body, #root {
 @keyframes hint-pulse { 0%, 100% { opacity: .5; } 50% { opacity: .95; } }
 @keyframes hint-in { from { opacity: 0; } }
 
-/* 單一焦點：只在頂部畫 2px 古銅細線（廢除四邊呼吸框） */
-.col-focus-line { box-shadow: inset 0 2px 0 0 var(--brass); }
+/* 單一焦點：頂部 2px 古銅細線＋極淡內沿高光，強化情報工作站質感 */
+.ws-panel {
+  box-shadow: inset 0 1px 0 rgba(214,206,190,0.05), 0 4px 18px rgba(7,12,17,0.35);
+}
+.col-focus-line {
+  border-color: #3B4F5C;
+  box-shadow: inset 0 2px 0 0 var(--brass), inset 0 12px 24px -18px rgba(200,154,91,0.28), 0 4px 20px rgba(7,12,17,0.45);
+}
+
+/* 電影平衡斷行字幕（避免第二行只剩兩三個孤字） */
+.sub-balance {
+  text-wrap: balance;
+}
+
+/* 監視器四角準星線 */
+.vf-corners::before,
+.vf-corners::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 15;
+}
+.vf-corners::before {
+  inset: 5px;
+  background:
+    linear-gradient(to right, rgba(214,206,190,0.42) 8px, transparent 8px) 0 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgba(214,206,190,0.42) 8px, transparent 8px) 0 0 / 1px 100% no-repeat,
+    linear-gradient(to left, rgba(214,206,190,0.42) 8px, transparent 8px) 100% 0 / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgba(214,206,190,0.42) 8px, transparent 8px) 100% 0 / 1px 100% no-repeat,
+    linear-gradient(to right, rgba(214,206,190,0.42) 8px, transparent 8px) 0 100% / 100% 1px no-repeat,
+    linear-gradient(to top, rgba(214,206,190,0.42) 8px, transparent 8px) 0 100% / 1px 100% no-repeat,
+    linear-gradient(to left, rgba(214,206,190,0.42) 8px, transparent 8px) 100% 100% / 100% 1px no-repeat,
+    linear-gradient(to top, rgba(214,206,190,0.42) 8px, transparent 8px) 100% 100% / 1px 100% no-repeat;
+}
 
 /* 動態漫畫格：微顆粒膠片邊框 */
 .film-frame { box-shadow: inset 0 0 0 1px #2F404B, inset 0 0 0 5px #0E151B, inset 0 0 0 6px rgba(143,161,171,.16); }

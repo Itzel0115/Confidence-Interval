@@ -137,11 +137,11 @@ export function taskTram(truth: Truth): RTask {
     goal: '回答奧斯卡：過去 90 天，七號車誤點幾天？準點率多少？',
     logTitle: 'R 實作 1｜七號車過去 90 天準點紀錄',
     brief: {
-      title: '薇拉的資料簡報 ・ R 實作 1',
-      lines: [`tram_log＝七號車過去 ${n} 天的到站紀錄（delay_min＝晚到幾分鐘，晚 2 分鐘以上算誤點；最大延誤 ${S.max_delay} 分鐘）。`, '先數出誤點「幾天」，再算出準點「比例」。'],
+      title: '基本統計量 ・ R 實作 1',
+      lines: [`tram_log＝七號車過去 ${n} 天誤點紀錄（晚 2 分鐘以上算誤點；最大延誤 ${S.max_delay} 分鐘）。`, '用 R 最常用的基本統計函式，算出「誤點幾天」和「準點率」。'],
     },
     setup:
-      '# 七號車過去 90 天的到站紀錄（只看前 3 天）\nhead(tram_log, 3)\n# 比較運算會把每一天變成 TRUE（誤點）或 FALSE（準點）：\nhead(tram_log$delay_min >= 2, 6)',
+      '# 七號車過去 90 天的延誤基本統計量（單位：分鐘）\nsummary(tram_log$delay_min)\n# 比較運算會把每天轉成 TRUE（誤點）或 FALSE（準點）：\nhead(tram_log$delay_min >= 2, 6)',
     template:
       '# 哪個函式數「有幾天」？哪個算「佔幾成」？\nlate_days <- ⟦cnt⟧(tram_log$delay_min >= 2)\nontime    <- ⟦rate⟧(tram_log$delay_min < 2)\nc("誤點天數" = late_days, "準點率" = round(ontime, 3))',
     blanks: [
@@ -193,42 +193,42 @@ export function taskTram(truth: Truth): RTask {
   }
 }
 
-// ----------------------------------------------------------------- R 實作 2：月台貝氏更新
-const BAR = 'barplot(prob, ylim = c(0, 1), col = pal, main = "誰是信差？")'
+// ----------------------------------------------------------------- R 實作 2：基本向量評分（貝氏更新）
+const BAR = 'barplot(prob, ylim = c(0, 1), col = pal, main = "誰是真正的交貨人？")'
 
 /** CH1_020 之後才執行：只定義 prob（20 / 20 / 60），不預先洩露任何線索倍率。 */
 export function platformBaseline(): string {
   return [
-    '# 奧斯卡的第一手觀察：只有灰風衣一直摸內袋（4 次）→ 灰風衣 60%，另外兩人各 20%',
-    `prob <- ${START_R}   # 目前機率（統計稱先驗 prior）`,
+    '# 奧斯卡的第一手觀察：只有灰風衣一直摸內袋（4 次）→ 基準佔比：灰風衣 60%、另兩人各 20%',
+    `prob <- ${START_R}   # 目前評分佔比（統計稱先驗 prior）`,
     `pal  <- ${PAL}`,
     'round(prob, 3)',
     BAR,
   ].join('\n')
 }
 export const BASELINE_BRIEF: RBrief = {
-  title: '薇拉的資料簡報 ・ 月台起點',
-  lines: ['只憑「灰風衣摸了四次內袋」：灰風衣 60%、另外兩人各 20%——這就是 prob（目前機率）。', '之後每查一條線索，prob 都要更新一次。'],
+  title: '基本向量評分 ・ 月台起點',
+  lines: ['只憑「灰風衣摸了四次內袋」：先給三人基準佔比 prob（20% / 20% / 60%）。', '之後每查到一條線索，就用向量乘法幫三人重新計分。'],
 }
 
 /** 每條線索的來源說明（倍率從哪來）。 */
 const EV_SOURCE: Record<'E2' | 'E3' | 'E4', { obs: string; calc: string; brief: string; note: string }> = {
   E2: {
     obs: '米洛的閘口監視器：綠圍巾、灰風衣從港區側進站，帽子從舊城側',
-    calc: '信差 90% 走港區側、其他人 40% → 港區側 0.9 ÷ 0.4 = ×2.25 (9/4)；舊城側 0.1 ÷ 0.6 = ×0.17 (1/6)',
-    brief: '閘口監視器：港區側進站的人可能性 ×2.25 (9/4)、舊城側 ×0.17 (1/6)。',
-    note: '信差 90% 走港區側、其他人 40% → 0.9 ÷ 0.4 = 9/4；舊城側 0.1 ÷ 0.6 = 1/6',
+    calc: '交貨人 90% 走港區側、其他人 40% → 港區側 0.9 ÷ 0.4 = ×2.25 (9/4)；舊城側 0.1 ÷ 0.6 = ×0.17 (1/6)',
+    brief: '閘口監視器：港區側進站的人權重 ×2.25 (9/4)、舊城側 ×0.17 (1/6)。',
+    note: '交貨人 90% 走港區側、其他人 40% → 0.9 ÷ 0.4 = 9/4；舊城側 0.1 ÷ 0.6 = 1/6',
   },
   E3: {
     obs: '奧斯卡看鞋：綠圍巾、灰風衣穿久站的軟底黑鞋，帽子穿銀行硬底鞋',
-    calc: '信差 90% 穿軟底鞋、其他人 30% → 軟底 0.9 ÷ 0.3 = ×3；硬底 0.1 ÷ 0.7 = ×0.14 (1/7)',
-    brief: '看鞋：穿久站軟底鞋的人 ×3、硬底鞋 ×0.14 (1/7)。',
-    note: '信差 90% 穿軟底鞋、其他人 30% → 0.9 ÷ 0.3 = 3；硬底 0.1 ÷ 0.7 = 1/7',
+    calc: '交貨人 90% 穿軟底鞋、其他人 30% → 軟底 0.9 ÷ 0.3 = ×3；硬底 0.1 ÷ 0.7 = ×0.14 (1/7)',
+    brief: '看鞋：穿久站軟底鞋的人權重 ×3、硬底鞋 ×0.14 (1/7)。',
+    note: '交貨人 90% 穿軟底鞋、其他人 30% → 0.9 ÷ 0.3 = 3；硬底 0.1 ÷ 0.7 = 1/7',
   },
   E4: {
     obs: '奧斯卡丟籌碼：只有綠圍巾的眼睛先落到地磚上',
     calc: '發牌員聽到籌碼落地 85% 會看、路人 15% → 看了 ×5.67 (17/3)；沒看 ×0.18 (3/17)',
-    brief: '丟籌碼：看了籌碼的人 ×5.67 (17/3)、沒看的人 ×0.18 (3/17)。',
+    brief: '丟籌碼：本能看籌碼的人權重 ×5.67 (17/3)、沒看的人 ×0.18 (3/17)。',
     note: '發牌員 85% 會看、路人 15% → 0.85 ÷ 0.15 = 17/3；沒看 0.15 ÷ 0.85 = 3/17',
   },
 }
@@ -376,7 +376,7 @@ export function taskDependent(truth: Truth, ev: Ev, key: string, prevKey: string
         `員工幾乎一定「港區進站＋軟底鞋」兩樣都有：直接連乘是 ×${indepB.toFixed(2)}，合併計算只有 ×${jointB.toFixed(2)} (22/7)——灌水逾 2 倍。`,
         `base＝還沒算進員工線索的起點${hasChip ? '（已含丟籌碼）' : '（只看口袋）'}。`,
       ],
-      note: '聯合表：兩樣同時出現 信差 0.88 vs 其他人 0.28 → 22/7；都沒有 0.08 vs 0.58 → 4/29',
+      note: '聯合表：兩樣同時出現 交貨人 0.88 vs 其他人 0.28 → 22/7；都沒有 0.08 vs 0.58 → 4/29',
     },
     setup: [
       defineEvidence(truth, ev),
@@ -428,7 +428,7 @@ export function taskDependent(truth: Truth, ev: Ev, key: string, prevKey: string
 export function remedyNote(truth: Truth, excluded: Cand): string {
   void truth
   return [
-    `# 排除錯誤對象後重新正規化（${ZH[excluded]}不是信差）`,
+    `# 排除錯誤對象後重新正規化（${ZH[excluded]}不是交貨人）`,
     `names(prob) <- ${CAND_NAMES_R}`,
     `prob["${ZH[excluded]}"] <- 0; prob <- prob / sum(prob)`,
     'round(prob, 3)',

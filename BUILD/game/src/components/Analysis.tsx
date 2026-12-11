@@ -76,7 +76,7 @@ export function PlatformBars({ post, excluded = [], frozenLabel }: { post: ProbM
   return (
     <section aria-label="後驗機率" className="space-y-2">
       <div className="panel-title flex justify-between">
-        <span>後驗機率：誰是信差？</span>
+        <span>後驗機率：誰是交貨人？</span>
         {frozenLabel && <span className="text-[#D0837B]">{frozenLabel}</span>}
       </div>
       {CANDS.map((c) => {
@@ -185,7 +185,7 @@ export function AdvancedPlatform({ truth, acquired, excluded }: { truth: Truth; 
       <table className="w-full text-left">
         <thead className="text-[#8FA1AB]">
           <tr>
-            <th>卡</th><th>P(是|信差)</th><th>P(是|非)</th><th>LR 是</th><th>LR 否</th><th>相依</th>
+            <th>卡</th><th>P(是|交貨人)</th><th>P(是|非)</th><th>LR 是</th><th>LR 否</th><th>相依</th>
           </tr>
         </thead>
         <tbody className="font-mono">
@@ -307,7 +307,7 @@ export function StatsDetail({ onClose, exit, shown, excluded, exitP }: { onClose
             <EvidenceTray acquired={acquired} truth={truth} />
             <PlatformBars post={post} excluded={excluded} />
             <AdvancedPlatform truth={truth} acquired={acquired} excluded={excluded} />
-            <IconGrid probs={probs} labels={['A 帽子', 'B 綠圍巾', 'C 灰風衣']} colors={[CAND_COLOR.A, CAND_COLOR.B, CAND_COLOR.C]} seed={truth.meta.icon_grid_seed} caption="一千個這樣的月台，信差站在哪裡？" />
+            <IconGrid probs={probs} labels={['A 帽子', 'B 綠圍巾', 'C 灰風衣']} colors={[CAND_COLOR.A, CAND_COLOR.B, CAND_COLOR.C]} seed={truth.meta.icon_grid_seed} caption="一千個這樣的月台，交貨人站在哪裡？" />
           </div>
         ) : (
           <div className="space-y-4">
