@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T01:26:33.120Z",
+  "generated": "2026-12-11T02:43:21.266Z",
   "files": [
     "assets/illustrations/fg_comic_oscar_coat.png",
     "assets/illustrations/il_prologue_empty_chair.png",
@@ -13,6 +13,7 @@
     "assets/portraits/portrait_oscar_calm.png",
     "assets/portraits/portrait_oscar_listening.png",
     "assets/portraits/portrait_oscar_weary.png",
+    "assets/ui/bg_title_screen.jpg",
     "assets/ui/key_art_poster.png"
   ]
 }

@@ -16,86 +16,97 @@ const SEEN_KEY = 'ci_meridian_cold_open_seen'
 const DARK = '#0D141A' // 合約禁止純黑 #000 大面積死塊
 
 interface ChapterMeta {
-  code: string
+  num: string
+  roman: string
   title: string
-  subtitle: string
+  place: string
   status: 'playable' | 'wip' | 'sealed'
+  stamp: string
   rTopic: string
   brief: string
 }
 
 const CHAPTERS: ChapterMeta[] = [
   {
-    code: 'CH 01',
+    num: '壹',
+    roman: 'I',
     title: '換座',
-    subtitle: '月台上的三個人',
+    place: '鐘樓站・三號月台',
     status: 'playable',
-    rTopic: '基本統計量 summary / sum / mean・向量加權評分・相依陷阱・出站折線警戒',
-    brief: '22:04 七號電車進站前，前輩提奧多座位空著。妳接上耳機，替雨中的奧斯卡從三名持報紙的目標裡鎖定真正交貨人，並護送他擺脫跟蹤。',
+    stamp: '已啟封',
+    rTopic: '基本統計量 summary / sum / mean ・ 向量加權評分 ・ 相依陷阱 ・ 出站風險折線',
+    brief: '22:04 七號電車進站前，前輩提奧多座位空著。艾達接上耳機，替雨中的奧斯卡從三名持報紙的目標裡鎖定真正交貨人，並護送他擺脫跟蹤。',
   },
   {
-    code: 'CH 02',
+    num: '貳',
+    roman: 'II',
     title: '行李員',
-    subtitle: '飯店失竊清冊',
+    place: '安布拉飯店・夜班名冊',
     status: 'sealed',
-    rTopic: 'data.frame 篩選・條件機率・列聯表交叉比對',
-    brief: '籌碼牌裡的微型記憶卡指向飯店內線。交叉比對住客登記與班表紀錄，找出異常接觸時段。',
+    stamp: '封存',
+    rTopic: 'data.frame 篩選 ・ 條件機率 ・ 列聯表交叉比對',
+    brief: '籌碼牌夾層裡的微型記憶卡指向飯店內線。交叉比對住客登記與班表紀錄，找出異常接觸時段。',
   },
   {
-    code: 'CH 03',
+    num: '參',
+    roman: 'III',
     title: '潮線',
-    subtitle: '藍廳賭桌稽核',
+    place: '海濱藍廳・七號賭桌',
     status: 'wip',
-    rTopic: '二項檢定 pbinom・replicate 蒙地卡羅模擬・異常勝率偵測',
-    brief: '潛入海濱藍廳賭桌，從連勝紀錄中辨別究竟是手氣極佳，還是牌靴被人動過手腳。',
+    stamp: '整理中',
+    rTopic: '二項檢定 pbinom ・ replicate 蒙地卡羅模擬 ・ 異常勝率偵測',
+    brief: '潛入海濱藍廳賭桌，從連續異常勝率中辨別究竟是手氣極佳，還是牌靴被人動過手腳。',
   },
   {
-    code: 'CH 04',
+    num: '肆',
+    roman: 'IV',
     title: '兩位阿爾托博士',
-    subtitle: '雙重身份與帳目殘差',
+    place: '港務局・報關底冊',
     status: 'sealed',
-    rTopic: 'lm() 線性迴歸・殘差診斷・離群值定位',
-    brief: '同一姓名出現在兩張港口通行證上。建立航次與報關重量的線性模型，抓出無法自圓其說的異常殘差。',
+    stamp: '封存',
+    rTopic: 'lm() 線性迴歸 ・ 殘差診斷 ・ 離群值定位',
+    brief: '同一姓名簽在兩張不同航次的港口通行證上。建立航次與報關重量的線性模型，抓出無法自圓其說的異常殘差。',
   },
   {
-    code: 'CH 05',
+    num: '伍',
+    roman: 'V',
     title: '捷徑',
-    subtitle: '雙線攔截決策',
+    place: '舊城碼頭・雙線攔截',
     status: 'sealed',
-    rTopic: '假設檢定・型一與型二誤差權衡',
-    brief: '在誤抓無辜與放走主謀之間，計算風險門檻，決定是否啟動全城攔截。',
+    stamp: '封存',
+    rTopic: '假設檢定 ・ 型一與型二誤差權衡',
+    brief: '在誤抓無辜與放走主謀之間劃出界線，計算風險門檻，決定是否啟動全城封鎖。',
   },
   {
-    code: 'CH 06',
+    num: '陸',
+    roman: 'VI',
     title: '子午線',
-    subtitle: '最終信賴區間',
+    place: '子午線號・起錨前一小時',
     status: 'sealed',
-    rTopic: '信賴區間估計・全案證據鏈綜合稽核',
-    brief: '子午線號起錨前的最後一小時，將五章證據收束成無可辯駁的最終推論。',
+    stamp: '封存',
+    rTopic: '信賴區間估計 ・ 全案證據鏈綜合稽核',
+    brief: '子午線號起錨前的最後一小時，將五起案件的碎片收束成無可辯駁的最終區間推論。',
   },
 ]
 
+const PAPER_GRAIN =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E\")"
+
 export function StartScreen() {
-  const { go, gs, patch } = useEngine()
-  const lab = useRLab()
+  const { go } = useEngine()
   const [busy, setBusy] = useState(false)
-  const [dossierOpen, setDossierOpen] = useState(false)
-  const [selectedCh, setSelectedCh] = useState(0)
+  const [modal, setModal] = useState<'none' | 'archive' | 'settings'>('none')
+  const [mx, setMx] = useState(0)
+  const [my, setMy] = useState(0)
+
   useEffect(() => {
-    if (!dossierOpen) return
+    if (modal === 'none') return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setDossierOpen(false)
+      if (e.key === 'Escape') setModal('none')
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [dossierOpen])
-
-  const modes: [TimeMode, string, string][] = [
-    ['standard', '標準', '思考時現場時鐘 1/10 流速；車門口補救 40 秒'],
-    ['relaxed', '寬鬆', '1/20 流速；車門口補救 80 秒'],
-    ['untimed', '不計時', '行動節拍：只有請求線索會推進時鐘'],
-  ]
-  const rModes: RMode[] = ['blocks', 'cloze', 'free']
+  }, [modal])
 
   const launchCh1 = async () => {
     if (busy) return
@@ -104,297 +115,345 @@ export function StartScreen() {
     go('COLD_OPEN')
   }
 
-  const activeCh = CHAPTERS[selectedCh]
-
   return (
-    <div className="relative flex h-screen w-screen overflow-hidden bg-[#0D151D] select-none">
-      {/* 全畫面微弱雨夜氛圍底層 */}
+    <div
+      className="relative h-screen w-screen overflow-hidden bg-[#0A1118] select-none"
+      onMouseMove={(e) => {
+        setMx((e.clientX / window.innerWidth - 0.5) * -12)
+        setMy((e.clientY / window.innerHeight - 0.5) * -7)
+      }}
+    >
+      {/* 全螢幕 16:9 厚塗活畫：艾達於三螢幕分析台前，左 40% 天然深邃墨藍留白 */}
+      <motion.div className="absolute -inset-3" animate={{ x: mx, y: my }} transition={{ type: 'spring', stiffness: 42, damping: 24 }}>
+        <LivingComicFrame
+          src={ASSET.titleScreen}
+          aspect={16 / 9}
+          lights={[
+            { x: 96.5, y: 50.5, r: 7, lo: 0.14, hi: 0.28 },
+            { x: 56, y: 52, r: 16, lo: 0.03, hi: 0.08 },
+          ]}
+          rain="none"
+          kenBurns={0.03}
+          alt="《信賴區間》主視覺：艾達於三聯分析螢幕前"
+          className="h-full w-full"
+          fallback={<Placeholder className="h-full w-full" label="首頁主視覺" sub="16:9" file="bg_title_screen.jpg" tone="dark" />}
+        >
+          {/* 僅在遠方拱窗區域下細雨，絕不淋到室內螢幕與桌面 */}
+          <div className="pointer-events-none absolute overflow-hidden opacity-75" style={{ left: '42%', top: '8%', width: '13%', height: '32%' }}>
+            <NoirAtmosphereCanvas intensity="normal" layer="back" />
+          </div>
+        </LivingComicFrame>
+      </motion.div>
+
+      {/* 極克制的電影暗角（保留原畫筆觸與深沉空氣感，不加硬邊色塊） */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(65% 70% at 78% 36%, rgba(32,48,62,0.42) 0%, rgba(13,21,29,0.92) 68%, #0B1218 100%)',
+            'radial-gradient(85% 95% at 68% 50%, rgba(10,16,22,0) 0%, rgba(9,14,20,0.34) 64%, rgba(6,10,15,0.72) 100%)',
         }}
       />
-      <NoirAtmosphereCanvas intensity="light" layer="back" className="opacity-55" />
 
-      {/* 左：完整未裁切的主視覺海報（精準 2:3 全高展示：同時完整看見艾達 Base R 三螢幕＋下方雨夜街景獨行者） */}
-      <div
-        className="relative h-full shrink-0"
-        style={{ width: 'min(48vw, calc(100vh * 2 / 3))' }}
-      >
-        <LivingComicFrame
-          src={ASSET.poster}
-          aspect={1024 / 1536}
-          crop={{ x: 0, y: 0, w: 1, h: 1 }}
-          sway={SWAY.poster}
-          lights={[{ x: 53.6, y: 61, r: 7, lo: 0.14, hi: 0.28 }]}
-          rain="light"
-          kenBurns={0.025}
-          alt="《信賴區間》主視覺"
-          className="h-full w-full"
-          fallback={<Placeholder className="h-full w-full" label="主視覺海報" sub="1024×1536" file="key_art_poster.png" tone="dark" />}
-        />
-        {/* 右緣與上下柔順羽化，無縫溶入深墨藍電影底色 */}
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(90deg, rgba(13,21,29,0.18) 0%, rgba(13,21,29,0) 14%, rgba(13,21,29,0) 68%, rgba(13,21,29,0.72) 89%, #0D151D 100%)',
-          }}
-        />
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
-          style={{ background: 'linear-gradient(0deg, #0D151D 0%, rgba(13,21,29,0) 100%)' }}
-        />
-      </div>
-
-      {/* 子午線縱向參考細線（呼應行動代號：子午線） */}
-      <div className="pointer-events-none relative hidden h-full w-px shrink-0 bg-gradient-to-b from-transparent via-[#C89A5B]/28 to-transparent md:block">
-        <div className="absolute -left-2 top-8 origin-top-left rotate-90 whitespace-nowrap font-mono text-[9px] tracking-[0.35em] text-[#8FA1AB]/45">
-          00° 00&apos; E // OPERATION MERIDIAN
-        </div>
-      </div>
-
-      {/* 右：電影海報級全作主標題與精簡互動區 */}
-      <div className="relative z-10 flex min-w-0 flex-1 flex-col justify-between px-[5vw] py-7 lg:px-[6.5vw] lg:py-9">
-        {/* 頂部檔案狀態列 */}
-        <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.26em] text-[#8FA1AB]/75">
-          <span className="flex items-center gap-2">
-            <span className="inline-block h-1.5 w-1.5 rotate-45 bg-[#6E9481]" />
-            HOFFEN ANALYTICS // ROOM 2304
-          </span>
-          <span className="hidden text-[#8FA1AB]/55 sm:inline">R 4.3 STATISTICAL ESPIONAGE</span>
-        </div>
-
-        {/* 核心標題主體（呈現整部作品，不寫死第一章） */}
+      {/* 左側極純粹的電影標題與無框主選單（完全零方框、零直線條、零 AI 標籤） */}
+      <div className="relative z-10 flex h-full w-[42vw] flex-col justify-between py-[12vh] pl-[7vw] pr-6">
         <motion.div
-          className="my-auto max-w-[540px]"
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="flex items-center gap-3 text-[12px] tracking-[0.55em] text-[#C89A5B]/90">
-            <span className="h-px w-6 bg-[#C89A5B]/60" />
-            <span>行動代號・子午線</span>
-          </div>
-          <h1
-            className="font-serif-tc mt-3 text-[clamp(44px,5.8vw,74px)] font-bold leading-[1.06] tracking-[0.24em] text-[#ECE7DC]"
-            style={{ textShadow: '0 8px 30px rgba(4,9,14,0.65)' }}
-          >
-            信賴區間
-          </h1>
-          <div className="mt-3 font-mono text-[12.5px] tracking-[0.48em] text-[#8FA1AB]">CONFIDENCE INTERVAL</div>
+          <div className="font-serif-tc text-[13px] tracking-[0.68em] text-[#C9A87C]/85">行動代號　子午線</div>
 
-          <div className="mt-7 flex items-center gap-3">
-            <div className="h-px w-16 bg-[#C89A5B]/75" />
-            <div className="h-1 w-1 rotate-45 bg-[#C89A5B]/75" />
-            <div className="h-px flex-1 bg-gradient-to-r from-[#2F404B] to-transparent" />
-          </div>
-
-          <p className="font-serif-tc sub-balance mt-5 text-[16px] leading-[1.85] text-[#D6CEBE]/90">
-            在雨夜、情報與機率之間——
-            <br />
-            耳機與 R 分析終端，現在交到妳手上。
-          </p>
-
-          {/* 雙層行動按鈕：直接開始 ＋ 6 章節行動卷宗 */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <button
-              className="group relative inline-flex items-center gap-3 overflow-hidden border border-[#C89A5B]/65 bg-[#17232E]/90 px-8 py-3 text-[16px] tracking-[0.32em] text-[#ECE7DC] shadow-[0_10px_28px_rgba(4,9,14,0.55)] transition-all hover:border-[#C89A5B] hover:bg-[#223240] disabled:opacity-50"
-              disabled={busy}
-              data-testid="start-btn"
-              onClick={launchCh1}
+          <div className="mt-3 flex items-end gap-4">
+            <h1
+              className="font-serif-tc text-[clamp(48px,6vw,78px)] font-bold leading-none tracking-[0.26em] text-[#F3EDE1]"
+              style={{ textShadow: '0 10px 36px rgba(0,0,0,0.82)' }}
             >
-              <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#C89A5B]/70 to-transparent" />
-              <span>開始值班</span>
-              <span className="text-[#C89A5B] transition-transform duration-200 group-hover:translate-x-1">▸</span>
-            </button>
-
-            <button
-              className="inline-flex items-center gap-2 border border-[#2F404B] bg-[#111A22]/75 px-5 py-3 text-[14px] tracking-[0.22em] text-[#D6CEBE] transition-colors hover:border-[#4B616E] hover:bg-[#1C2935] hover:text-[#ECE7DC]"
-              onClick={() => setDossierOpen(true)}
-              data-testid="chapters-btn"
+              信賴區間
+            </h1>
+            <span
+              className="mb-1.5 inline-block bg-[#7D2825] px-1.5 py-1 font-serif-tc text-[11px] leading-none tracking-[0.2em] text-[#F3EDE1]/92 shadow-md"
+              style={{ transform: 'rotate(-2deg)' }}
             >
-              <span>行動卷宗</span>
-              <span className="font-mono text-[11px] tracking-wider text-[#8FA1AB]">01 / 06</span>
-            </button>
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-[#8FA1AB]/75">
-            <span>建議佩戴耳機</span>
-            <span className="text-[#2F404B]">|</span>
-            <span>
-              隨時按 <kbd className="kbd">Tab</kbd> 檢視便條
+              夜班
             </span>
-            <span className="text-[#2F404B]">|</span>
-            <span className="font-mono text-[10.5px] text-[#729684]">目前開放：CH 01 換座</span>
           </div>
+
+          <div className="mt-3.5 font-serif text-[13px] italic tracking-[0.44em] text-[#A9B4BA]/72">Confidence Interval</div>
         </motion.div>
 
-        {/* 底部整合式偏好設定列（時間節奏 ＋ R 終端預設難度） */}
-        <div className="border-t border-[#2F404B]/65 pt-3.5">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px]">
-            <div className="flex items-center gap-2" role="radiogroup" aria-label="無障礙時間">
-              <span className="font-mono text-[10.5px] tracking-[0.2em] text-[#8FA1AB]/75">時間節奏</span>
-              <div className="inline-flex border border-[#2F404B] bg-[#111A22]/90">
-                {modes.map(([id, label, hint]) => (
-                  <button
-                    key={id}
-                    role="radio"
-                    aria-checked={gs.timeMode === id}
-                    title={hint}
-                    onClick={() => patch({ timeMode: id })}
-                    className={`px-2.5 py-0.5 text-[11.5px] transition-colors ${
-                      gs.timeMode === id ? 'bg-[#283743] text-[#ECE7DC]' : 'text-[#8FA1AB] hover:text-[#E4DFD4]'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
+        {/* 純文字主選單：暗室檯燈柔光照亮字體 */}
+        <motion.nav
+          aria-label="主選單"
+          className="flex flex-col items-start gap-5"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.9, delay: 0.25 }}
+        >
+          <LampMenuItem label="開始值班" whisper="二十二時零四分・接上耳機" primary disabled={busy} testid="start-btn" onClick={launchCh1} />
+          <LampMenuItem label="檔案室" whisper="翻閱六起卷宗" testid="chapters-btn" onClick={() => setModal('archive')} />
+          <LampMenuItem label="設定" whisper="時間節奏與終端模式" testid="title-settings-btn" onClick={() => setModal('settings')} />
+        </motion.nav>
 
-            <div className="flex items-center gap-2" role="radiogroup" aria-label="R 終端預設模式">
-              <span className="font-mono text-[10.5px] tracking-[0.2em] text-[#8FA1AB]/75">R 終端</span>
-              <div className="inline-flex border border-[#2F404B] bg-[#111A22]/90">
-                {rModes.map((m) => (
-                  <button
-                    key={m}
-                    role="radio"
-                    aria-checked={lab.mode === m}
-                    onClick={() => lab.setMode(m)}
-                    className={`px-2.5 py-0.5 text-[11.5px] transition-colors ${
-                      lab.mode === m ? 'bg-[#283743] text-[#ECE7DC]' : 'text-[#8FA1AB] hover:text-[#E4DFD4]'
-                    }`}
-                  >
-                    {MODE_LABEL[m]}
-                    <span className="ml-0.5 text-[10px] opacity-65">{MODE_SUB[m]}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="mt-1.5 text-[11px] text-[#8FA1AB]/65">
-            {modes.find((m) => m[0] === gs.timeMode)?.[2]}
-          </div>
-        </div>
+        <div className="font-serif-tc text-[12px] tracking-[0.28em] text-[#98A4AC]/55">建議佩戴耳機</div>
       </div>
 
-      {/* 6 章節行動卷宗抽屜（未來擴充多章節的正式入口） */}
-      <AnimatePresence>
-        {dossierOpen && (
-          <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-end bg-[#080E14]/72 backdrop-blur-[4px]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setDossierOpen(false)}
-          >
-            <motion.aside
-              role="dialog"
-              aria-label="行動卷宗：章節選擇"
-              className="flex h-full w-[min(640px,94vw)] flex-col border-l border-[#2F404B] bg-[#101820] shadow-2xl"
-              initial={{ x: 48, opacity: 0.5 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: 48, opacity: 0 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              data-testid="chapter-dossier"
-            >
-              <div className="flex items-center justify-between border-b border-[#2F404B] px-6 py-4">
-                <div>
-                  <div className="font-mono text-[10px] tracking-[0.3em] text-[#C89A5B]">CASE ARCHIVE // 行動卷宗</div>
-                  <div className="font-serif-tc mt-0.5 text-[20px] tracking-[0.18em] text-[#ECE7DC]">子午線計畫・全六章</div>
-                </div>
-                <button className="btn !px-3" onClick={() => setDossierOpen(false)} aria-label="關閉卷宗">
-                  關閉 ×
-                </button>
-              </div>
+      {/* 實體泛黃牛皮紙 6 章節捲宗檔案室 */}
+      <AnimatePresence>{modal === 'archive' && <PhysicalArchive onClose={() => setModal('none')} onLaunch={launchCh1} busy={busy} />}</AnimatePresence>
 
-              <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto md:grid-cols-[220px_1fr]">
-                {/* 左：6 章目錄 */}
-                <div className="border-b border-[#2F404B] bg-[#0D141B] p-3 md:border-b-0 md:border-r">
-                  <div className="space-y-1">
-                    {CHAPTERS.map((ch, idx) => {
-                      const sel = idx === selectedCh
-                      const open = ch.status === 'playable'
-                      return (
-                        <button
-                          key={ch.code}
-                          onClick={() => setSelectedCh(idx)}
-                          className={`flex w-full items-center justify-between border px-3 py-2.5 text-left transition-colors ${
-                            sel
-                              ? 'border-[#C89A5B]/70 bg-[#1B2733] text-[#ECE7DC]'
-                              : 'border-transparent bg-transparent text-[#8FA1AB] hover:border-[#2F404B] hover:bg-[#141E28] hover:text-[#D6CEBE]'
-                          }`}
-                        >
-                          <div>
-                            <div className="font-mono text-[10px] tracking-[0.2em] opacity-75">{ch.code}</div>
-                            <div className="font-serif-tc text-[15px] tracking-[0.12em]">{ch.title}</div>
-                          </div>
-                          <span
-                            className={`font-mono text-[9.5px] tracking-wider ${
-                              open ? 'text-[#6E9481]' : ch.status === 'wip' ? 'text-[#C89A5B]/80' : 'text-[#8FA1AB]/45'
-                            }`}
-                          >
-                            {open ? 'OPEN' : ch.status === 'wip' ? 'NEXT' : 'SEALED'}
-                          </span>
-                        </button>
-                      )
-                    })}
-                  </div>
-                </div>
-
-                {/* 右：單章案情詳情 */}
-                <div className="flex flex-col justify-between p-6">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[11px] tracking-[0.3em] text-[#C89A5B]">{activeCh.code}</span>
-                      <span
-                        className={`border px-2 py-0.5 font-mono text-[10px] tracking-[0.2em] ${
-                          activeCh.status === 'playable'
-                            ? 'border-[#6E9481]/60 bg-[#3E6B53]/20 text-[#9fc3a9]'
-                            : activeCh.status === 'wip'
-                              ? 'border-[#C89A5B]/50 bg-[#C89A5B]/10 text-[#C89A5B]'
-                              : 'border-[#2F404B] text-[#8FA1AB]/70'
-                        }`}
-                      >
-                        {activeCh.status === 'playable' ? '可立即值班' : activeCh.status === 'wip' ? '擴充開發中' : '檔案封存中'}
-                      </span>
-                    </div>
-                    <h2 className="font-serif-tc mt-2 text-[28px] font-bold tracking-[0.18em] text-[#ECE7DC]">{activeCh.title}</h2>
-                    <div className="mt-1 text-[13px] tracking-[0.2em] text-[#8FA1AB]">{activeCh.subtitle}</div>
-                    <div className="my-4 h-px bg-[#2F404B]" />
-                    <p className="font-serif-tc text-[15px] leading-[1.85] text-[#D6CEBE]">{activeCh.brief}</p>
-
-                    <div className="mt-5 border border-[#2F404B] bg-[#141E28] p-3.5">
-                      <div className="font-mono text-[10px] tracking-[0.24em] text-[#729684]">R STATISTICAL MODULE // 本章 R 語法</div>
-                      <div className="mt-1.5 font-mono text-[12px] leading-relaxed text-[#8EB0B8]">{activeCh.rTopic}</div>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-[#2F404B]/70 pt-4">
-                    {activeCh.status === 'playable' ? (
-                      <button
-                        className="r-run !px-6 !py-2 !font-sans !text-[14px] !tracking-[0.22em]"
-                        disabled={busy}
-                        onClick={launchCh1}
-                        data-testid="dossier-launch"
-                      >
-                        啟動 {activeCh.code}・{activeCh.title} ▸
-                      </button>
-                    ) : (
-                      <div className="text-[12px] text-[#8FA1AB]/75">此章節將於後續擴充開放，請先完成 CH 01 換座。</div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </motion.aside>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* 極簡暗紙設定彈窗 */}
+      <AnimatePresence>{modal === 'settings' && <MinimalTitleSettings onClose={() => setModal('none')} />}</AnimatePresence>
     </div>
+  )
+}
+
+function LampMenuItem({
+  label,
+  whisper,
+  primary,
+  disabled,
+  testid,
+  onClick,
+}: {
+  label: string
+  whisper?: string
+  primary?: boolean
+  disabled?: boolean
+  testid?: string
+  onClick: () => void
+}) {
+  const [hover, setHover] = useState(false)
+  return (
+    <button
+      disabled={disabled}
+      data-testid={testid}
+      onMouseEnter={() => {
+        setHover(true)
+        audio.uiTick()
+      }}
+      onMouseLeave={() => setHover(false)}
+      onClick={onClick}
+      className="group relative flex items-baseline gap-5 py-0.5 text-left focus:outline-none disabled:opacity-50"
+    >
+      <motion.span
+        aria-hidden
+        className="pointer-events-none absolute -inset-x-6 -inset-y-2 rounded-full"
+        style={{ background: 'radial-gradient(closest-side, rgba(200,154,91,0.16), transparent)' }}
+        animate={{ opacity: hover ? 1 : 0, scale: hover ? 1.05 : 0.85 }}
+        transition={{ duration: 0.28 }}
+      />
+      <motion.span
+        className={`relative font-serif-tc tracking-[0.36em] transition-colors duration-200 ${
+          primary ? 'text-[25px] font-bold text-[#F5EFE3]' : 'text-[20px] text-[#C4BCB0]'
+        } group-hover:text-[#FFFBF2]`}
+        animate={{ x: hover ? 8 : 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        style={{
+          textShadow: hover ? '0 0 22px rgba(214,175,118,0.42), 0 4px 16px rgba(0,0,0,0.85)' : '0 4px 18px rgba(0,0,0,0.85)',
+        }}
+      >
+        {label}
+      </motion.span>
+      {whisper && (
+        <motion.span
+          className="relative font-serif-tc text-[12px] tracking-[0.22em] text-[#C8A679]"
+          animate={{ opacity: hover ? 0.92 : 0, x: hover ? 0 : -6 }}
+          transition={{ duration: 0.22 }}
+        >
+          {whisper}
+        </motion.span>
+      )}
+    </button>
+  )
+}
+
+function PhysicalArchive({ onClose, onLaunch, busy }: { onClose: () => void; onLaunch: () => void; busy: boolean }) {
+  const [sel, setSel] = useState(0)
+  const ch = CHAPTERS[sel]
+  const open = ch.status === 'playable'
+  return (
+    <motion.div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#070B10]/82 p-6 backdrop-blur-[5px]"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+    >
+      <motion.div
+        role="dialog"
+        aria-label="檔案室：六章卷宗"
+        data-testid="chapter-dossier"
+        className="relative w-[min(860px,94vw)]"
+        initial={{ y: 26, rotate: -0.5, opacity: 0 }}
+        animate={{ y: 0, rotate: 0, opacity: 1 }}
+        exit={{ y: 20, opacity: 0 }}
+        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* 上排實體牛皮紙分頁耳 */}
+        <div className="flex items-end gap-1 pl-4">
+          {CHAPTERS.map((d, i) => {
+            const on = i === sel
+            return (
+              <button
+                key={d.roman}
+                onClick={() => {
+                  setSel(i)
+                  audio.uiTick()
+                }}
+                className="relative px-4 pb-2 pt-2.5 text-left transition-transform"
+                style={{
+                  background: on ? '#E3DAC7' : i % 2 ? '#BEB49F' : '#C8BEA9',
+                  color: on ? '#1F262D' : '#4C5052',
+                  clipPath: 'polygon(6px 0, calc(100% - 8px) 0, 100% 100%, 0 100%)',
+                  transform: on ? 'translateY(1px)' : 'translateY(5px)',
+                  zIndex: on ? 20 : 10 - i,
+                  boxShadow: on ? '0 -4px 14px rgba(0,0,0,0.28)' : 'none',
+                }}
+              >
+                <span className="font-serif text-[11px] font-bold tracking-widest opacity-70">{d.roman}.</span>
+                <span className="font-serif-tc ml-1.5 text-[14px] font-bold tracking-[0.12em]">{d.title}</span>
+              </button>
+            )
+          })}
+          <button onClick={onClose} className="mb-2 ml-auto px-2 py-1 font-serif-tc text-[12px] tracking-[0.2em] text-[#C8C0B2]/75 hover:text-[#F2ECE0]">
+            闔上卷宗 [Esc]
+          </button>
+        </div>
+
+        {/* 實體泛黃紙本內頁 */}
+        <div
+          className="relative overflow-hidden px-12 py-10 shadow-[0_28px_70px_rgba(0,0,0,0.75)]"
+          style={{
+            backgroundColor: '#E3DAC7',
+            backgroundImage: `${PAPER_GRAIN}, linear-gradient(180deg, rgba(255,252,244,0.35), rgba(168,154,132,0.22))`,
+            color: '#232B32',
+          }}
+        >
+          <div className="pointer-events-none absolute left-4 top-1/3 h-3 w-3 rounded-full bg-[#182028]/75 shadow-inner" />
+          <div className="pointer-events-none absolute bottom-1/3 left-4 h-3 w-3 rounded-full bg-[#182028]/75 shadow-inner" />
+
+          <div
+            className="pointer-events-none absolute right-10 top-8 select-none border-[2.5px] px-3.5 py-1 font-serif-tc text-[17px] font-bold tracking-[0.35em]"
+            style={{
+              transform: 'rotate(-8deg)',
+              borderColor: open ? 'rgba(138,44,40,0.82)' : 'rgba(62,72,78,0.5)',
+              color: open ? 'rgba(138,44,40,0.85)' : 'rgba(62,72,78,0.58)',
+            }}
+          >
+            {ch.stamp}
+          </div>
+
+          <div className="pl-3">
+            <div className="font-serif-tc text-[12px] tracking-[0.35em] text-[#665C50]">卷宗第{ch.num}號 ・ {ch.place}</div>
+            <h2 className="font-serif-tc mt-2 text-[36px] font-bold tracking-[0.22em] text-[#1A2128]">{ch.title}</h2>
+            <div className="mt-4 h-px w-full bg-[#232B32]/20" />
+
+            <p className="font-serif-tc mt-5 max-w-[38em] text-[17px] leading-[1.95] text-[#28313A]">{ch.brief}</p>
+
+            <div className="mt-6 border-y border-[#232B32]/25 bg-[#D8CEB9]/55 px-4 py-3">
+              <div className="font-serif-tc text-[11px] tracking-[0.28em] text-[#6E493E]">分析科備註（使用之 R 語言方法）</div>
+              <div className="mt-1 font-mono text-[12.5px] text-[#2B3740]">{ch.rTopic}</div>
+            </div>
+
+            <div className="mt-8 flex items-center justify-between">
+              {open ? (
+                <button
+                  disabled={busy}
+                  onClick={onLaunch}
+                  data-testid="dossier-launch"
+                  className="group inline-flex items-center gap-3 bg-[#1E2730] px-7 py-2.5 font-serif-tc text-[16px] tracking-[0.3em] text-[#EFE9DC] shadow-md transition-colors hover:bg-[#7A2926] disabled:opacity-50"
+                >
+                  <span>接手此案</span>
+                  <span className="transition-transform group-hover:translate-x-1">▸</span>
+                </button>
+              ) : (
+                <div className="font-serif-tc text-[14px] italic tracking-[0.15em] text-[#5F594F]">檔案仍待總部解密——目前開放卷宗第壹號《換座》。</div>
+              )}
+              <div className="font-mono text-[11px] tracking-[0.2em] text-[#665C50]/70">NO. 2304-{ch.roman}</div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
+  )
+}
+
+function MinimalTitleSettings({ onClose }: { onClose: () => void }) {
+  const { gs, patch } = useEngine()
+  const lab = useRLab()
+  const modes: [TimeMode, string, string][] = [
+    ['standard', '標準', '思考時月台 1/10 流速；車門口補救 40 秒'],
+    ['relaxed', '寬鬆', '1/20 流速；車門口補救 80 秒'],
+    ['untimed', '不計時', '行動節拍：只有請求線索會推進時鐘'],
+  ]
+  const rModes: RMode[] = ['blocks', 'cloze', 'free']
+  return (
+    <motion.div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#070B10]/78 backdrop-blur-[4px]"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+    >
+      <motion.div
+        role="dialog"
+        aria-label="設定"
+        className="w-[min(460px,90vw)] bg-[#131B23] px-8 py-7 shadow-2xl"
+        initial={{ y: 16, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 12, opacity: 0 }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-baseline justify-between">
+          <h3 className="font-serif-tc text-[20px] tracking-[0.3em] text-[#EFE9DC]">設定</h3>
+          <button onClick={onClose} className="font-serif-tc text-[12px] tracking-[0.2em] text-[#8FA1AB] hover:text-[#EFE9DC]">
+            返回 [Esc]
+          </button>
+        </div>
+        <div className="my-5 h-px bg-[#EFE9DC]/12" />
+        <div className="space-y-6">
+          <div>
+            <div className="font-serif-tc text-[13px] tracking-[0.25em] text-[#A8B2B8]">現場時間節奏</div>
+            <div className="mt-2.5 flex gap-5" role="radiogroup" aria-label="無障礙時間">
+              {modes.map(([id, label]) => (
+                <button
+                  key={id}
+                  role="radio"
+                  aria-checked={gs.timeMode === id}
+                  onClick={() => patch({ timeMode: id })}
+                  className={`pb-1 font-serif-tc text-[15px] tracking-[0.2em] transition-colors ${
+                    gs.timeMode === id ? 'text-[#F5EFE3] underline decoration-[#9B3430] decoration-2 underline-offset-8' : 'text-[#8FA1AB] hover:text-[#D6CEBE]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <div className="mt-2.5 text-[12px] text-[#8FA1AB]/75">{modes.find((m) => m[0] === gs.timeMode)?.[2]}</div>
+          </div>
+
+          <div>
+            <div className="font-serif-tc text-[13px] tracking-[0.25em] text-[#A8B2B8]">分析終端預設難度</div>
+            <div className="mt-2.5 flex gap-5" role="radiogroup" aria-label="R 終端預設模式">
+              {rModes.map((m) => (
+                <button
+                  key={m}
+                  role="radio"
+                  aria-checked={lab.mode === m}
+                  onClick={() => lab.setMode(m)}
+                  className={`pb-1 font-serif-tc text-[15px] tracking-[0.2em] transition-colors ${
+                    lab.mode === m ? 'text-[#F5EFE3] underline decoration-[#9B3430] decoration-2 underline-offset-8' : 'text-[#8FA1AB] hover:text-[#D6CEBE]'
+                  }`}
+                >
+                  {MODE_LABEL[m]}
+                  <span className="ml-0.5 text-[11px] opacity-65">{MODE_SUB[m]}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
   )
 }
 

@@ -15,6 +15,7 @@ export const ASSET = {
   officeCity: 'assets/office/bg_office_city_night.png',
   veraSprite: 'assets/office/sprite_vera_walk.png',
   poster: 'assets/ui/key_art_poster.png',
+  titleScreen: 'assets/ui/bg_title_screen.jpg',
 }
 
 export const PANEL_INFO: Record<string, { id: string; title: string; desc: string }> = {
