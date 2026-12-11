@@ -107,7 +107,10 @@
 | `T-11` | **M1.8 UI/UX 視覺精修：C2 類比情報桌＋16:9 艾達首頁＋木刻 LOGO＋全寬奧斯卡頭像** | Antigravity | ✅ Done | 零 AI 直線、74px 獨立電影字幕帶、牛皮紙六章檔案室、主角定名「艾達 Ada Coren」 |
 | `T-11b` | **CH1 收口：6 項 V2 人性化劇本＆收尾室深度＋千次網格切換＋死碼清除＋推上 GitHub** | Antigravity | ✅ Done | `ch1_script.json v3.1`（113 句）、收尾來電／米洛閒聊／紙本檔案、Vite 分包、GitHub `main` |
 | `T-11c` | **建立 `DESIGN_LOCK.md`（7 大定案＋12 條交件前強制自檢紅線）並重排路線為 CH1–CH3→配音** | Antigravity | ✅ Done | 徹底消除未來重複微調與視覺／口吻回退 |
-| `T-12` | **架構重構（`WorkstationShell`）＋ CH2《行李員》（信賴區間 Base R 實作＋Python/R 雙驗）** | 下輪主協作 + Claude Code Max | ⏳ Next | 100% 沿用 C2 外殼，只需 2–3 張 CH2 新插畫（可延用辦公室＋奧斯卡頭像） |
+| `T-12a` | **共用外殼重構（`WorkstationShell`）＋ CH2 合約定錨（`SP2_BUILD_SPEC`、`ch2_script`、`ASSET_MANIFEST v1.3` A15–A22）＋ SP2 Python/R 雙驗** | Antigravity | ✅ Done | 賴納定為 62 歲；`WorkstationShell` 零退化建置過關；SP2 120 列雙驗 `4.547e-13`、7 pytest 全過 |
+| `T-12b` | **CH2《行李員》完整正式第一章節前端實作（2.5D 辦公室↔工作站兩進兩出＋6 階漸進式 Base R＋`rmini.ts` 擴充）** | Claude Code Max | ✅ Done | Commit `9280791`；v2.4 劇本同步、8 張實圖全亮、雙線 `sp2_session.R` 實跑 R 4.3.1 exit 0 |
+| `T-12c` | **CH2 電影級美術產製（A15–A22 共 8 張）** | ChatGPT Plus | ✅ Done | **Wave 5 全部 8/8 滿分 QA 通過並已入庫！**（`media_manifest.json` 22 檔全數就緒） |
+| `T-12d` | **【QA Gate CH2】獨立 12 條預檢紅線全檢** | Antigravity | ✅ Done | 90 pytest 全過、SP1/SP2 Base R 4.3.1 雙驗過關、0 AI 視覺紅線、0 TS/chunk 警告、`ch2_script.json v2.4` 逐位元組一致 |
 | `T-13` | **CH3《潮線》（藍廳賭桌檢定／迴歸 Base R 實作＋Python/R 雙驗）** | 下輪主協作 + Claude Code Max | ⏳ Pending | 接續 CH2，完成三章完整漸進式 R 課綱 |
 | `T-14` | **統一批次英文配音（CH1–CH3 全量 Gemini TTS）＋無線電濾鏡＆雨聲驗收** | 製作人 + 下輪主協作 | ⏳ Deferred (after CH3) | 待前三章劇本全數鎖定後一次產齊，零返工 |
 | `T-15` | **12/18 課程最終交付封包（`Gxx/` 報告／PPT／影片／`SKILL.md`／`repro/`／`final-v1.0`）** | 製作人 + 下輪主協作 | ⏳ Pending | 目標 **2026-12-18 23:59**（忽略中間里程碑） |

@@ -1,0 +1,832 @@
+{
+  "script_version": "2.4",
+  "chapter": "CH2_BELLHOP",
+  "set_piece": "SP2_SAMPLE_AND_CALIBRATION",
+  "voice_cast": {
+    "OSCAR": { "name": "Oscar Lind (奧斯卡・林德)", "direction": "54yo European ex-chief concierge, calm wry warmth over speakerphone with faint steam iron hiss; calls Ada '柯倫小姐' or '櫃檯', never slangy" },
+    "VERA": { "name": "Ada Coren (艾達・柯倫)", "direction": "34yo intelligence data analyst, crisp, composed, understated dry wit, quiet empathy" },
+    "MILO": { "name": "Milo Sand (米洛・尚德)", "direction": "27yo earnest late-night technician, warm, straightforward, slightly rushed" },
+    "RAINER": { "name": "Otto Rainer (奧托・賴納)", "direction": "62yo veteran division chief, silver-haired former analyst, gravelly, economical, commanding" },
+    "FINK": { "name": "Helena Fink (海倫娜・芬克)", "direction": "58yo counterintelligence head, cool, surgical, complete sentences" },
+    "TEODOR": { "name": "Teodor Brask (提奧多・布拉斯克)", "direction": "45yo senior analyst on post-op hospital anesthesia, slow, affectionate, occasionally too loud" },
+    "PA": { "name": "Hospital / Office", "direction": "Ambient cue" }
+  },
+  "lines": [
+    {
+      "id": "CH2_001", "scene": "SC2-00_OPENING", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp1_04_plaque_reveal",
+      "zh": "昨晚 22:14，奧斯卡在打烊的咖啡館撬開了那枚籌碼牌。夾層裡藏著一張微型記憶卡，背蓋上刻著一艘郵輪的徽記。",
+      "en_draft": "At 22:14 last night, Oscar pried open that casino plaque in a closed café. Inside was a micro memory card, and on the backplate, an ocean liner's crest.",
+      "en_final": "At 22:14 last night, Oscar pried open that casino plaque in a closed café. Inside was a tiny memory card—and on the backplate, an ocean liner's crest.",
+      "voice_direction": "Quiet reflective narration over soft rain, matching Ada's composed CH1 voice"
+    },
+    {
+      "id": "CH2_001b", "scene": "SC2-00_OPENING", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp2_01_meridian_ship",
+      "zh": "「子午線號」——卡西米爾・羅許的賭場郵輪。昨晚賴納處長打電話來，只交代了一句話：「明天晚上 7 點，2304 室簡報。」",
+      "en_draft": "The Meridian—Casimir Roche's casino liner. Director Rainer called last night and left one instruction: \"Tomorrow at 7 in the evening, briefing in Room 2304.\"",
+      "en_final": "The Meridian—Casimir Roche's casino ship. Director Rainer called last night with one instruction: \"Tomorrow at seven in the evening. Briefing in Room 2304.\"",
+      "voice_direction": "Steady, carrying directly from CH1's epilogue call"
+    },
+    {
+      "id": "CH2_002", "scene": "SC2-00_OPENING", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp2_02_briefing_desk",
+      "zh": "艾達，記憶卡根本沒設密碼，裡頭是一份叫《紅隼》的推銷簡報跟價目表。處長 6 點 50 就到了，已經在簡報桌前把兩支鋼筆排了好幾遍。",
+      "en_draft": "Ada, the card wasn't even password-protected—it's a sales deck for a system called Kestrel, plus a price sheet. The Director got here at 6:50 and has already lined up his two pens several times.",
+      "en_final": "Ada, the card wasn't even password-protected—it's a pitch deck for a system called Kestrel, plus a price sheet. Rainer got here at 6:50 and has been aligning his pens ever since.",
+      "voice_direction": "Earnest, slightly hurried update matching CH1 Milo"
+    },
+
+    {
+      "id": "CH2_002b", "scene": "SC2-01_ARRIVE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "艾達，妳準時到了！記憶卡裡全部 13 頁我都印出來攤在中間簡報桌上了。處長盯著第 5 頁那組數字看了 10 分鐘，一直在等妳過去給他一個說法。",
+      "en_draft": "Ada, right on time! I printed all 13 pages from the card and spread them on the centre briefing table. The Director's been staring at the numbers on page 5 for 10 minutes waiting for your verdict.",
+      "en_final": "Ada, right on time! I printed all thirteen pages from the card and spread them on the briefing table. Rainer's been staring at page five for ten minutes waiting for your take.",
+      "voice_direction": "Warm, brisk greeting right as the elevator doors open"
+    },
+    {
+      "id": "CH2_002c", "scene": "SC2-01_ARRIVE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "他現在臉色怎麼樣？",
+      "en_draft": "How's his mood?",
+      "en_final": "What sort of mood is he in?",
+      "voice_direction": "Quiet, pragmatic"
+    },
+    {
+      "id": "CH2_002d", "scene": "SC2-01_ARRIVE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "他連我手上的三明治都沒叫我收起來，所以應該是真的很急。先過去中間簡報桌找他吧——對了，妳工作站桌上我換了寫上名字的新杯子，晚點再看。",
+      "en_draft": "He didn't even tell me to put my sandwich away, so it must be urgent. Head to the briefing table first—oh, and I left that fresh mug with your name on it by your workstation.",
+      "en_final": "He didn't even tell me to put away my sandwich, so it must be urgent. Go see him at the briefing table first—oh, and I put that fresh mug with your name on it by your workstation.",
+      "voice_direction": "Friendly whisper pointing toward the centre table"
+    },
+
+    {
+      "id": "CH2_003", "scene": "SC2-01_BRIEF", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "艾達，站過來。昨晚摸回來的記憶卡裡，有人在兜售一套叫《紅隼》的系統，宣稱靠商務差旅紀錄就能辨識出 93% 的情報員。一句話：這東西是真的嗎？",
+      "en_draft": "Ada, step over. On the card brought in last night, someone is selling a system called Kestrel that claims it identifies 93% of intelligence officers from business travel records. One sentence: is it real?",
+      "en_final": "Ada, step over here. On the card you pulled last night, someone's selling a system called Kestrel—claims it identifies 93% of intelligence officers from business travel logs. One sentence: is this thing real?",
+      "voice_direction": "Authoritative 62yo chief, low and economical, eyes on the sheets"
+    },
+    {
+      "id": "CH2_004A", "scene": "SC2-01_BRIEF", "branch": "ask_A", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "老實。那妳什麼時候知道？",
+      "en_draft": "Honest. When will you know?",
+      "en_final": "Honest enough. When will you know?",
+      "voice_direction": "Dry, immediate"
+    },
+    {
+      "id": "CH2_004B", "scene": "SC2-01_BRIEF", "branch": "ask_B", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "分得清楚。那它印在紙上的這組數字，究竟靠不靠譜？",
+      "en_draft": "A clean distinction. Then are the numbers printed on this sheet anything to trust?",
+      "en_final": "Clean distinction. Then are the numbers printed on this page worth worrying about?",
+      "voice_direction": "Pressing straight to the core"
+    },
+    {
+      "id": "CH2_004C", "scene": "SC2-01_BRIEF", "branch": "ask_C", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "兩個我都要。但七樓等不了，先給我它到底危不危險。",
+      "en_draft": "I want both. The seventh floor won't wait, so give me how dangerous it is first.",
+      "en_final": "I want both. The seventh floor won't wait, so tell me how dangerous it is first.",
+      "voice_direction": "Crisp command with quiet approval"
+    },
+    {
+      "id": "CH2_005", "scene": "SC2-01_BRIEF", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "給我 20 分鐘，處長。我先把桌上這兩份紙本看一遍。",
+      "en_draft": "Give me 20 minutes, Director. Let me read through both documents on the table first.",
+      "en_final": "Give me twenty minutes, Director. Let me read through both sheets on the table first.",
+      "voice_direction": "Composed, steady"
+    },
+    {
+      "id": "CH2_006", "scene": "SC2-01_BRIEF", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "左邊是 12 頁的《紅隼》簡報，右邊那張是價目表——整張卡連最基本的密碼都沒設，我害得自己白開了解密程式，有點失望。",
+      "en_draft": "12-page Kestrel deck on the left, price sheet on the right—not even a basic password on the whole card. Warmed up my decryption tools for nothing; I'm a little disappointed.",
+      "en_final": "Twelve-page Kestrel deck on the left, price sheet on the right. Not even a basic password—I warmed up the decryption tools for nothing. A little disappointing.",
+      "voice_direction": "Talking lightly around a bite of sandwich"
+    },
+    {
+      "id": "CH2_007", "scene": "SC2-01_BRIEF", "branch": "price_sheet", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "妳看到了嗎？寫著價目表，上頭卻半個價錢都沒印。",
+      "en_draft": "See that? Says price sheet, and there isn't a single price printed on it.",
+      "en_final": "Notice that? Calls itself a price sheet, yet there isn't a single price printed on it.",
+      "voice_direction": "Tapping the blank price line with his fountain pen"
+    },
+    {
+      "id": "CH2_008", "scene": "SC2-01_BRIEF", "branch": "price_sheet", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "最底下只寫了一行：「完整授權僅售一份，本週日於私人場合說明。」",
+      "en_draft": "Just one line at the bottom: \"Exclusive single licence, presented privately this Sunday.\"",
+      "en_final": "Just one line at the bottom: \"Exclusive single licence. Private presentation this Sunday.\"",
+      "voice_direction": "Flat, precise"
+    },
+    {
+      "id": "CH2_009", "scene": "SC2-01_BRIEF", "branch": "price_sheet", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "……只賣一份，不標價，就是拍賣。米洛，切擴音，行李員在線上。",
+      "en_draft": "...One copy, no price—an auction. Milo, put it on speaker. Bellhop is on the line.",
+      "en_final": "...One copy, no price. An auction. Milo, put it on speaker—Bellhop is on the line.",
+      "voice_direction": "Quiet gravity, aligning his second pen"
+    },
+
+    {
+      "id": "CH2_010", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "行李員，聽得到嗎。卡西米爾・羅許是什麼來頭？",
+      "en_draft": "Bellhop, are you there? What do we know about Casimir Roche?",
+      "en_final": "Bellhop, can you hear me? Tell me about Casimir Roche.",
+      "voice_direction": "Blunt, no greeting"
+    },
+    {
+      "id": "CH2_011", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "處長晚安，柯倫小姐晚安。還有——容我照例更正，是「禮賓」，不是行李員。",
+      "en_draft": "Good evening, Director; good evening, Miss Coren. And—my usual mild correction—concierge, not bellhop.",
+      "en_final": "Good evening, Director. Evening, Miss Coren. And—if I may offer my usual correction—concierge, not bellhop.",
+      "voice_direction": "Impeccable CH1 concierge poise over a faint hiss of a steam iron"
+    },
+    {
+      "id": "CH2_012", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "……禮賓。羅許是誰？",
+      "en_draft": "...Concierge. Who is Roche?",
+      "en_final": "...Concierge. Who is Roche?",
+      "voice_direction": "Dry concession"
+    },
+    {
+      "id": "CH2_013", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "卡西米爾・羅許，老牌船運家族。停在 9 號碼頭那艘「子午線號」就是他的——三支大煙囪，最右邊那支其實是裝飾用的。他在安布拉 412 號房住了十一年，每天早上都要一份燙平的早報。",
+      "en_draft": "Casimir Roche, old shipping money. The Meridian at Pier 9 is his—three grand funnels, the rightmost purely decorative. He kept Room 412 at the Ambra for eleven years and wanted his morning paper pressed flat.",
+      "en_final": "Casimir Roche, old shipping money. The Meridian at Pier Nine is his—three tall funnels, the rightmost purely decorative. Eleven years in Room 412 at the Ambra; took his morning paper pressed flat.",
+      "voice_direction": "Unruffled concierge memory; faint hiss of steam iron right after"
+    },
+    {
+      "id": "CH2_014", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "等等，奧斯卡，你電話那頭滋滋作響的是什麼？你在燙報紙嗎？",
+      "en_draft": "Hang on, Oscar—what's that hissing on your line? Are you ironing a newspaper?",
+      "en_final": "Wait, Oscar—what's that hissing? Are you ironing a newspaper over there?",
+      "voice_direction": "Curious, grinning"
+    },
+    {
+      "id": "CH2_015", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "襯衫，米洛。我今晚 21:10 要登船，總不能穿得像剛從行李箱裡翻出來。說回正事——這週城裡三家大飯店的禮賓都接到同一種預約：週日傍晚從機場直達 9 號碼頭，三位客人平常都不碰牌桌。",
+      "en_draft": "A shirt, Milo. I board at 21:10 and refuse to look unpacked from a suitcase. Back to business—three grand hotel concierges took the exact same order this week: Sunday dusk, airport straight to Pier 9, for three guests who never touch cards.",
+      "en_final": "A shirt, Milo. I board at 21:10 and refuse to look unpacked from a suitcase. Back to business—three hotel concierges took identical orders this week: Sunday dusk, airport straight to Pier Nine, for three guests who never play cards.",
+      "voice_direction": "Smooth, wry polish pivoting to intelligence"
+    },
+    {
+      "id": "CH2_016", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp2_01_meridian_ship",
+      "zh": "不玩牌的人，週日傍晚跑上賭場郵輪做什麼？",
+      "en_draft": "People who don't gamble, boarding a casino ship on Sunday evening—for what?",
+      "en_final": "Non-gamblers heading onto a casino ship on Sunday evening. For what?",
+      "voice_direction": "Low, focused"
+    },
+    {
+      "id": "CH2_017", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "吃晚餐，處長。子午線號每週日都辦船長晚宴，只收邀請卡——而邀請卡，只發給藍廳賭桌上的贏家。",
+      "en_draft": "Dinner, Director. The Meridian hosts a Captain's Table every Sunday, invitation only—and those invitations go strictly to winners in the Blue Room.",
+      "en_final": "Dinner, Director. The Meridian hosts a Captain's Table every Sunday, invitation only—and those go strictly to winners in the Blue Room.",
+      "voice_direction": "Crisp reveal, landing the plot hook for CH3"
+    },
+    {
+      "id": "CH2_018A", "scene": "SC2-02_ROCHE", "branch": "roche_A", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "放心，客人從來不會記得禮賓的臉——那正代表當年我做得夠稱職。",
+      "en_draft": "Rest assured, guests never remember the concierge's face—which only proves I did my job properly.",
+      "en_final": "Rest assured, guests never remember the concierge's face. That's how you know I did my job properly.",
+      "voice_direction": "Dry, faintly poignant poise"
+    },
+    {
+      "id": "CH2_018B", "scene": "SC2-02_ROCHE", "branch": "roche_B", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "船舷門口的接待以前在安布拉當過行李員——貨真價實的行李員。要上船不會太費事。",
+      "en_draft": "The steward at the gangway used to be a bellhop at the Ambra—an actual bellhop. Getting aboard shouldn't be hard.",
+      "en_final": "The steward at the gangway used to be a bellhop at the Ambra—an actual bellhop. Getting aboard shouldn't be difficult.",
+      "voice_direction": "Slight amused emphasis"
+    },
+    {
+      "id": "CH2_018C", "scene": "SC2-02_ROCHE", "branch": "roche_C", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "樂意之至。那我先回去處理這件襯衫的領口，等妳的數字，櫃檯。",
+      "en_draft": "With pleasure. Back to this collar, then—I'll wait for your numbers, Front Desk.",
+      "en_final": "With pleasure. Back to this collar, then—I'll await your numbers, Front Desk.",
+      "voice_direction": "Courteous warmth"
+    },
+    {
+      "id": "CH2_019", "scene": "SC2-02_ROCHE", "branch": "mug_opt", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "欸，妳看到那個白杯子啦？是我拿麥克筆寫的——右邊會歪掉不是我手抖，是因為杯子本身是圓的。",
+      "en_draft": "Spotted the mug? I wrote your name with a marker—the crooked side isn't my hand shaking, it's because mugs are round.",
+      "en_final": "Spotted the mug? I wrote that with a marker—and the crooked bit isn't my handwriting, it's because mugs are round.",
+      "voice_direction": "Earnestly blaming geometry"
+    },
+    {
+      "id": "CH2_020", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "週日拍賣的線索先釘在牆上。艾達，回工作站入座吧——20 分鐘，算給我看《紅隼》到底有多危險。",
+      "en_draft": "Keep Sunday's auction on the wall. Ada, take your workstation chair—20 minutes. Show me how dangerous Kestrel really is.",
+      "en_final": "Keep Sunday's auction on the wall. Ada, take your seat at the workstation—twenty minutes. Show me how dangerous Kestrel really is.",
+      "voice_direction": "Clear, grounding transition to the workstation"
+    },
+
+    {
+      "id": "CH2_021", "scene": "SC2-03_R1", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "簡報第 5 頁寫著「敏感度 93%，誤報率 0.2%」。照這個數字看，我們派出去的人，十個裡它能抓到九個？",
+      "en_draft": "Page 5 claims 93% sensitivity and a 0.2% false-positive rate. By those numbers, it catches nine out of ten of our people?",
+      "en_final": "Page five claims 93% sensitivity, 0.2% false alarms. By those numbers, it catches nine out of ten of our people?",
+      "voice_direction": "Standing behind Ada's chair, reading over her shoulder"
+    },
+    {
+      "id": "CH2_022", "scene": "SC2-03_R1", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "它抓得到我們的人，這只是問題的一半——真正決定它有多危險的，是它還會順手誤抓多少普通旅客。我先把奧斯塔文過去 12 週的商務客底數跑出來。",
+      "en_draft": "Catching ours is only half the question—what decides how dangerous it is, is how many ordinary travellers it drags onto the same list. Let me check Osthaven's last 12 weeks of business arrivals first.",
+      "en_final": "Catching ours is only half the question. What matters is how many ordinary travellers it drags onto the same list. Let me run Osthaven's last twelve weeks of business arrivals first.",
+      "voice_direction": "Clear, calm setup for R1"
+    },
+    {
+      "id": "CH2_023", "scene": "SC2-03_R1_DONE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "數字出來了：奧斯塔文每週平均剛好 3,500 名外國商務客，標準差不到 100，客流很穩。",
+      "en_draft": "Numbers are in: Osthaven averages right on 3,500 foreign business travellers a week, standard deviation under 100. Steady flow.",
+      "en_final": "Got it: Osthaven averages right on 3,500 foreign business travellers a week, standard deviation under 100. Very steady.",
+      "voice_direction": "Reading cleanly from his monitor"
+    },
+    {
+      "id": "CH2_024", "scene": "SC2-03_R2", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "入境底數有了。處長，現在我需要一個只有您知道的數字——這週我們在奧斯塔文，有幾個人在出差？",
+      "en_draft": "We have the baseline. Director, now I need a number only you know—how many of our people are in Osthaven this week?",
+      "en_final": "We have the baseline. Director, now I need a number only you know: how many of our people are in Osthaven this week?",
+      "voice_direction": "Direct, calm"
+    },
+    {
+      "id": "CH2_025", "scene": "SC2-03_R2", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "7 個。……艾達，這個數字不要存進檔案裡。",
+      "en_draft": "Seven. ...Ada, don't let that number stay in any file.",
+      "en_final": "Seven. ...Ada, don't keep that number in any file.",
+      "voice_direction": "Low, strict security habit"
+    },
+    {
+      "id": "CH2_026", "scene": "SC2-03_R2", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "放心，這台終端不留紀錄。",
+      "en_draft": "Don't worry, this terminal doesn't save logs.",
+      "en_final": "Don't worry, this terminal doesn't save logs.",
+      "voice_direction": "Deadpan"
+    },
+    {
+      "id": "CH2_027", "scene": "SC2-03_R2", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "呃，它其實會自動存檔。……好，處長別看我，我等一下手動清乾淨。對了艾達，這半個三明治給妳，提奧多的，他今天在醫院不能吃固體食物。",
+      "en_draft": "Uh, actually it auto-saves. ...All right, don't look at me like that, sir, I'll wipe it right after. Here, Ada—half a sandwich, Teodor's; he isn't allowed solids today.",
+      "en_final": "Uh, actually it auto-saves. ...Right, don't glare, sir, I'll wipe it straight after. Here, Ada—half a sandwich. Teodor's; he isn't allowed solids today.",
+      "voice_direction": "Caught mid-sentence, quickly offering the sandwich"
+    },
+    {
+      "id": "CH2_028", "scene": "SC2-03_R2", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這是晚餐還是證物。先放著吧——7 個我們的人，混在 3,493 名普通旅客裡，我來把《紅隼》真正交出的名單算出來。",
+      "en_draft": "Is this dinner or evidence? Leave it there—7 of ours among 3,493 ordinary travellers. Let's see what list Kestrel actually produces.",
+      "en_final": "Is this dinner or evidence? Leave it there—7 of ours among 3,493 ordinary travellers. Let's see what list Kestrel actually spits out.",
+      "voice_direction": "Dry Ada humour pivoting cleanly into R2"
+    },
+    {
+      "id": "CH2_029", "scene": "SC2-03_R2_TRAP", "branch": "trap_swapped", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "3,248 個？！艾達，妳把 93% 套到普通旅客身上了——那不是情報名單，那是奧斯塔文電話簿！",
+      "en_draft": "3,248?! Ada, you applied 93% to the ordinary travellers—that's not a watch list, that's the Osthaven phonebook!",
+      "en_final": "3,248?! Ada, you put 93% on the civilians—that's not a watch list, that's the Osthaven phonebook!",
+      "voice_direction": "Startled laugh from the tech desk"
+    },
+    {
+      "id": "CH2_030A", "scene": "SC2-03_REPLY", "branch": "reply_A", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "一半。聽起來好像只有五成準？",
+      "en_draft": "Half. That sounds like barely a coin flip?",
+      "en_final": "Half. So it's only right half the time?",
+      "voice_direction": "Testing her framing"
+    },
+    {
+      "id": "CH2_031A", "scene": "SC2-03_REPLY", "branch": "reply_A", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "一半是無辜旅客，另一半就是我們在整座城裡的全部外勤——而且整份名單只有 14 個名字。",
+      "en_draft": "Half are civilians, and the other half are nearly every officer we have in the city—on a list of just 14 names.",
+      "en_final": "Half are civilians, and the other half are almost every officer we have in town—on a list of just fourteen names.",
+      "voice_direction": "Quiet, sobering clarity"
+    },
+    {
+      "id": "CH2_030C", "scene": "SC2-03_REPLY", "branch": "reply_C", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "14 個名字裡一半是我們的人……那妳剛才加的前提呢——它到底有沒有吹牛？",
+      "en_draft": "Half of 14 names are ours... and that caveat you added—are they bluffing or not?",
+      "en_final": "Half of fourteen names are ours... and your caveat—are they bluffing or not?",
+      "voice_direction": "Sharpened respect"
+    },
+    {
+      "id": "CH2_031C", "scene": "SC2-03_REPLY", "branch": "reply_C", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "還不知道。但在證實它吹牛之前，這代表每週我們那 7 個人都會被濃縮進一份 14 人名單裡。",
+      "en_draft": "Not yet. Until we prove they're bluffing, it means our 7 officers get narrowed down to a 14-name list every week.",
+      "en_final": "Not yet. Until we prove they're bluffing, it means our seven officers get narrowed down to a fourteen-name list every week.",
+      "voice_direction": "Steady precision"
+    },
+    {
+      "id": "CH2_030B", "scene": "SC2-03_REPLY", "branch": "reply_B", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "weary", "panel": null,
+      "zh": "十個裡抓九個？……那還談什麼，我今晚就把奧斯塔文那 7 個人全部撤回來。",
+      "en_draft": "Nine out of ten? ...Then there's nothing to discuss—I'm pulling all 7 out of Osthaven tonight.",
+      "en_final": "Nine out of ten? ...Then we're done talking—I'm pulling all seven out of Osthaven tonight.",
+      "voice_direction": "Setting his pen down hard"
+    },
+    {
+      "id": "CH2_032AC", "scene": "SC2-03_OSCAR", "branch": "reply_AC", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "擴音裡我可聽得一清二楚——那我也算在「我們這一半」裡頭嗎？真叫人倍感榮幸。",
+      "en_draft": "Heard every word on speaker—am I counted in our half? How very flattering.",
+      "en_final": "I heard every word on speaker—am I counted in our half? Most flattering.",
+      "voice_direction": "Iron stops; dry CH1 concierge wit"
+    },
+    {
+      "id": "CH2_032B", "scene": "SC2-03_OSCAR", "branch": "reply_B", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "處長，容我溫馨提醒，我也是那 7 個人之一。如果您真打算連夜召我回去，至少先讓我把這件襯衫燙完吧。",
+      "en_draft": "Director, a gentle reminder that I am one of the 7. If you're recalling me tonight, at least let me finish pressing this shirt.",
+      "en_final": "Director, a gentle reminder that I am one of the seven. If you're recalling me tonight, do let me finish pressing this shirt.",
+      "voice_direction": "Unflappable gentlemanly humour"
+    },
+    {
+      "id": "CH2_033AC", "scene": "SC2-04_FINK", "branch": "reply_AC", "speaker": "FINK",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "處長，路過插一句。對買家來說，一份 14 人的名單，比從 3,500 人裡大海撈針好太多了。",
+      "en_draft": "Director, passing through—one remark. To a buyer, a list of 14 names beats sifting 3,500 by a mile.",
+      "en_final": "Director, passing through—one remark. To a buyer, a list of fourteen names beats sifting 3,500 by a mile.",
+      "voice_direction": "Passing the hallway doorway without stopping, crisp and complete"
+    },
+    {
+      "id": "CH2_033B", "scene": "SC2-04_FINK", "branch": "reply_B", "speaker": "FINK",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "處長，先別急著撤人。它抓到我們九成的人，也抓了差不多一樣多的路人——可是對買家來說，一份 14 人的名單，依然比 3,500 人好太多了。",
+      "en_draft": "Hold the recall, Director. It catches nine-tenths of ours, plus roughly as many strangers—yet to a buyer, 14 names still beats 3,500.",
+      "en_final": "Hold the recall, Director. It catches nine-tenths of ours, plus roughly as many strangers—yet to a buyer, fourteen names still beats 3,500.",
+      "voice_direction": "Surgical correction from the corridor, footsteps walking straight on"
+    },
+    {
+      "id": "CH2_034AC", "scene": "SC2-04_FINK", "branch": "reply_AC", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "海倫娜說得對。這句「每週 14 個名字、一半是我們的人」，我可以帶上七樓。但 14 個只是平均——艾達，每週實際名單會晃多大？萬一我們派到 20 人，或誤報率其實是 1% 呢？",
+      "en_draft": "Helena's right. \"14 names a week, half ours\"—I can take that upstairs. Still, 14 is just an average: how wide is the weekly swing? And what if we send 20, or false alarms are really 1%?",
+      "en_final": "Helena's right. \"Fourteen names a week, half ours\"—I can take that upstairs. Still, fourteen is just an average. How wide is the weekly swing? And what if we send twenty, or false alarms hit 1%?",
+      "voice_direction": "Seasoned analyst instincts pushing deeper into R3"
+    },
+    {
+      "id": "CH2_034B", "scene": "SC2-04_FINK", "branch": "reply_B", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "……14 個，一半。艾達，下次先講名單，別只丟一個九成嚇人。現在把後面算完：每週名單會晃多大？如果我們派到 20 人，或誤報率變 1% 呢？",
+      "en_draft": "...14, half ours. Lead with the list next time, Ada. Now finish the math: how wide does the list swing each week, and what if we send 20 or false alarms hit 1%?",
+      "en_final": "...Fourteen, half ours. Lead with the list next time, Ada. Now finish the math: how wide does the list swing each week, and what if we have twenty people or 1% false alarms?",
+      "voice_direction": "Picks his pen back up, exacting"
+    },
+    {
+      "id": "CH2_035", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "算出來了。以過去 12 週的波動來看，每週名單的 95% 信賴區間落在 12.2 到 14.8 人之間。如果我們增派到 20 人，名單裡我們的人會衝上 73%；反過來說，只要誤報率多五倍、變 1%，名單就暴增三倍，我們的佔比立刻掉到 16% 左右。",
+      "en_draft": "Done. From the 12-week sample, the 95% confidence interval for weekly list size sits at 12.2 to 14.8 names. Send 20 of ours and precision jumps to 73%; quintuple false alarms to 1% and the list triples, dropping our share to around 16%.",
+      "en_final": "Done. From the 12-week sample, the 95% confidence interval sits at 12.2 to 14.8 names a week. Send twenty of ours and precision jumps to 73%; quintuple false alarms to 1% and the list triples, dropping our share to roughly 16%.",
+      "voice_direction": "Crisp, clear synthesis"
+    },
+    {
+      "id": "CH2_036", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "那我們乾脆少派幾個人去奧斯塔文不就好了？",
+      "en_draft": "So why don't we just send fewer people to Osthaven?",
+      "en_final": "So can't we just send fewer people to Osthaven?",
+      "voice_direction": "Hopeful, practical"
+    },
+    {
+      "id": "CH2_037", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "或者……想辦法讓它多誤報一點。你看敏感度掉到 80%，名單幾乎沒動——《紅隼》真正在賣的不是敏感度，是那個 0.2% 的誤報率。米洛，簡報裡有寫 0.2% 是在哪一群人身上測的嗎？",
+      "en_draft": "Or find a way to make it throw more false alarms. Look—dropping sensitivity to 80% barely moves the chart. Kestrel isn't selling sensitivity; it's selling that 0.2% false-alarm rate. Milo, does the deck say who they measured 0.2% on?",
+      "en_final": "Or make it throw more false alarms. Look—dropping sensitivity to 80% barely moves the needle. Kestrel isn't selling sensitivity; it's selling that 0.2% false-alarm rate. Milo, does the deck say who they tested 0.2% on?",
+      "voice_direction": "Quiet chill of insight"
+    },
+    {
+      "id": "CH2_038", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我翻過全部 12 頁了，上面只寫了五個字：「經嚴格驗證」。",
+      "en_draft": "Checked all 12 pages—all it says is \"rigorously validated.\"",
+      "en_final": "Checked all twelve pages. All it says is \"rigorously validated.\"",
+      "voice_direction": "Reading straight off the sheet"
+    },
+    {
+      "id": "CH2_039", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "那就是沒寫。",
+      "en_draft": "Which means it doesn't say.",
+      "en_final": "Which means they didn't say.",
+      "voice_direction": "Dry, surgical"
+    },
+    {
+      "id": "CH2_040", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "聽起來好消息是他們可能吹了牛，壞消息是萬一沒吹牛，我被點名的機率高達 93%。看來今晚我得盡量讓自己看起來像另外那一半普通旅客了。",
+      "en_draft": "So the good news is they may be bluffing, and the bad news is if they aren't, my odds of being flagged are 93%. I shall endeavour to look like the innocent half tonight.",
+      "en_final": "So the good news is they may be bluffing, and the bad news is if they aren't, my odds of being flagged are 93%. I shall endeavour to look like the innocent half tonight.",
+      "voice_direction": "Soft clink of cufflinks, amused composure"
+    },
+
+    {
+      "id": "CH2_041", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "艾達？是艾達嗎？米洛說接電話的是艾達。……他們剛端來一盤果凍，綠色的。艾達，綠色根本不是一種口味。",
+      "en_draft": "Ada? Is that Ada? Milo said it was Ada. ...They just brought me jelly. Green jelly. Ada, green is not a flavour.",
+      "en_final": "Ada? Is that Ada? Milo said it was Ada. ...They brought me jelly. Green jelly. Ada, green isn't a flavour.",
+      "voice_direction": "Slow, slightly too loud, earnest post-anesthesia complaint"
+    },
+    {
+      "id": "CH2_042", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "提奧多，老兄。聽起來麻醉退得挺不錯。",
+      "en_draft": "Teodor, old friend. Sounds like the anesthetic is wearing off nicely.",
+      "en_final": "Teodor, old friend. You sound remarkably spirited.",
+      "voice_direction": "Genuine, fond warmth matching CH1 '老兄'"
+    },
+    {
+      "id": "CH2_043", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "奧斯卡！你在燙襯衫，隔著電話我都聽得出來！我現在身上少了一個零件——他們裝在小罐子裡給我看，我問能不能帶回家，他們說不行。我說那是我的，他們說「以前是」。",
+      "en_draft": "Oscar! You're ironing a shirt, I can hear it! I'm missing a piece now—they showed it to me in a little jar. I asked to keep it. They said no. I said it's mine. They said \"used to be.\"",
+      "en_final": "Oscar! You're ironing a shirt, I can hear it! I'm one piece lighter now—they showed it to me in a little jar. I asked to take it home. They said no. I said it's mine. They said \"used to be.\"",
+      "voice_direction": "Indignant yet sleepy charm"
+    },
+    {
+      "id": "CH2_044", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "對了艾達，他現在叫妳什麼？……「櫃檯」？……他叫我「提奧多」可是叫了整整四年！",
+      "en_draft": "Wait, Ada, what does he call you? ...\"Front Desk\"? ...He called me \"Teodor\" for four whole years!",
+      "en_final": "Wait, Ada—what does he call you? ...\"Front Desk\"? ...He called me \"Teodor\" for four whole years!",
+      "voice_direction": "Brief jealous pause, then mock outrage"
+    },
+    {
+      "id": "CH2_045", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "因為那是你的名字。",
+      "en_draft": "Because that is your name.",
+      "en_final": "Because that is your name.",
+      "voice_direction": "Completely deadpan"
+    },
+    {
+      "id": "CH2_046", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我知道那是我的名字！好啦，護士瞪我了——艾達，今晚奧斯卡要上船讀人，妳得先拿我的紀錄來校準他。藍色那本鎖在檔案籠第 3 格；綠色那本別翻，那是我的報稅草稿。鑰匙在我抽屜裡，抽屜會卡住，要「先往上抬、再往外拉」。",
+      "en_draft": "I know it's my name! Right, nurse is glaring—Ada, Oscar's going aboard to read people tonight, so grab my ledger to calibrate him. Blue notebook is in cage 3; leave the green one alone, that's my taxes. Key's in my drawer—it sticks, so lift up first, then pull.",
+      "en_final": "I know it's my name! Right, nurse is glaring—Ada, Oscar has to read people aboard tonight, so grab my ledger to calibrate him. Blue notebook in cage three; leave the green one alone, that's my tax draft. Key's in my drawer—it sticks, so lift up first, then pull.",
+      "voice_direction": "Clearly explaining WHY Ada needs the notebook, tumbling out instructions"
+    },
+    {
+      "id": "CH2_047", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "還有一條沒寫在本子裡的規矩：他說鞋子很舒服的時候，肯定在說謊。其他時候，相信他。",
+      "en_draft": "One rule not in the book: whenever he says his shoes are comfortable, he's lying. Every other time, trust him.",
+      "en_final": "One rule not in the ledger: whenever he claims his shoes are comfortable, he's lying. Every other time, trust him.",
+      "voice_direction": "Warm, solemn through the haze"
+    },
+    {
+      "id": "CH2_048", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我的鞋子非常舒服。",
+      "en_draft": "My shoes are exceedingly comfortable.",
+      "en_final": "My shoes are exceedingly comfortable.",
+      "voice_direction": "Instant reflexive dignity"
+    },
+    {
+      "id": "CH2_049", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "妳看。……差點忘了，千萬別讓他自己挑領帶，他每次都會挑那條酒紅的。護士走過來了，她走路鞋子好安靜，奧斯卡一定會喜歡她……",
+      "en_draft": "See? ...Almost forgot: never let him pick his own tie, he always grabs the burgundy one. Nurse is here—very quiet shoes, Oscar would like her...",
+      "en_final": "See? ...Oh, and don't let him pick his own tie—he always picks the burgundy one. Nurse is here; wonderfully quiet shoes, Oscar would approve...",
+      "voice_direction": "Receiver set down on the bedside cabinet without hanging up"
+    },
+    {
+      "id": "CH2_050", "scene": "SC2-05_HUB", "branch": "green_tax", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "喂喂喂，艾達！綠色那本是提奧多的綜合所得稅申報草稿——他幾分鐘前才在麻醉裡交代妳別翻那本的！",
+      "en_draft": "Wait, Ada! The green one is Teodor's income tax draft—he literally just asked you under anesthesia not to open that!",
+      "en_final": "Wait, Ada! The green one is Teodor's tax draft—he literally just begged you under anesthesia not to look at that!",
+      "voice_direction": "Earnestly flustered, matching CH1 Milo"
+    },
+    {
+      "id": "CH2_051", "scene": "SC2-05_HUB", "branch": "blue_got", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "……艾達，我每一次都記了兩邊。他說出口的，還有他明明在場、可以說、卻沒開口的……",
+      "en_draft": "...Ada, I recorded both sides every time. What he said aloud, and every time he was right there and didn't say a word...",
+      "en_final": "...Ada, I recorded both sides every time. What he said, and every time he was right there and didn't say a word...",
+      "voice_direction": "Distant from the hospital nightstand, planting the page-3 clue"
+    },
+    {
+      "id": "CH2_052", "scene": "SC2-05_HUB", "branch": "blue_got", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "別意外，他平常講話就是這樣，麻醉沒差多少。藍色筆記本裡這 40 筆我都幫妳掃進終端了，回座位吧。",
+      "en_draft": "Don't mind him, he always talks like that—anesthesia barely changed a thing. I scanned all 40 entries from the blue notebook into your terminal; head back to the chair.",
+      "en_final": "He always talks like that—anesthesia barely changed him. I scanned all forty entries from the blue notebook into your terminal; head back to the chair.",
+      "voice_direction": "Chewing gum, fond amusement"
+    },
+
+    {
+      "id": "CH2_053", "scene": "SC2-06_CALIB", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "listening", "panel": null,
+      "zh": "櫃檯，說來不怕妳笑，提奧多記了四年的那本藍筆記本，我從來沒看過。妳現在是要隔著電話幫我打分數嗎？",
+      "en_draft": "Front Desk, truth be told, I've never looked at Teodor's four-year ledger. Are you about to grade me over the phone?",
+      "en_final": "Front Desk, truth be told, I've never peeked at Teodor's blue ledger. Are you about to grade me over the phone?",
+      "voice_direction": "Curious, gently guarded behind gentlemanly charm"
+    },
+    {
+      "id": "CH2_054", "scene": "SC2-06_CALIB", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "不是打分數，是校準。分數不會改變我下一步怎麼做，但校準會——今晚你在藍廳說一句話，我得知道該把機率往哪邊推、推多遠。",
+      "en_draft": "Not grading—calibrating. A grade doesn't change my next move; calibration does. Tonight in the Blue Room, when you speak up, I need to know how far to move the odds.",
+      "en_final": "Not grading—calibrating. A grade wouldn't change my next move; calibration does. Tonight in the Blue Room, I need to know how far each of your calls should move the odds.",
+      "voice_direction": "Iconic, calm sincerity"
+    },
+    {
+      "id": "CH2_055A", "scene": "SC2-06_CALIB", "branch": "cal_A", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "好，我等。禮賓最擅長的就是等。……好吧，這是騙人的，我一點都不擅長等成績單。",
+      "en_draft": "Right, I'll wait. Concierges excel at waiting. ...All right, that's a lie; I hate waiting for report cards.",
+      "en_final": "Right, I'll wait. Concierges excel at waiting. ...All right, that's a lie; I hate waiting for results.",
+      "voice_direction": "Dry self-mockery"
+    },
+    {
+      "id": "CH2_055B", "scene": "SC2-06_CALIB", "branch": "cal_B", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "……原來在妳眼裡，我是一個負責推機率條的人？「推得最遠的那個」——好吧，這句誇獎我收下了。",
+      "en_draft": "...So to you I'm a man who moves probability bars? \"The one who moves them farthest\"—now that's a compliment I'll keep.",
+      "en_final": "...So I'm a man who moves probability bars? \"The one who moves them farthest\"—now that's a compliment I'll gladly keep.",
+      "voice_direction": "Softly pleased"
+    },
+    {
+      "id": "CH2_055C", "scene": "SC2-06_CALIB", "branch": "cal_C", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "九次。至少九次。",
+      "en_draft": "Nine. At least nine.",
+      "en_final": "Nine. At least nine.",
+      "voice_direction": "Answered far too fast, quiet pride"
+    },
+    {
+      "id": "CH2_056", "scene": "SC2-06_R4_DONE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "listening", "panel": null,
+      "zh": "說謊的命中率 83%，換成勝算是 5:1？櫃檯，容我這個外行請教一句——如果我走進一間坐滿老實人的房間，指著誰說他在說謊，難道也是 5:1 嗎？",
+      "en_draft": "An 83% hit rate, 5 to 1? Forgive a layman's question, Front Desk—if I walked into a room full of honest people and called one a liar, would that still be 5 to 1?",
+      "en_final": "An 83% hit rate—five to one? Forgive a layman's question, Front Desk: if I walked into a room full of honest men and called one a liar, would that still be five to one?",
+      "voice_direction": "Polite veneer hiding sharp street intuition"
+    },
+    {
+      "id": "CH2_057", "scene": "SC2-06_R4_DONE", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "listening", "panel": null,
+      "zh": "……那一年我們天天跟走私犯同桌吃飯。一桌子都在說謊。",
+      "en_draft": "...That year we had dinner with smugglers every week. The whole table was lying.",
+      "en_final": "...That year we ate dinner with smugglers every week. The whole table was lying.",
+      "voice_direction": "Floating unexpectedly out of the hospital speaker"
+    },
+    {
+      "id": "CH2_058", "scene": "SC2-06_R4_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "他問到點子上了。單看命中率，會混進現場本來就有多少騙子。翻開提奧多摺起來的第 3 頁「核對頁」——我要看沒說謊的人裡，你誤判過幾次。",
+      "en_draft": "He hit the nail on the head. Hit rate mixes in how many liars were already at the table. Open Teodor's folded page 3—I need to see how often you misfired on honest people.",
+      "en_final": "He's right. Hit rate mixes in how many liars were already at the table. Open Teodor's folded page three—I need how often you misfired on honest people.",
+      "voice_direction": "Clicking into clarity, transitioning into R5"
+    },
+    {
+      "id": "CH2_059", "scene": "SC2-06_R5_DONE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "「他在說謊」值 4 倍、「他很緊張」只有 1.5 倍、「我就是知道」則是 1 倍——欸，我只在真的很棘手的時候才說最後那句話耶。",
+      "en_draft": "4x on \"he's lying\", 1.5x on \"he's nervous\", and 1x on gut instinct? If I may speak in my own defence, I only say that last one when the call is genuinely difficult.",
+      "en_final": "Four times on lying, one-point-five on nervous, and dead even on gut instinct? If I may speak in my own defence, I only say that last one when the call is truly tough.",
+      "voice_direction": "Dignified, wryly wounded concierge tone—zero slang"
+    },
+    {
+      "id": "CH2_060", "scene": "SC2-06_R5_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我不是說你看錯人，我是說「很緊張」這句話只值 1.5 倍。至於「我就是知道」——既然難判斷，那時候我就叫你再多看一眼。",
+      "en_draft": "I'm not saying you're wrong—only that \"nervous\" is worth 1.5x. And when it's a tough call, I'll simply ask you to take a second look.",
+      "en_final": "I'm not saying you're wrong—only that \"nervous\" is worth one-point-five. And when it's hard, I'll simply ask you to look again.",
+      "voice_direction": "Even, reassuring"
+    },
+    {
+      "id": "CH2_061", "scene": "SC2-06_R5_DONE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "等等，昨晚在鐘樓站月台，我們幫「很緊張」估的倍率明明是 2.0 啊？",
+      "en_draft": "Wait—last night on the Clocktower platform, we scored \"nervous\" at 2.0, didn't we?",
+      "en_final": "Hold on—last night on the Clocktower platform, didn't we score \"nervous\" at 2.0?",
+      "voice_direction": "Pointing back at CH1's record"
+    },
+    {
+      "id": "CH2_062", "scene": "SC2-06_R5_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "昨天是我在月台上單憑那件灰風衣現場估的。現在這張，是四年累積下來的帳。",
+      "en_draft": "Yesterday was an on-the-spot estimate for one trench coat. This is four years of books.",
+      "en_final": "Yesterday was a platform estimate for one trench coat. This is four years of books.",
+      "voice_direction": "Matter-of-fact"
+    },
+    {
+      "id": "CH2_063", "scene": "SC2-06_R5_DONE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "所以我才過了一個晚上，身價就貶值了？",
+      "en_draft": "So I've depreciated overnight?",
+      "en_final": "So I've depreciated overnight?",
+      "voice_direction": "Dry wit"
+    },
+    {
+      "id": "CH2_064", "scene": "SC2-06_R5_DONE", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "……我有幫你記帳。我在救護車上也在記。",
+      "en_draft": "...I kept your books. Even in the ambulance.",
+      "en_final": "...I kept your books. Even in the ambulance.",
+      "voice_direction": "Very faint from the hospital bedside"
+    },
+    {
+      "id": "CH2_065", "scene": "SC2-06_R5_DONE", "branch": "ch1_wrong_first", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "不過說句公道話，昨天那件灰風衣，口袋裡確實藏了東西——小費。他藏得可真用心。",
+      "en_draft": "In my defence, that grey trench coat yesterday really did have something in his pocket—tips. Guarded them with his life.",
+      "en_final": "In fairness, that grey trench coat yesterday really did have something in his pocket. Tips. Guarded them with his life.",
+      "voice_direction": "Gentle tease referencing CH1"
+    },
+    {
+      "id": "CH2_066", "scene": "SC2-06_R6", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "還差最後一步。四年也才 40 筆判讀，這個 4 倍跟 1.5 倍究竟有多穩？把 95% 信賴區間算出來畫在紙上，我才知道哪一句真的撐得起今晚的賭桌。",
+      "en_draft": "One last step. Four years is still only 40 calls—how solid are 4x and 1.5x? Once I plot their 95% confidence intervals, I'll know which call can actually hold up at tonight's table.",
+      "en_final": "One last step. Four years is still only forty calls—how steady are four times and one-point-five? Once I plot their 95% confidence intervals, I'll know which call can actually carry tonight's table.",
+      "voice_direction": "Focused, delivering the thematic centerpiece"
+    },
+    {
+      "id": "CH2_067", "scene": "SC2-06_R6_DONE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "畫出來一眼就看懂了！只有「他在說謊」整條信賴區間穩穩落在 1 的右邊——「很緊張」跟「我就是知道」全跨過那條紅線了。",
+      "en_draft": "That chart makes it crystal clear! Only \"he's lying\" sits cleanly to the right of 1—both \"nervous\" and \"gut\" cross the red line.",
+      "en_final": "The chart makes it crystal clear. Only \"he's lying\" stays cleanly to the right of one—both \"nervous\" and \"gut\" cross the red line.",
+      "voice_direction": "Genuine excitement admiring the warm paper forest plot"
+    },
+    {
+      "id": "CH2_068", "scene": "SC2-06_R6_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這就是四年紀錄真正能撐起的信賴區間。今晚在藍廳，我原本懷疑 30%，只要你說「他在說謊」，就跳到 63%——最保守的下限也有 37%。這張判讀卡我鎖定了。",
+      "en_draft": "That's the trust four years of records truly earn. Tonight in the Blue Room, if I start at 30% and you call a lie, we jump to 63%—37% even at the conservative bound. Card locked.",
+      "en_final": "That's the trust four years of records truly earn. Tonight in the Blue Room, if I start at 30% and you call a lie, we jump to 63%—37% even at the lower bound. Card locked.",
+      "voice_direction": "Quiet pride; hospital line clicks off softly"
+    },
+    {
+      "id": "CH2_069", "scene": "SC2-06_R6_DONE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "4:1，我記住了。……喔，另一頭好像喀噠一聲掛掉了，護士總算把提奧多的聽筒放回原位。",
+      "en_draft": "4 to 1. Noted. ...It seems the other line just clicked off—the nurse finally put Teodor's receiver back.",
+      "en_final": "Four to one. Noted. ...It seems the other line just clicked off. Sounds like the nurse finally put Teodor's handset back.",
+      "voice_direction": "Composed warmth, coat hanger clinking as he puts on his jacket"
+    },
+
+    {
+      "id": "CH2_070", "scene": "SC2-07_DIE", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp2_03_drawer_dice",
+      "zh": "好，帳也算清了。今晚的行動，給我一句話。",
+      "en_draft": "Right, the books are balanced. Tonight's operation—give me one sentence.",
+      "en_final": "Right, the books are settled. Tonight's operation—one sentence.",
+      "voice_direction": "Echoing his opening line from across the briefing table"
+    },
+    {
+      "id": "CH2_071", "scene": "SC2-07_DIE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_03_drawer_dice",
+      "zh": "奧斯卡 21:10 登船，進藍廳打牌，贏到週日船長晚宴的邀請卡。",
+      "en_draft": "Oscar boards at 21:10, enters the Blue Room, and wins an invitation to Sunday's Captain's Table.",
+      "en_final": "Oscar boards at 21:10, enters the Blue Room, and wins an invitation to Sunday's Captain's Table.",
+      "voice_direction": "Crisp"
+    },
+    {
+      "id": "CH2_072", "scene": "SC2-07_DIE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_03_drawer_dice",
+      "zh": "順道接近北海承保人協會的范德堡夫人。她在藍廳連打了三週牌，沒一晚輸超過一次——她是個很無聊的潛在買家，正等著找點有意思的事做。",
+      "en_draft": "And get close to Madame Vanderborg of the North Sea Underwriters. Three weeks in the Blue Room, never lost more than once a night—a very bored prospective buyer looking for amusement.",
+      "en_final": "And get close to Madame Vanderborg of the North Sea Underwriters. Three weeks in the Blue Room, never lost more than once a night—a very bored buyer looking for something interesting.",
+      "voice_direction": "Smooth briefing"
+    },
+    {
+      "id": "CH2_073", "scene": "SC2-07_DIE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_03_drawer_dice",
+      "zh": "咦，艾達，妳剛才放進提奧多抽屜裡那顆深紅色的是什麼？二十面骰？",
+      "en_draft": "Wait, Ada—what's that dark red thing you just tucked into Teodor's drawer? A twenty-sided die?",
+      "en_final": "Wait, Ada—what did you just tuck into Teodor's drawer? A twenty-sided die?",
+      "voice_direction": "Leaning on the platform rail"
+    },
+    {
+      "id": "CH2_074", "scene": "SC2-07_DIE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_03_drawer_dice",
+      "zh": "兩邊機率平手的時候用。比你想的少用得多。",
+      "en_draft": "For when the odds tie. Used less often than you'd think.",
+      "en_final": "For when the odds tie. Used less often than you'd think.",
+      "voice_direction": "Pushing the drawer shut; faint wooden roll"
+    },
+    {
+      "id": "CH2_075", "scene": "SC2-07_DIE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_03_drawer_dice",
+      "zh": "櫃檯，妳那邊抽屜裡是不是有什麼小東西在滾？",
+      "en_draft": "Front Desk, was something rolling inside a drawer over there?",
+      "en_final": "Front Desk, was something rolling over there?",
+      "voice_direction": "Ears like a hawk"
+    },
+    {
+      "id": "CH2_076", "scene": "SC2-07_DIE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_03_drawer_dice",
+      "zh": "沒有。",
+      "en_draft": "No.",
+      "en_final": "No.",
+      "voice_direction": "Instant, unblinking"
+    },
+
+    {
+      "id": "CH2_077", "scene": "SC2-08_TIE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "對了，櫃檯。出門前容我請教今晚最要緊的一件事——領帶。酒紅絲質，還是深藍針織？",
+      "en_draft": "One more thing, Front Desk—the most important consultation of the night before I leave. The tie: burgundy silk, or navy knit?",
+      "en_final": "One last thing, Front Desk—the most vital consultation before I step out. The tie: burgundy silk, or navy knit?",
+      "voice_direction": "Light, relaxed warmth after an intense hour"
+    },
+    {
+      "id": "CH2_078A", "scene": "SC2-08_TIE", "branch": "tie_crimson", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "……提奧多明明說我會挑酒紅，那妳怎麼還偏偏幫我挑了這條？",
+      "en_draft": "...Teodor swore I'd pick burgundy—why on earth did you still choose it for me?",
+      "en_final": "...Teodor swore I'd pick burgundy—why on earth did you still choose it?",
+      "voice_direction": "Amused suspicion"
+    },
+    {
+      "id": "CH2_079A", "scene": "SC2-08_TIE", "branch": "tie_crimson", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "跟我的檔案資料夾同一個顏色。比較好找。",
+      "en_draft": "Matches my case folder. Easier to spot.",
+      "en_final": "Same colour as my case folder. Easier to spot.",
+      "voice_direction": "Deadpan Ada logic"
+    },
+    {
+      "id": "CH2_080A", "scene": "SC2-08_TIE", "branch": "tie_crimson", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "……欸，艾達，妳脖子上的領巾也是酒紅的耶。你們兩個今天撞色了。",
+      "en_draft": "...Ada, your scarf is burgundy too. You two are matching tonight.",
+      "en_final": "...Ada, your scarf is burgundy too. You two are matching tonight.",
+      "voice_direction": "Looking up from the tech desk, grinning"
+    },
+    {
+      "id": "CH2_078B", "scene": "SC2-08_TIE", "branch": "tie_navy", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_05_tie_navy",
+      "zh": "深藍。提奧多四年來每次都賭我會挑酒紅——而我每次都真的挑了。……好，今晚不挑。",
+      "en_draft": "Navy. For four years Teodor bet I'd take the burgundy—and every single time I did. ...Right. Not tonight.",
+      "en_final": "Navy. Four years Teodor bet I'd take the burgundy—and every time I did. ...Right. Not tonight.",
+      "voice_direction": "Quiet rustle of silk returning to its box"
+    },
+    {
+      "id": "CH2_078C", "scene": "SC2-08_TIE", "branch": "tie_self", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "讓我自己挑？那就酒紅吧。……提奧多早就猜到了？這老傢伙太了解我了，這是他唯一的缺點。",
+      "en_draft": "Up to me? Burgundy, then. ...Teodor already called it? That old fool knows me far too well—his sole flaw.",
+      "en_final": "Up to me? Burgundy, then. ...Teodor already called it? That old fool knows me far too well. His only flaw.",
+      "voice_direction": "Warm wry smile matching CH1 '這老傢伙'"
+    },
+    {
+      "id": "CH2_081", "scene": "SC2-08_TIE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "繫好了。櫃檯，我出門了。",
+      "en_draft": "All set. Front Desk, I'm heading out.",
+      "en_final": "All set. Front Desk, I'm heading out.",
+      "voice_direction": "Crisp fabric pull, poised departure"
+    },
+    {
+      "id": "CH2_082", "scene": "SC2-08_TIE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "9 號碼頭，21:10。小心腳下。",
+      "en_draft": "Pier 9, 21:10. Watch your step.",
+      "en_final": "Pier Nine, 21:10. Watch your step.",
+      "voice_direction": "Steady, quiet care"
+    },
+    {
+      "id": "CH2_083", "scene": "SC2-08_TIE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "放心，我知道我的船停在哪裡。",
+      "en_draft": "Don't worry—I know where my ship is.",
+      "en_final": "Don't worry. I know where my ship is.",
+      "voice_direction": "Soft door click; distant laundry drum spinning"
+    }
+  ]
+}

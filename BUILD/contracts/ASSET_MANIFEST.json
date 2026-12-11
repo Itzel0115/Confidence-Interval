@@ -1,8 +1,8 @@
 {
-  "manifest_version": "1.2",
+  "manifest_version": "1.3",
   "project": "信賴區間（行動代號：子午線） / Confidence Interval: Operation Meridian",
-  "scope": "Phase 1 (M1–M3): CH1 / SP1《月台上的三個人》完整可玩版",
-  "total_assets": 14,
+  "scope": "Phase 1–2 (CH1《換座》＋CH2《行李員》完整正式第一章節)",
+  "total_assets": 22,
   "style_bible": {
     "style_name": "Angular Painterly Espionage Noir",
     "authoritative_references": [
@@ -301,6 +301,150 @@
       "qa_checklist": [
         "左半側大面積深冷墨藍負空間供片名 LOGO 呼吸，絕不遮臉",
         "三螢幕保留地圖、程式碼、常態分布圖抽象線條，零可讀文字"
+      ]
+    },
+    {
+      "id": "A15",
+      "wave": "wave5_ch2",
+      "category": "portrait",
+      "filename": "portrait_rainer.png",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_rainer.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/角色設計.png", "BUILD/game/public/assets/portraits/portrait_oscar_calm.png"],
+      "usage_in_game": "CH2–CH6 全劇沿用：第四處處長賴納（Otto Rainer，62 歲）通訊／簡報頭像",
+      "prompt_template_zh": "用途：遊戲角色通訊頭像（半身特寫）｜比例：1:1｜主題：62 歲歐洲資深情報處長奧托·賴納（Otto Rainer），前分析員出身，比 54 歲的奧斯卡更年長威嚴。銀灰短髮一絲不苟、深邃法令紋與硬邊幾何雕刻感顴骨下顎線、目光沉靜銳利帶壓迫感，嘴角緊抿少話。身穿深炭黑厚毛料西裝外套、灰白硬領襯衫與窄深色領帶，不戴耳機、無武器。背景比照 A01 採用灰青暗色厚塗肌理底（#303339 至 #3C464A），僅左側臉緣帶一絲極克制的琥珀檯燈側光（暖色 <= 1/10）。Angular Painterly Espionage Noir 畫風、可見方向性厚塗筆觸、硬邊幾何切面、非 3D、非攝影、圖上無文字。",
+      "prompt_template_en": "Square 1:1 bust portrait for an espionage game briefing/comms panel, strictly matching the faceted painterly brushwork and framing of the attached Oscar portrait and Character Design Sheet. Subject: Otto Rainer, a stern 62-year-old European intelligence division chief and former senior analyst, visibly older and more formidable than 54-year-old Oscar. Neatly cropped silver-grey hair, deep carved nasolabial folds, hard-edged geometric brow and jaw planes, sharp unblinking evaluative gaze, tight composed mouth. Wearing a dark charcoal wool suit jacket, crisp pale-grey collared shirt, and narrow dark tie, NO earpieces or weapons. Muted dark slate-teal textured painterly background (#303339 to #3C464A) with a thin restrained warm amber (#D79563) desk-lamp rim light along one edge (warm area <= 1/10). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO anime, NO text.",
+      "qa_checklist": [
+        "明顯呈現 62 歲長官的銀灰髮與威嚴層次（高於奧斯卡 54 歲）",
+        "與 A01 畫風、背景色階與取景框比例一致，圖上無文字"
+      ]
+    },
+    {
+      "id": "A16",
+      "wave": "wave5_ch2",
+      "category": "portrait",
+      "filename": "portrait_milo.png",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_milo.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/角色設計.png", "BUILD/game/public/assets/portraits/portrait_oscar_calm.png"],
+      "usage_in_game": "CH2–CH6 全劇沿用：技術官米洛（Milo Sand，27 歲）頭像",
+      "prompt_template_zh": "用途：遊戲角色通訊頭像（半身特寫）｜比例：1:1｜主題：27 歲歐洲青年訊號與系統技術員米洛·桑德（Milo Sand），微亂深棕短髮、清瘦輪廓、熬夜值班卻熱血機靈的眼神、淡淡黑眼圈，鼻樑上架著一副樸素經典的深色細框普通眼鏡（無發光、無科幻 HUD、鏡片僅有極淡手繪斜筆反光）。身穿灰藍色棉質襯衫（領口略鬆）外搭深色針織背心，無武器。背景同 A01 灰青暗色厚塗肌理底，臉側映著節制暖燈邊光（暖色 <= 1/10）。Angular Painterly Espionage Noir 畫風、方向性厚塗筆觸、硬邊幾何切面、非動漫、圖上無文字。",
+      "prompt_template_en": "Square 1:1 bust portrait for an espionage game comms panel, strictly keeping the exact face, tousled dark-brown hair, earnest late-night eyes, grey-blue collared shirt, dark knit vest, lighting, and slate-teal painterly background of A16 v1—only adding a pair of ordinary classic thin dark-rimmed everyday eyeglasses (subtle matte painted glass sheen, NO sci-fi HUD, NO glowing lenses, NO thick cartoon frames). Hand-painted digital impasto, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NOT anime, NO text.",
+      "qa_checklist": [
+        "保留 A16 v1 的五官、髮型與針織背心，僅加上自然樸素的經典深色細框普通眼鏡",
+        "無科幻反光、無文字、與 A01/A15 頭像框比例一致"
+      ]
+    },
+    {
+      "id": "A17",
+      "wave": "wave5_ch2",
+      "category": "portrait",
+      "filename": "portrait_teodor_phone.png",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_teodor_phone.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "references/場景.png"],
+      "usage_in_game": "CH2 第 3–4 幕雙線通話：市立醫院外科病房未掛斷的床頭聽筒（提奧多來電意象頭像）",
+      "prompt_template_zh": "用途：通訊面板醫院病房意象方圖｜比例：1:1｜主題：深夜歐洲市立醫院外科病房局部特寫（不露人臉、一眼認出在醫院）：前景是醫院制式淺灰霧面金屬床頭櫃，上面擱著一只未掛斷的老式深色電話聽筒（捲線連著機座）與一只不鏽鋼病房餐盤，盤上放著小瓷碟裡的低飽和冷綠色方塊果凍與鐵匙；中景與背景清晰可見病床弧形金屬護欄與折疊的冷灰白床單一角、一具立在雨夜窗前的金屬點滴架與半透點滴袋剪影、以及半拉開的灰青色病房隔簾。整體壓在深冷墨藍 #1D252D 與灰青 #3C464A 陰影中，僅病房門縫漏進一道極細琥珀走廊暖光（暖色 <= 1/10）。Angular Painterly Espionage Noir 畫風、硬邊厚塗筆觸、無血腥、圖上無文字。",
+      "prompt_template_en": "Square 1:1 atmospheric still-life portrait for an espionage game hospital phone line panel, matching the angular painterly impasto brushwork of the attached Poster—unmistakably inside a European hospital ward at night (NO human face). Foreground: a muted matte pale-grey metal hospital bedside cabinet holding an off-hook vintage dark corded telephone handset beside its base, next to a small stainless-steel hospital meal tray with a porcelain dish containing a muted translucent green jelly cube and metal spoon. Midground and background clearly show unmistakable hospital cues: the curved brushed-steel side rail and pale-grey folded blanket corner of a hospital bed, a tall metal IV drip stand with a hanging clear saline bag and tubing silhouetted against the rain-streaked ward window, and a half-drawn muted slate-teal hospital privacy curtain. Deep cold ink-blue (#1D252D) and slate-teal (#3C464A) nocturnal palette with only a thin slit of restrained warm amber hallway light (#D79563, warm area <= 1/10). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO blood, NO neon monitors, NO text.",
+      "qa_checklist": [
+        "一眼可辨為深夜醫院病房（金屬點滴架＋病床護欄＋隔簾＋病房金屬床頭櫃與餐盤）",
+        "未掛斷聽筒與低飽和綠色果凍清晰，無血腥、無病容、無螢光監視器、圖上無文字"
+      ]
+    },
+    {
+      "id": "A18",
+      "wave": "wave5_ch2",
+      "category": "illustration",
+      "filename": "il_sp2_01_meridian_ship.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png"],
+      "usage_in_game": "CH2 序幕動態漫畫、2304 室情報牆主視覺、以及 CH3 登船銜接（九號碼頭・子午線號）",
+      "prompt_template_zh": "用途：16:9 敘事主插畫（九號碼頭・子午線號）｜比例：16:9｜主題：雨夜霧氣中的歐洲舊港九號碼頭遠景，一艘經典優雅的深色船身復古豪華賭場郵輪（子午線號）靜靜停泊在深墨藍海面旁，甲板上方矗立三支斜向大煙囪（前兩支隱約飄散淡冷煙霧，最右側第三支完全無煙作裝飾用）。船身成排小舷窗與碼頭零星老路燈透出極節制的琥珀暖光（暖色面積 <= 1/10）；濕石碼頭與海面以硬邊厚塗色塊呈現微光，嚴禁鏡面反光。無霓虹、無現代招牌、無文字。",
+      "prompt_template_en": "16:9 narrative illustration strictly matching the angular painterly noir brushwork and lighting restraint of the attached Poster. Scene: Pier Nine in a rain-drenched European harbour at night. A classic dark-hulled vintage luxury casino liner (The Meridian) lies moored in misty ink-blue water. Three raked smokestacks rise above the superstructure—the front two emit faint pale mist while the third rightmost funnel is completely cold and decorative without smoke. Tiny rows of portholes and sparse vintage pier lamps glow with restrained warm amber (#D79563, warm area <= 1/10). Wet stone quay and harbour water painted in opaque hard-edged impasto blocks (NO mirror reflections). Deep ink-blue (#1D252D) and slate-teal (#3C464A) atmosphere, visible directional brushstrokes, NOT 3D render, NOT photography, NO neon, NO text or ship lettering.",
+      "qa_checklist": [
+        "三支煙囪清晰可辨且最右一支無煙",
+        "船身零文字、無霓虹燈牌、濕碼頭無鏡面反光"
+      ]
+    },
+    {
+      "id": "A19",
+      "wave": "wave5_ch2",
+      "category": "illustration",
+      "filename": "il_sp2_02_briefing_desk.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_02_briefing_desk.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/場景.png", "references/海報.png"],
+      "usage_in_game": "CH2 序幕動態漫畫與第 1 幕 2304 室簡報桌高光（三份紙本、排平的兩支鋼筆、微型記憶卡）",
+      "prompt_template_zh": "用途：16:9 敘事靜物插畫（2304 室簡報桌）｜比例：16:9｜主題：從斜上方俯看 2304 室深色老木簡報桌的一角：昏暖老式銅罩桌燈只照亮中央一小片桌面（暖色 <= 1/10），其餘壓在墨藍冷影中。桌上攤著三疊厚實米白紙本（僅以抽象水平筆觸與幾何圖表色塊暗示排版，嚴禁任何可讀文字）、兩支一絲不苟完全平行對齊的深色鋼筆、一枚小巧的銀黑微型記憶卡、一角露出的酒紅皮革資料夾（#5B312E），以及遠景暗處一只微歪的白色瓷馬克杯。Angular Painterly Espionage Noir 畫風、硬邊厚塗、無文字。",
+      "prompt_template_en": "16:9 high-angle still-life narrative illustration matching the angular painterly impasto brushwork of the attached Office Scene and Poster. Scene: A corner of the dark wooden briefing table in Room 2304 at night. A single vintage brass-shaded lamp casts a tight pool of restrained warm amber light (#D79563, warm area <= 1/10) across three crisp stacks of off-white printed briefing sheets (abstract horizontal strokes and geometric chart blocks only—strictly NO readable text), two dark fountain pens aligned meticulously parallel to each other, one tiny dark-silver micro memory card, the corner of a burgundy leather folder (#5B312E), and a plain white ceramic mug resting in the cool slate-blue background shadow (#1D252D / #3C464A). Visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO readable text.",
+      "qa_checklist": [
+        "兩支平行對齊的鋼筆＋三疊紙本＋微型記憶卡＋酒紅皮夾四要素清晰",
+        "紙面上 0 可讀文字／亂碼、暖光 <= 1/10"
+      ]
+    },
+    {
+      "id": "A20",
+      "wave": "wave5_ch2",
+      "category": "illustration",
+      "filename": "il_sp2_03_drawer_dice.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_03_drawer_dice.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/場景.png", "references/海報.png"],
+      "usage_in_game": "CH2 第 3 幕提奧多抽屜與 SC2-07 全螢幕動態漫畫（「平手的時候用」深紅二十面骰放進抽屜）",
+      "prompt_template_zh": "用途：16:9 敘事特寫插畫（提奧多的抽屜與二十面骰）｜比例：16:9｜主題：從斜上方近景俯看工作站右手邊半拉開的深色舊木抽屜：裡面整齊擺著一把舊黃銅小鑰匙、一盒金屬迴紋針、一包未拆封素色口香糖，以及旁邊桌上翻開的深藍布面筆記本（僅抽象橫線與勾叉筆觸，無可讀字）。畫面右側伸入一隻纖細女性右手（墨藍西裝外套袖口配灰白襯衫邊，艾達的手），指尖正將一顆深酒紅色、邊緣描金微磨損的二十面骰（d20，面無可讀數字）輕放進木抽屜中。深墨藍冷影基底＋一束桌燈琥珀斜光（暖色 <= 1/10）。Angular Painterly Espionage Noir 畫風、硬邊幾何切面、無文字。",
+      "prompt_template_en": "16:9 close-up narrative illustration matching the angular painterly impasto style of the attached Office Scene and Poster. Scene: High-angle close-up of a half-open dark wooden workstation desk drawer at night. Inside sit a small vintage brass key, an open box of metal paperclips, an unopened plain foil pack of chewing gum; beside the desk lies an open dark-blue cloth notebook (abstract ruled lines and strokes only, NO readable writing). From the right, a slender woman's hand wearing a tailored ink-blue blazer cuff and pale-grey shirt cuff (Ada) gently places a deep crimson twenty-sided die (d20 with subtly worn dull-gold bevels, NO legible numbers) into the wooden drawer. Deep ink-blue (#1D252D) and slate-teal (#3C464A) shadows with a narrow beam of restrained warm amber desk-lamp light (#D79563, warm area <= 1/10). Hand-painted digital impasto, hard-edged geometric facets, NOT 3D render, NOT photography, NO text.",
+      "qa_checklist": [
+        "深紅二十面骰、木抽屜內舊鑰匙／迴紋針／未拆口香糖、墨藍袖口與深藍筆記本清晰",
+        "無任何可讀文字或數字、暖光克制"
+      ]
+    },
+    {
+      "id": "A21",
+      "wave": "wave5_ch2",
+      "category": "illustration",
+      "filename": "il_sp2_04_tie_crimson.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_04_tie_crimson.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/角色設計.png", "references/海報.png"],
+      "usage_in_game": "CH2 SC2-08 結尾全螢幕電影定格（領帶變體 A/C：白鴿洗衣店樓上，奧斯卡繫酒紅絲質領帶）",
+      "prompt_template_zh": "用途：16:9 結尾電影定格插畫（白鴿洗衣店樓上・酒紅領帶）｜比例：16:9｜主題：簡陋而整潔的歐洲洗衣店樓上安全屋，窗外是深墨藍雨夜、室內只有冷淡微弱的日光燈與鏡邊一點暖影。老式掛牆鏡前，一名精瘦挺拔的紳士（奧斯卡，嚴格只取頸部以下至腰間剪影，臉完全不入鏡）穿著剛燙平的灰白挺括襯衫與深炭灰西裝背心，修長雙手正優雅俐落地繫上一條深酒紅色絲質領帶（#7A2926）。畫面一側燙衣板邊放著一只微冒淡煙的舊式金屬熨斗與一只敞開的領帶盒（內有一條深藍色針織領帶）。整體墨藍灰青厚塗、硬邊幾何切面、無武器、圖上無文字。",
+      "prompt_template_en": "16:9 closing cinematic still illustration strictly matching the angular painterly impasto style of the attached Poster and Character Design Sheet. Scene: Inside a modest upstairs safe room above a European laundry at night, cool overcast fluorescent interior meeting deep ink-blue nocturnal rain outside the window. Standing before a vintage wall mirror—strictly framed from the neck down to the waist so his face is NEVER visible—a lean gentleman (Oscar) in a freshly pressed pale-grey collared shirt and dark charcoal tailored waistcoat knots a deep burgundy silk necktie (#7A2926) with poised, slender hands. To one side on an ironing board sits a vintage metal steam iron with a faint wisp of steam and an open tie box holding a dark navy knit tie. Muted ink-blue (#1D252D) and slate-teal (#3C464A) cold palette with minimal warm accents (<= 1/10). Hand-painted digital impasto, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO weapons, NO text.",
+      "qa_checklist": [
+        "臉嚴格不入鏡（僅頸部以下），酒紅絲質領帶為唯一暖色焦點",
+        "背景有熨斗與盒中深藍領帶呼應劇情，無鏡面過度寫實反光，無文字"
+      ]
+    },
+    {
+      "id": "A22",
+      "wave": "wave5_ch2",
+      "category": "illustration",
+      "filename": "il_sp2_05_tie_navy.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_05_tie_navy.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp2_04_tie_crimson.png", "references/海報.png"],
+      "usage_in_game": "CH2 SC2-08 結尾全螢幕電影定格（領帶變體 B：白鴿洗衣店樓上，奧斯卡改繫深藍針織領帶、酒紅放回盒中）",
+      "prompt_template_zh": "用途：16:9 結尾電影定格變體（白鴿洗衣店樓上・深藍領帶）｜比例：16:9｜主題：嚴格與 A21 維持完全相同的構圖、房間光影、鏡前頸部以下紳士剪影與熨斗位置，僅對調領帶：紳士雙手正繫上一條沉穩的深普魯士藍針織領帶（#1F354D），而原本那條深酒紅色絲質領帶則整齊疊放回旁邊敞開的領帶盒中。Angular Painterly Espionage Noir 畫風、硬邊厚塗筆觸、臉不入鏡、圖上無文字。",
+      "prompt_template_en": "Exact composition variant of A21 (il_sp2_04_tie_crimson.png), maintaining identical camera angle, upstairs laundry room lighting, mirror framing from the neck down (face NEVER visible), crisp pale-grey shirt, dark charcoal waistcoat, and vintage steam iron. Only the ties are swapped: the gentleman's poised hands are now knotting a muted deep navy-blue knit necktie (#1F354D), while the burgundy silk tie lies neatly folded back inside the open tie box beside the ironing board. Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO weapons, NO text.",
+      "qa_checklist": [
+        "與 A21 構圖與人物位置完全對齊",
+        "深藍針織領帶在脖子上、酒紅絲質領帶放回盒中，臉不入鏡，無文字"
       ]
     }
   ]
