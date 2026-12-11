@@ -1,0 +1,162 @@
+// 頂部工具列（v2.3 §10-3）：只留 3 顆世界觀鈕（便條 [Tab]、通話紀錄、設定／音量）；
+// 自動播放／英文字幕／雨霧／時間模式／演出精簡全部收進設定彈窗（點外部或 Esc 關閉）。
+// v2.2：floating 模式＝透明頂部漸層，融進 2.5D 辦公室拱窗上方陰影。
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
+import { audio } from '../audio/AudioManager'
+import { useEngine } from '../engine'
+import type { TimeMode } from '../data/types'
+import { useDismiss } from './useDismiss'
+
+export const TIME_MODES: { id: TimeMode; label: string; hint: string }[] = [
+  { id: 'standard', label: '標準', hint: '思考時現場時鐘 1/10 流速・補救 40 秒' },
+  { id: 'relaxed', label: '寬鬆', hint: '1/20 流速・補救 80 秒' },
+  { id: 'untimed', label: '不計時', hint: '行動節拍：只有請求線索會推進時鐘' },
+]
+
+/** 單色細線圖示（取代彩色 Emoji）。 */
+export function Icon({ name, className = '' }: { name: 'note' | 'log' | 'sound' | 'mute' | 'check' | 'copy' | 'download' | 'rain'; className?: string }) {
+  const p: Record<string, ReactNode> = {
+    note: <path d="M4 3h8l4 4v10H4zM12 3v4h4M7 10h6M7 13h4" />,
+    log: <path d="M3 5h14M3 10h14M3 15h9" />,
+    sound: <path d="M3 8h3l4-3v10l-4-3H3zM13 7.5a3.5 3.5 0 0 1 0 5M15 5a7 7 0 0 1 0 10" />,
+    mute: <path d="M3 8h3l4-3v10l-4-3H3zM13 8l4 4M17 8l-4 4" />,
+    check: <path d="M4 10.5l3.5 3.5L16 6" />,
+    copy: <path d="M7 7h9v10H7zM4 13V3h9" />,
+    download: <path d="M10 3v10M6 9l4 4 4-4M4 17h12" />,
+    rain: <path d="M6 3l-2 5M11 3l-2 5M16 3l-2 5M8 11l-2 5M13 11l-2 5" />,
+  }
+  return (
+    <svg viewBox="0 0 20 20" className={`inline-block h-[14px] w-[14px] ${className}`} fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      {p[name]}
+    </svg>
+  )
+}
+
+/** 動態漫畫格雨霧特效的全域開關（收進設定彈窗）。 */
+let rainOn = true
+const rainSubs = new Set<(v: boolean) => void>()
+export function useRainOverlay(): [boolean, (v: boolean) => void] {
+  const [v, setV] = useState(rainOn)
+  useEffect(() => {
+    rainSubs.add(setV)
+    return () => {
+      rainSubs.delete(setV)
+    }
+  }, [])
+  const set = useCallback((x: boolean) => {
+    rainOn = x
+    rainSubs.forEach((f) => f(x))
+  }, [])
+  return [v, set]
+}
+
+export function TopBar({ extra, floating = false, center }: { extra?: ReactNode; floating?: boolean; showRain?: boolean; center?: ReactNode }) {
+  const { gs, patch, setNoteOpen, noteOpen, autoPlay, setAutoPlay, subEn, setSubEn, logOpen, setLogOpen, cinema, setCinema } = useEngine()
+  const [muted, setMuted] = useState(audio.muted)
+  const [vol, setVol] = useState(audio.volume)
+  const [open, setOpen] = useState(false)
+  const [rain, setRain] = useRainOverlay()
+  const boxRef = useRef<HTMLDivElement>(null)
+  const close = useCallback(() => setOpen(false), [])
+  useDismiss(boxRef, open, close)
+  const ghost = floating ? 'btn-ghost' : ''
+  return (
+    <div
+      className={`relative flex h-9 shrink-0 items-center gap-1.5 px-3 text-[13px] ${floating ? 'absolute inset-x-0 top-0 z-30 h-12 items-start pt-2' : 'border-b border-[#2F404B] bg-[#111A22]/95'}`}
+      style={floating ? { background: 'linear-gradient(180deg, rgba(17,26,34,0.84) 0%, rgba(17,26,34,0.35) 60%, transparent 100%)' } : undefined}
+    >
+      <button className={`btn ${ghost} ${noteOpen ? 'btn-on' : ''}`} onClick={() => setNoteOpen((v) => !v)} title="提奧多的便條（Tab）">
+        <Icon name="note" /> 便條 <kbd className="kbd">Tab</kbd>
+      </button>
+      <button className={`btn ${ghost} ${logOpen ? 'btn-on' : ''}`} onClick={() => setLogOpen((v) => !v)} data-testid="log-btn">
+        <Icon name="log" /> 通話紀錄
+      </button>
+      <div className="relative" ref={boxRef}>
+        <button className={`btn ${ghost} ${open ? 'btn-on' : ''}`} onClick={() => setOpen((v) => !v)} aria-expanded={open} data-testid="settings-btn">
+          <Icon name={muted ? 'mute' : 'sound'} /> 設定／音量
+        </button>
+        {open && (
+          <div className="absolute left-0 z-50 mt-1 w-[300px] border border-[#2F404B] bg-[#17222C] p-3 text-[12.5px] shadow-2xl" role="dialog" aria-label="設定" data-testid="settings-pop">
+            <div className="mb-1 text-[10.5px] tracking-[0.3em] text-[#8FA1AB]">對話</div>
+            <Row label="自動播放" hint="關：每句說完停住，點擊或按 Space 繼續">
+              <Seg value={autoPlay ? 'on' : 'off'} opts={[['off', '關'], ['on', '開']]} onChange={(v) => setAutoPlay(v === 'on')} />
+            </Row>
+            <Row label="字幕附加英文">
+              <Seg value={subEn ? 'on' : 'off'} opts={[['off', '關'], ['on', '開']]} onChange={(v) => setSubEn(v === 'on')} />
+            </Row>
+            <div className="mb-1 mt-2.5 text-[10.5px] tracking-[0.3em] text-[#8FA1AB]">演出</div>
+            <Row label="演出" hint="精簡：關鍵決定不展開全螢幕動態漫畫，便於重刷路線">
+              <Seg value={cinema} opts={[['full', '完整'], ['lite', '精簡']]} onChange={(v) => setCinema(v as 'full' | 'lite')} testid="cinema" />
+            </Row>
+            <Row label="雨霧特效" hint="動態漫畫格的三景深雨霧">
+              <Seg value={rain ? 'on' : 'off'} opts={[['off', '關'], ['on', '開']]} onChange={(v) => setRain(v === 'on')} />
+            </Row>
+            <Row label="時間模式" hint={gs.phase === 'REMEDY_RT' ? '補救倒數進行中，結束後可切換' : TIME_MODES.find((m) => m.id === gs.timeMode)?.hint}>
+              <Seg value={gs.timeMode} disabled={gs.phase === 'REMEDY_RT'} opts={TIME_MODES.map((m) => [m.id, m.label])} onChange={(v) => patch({ timeMode: v as TimeMode })} />
+            </Row>
+            <div className="mb-1 mt-2.5 text-[10.5px] tracking-[0.3em] text-[#8FA1AB]">音量</div>
+            <label className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                checked={muted}
+                className="accent-[#D6CEBE]"
+                onChange={(e) => {
+                  setMuted(e.target.checked)
+                  audio.setMuted(e.target.checked)
+                }}
+              />
+              靜音
+              <span className="ml-auto font-mono tabular text-[#8FA1AB]">{Math.round(vol * 100)}%</span>
+            </label>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={vol}
+              aria-label="主音量"
+              className="mt-1 w-full accent-[#D6CEBE]"
+              onChange={(e) => {
+                const v = Number(e.target.value)
+                setVol(v)
+                audio.setVolume(v)
+              }}
+            />
+          </div>
+        )}
+      </div>
+      {extra}
+      {center && <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">{center}</div>}
+    </div>
+  )
+}
+
+function Row({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-2 py-0.5" title={hint}>
+      <span className="text-[#E4DFD4]">{label}</span>
+      {children}
+    </div>
+  )
+}
+
+function Seg({ value, opts, onChange, disabled, testid }: { value: string; opts: (readonly [string, string] | string[])[]; onChange: (v: string) => void; disabled?: boolean; testid?: string }) {
+  return (
+    <div className="flex" role="radiogroup" data-testid={testid}>
+      {opts.map(([id, label]) => (
+        <button
+          key={id}
+          role="radio"
+          aria-checked={value === id}
+          disabled={disabled}
+          data-opt={id}
+          className={`border px-2 py-px text-[12px] transition-colors disabled:opacity-40 ${value === id ? 'border-[#D6CEBE]/55 bg-[#283743] text-[#D6CEBE]' : 'border-[#2F404B] text-[#8FA1AB] hover:text-[#E4DFD4]'}`}
+          onClick={() => onChange(id)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  )
+}

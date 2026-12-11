@@ -1,0 +1,23 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Python / R caches & virtualenvs
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.Rhistory
+.RData
+.Rproj.user/
+
+# Secrets & local logs
+.env
+.env.*
+!.env.example
+tts_log_*.json
+
+# OS & editor files
+.DS_Store
+Thumbs.db

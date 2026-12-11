@@ -1,0 +1,8 @@
+# 金鑰與本機設定
+.env
+.env.*
+!.env.example
+# 產音紀錄與 Python 快取
+tts_log_*.json
+__pycache__/
+.venv/

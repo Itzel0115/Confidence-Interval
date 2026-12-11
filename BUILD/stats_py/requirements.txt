@@ -1,0 +1,2 @@
+# SP1 Python verification deps (core model uses stdlib only: fractions/csv/json)
+pytest>=7.4

@@ -1,0 +1,274 @@
+{
+  "manifest_version": "1.0",
+  "project": "信賴區間（行動代號：子午線） / Confidence Interval: Operation Meridian",
+  "scope": "Phase 1 (M1–M3): CH1 / SP1《月台上的三個人》完整可玩版",
+  "total_assets": 10,
+  "style_bible": {
+    "style_name": "Angular Painterly Espionage Noir",
+    "authoritative_references": [
+      {
+        "file": "references/角色設計.png",
+        "role": "角色臉部切面、筆觸質感、薇拉完整造型與灰青素底基準"
+      },
+      {
+        "file": "references/海報.png",
+        "role": "冷暖光影比例、雨夜石板街、三螢幕工作站與敘事構圖動線基準"
+      },
+      {
+        "file": "references/場景.png",
+        "role": "2304 室 50 度斜俯視弱透視格局、拱窗雨夜與功能分區唯一空間基準"
+      },
+      {
+        "file": "references/ART_PROJECT_INSTRUCTIONS.md.txt",
+        "role": "色彩、筆觸、構圖、人物與禁止事項最高準則"
+      }
+    ],
+    "palette": {
+      "dark_base": ["#1D252D", "#303339"],
+      "midtones": ["#3C464A", "#3C4848"],
+      "warm_accents": {
+        "burgundy": "#5B312E",
+        "warm_brown": "#5F463B",
+        "amber_light": "#D79563"
+      },
+      "warm_area_budget": {
+        "portraits_and_illustrations": "<= 1/10 of frame",
+        "office_scene": "<= 1/5 of frame (functional desk/work lamps only)"
+      }
+    },
+    "protagonist_vera_lock": {
+      "hair": "深棕黑色不對稱側分短髮，右側瀏海長過眉骨，左側露耳",
+      "headset": "左耳單邊霧黑細麥克風通訊耳機",
+      "outfit": "墨藍（#1D252D）修身西裝外套與九分直筒西裝褲、灰白襯衫、領口打結酒紅領巾（#5B312E）、左胸銀灰識別證、黑色皮質樂福鞋",
+      "prop": "酒紅深棕皮革資料夾（#5B312E / #5F463B）"
+    },
+    "mandatory_style_tokens_en": "Angular Painterly Espionage Noir style, hand-painted digital impasto gouache, visible directional brushstrokes following architectural and facial planes, hard-edged geometric facets, muted ink-blue (#1D252D) and slate-teal (#3C464A) cold nocturnal palette with restrained warm amber (#D79563) and burgundy (#5B312E) accents, high contrast, low-to-medium saturation, slight canvas grain, NOT 3D rendering, NOT photorealistic photography, NO anime or chibi, NO smooth airbrushed gradients, NO mirror-reflective wet floors, NO weapons, NO neon, NO sci-fi HUD or holograms, NO readable text or watermarks anywhere on the image.",
+    "mandatory_style_tokens_zh": "Angular Painterly Espionage Noir 畫風、手繪數位厚塗、可見的方向性筆觸、硬邊幾何切面、非 3D 渲染、非攝影；墨藍 #1D252D 與灰青 #3C464A 冷色暗部基底＋節制琥珀暖光 #D79563 與酒紅 #5B312E 點綴；無武器、無霓虹、無科幻 HUD、無鏡面反光地板、無動漫感、圖上嚴禁任何文字或水印。"
+  },
+  "assets": [
+    {
+      "id": "A01",
+      "wave": "wave1",
+      "category": "portrait",
+      "filename": "portrait_oscar_calm.png",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_oscar_calm.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/角色設計.png"],
+      "usage_in_game": "右欄通訊面板—奧斯卡預設表情（冷靜、禮貌微微笑意，日常評估與正常路線）",
+      "prompt_template_zh": "用途：遊戲角色通訊頭像（半身特寫）｜比例：1:1｜主題：43 歲歐洲男性外勤情報官奧斯卡·林德，原為高級飯店首席禮賓，精瘦挺拔、灰黑短髮梳理得一絲不苟、臉部眉骨顴骨與下顎線有清晰硬邊幾何切面、眼角有克制細微的職業微笑紋。身穿深炭灰厚毛呢大衣內搭深色西裝與乾淨襯衫領，肩頭略帶雨夜微濕光澤（以硬邊冷色色塊呈現），不戴外露耳機、無武器。背景為同《角色設計.png》的灰青暗色厚塗肌理底（#303339 至 #3C464A），僅右側臉緣帶一道節制琥珀月台燈側光（暖色不超過 1/10）。構圖與臉部切面筆觸嚴格比照《角色設計.png》右上半身特寫。｜圖上文字：無。",
+      "prompt_template_en": "Square 1:1 bust portrait for an espionage game comms panel, strictly matching the faceted painterly brushwork and framing of the top-right close-up in the attached Character Design Sheet. Subject: Oscar Lind, a lean 43-year-old European undercover intelligence officer and former grand hotel chief concierge. Neatly combed salt-and-pepper dark hair, sharp angular facial planes on brow, cheekbones, and jaw, subtle composed professional smile with faint eye crinkles, calm courteous demeanor. Wearing a dark charcoal wool overcoat over a dark tailored suit and crisp collared shirt, faint damp rain sheen on shoulders painted as hard-edged slate-blue strokes, NO visible earpieces or weapons. Muted dark slate-teal textured painterly background (#303339 to #3C464A), single restrained warm amber (#D79563) rim light along one cheekbone (warm area under 1/10). Hand-painted digital impasto, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO anime, NO text.",
+      "qa_checklist": [
+        "臉部切面與筆觸厚度與角色設計.png 一致",
+        "無外露耳機、無武器、圖上無文字",
+        "暖光面積 <= 1/10，背景不搶眼且為 1:1 構圖"
+      ]
+    },
+    {
+      "id": "A02",
+      "wave": "wave1",
+      "category": "portrait",
+      "filename": "portrait_oscar_listening.png",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_oscar_listening.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/角色設計.png", "A01 portrait_oscar_calm.png"],
+      "usage_in_game": "右欄通訊面板—奧斯卡專注聆聽表情（等待指令、看鞋、丟籌碼回報、出站觀察）",
+      "prompt_template_zh": "用途：同一角色奧斯卡通訊頭像表情變體 #2｜比例：1:1｜主題：嚴格維持與 A01 相同的臉型、髮型、炭灰大衣、光影、構圖比例與灰青暗底，僅改變神情與微微側頭：眼神略微收斂、專注警覺地側耳傾聽耳中隱蔽通訊，嘴角收平沉穩，展現專業觀察狀態。｜圖上文字：無。",
+      "prompt_template_en": "Exact expression variant #2 of the SAME character Oscar Lind from A01, maintaining identical facial structure, salt-and-pepper hair, dark charcoal overcoat, camera crop, slate-teal painterly background, and restrained amber rim light. Expression change only: slight attentive head tilt, narrowed alert eyes focused off-camera while listening intently to covert comms, calm closed mouth, composed vigilance. Hand-painted digital impasto, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO text.",
+      "qa_checklist": [
+        "與 A01 五官、頭身比例與取景框位置完全對齊（切換時不跳動）",
+        "一眼能區分出專注警覺感，仍維持克制專業"
+      ]
+    },
+    {
+      "id": "A03",
+      "wave": "wave1",
+      "category": "portrait",
+      "filename": "portrait_oscar_weary.png",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_oscar_weary.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/角色設計.png", "A01 portrait_oscar_calm.png"],
+      "usage_in_game": "右欄通訊面板—奧斯卡緊繃疲憊卻仍有禮表情（6B 40秒補救、海關路被跟、認出子午線號與羅許）",
+      "prompt_template_zh": "用途：同一角色奧斯卡通訊頭像表情變體 #3｜比例：1:1｜主題：嚴格維持與 A01 相同的臉型、服裝、取景比例與灰青暗底，僅改變神情：雨夜奔波後的緊繃與深沉疲憊，一兩縷被雨打濕的深髮落在額角，眼下陰影稍重、下顎線繃緊微沉，眼神仍強撐著禮賓般的冷靜克制（不可誇張驚恐）。｜圖上文字：無。",
+      "prompt_template_en": "Exact expression variant #3 of the SAME character Oscar Lind from A01, maintaining identical facial structure, dark charcoal overcoat, camera crop, slate-teal painterly background, and lighting palette. Expression change only: tense, weathered, weary composure under pressure—a couple of rain-dampened strands along the temple, slightly deeper shadow under the eyes, tight guarded jawline, understated fatigue while keeping impeccable polite self-control (NOT panicked or melodramatic). Hand-painted digital impasto, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO text.",
+      "qa_checklist": [
+        "與 A01/A02 臉部錨點一致，適合無縫切換表情",
+        "緊繃克制、不浮誇、無血跡或武器"
+      ]
+    },
+    {
+      "id": "A04",
+      "wave": "wave1",
+      "category": "illustration",
+      "filename": "il_sp1_01_platform.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp1_01_platform.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "references/場景.png"],
+      "usage_in_game": "SP1 Beat 5 月台評估動態漫畫主插畫（鐘樓站 3 號月台遠景）",
+      "prompt_template_zh": "用途：前線敘事插畫（鐘樓站 3 號月台）｜比例：16:9｜主題：夜間歐洲老舊地下電車月台，拱形深色磚石天花板，雨夜水氣與細雨從右側階梯入口滴落。月台上遠景站著三個小比例（高度不超過畫面 1/8）拿著摺疊報紙的男性剪影：左柱旁戴帽男子、中段長椅戴暗綠圍巾男子、遠處販賣機旁穿灰風衣男子；前景偏左鑄鐵柱陰影後方，一名精瘦穿長大衣的男子（奧斯卡）側身剪影正冷靜觀察，大衣下擺微滴水。右側深處黑色隧道口透出微弱號誌燈。整體以墨藍 #1D252D 與灰青 #3C464A 大塊陰影壓暗，僅月台老式吊燈透出節制琥珀暖光（暖色面積 <= 1/10）；濕石磚地用硬邊色塊表現微光，嚴禁鏡面反光。｜圖上文字：無。",
+      "prompt_template_en": "16:9 narrative illustration strictly matching the painterly noir brushwork, lighting restraint, and atmosphere of the attached Poster. Scene: Clocktower Station Platform 3, an old nocturnal European underground tram platform with vaulted dark brick ceiling and rain trickling down a stairwell entrance. In distant small scale (figures <= 1/8 frame height, silhouetted, no detailed faces), three men holding folded newspapers wait spaced apart: one in a hat by a pillar, one in a muted dark-green scarf on a wooden bench, one in a grey trench coat near a dark vending machine. In the foreground shadow behind a cast-iron pillar on the left, a lean overcoated male silhouette (Oscar) watches quietly, hem damp with rain. Deep ink-blue (#1D252D) and slate-teal (#3C464A) shadow blocks dominate; only sparse vintage overhead platform lamps cast warm amber pools (#D79563, warm area <= 1/10). Wet tiled floor rendered with hard-edged opaque painted blocks (NO mirror reflections). Hand-painted digital impasto, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO neon, NO weapons, NO text or signage.",
+      "qa_checklist": [
+        "三人＋柱後奧斯卡皆為遠景小比例剪影，不露清晰正臉",
+        "濕地磚為硬邊厚塗色塊，無鏡面反射",
+        "牆面與販賣機上完全沒有可讀文字或站名"
+      ]
+    },
+    {
+      "id": "A05",
+      "wave": "wave1",
+      "category": "illustration",
+      "filename": "il_sp1_02_tram_lift.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp1_02_tram_lift.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "A04 il_sp1_01_platform.png"],
+      "usage_in_game": "SP1 Beat 6 電車進站與車門口下手關鍵動態漫畫格（含遠景克羅爾回頭伏筆）",
+      "prompt_template_zh": "用途：前線敘事插畫（7 號電車進站與車門交錯）｜比例：16:9｜主題：承接 A04 同一座地下拱頂月台，老式深色金屬 7 號電車正駛入靠站，車頭暖琥珀燈光（#D79563）斜切過月台把眾人影子拉長。車門開啟的短暫擁擠瞬間，中景斜角構圖裡一名精瘦大衣身影與一名戴暗綠圍巾的剪影擦肩而過，一隻戴手套（或徒手）的手極自然地輕拂過大衣衣角；畫面最深處遠端樓梯口陰影中，一個寬肩穿灰大衣、帽簷壓低的剪影正微微轉過頭望向車門（作為伏筆，不做任何亮光或聚焦標示）。極具張力的斜向視覺動線，嚴禁武器與文字。｜圖上文字：無。",
+      "prompt_template_en": "16:9 dramatic motion-comic keyframe set in the same nocturnal vaulted underground tram platform as A04. A vintage dark-painted city tram pulls in, its warm amber headlights (#D79563) slicing diagonally across the cold ink-blue platform and stretching sharp angular shadows. At the open tram doors amid a brief cluster of commuter silhouettes, a lean overcoated figure brushes smoothly past a silhouette wearing a muted dark-green scarf in a subtle, non-violent pickpocket pass. Deep in the distant background shadows by the far stairwell, a broad-shouldered silhouette in a heavy coat and low-brimmed hat turns his head slightly toward the crowd (unhighlighted, blended into cold shadow). Strong diagonal visual flow, deep ink-blue (#1D252D) and charcoal (#303339) shadows, restrained amber headlight accents (<= 1/10 warm area). Hand-painted digital impasto, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO weapons, NO text or tram numbers.",
+      "qa_checklist": [
+        "與 A04 月台建築風格一致",
+        "遠端寬肩剪影自然藏在冷色暗部，無過度提示",
+        "電車車頭無文字數字、無武器、無鏡面反光"
+      ]
+    },
+    {
+      "id": "A06",
+      "wave": "wave2",
+      "category": "office_25d",
+      "filename": "bg_office_room_clean.png",
+      "target_path": "BUILD/game/public/assets/office/bg_office_room_clean.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": true,
+      "reference_images_to_attach": ["references/場景.png", "references/海報.png"],
+      "usage_in_game": "2.5D 辦公室 Layer 1 室內主場景底圖（移除原本畫死在地板上的薇拉；三扇拱窗玻璃挖空透明供 Layer 0 雨夜視差透出）",
+      "prompt_template_zh": "用途：2.5D 辦公室主場景乾淨底圖（無人物）｜比例：16:9｜主題：嚴格保留《場景.png》的 50 度斜俯視弱透視格局、拱形後窗、三階北側平台、三螢幕工作站、左側檔案室、中央情報板、右側技術工作台、左下沙發咖啡區、中下地圖簡報桌與右下電梯廳，但【完全移除原本站在地板上走路的女性人物】，讓地板走道完全清空供遊戲精靈行走！工作站椅子稍微推離桌子半公尺，椅背上隨意搭著一件墨藍色西裝外套（#1D252D）。三扇大拱窗內的玻璃區域請保持均勻深冷純色或透明以便後續去背疊加雨夜動態（若工具不支援真透明，請用純色深青 #0F171E 填滿窗格方便精準去背）。暖光僅限工作站桌燈與各區檯燈（總暖色 <= 1/5）。｜圖上文字：無。",
+      "prompt_template_en": "16:9 architectural top-down cutaway interior matching the EXACT layout, ~50-degree angled weak-perspective camera, furniture placement, lighting, and painterly brushwork of the attached Office Scene reference (場景.png), with two crucial production edits: (1) COMPLETELY REMOVE the walking woman figure from the floor so the entire floor and walkways are clean and empty for a playable character sprite; (2) slightly push the workstation swivel chair back half a meter with a dark ink-navy blazer (#1D252D) draped over the chair backrest. Keep the exact single triple-monitor workstation on the north 3-step raised platform, three arched back windows (render window panes cleanly dark/open for parallax rain compositing), left filing/safe alcove, center freestanding evidence board, right tech workbench, bottom-left leather sofa lounge, bottom-center map briefing table, and bottom-right elevator vestibule. Cold ink-blue (#1D252D) and slate-teal (#3C464A) base, warm amber (#D79563) task lamps limited to <= 1/5 of frame, muted burgundy (#5B312E) rugs. Hand-painted digital impasto, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT dollhouse miniature, NO mirror floor, NO text.",
+      "qa_checklist": [
+        "地板上原本的薇拉已完全清除、無殘影或孤立長影子",
+        "房間分區與《場景.png》完全對應，只存在一組三螢幕工作站",
+        "交付給前端前確認 3 扇拱窗玻璃已挖空透明（PNG alpha）"
+      ]
+    },
+    {
+      "id": "A07",
+      "wave": "wave2",
+      "category": "office_25d",
+      "filename": "bg_office_city_night.png",
+      "target_path": "BUILD/game/public/assets/office/bg_office_city_night.png",
+      "dimensions": { "width": 2048, "height": 768 },
+      "aspect_ratio": "8:3",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/場景.png", "references/海報.png"],
+      "usage_in_game": "2.5D 辦公室 Layer 0 窗外雨夜城市視差背景層（置於拱窗透明區後方緩慢水平視差）",
+      "prompt_template_zh": "用途：辦公室高樓窗外雨夜城市遠景（橫向寬幅視差背景）｜比例：橫式寬幅（建議 21:9 或 16:9 裁切為 2048x768）｜主題：從 23 樓高樓層望出去的歐洲港口城市雨夜天際線，層疊的厚重墨藍與灰青色老城尖頂與現代方正大樓剪影、濃重雨雲層，偶見零星微小溫暖琥珀色窗燈點綴（暖色 <= 1/10），整體低明度深邃冷靜，適合放在辦公室三扇拱窗後方做左右視差移動。｜圖上文字：無。",
+      "prompt_template_en": "Wide panoramic nocturnal cityscape backdrop viewed from a 23rd-floor window for a 2.5D parallax layer. Layered European harbor-city skyline in heavy rain: geometric ink-blue (#1D252D) and charcoal-slate (#303339) building silhouettes, low moody slate-teal (#3C464A) rain clouds, sparse tiny warm amber (#D79563) lit apartment windows scattered in the distance (warm area <= 1/10). Flat horizontal horizon suitable for slow horizontal camera parallax behind arched windows. Hand-painted digital impasto, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO neon, NO futuristic skyscrapers, NO text.",
+      "qa_checklist": [
+        "無窗框本身（純窗外城市景），方便在拱窗後左右滑動",
+        "色彩明度低於室內工作燈，確保不搶主視覺"
+      ]
+    },
+    {
+      "id": "A08",
+      "wave": "wave2",
+      "category": "sprite",
+      "filename": "sprite_vera_walk.png",
+      "target_path": "BUILD/game/public/assets/office/sprite_vera_walk.png",
+      "dimensions": { "width": 1024, "height": 256 },
+      "aspect_ratio": "4:1 (4 equal 256x256 frames horizontal)",
+      "transparent_required": true,
+      "reference_images_to_attach": ["references/角色設計.png", "references/場景.png"],
+      "usage_in_game": "2.5D 辦公室 Layer 2 薇拉 4 格從容步行精靈圖（7.5 頭身修長寫實比例；程式依方向翻轉並隨 Y 軸透視縮放）",
+      "prompt_template_zh": "用途：2.5D 遊戲角色走路精靈圖（Sprite Sheet，改為 4 格橫排以鎖死修長寫實比例）｜比例：4:1（4 格等寬等高，最終輸出 1024×256 透明 PNG，每格 256×256）｜主題：嚴格對齊《場景.png》中原本薇拉的【修長 7.5 頭身成人比例、冷暗環境光色調與 45–50 度斜俯視角】（絕不可畫成 4.5 頭身大頭短腿 Q 版！頭要小、腿要修長、肩寬自然），並保留《角色設計.png》造型（深棕不對稱短髮、左耳耳機、墨藍修身西裝外套與九分褲、灰白襯衫、酒紅領巾、左胸識別證、黑色樂福鞋、左手自然夾著酒紅資料夾）。繪製冷靜優雅、小步幅的 4 格步行循環（向右走，絕不大幅甩手或高抬膝蓋慢跑）：第 1 格左腳前跨步、第 2 格右腳收回通過站直（頭頂略高 3px）、第 3 格右腳前跨步、第 4 格左腳收回通過站直（頭頂略高 3px）。光影壓回與《場景.png》一致的冷藍暗部基底＋右側極淡暖輪廓光，避免臉與頭髮過亮出戲。100% 透明背景、無地板陰影、無格線、無文字。",
+      "prompt_template_en": "2.5D game character walk-cycle sprite sheet arranged in a single clean horizontal row of EXACTLY 4 evenly spaced frames (final 1024x256 transparent PNG, 256x256 per frame). CRITICAL PROPORTION LOCK: Strictly match the slender 7.5-head-tall realistic adult proportions, small refined head, long tailored legs, muted nocturnal ink-blue ambient shading, and ~45-degree slightly elevated side-3/4 camera angle of the walking woman in 場景.png (DO NOT draw chibi, bobblehead, oversized head, or short legs!). Character: Vera Coren (dark asymmetric side-parted bob, ink-navy tailored blazer and slim ankle trousers #1D252D, off-white shirt, burgundy neckerchief #5B312E, left-chest ID badge, black loafers, left arm calmly holding her burgundy folio close to her hip). Depict a poised, unhurried, small-stride professional walk moving right (NO high jogging knees, NO exaggerated swinging arms): Frame 1 = left foot forward modest stride (right arm slightly forward); Frame 2 = passing upright stance, legs close, head 3px higher; Frame 3 = right foot forward modest stride (right arm slightly back); Frame 4 = passing upright stance, legs close, head 3px higher. Keep lighting muted cool nocturnal slate matching the dark office interior with only a subtle warm rim highlight. 100% transparent PNG alpha background, NO ground shadow, NO grid lines, NO text. Hand-painted digital impasto, hard-edged geometric facets, NOT 3D render, NOT chibi.",
+      "qa_checklist": [
+        "嚴格維持 7–7.5 頭身修長寫實比例（頭小、腿長，與《場景.png》原版薇拉完全一致）",
+        "4 格步幅從容優雅、無高抬膝慢跑感、左右腳明確交替且無僵硬斷層",
+        "整體明度與冷暗色調融入 A06 夜間辦公室，不發亮浮起",
+        "4 格皆為 256×256、背景 100% 透明 Alpha、無地面陰影"
+      ]
+    },
+    {
+      "id": "A09",
+      "wave": "wave2",
+      "category": "illustration",
+      "filename": "il_sp1_03_arcade_escape.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp1_03_arcade_escape.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png"],
+      "usage_in_game": "SP1 Beat 7→8 地圖溶接成街道過場＋Beat 8 出站甩尾（聖艾琳拱廊與安布拉後門）",
+      "prompt_template_zh": "用途：前線敘事插畫（雨夜聖艾琳玻璃頂拱廊與安布拉後門）｜比例：16:9｜主題：深夜雨中的歐洲古典鐵藝玻璃頂商業拱廊，細雨在拱形深青玻璃屋頂流淌，兩側店鋪全數拉下鐵門暗沉無光，深邃透視的石板走道中段遠景有一名掃地清潔工的小比例剪影；走道盡頭轉角一扇微開的飯店後門透出微弱溫暖琥珀門燈（#D79563），門縫裡隱約可見一小抹暗酒紅地毯（#5B312E）。明顯的單點透視視覺動線，適合從向量路網直接溶接轉場。｜圖上文字：無。",
+      "prompt_template_en": "16:9 atmospheric espionage illustration strictly matching the painterly nocturnal street mood of the attached Poster. Scene: St. Irene Arcade at night—a grand old European iron-and-glass vaulted shopping arcade in heavy rain, rainwater streaking down dark glass roof panes, shuttered darkened storefronts lining both sides. Strong deep perspective down the damp cobblestone arcade floor (painted in hard-edged opaque slate strokes, NO mirror reflection); a tiny distant janitor silhouette sweeps far down the empty corridor. At the far corner, an old hotel service back door stands slightly ajar under a single warm amber sconce (#D79563), hinting at a sliver of muted burgundy carpet (#5B312E) inside. Cold ink-blue (#1D252D) and slate-teal (#3C464A) shadows dominate (warm area <= 1/10). Hand-painted digital impasto, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO shop signs or text.",
+      "qa_checklist": [
+        "強烈的縱深動線，與《海報.png》下半部雨夜街道風格完美銜接",
+        "無店招文字、無霓虹、無鏡面反光地板"
+      ]
+    },
+    {
+      "id": "A10",
+      "wave": "wave2",
+      "category": "illustration",
+      "filename": "il_sp1_04_plaque_reveal.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp1_04_plaque_reveal.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/角色設計.png", "references/海報.png"],
+      "usage_in_game": "SP1 Beat 9 關門咖啡館撬開籌碼牌揭露記憶卡與子午線號徽記（全章高潮定格）",
+      "prompt_template_zh": "用途：前線敘事插畫（咖啡館撬開大額籌碼牌特寫高潮）｜比例：16:9｜主題：深夜打烊的靜謐咖啡館內，遠景散景處可見倒扣在桌上的木椅與雨霧窗戶；前景暗木桌面被上方一盞低垂吧台燈投下小面積溫暖琥珀聚光（#D79563）。一雙身處剪影中的修長手（無武器），正用一把普通咖啡館圓頭奶油刀撬開一枚厚重長方形的深墨藍大額賭場籌碼牌（霧面冷藍配微暗銅色邊框，不畫閃亮寫實金屬高光）。撬開的夾層內露出極小的黑色微型記憶卡；翻在旁邊的籌碼牌背蓋上有一個清晰的圓形浮雕徽記圖案——一條垂直經線貫穿一艘古典郵輪剪影（僅畫幾何浮雕圖騰，嚴禁在牌上寫任何英文字母或數字）。｜圖上文字：無。",
+      "prompt_template_en": "16:9 dramatic closing espionage illustration matching the painterly gouache brushwork of the attached references. Scene: inside a quiet closed European café at night, chairs stacked upside down on distant tables in deep ink-blue shadow (#1D252D), rain-streaked window far behind. On the foreground dark wooden table, a single low warm amber bar lamp (#D79563, warm light <= 1/10 of frame) pools onto a silhouetted pair of lean hands using a plain rounded café butter knife to pry open a heavy rectangular deep-navy high-value casino plaque (matte dark ink-blue with muted dull brass trim, painted in hard-edged flat blocks—NO glossy metallic specular highlights). Inside the opened hollow seam rests a tiny matte-black micro memory card; beside it, the overturned plaque lid displays an embossed circular geometric emblem of a single vertical meridian line bisecting a classic ocean liner silhouette (PURE SYMBOL ONLY—strictly NO letters, NO numbers, NO readable words). Hand-painted digital impasto, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT product photography, NO weapons, NO text.",
+      "qa_checklist": [
+        "籌碼牌上只有船與經線幾何徽記，完全無任何文字或亂碼數字",
+        "道具畫法同《角色設計.png》下方配件，無商業產品攝影金屬反光",
+        "倒扣咖啡館椅子＋奶油刀＋微型記憶卡三大敘事要素完整呈現"
+      ]
+    },
+    {
+      "id": "A11",
+      "wave": "wave3_motion_comic",
+      "category": "illustration",
+      "filename": "il_prologue_empty_chair.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_prologue_empty_chair.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/場景.png", "references/角色設計.png"],
+      "usage_in_game": "開頭 4 格動態漫畫序幕第 4 格特寫（2304 室空著的工作站轉椅、搭著的墨藍外套、桌上微光耳機與半張紙條、拱窗夜雨）",
+      "prompt_template_zh": "用途：開頭動態漫畫序幕第 4 格電影近景特寫｜比例：16:9（1920×1080）｜主題：2304 室分析工作站的空置近景特寫（對齊《場景.png》的房間風格與冷暖光色盤）。畫面核心是一張空著的深色皮質轉椅，椅背上隨意搭著提奧多留下的深墨藍呢絨外套；前方深木長桌上擺著一副亮起微弱靜電綠／冷白點的通訊耳機、一杯早已涼掉的陶瓷杯，以及一張寫到一半、筆跡急促劃斷的泛黃紙條與簡易電車路線草圖（純手繪筆觸感，嚴禁寫出可辨識英文或亂碼文字）。三聯冷光顯示幕微亮，右側小桌燈投出克制的暖琥珀局部光（暖光面積 <= 1/10）；背景古典石造拱窗外是墨藍暴雨夜。強烈傳達「前線在雨中呼喊，總部座位卻空著」的電影張力。｜圖上文字：無。",
+      "prompt_template_en": "16:9 cinematic close-up espionage illustration matching the painterly brushwork and palette of 場景.png. Scene: close-up of the empty north analyst workstation inside Room 2304 on a rainy night. In the foreground-center sits an empty dark leather swivel chair with Theodore's heavy ink-navy wool overcoat draped over the backrest. On the dark wooden desk sit a radio headset with a tiny faint indicator glint, a cold forgotten mug, and a cream memo note with hurried abstract ink lines and a tiny tram-line sketch (pure painterly strokes—strictly NO legible letters, NO numbers, NO text). Behind the desk, three dim cool-slate monitors glow softly, lit on one side by a small brass desk lamp casting restrained warm amber pools (#D79563, warm area <= 1/10). Tall arched stone windows in the background frame pouring nocturnal rain over an ink-blue city (#1D252D, #303339, #3C464A). Hand-painted digital impasto, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO weapons, NO text.",
+      "qa_checklist": [
+        "空轉椅＋墨藍外套＋耳機＋半截紙條（無任何亂碼文字）＋拱窗夜雨五大敘事要素齊全",
+        "色盤與筆觸嚴格對齊《場景.png》，暖色面積 <= 1/10"
+      ]
+    },
+    {
+      "id": "A12",
+      "wave": "wave3_motion_comic",
+      "category": "foreground_cutout",
+      "filename": "fg_comic_oscar_coat.png",
+      "target_path": "BUILD/game/public/assets/illustrations/fg_comic_oscar_coat.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": true,
+      "reference_images_to_attach": ["references/海報.png", "BUILD/game/public/assets/portraits/portrait_oscar_calm.png"],
+      "usage_in_game": "動態漫畫 2.5D 視差獨立前景層（奧斯卡雨夜背影／四分之三側身大衣立繪，讓雨滴與冷霧從人物與背景之間穿過並獨立驅動衣擺微動）",
+      "prompt_template_zh": "用途：2.5D 動態漫畫透明前景角色剪影層｜比例：1:1（1024×1024 真透明 Alpha PNG）｜主題：五十四歲精明沉穩的歐洲老派飯店禮賓奧斯卡（與參考肖像同一人），微雨夜中的背影至四分之三側身半身至膝下立像：銀灰鬢角、挺拔窄肩、身穿剪裁俐落的深炭灰／墨藍長風衣大衣，豎起大衣領口抵禦夜雨，風衣下擺微受夜風向一側輕微揚起，右手微微插在口袋裡。整體壓在深冷墨藍暗影色調（#1D252D／#303339），僅在肩頭與大衣左緣有一條極細的冷青雨夜輪廓光＋極淡琥珀遠燈邊光，以便自然疊合在月台與拱廊背景最前方。100% 透明背景、無地面、無陰影、無武器、無文字。",
+      "prompt_template_en": "1:1 (1024x1024) true transparent-alpha PNG foreground cutout character layer for a 2.5D espionage motion comic, matching the angular painterly impasto style of the attached Poster and Oscar portrait. Subject: Oscar (refined 54-year-old European hotel concierge with neat silver-streaked hair), seen from a moody rear three-quarter angle (head to below knees), standing calm in the rain wearing a tailored charcoal-navy long overcoat (#1D252D / #303339) with upturned collar, one hand tucked smoothly in his coat pocket, the lower coat hem catching a subtle breeze to one side. Kept in deep nocturnal ink-blue shadows with only a crisp cool slate-teal rain rim light and a faint warm amber edge glint along one shoulder so he composites seamlessly over dark platform and arcade backgrounds. 100% transparent PNG alpha background, NO floor, NO cast shadow, NO rain streaks painted on the background, NO weapons, NO text. Hand-painted digital impasto, hard-edged geometric facets, NOT 3D render, NOT photography.",
+      "qa_checklist": [
+        "背景 100% 真透明 Alpha（RGBA），邊緣乾淨無白邊或殘影",
+        "大衣下擺與姿態自然、冷暗色調能融入月台／拱廊夜景且不發亮出戲",
+        "無武器、無文字、無地面陰影"
+      ]
+    }
+  ]
+}

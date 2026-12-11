@@ -1,0 +1,573 @@
+// 遊戲引擎：全域狀態、台詞播放器（VO 或字幕計時自動降級）、選項提示、可中止的演出序列。
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
+import { audio } from './audio/AudioManager'
+import type { Cand, Ev, Expression, ScriptLine, ScriptFile, TimeMode, Truth } from './data/types'
+
+export type Phase =
+  | 'START'
+  | 'COLD_OPEN'
+  | 'CHAPTER_CARD'
+  | 'HUB_ARRIVE'
+  | 'WORKSTATION_BOOT'
+  | 'FIRST_CONTACT'
+  | 'PLATFORM_ASSESS'
+  | 'LIFT_OK'
+  | 'LIFT_WRONG'
+  | 'REMEDY_RT'
+  | 'EXIT_SEG1'
+  | 'ROUTE_DECISION'
+  | 'EXIT_ARCADE'
+  | 'EXIT_HARBOR'
+  | 'CAFE_REVEAL'
+  | 'TITLE_CARD'
+  | 'HUB_EPILOGUE'
+  | 'SUMMARY_CARD'
+
+export const WORKSTATION_PHASES: Phase[] = [
+  'WORKSTATION_BOOT', 'FIRST_CONTACT', 'PLATFORM_ASSESS', 'LIFT_OK', 'LIFT_WRONG', 'REMEDY_RT',
+  'EXIT_SEG1', 'ROUTE_DECISION', 'EXIT_ARCADE', 'EXIT_HARBOR', 'CAFE_REVEAL',
+]
+
+export interface EventCard {
+  title: string
+  cls: 'N' | 'S' | 'R' | 'C'
+  from: number
+  to: number
+  tag?: string
+}
+
+export interface GS {
+  phase: Phase
+  timeMode: TimeMode
+  bootStage: number
+  panel: string | null
+  panelFocus: boolean
+  leftMode: 'platform' | 'route'
+  acquired: Ev[]
+  /** 已在 R 中完成更新、顯示在畫面上的線索（R 任務待解時落後 acquired 一步） */
+  shownAcq: Ev[]
+  clockS: number
+  previewEv: Ev | null
+  busy: boolean
+  signal: 'green' | 'yellow'
+  designation: Cand | null
+  designatedAcq: Ev[] | null
+  timedOut: boolean
+  excluded: Cand[]
+  remedyBy: 'player' | 'oscar' | null
+  wrongFirst: boolean
+  plaque: boolean
+  exitP: number | null
+  exitHist: number[]
+  seg1Class: 'R' | 'S' | null
+  routeChoice: 'arcade' | 'harbor' | 'oscar' | null
+  routeLit: 'arcade' | 'harbor' | null
+  dissolve: boolean
+  eventCard: EventCard | null
+  offPlan: boolean
+  arrival: string | null
+  tookCoat: boolean
+  expression: Expression
+  pinStep: number
+  remedyRemaining: number | null
+  remedyTotal: number | null
+}
+
+export const initialGS = (timeMode: TimeMode = 'standard'): GS => ({
+  phase: 'START',
+  timeMode,
+  bootStage: 0,
+  panel: null,
+  panelFocus: false,
+  leftMode: 'platform',
+  acquired: [],
+  shownAcq: [],
+  clockS: 0,
+  previewEv: null,
+  busy: false,
+  signal: 'green',
+  designation: null,
+  designatedAcq: null,
+  timedOut: false,
+  excluded: [],
+  remedyBy: null,
+  wrongFirst: false,
+  plaque: false,
+  exitP: null,
+  exitHist: [],
+  seg1Class: null,
+  routeChoice: null,
+  routeLit: null,
+  dissolve: false,
+  eventCard: null,
+  offPlan: false,
+  arrival: null,
+  tookCoat: false,
+  expression: 'listening',
+  pinStep: 0,
+  remedyRemaining: null,
+  remedyTotal: null,
+})
+
+export interface ChoiceOption {
+  id: string
+  label: string
+  sub?: string
+  disabled?: boolean
+  accent?: boolean
+}
+export interface Choice {
+  prompt?: string
+  options: ChoiceOption[]
+  resolve: (id: string) => void
+}
+
+/** 全螢幕動態漫畫（§6.3）：由左監視器原位展開；點擊或 Esc 原路縮回。 */
+export type ComicSceneId = 'platform_lock' | 'chip_flash' | 'lift_ok' | 'lift_wrong' | 'route_escape' | 'harbor_tail' | 'cafe'
+export interface ComicState {
+  id: ComicSceneId
+  key: number
+  step: number
+  /** 場景參數（例如路線 arcade／harbor） */
+  param?: string
+  /** 演出完畢、等待玩家點擊返回工作站 */
+  waiting: boolean
+}
+export type Cinema = 'full' | 'lite'
+
+export const ABORT = Symbol('abort')
+export interface SayOpts {
+  /** 不等玩家點擊：用於 6B 補救、開機過場、背景提醒 */
+  auto?: boolean
+}
+const PREF_AUTO = 'ci_autoplay'
+const PREF_SUB_EN = 'ci_sub_en'
+const PREF_CINEMA = 'ci_cinema_lite'
+const readPref = (k: string) => {
+  try {
+    return localStorage.getItem(k) === '1'
+  } catch {
+    return false
+  }
+}
+const writePref = (k: string, v: boolean) => {
+  try {
+    localStorage.setItem(k, v ? '1' : '0')
+  } catch {
+    /* private mode */
+  }
+}
+
+interface Engine {
+  truth: Truth
+  script: Record<string, ScriptLine>
+  gs: GS
+  gsRef: React.MutableRefObject<GS>
+  patch: (p: Partial<GS> | ((g: GS) => Partial<GS>)) => void
+  go: (phase: Phase) => void
+  reset: () => void
+  // dialogue
+  line: ScriptLine | null
+  transcript: ScriptLine[]
+  say: (id: string, opts?: SayOpts) => Promise<void>
+  /** 目前這句已說完、等待玩家點擊或按 Space 繼續 */
+  awaiting: boolean
+  speaking: boolean
+  skipLine: () => void
+  autoPlay: boolean
+  setAutoPlay: (v: boolean) => void
+  subEn: boolean
+  setSubEn: (v: boolean) => void
+  logOpen: boolean
+  setLogOpen: (v: boolean | ((x: boolean) => boolean)) => void
+  replayLast: () => void
+  stopDialogue: () => void
+  // choice
+  choice: Choice | null
+  ask: (options: ChoiceOption[], prompt?: string) => Promise<string>
+  clearChoice: () => void
+  /** 立即清空畫面上殘留的台詞（例如入座時） */
+  clearLine: () => void
+  // 動態漫畫
+  cinema: Cinema
+  setCinema: (c: Cinema) => void
+  comic: ComicState | null
+  /** 左監視器（展開起點／縮回終點） */
+  monitorRef: React.MutableRefObject<HTMLElement | null>
+  openComic: (id: ComicSceneId, param?: string) => boolean
+  comicStep: (n: number) => void
+  /** 演出完畢：autoMs 有值則自動收回，否則等玩家點擊／Esc */
+  endComic: (opts?: { autoMs?: number; fade?: boolean }) => Promise<void>
+  dismissComic: (fade?: boolean) => void
+  comicFade: boolean
+  // ui
+  noteOpen: boolean
+  setNoteOpen: (v: boolean | ((x: boolean) => boolean)) => void
+  qa: boolean
+}
+
+const EngineCtx = createContext<Engine | null>(null)
+
+export function useEngine(): Engine {
+  const e = useContext(EngineCtx)
+  if (!e) throw new Error('EngineCtx missing')
+  return e
+}
+
+/** 無音檔時依字數計算閱讀節拍（中文約 5.5 字/秒，最短 1.4s）。 */
+export function readingMs(line: ScriptLine): number {
+  const chars = [...line.zh.replace(/[，。、？！……—「」《》\s]/g, '')].length
+  return Math.min(9000, Math.max(1400, 900 + chars * 185))
+}
+
+export function EngineProvider({ truth, scriptFile, children }: { truth: Truth; scriptFile: ScriptFile; children: ReactNode }) {
+  const script = useMemo(() => Object.fromEntries(scriptFile.lines.map((l) => [l.id, l])), [scriptFile])
+  const [gs, setGs] = useState<GS>(() => initialGS())
+  const gsRef = useRef(gs)
+  const patch = useCallback((p: Partial<GS> | ((g: GS) => Partial<GS>)) => {
+    const next = { ...gsRef.current, ...(typeof p === 'function' ? p(gsRef.current) : p) }
+    gsRef.current = next
+    setGs(next)
+  }, [])
+
+  const [line, setLine] = useState<ScriptLine | null>(null)
+  const [transcript, setTranscript] = useState<ScriptLine[]>([])
+  const finishRef = useRef<(() => void) | null>(null)
+  const timerRef = useRef<number | null>(null)
+  const [awaiting, setAwaiting] = useState(false)
+  const [speaking, setSpeaking] = useState(false)
+  const [autoPlay, setAutoPlayState] = useState(() => readPref(PREF_AUTO))
+  const autoRef = useRef(autoPlay)
+  const [subEn, setSubEnState] = useState(() => readPref(PREF_SUB_EN))
+  const [logOpen, setLogOpen] = useState(false)
+  const setAutoPlay = useCallback((v: boolean) => {
+    autoRef.current = v
+    setAutoPlayState(v)
+    writePref(PREF_AUTO, v)
+    if (v && awaitingRef.current) finishRef.current?.()
+  }, [])
+  const setSubEn = useCallback((v: boolean) => {
+    setSubEnState(v)
+    writePref(PREF_SUB_EN, v)
+  }, [])
+  const awaitingRef = useRef(false)
+  const setAwait = (v: boolean) => {
+    awaitingRef.current = v
+    setAwaiting(v)
+  }
+
+  const stopDialogue = useCallback(() => {
+    if (timerRef.current) window.clearTimeout(timerRef.current)
+    timerRef.current = null
+    audio.stopVo()
+    const f = finishRef.current
+    finishRef.current = null
+    f?.()
+  }, [])
+
+  const say = useCallback(
+    (id: string, opts?: SayOpts) => {
+      const l = script[id]
+      if (!l) return Promise.reject(new Error(`unknown line ${id}`))
+      stopDialogue()
+      setLine(l)
+      setTranscript((t) => [...t.slice(-120), l])
+      if (l.expression && l.speaker === 'OSCAR') patch({ expression: l.expression })
+      const auto = !!opts?.auto || autoRef.current
+      setSpeaking(true)
+      setAwait(false)
+      return new Promise<void>((resolve) => {
+        let done = false
+        const finish = () => {
+          if (done) return
+          done = true
+          if (timerRef.current) window.clearTimeout(timerRef.current)
+          timerRef.current = null
+          if (finishRef.current === finish) finishRef.current = null
+          setSpeaking(false)
+          setAwait(false)
+          resolve()
+        }
+        finishRef.current = finish
+        const ms = readingMs(l)
+        // 說完：自動播放 → 直接下一句；手動（預設）→ 停住等點擊／Space
+        const spoken = () => {
+          if (done) return
+          setSpeaking(false)
+          if (auto || autoRef.current) finish()
+          else setAwait(true)
+        }
+        audio
+          .playLine(l, ms)
+          .then((h) => {
+            if (done) {
+              h?.stop()
+              return
+            }
+            if (h) h.ended.then(() => window.setTimeout(spoken, 250))
+            else timerRef.current = window.setTimeout(spoken, auto || autoRef.current ? ms : Math.min(ms, 1600))
+          })
+          .catch(() => {
+            timerRef.current = window.setTimeout(spoken, ms)
+          })
+      })
+    },
+    [script, stopDialogue, patch],
+  )
+
+  // 換階段時，前一段「已說完、等點擊」的台詞不再有效：直接收掉，避免殘留的繼續提示
+  useEffect(() => {
+    if (awaitingRef.current) finishRef.current?.()
+  }, [gs.phase])
+
+  const skipLine = useCallback(() => {
+    audio.stopVo()
+    finishRef.current?.()
+  }, [])
+
+  const replayLast = useCallback(() => {
+    const last = transcript[transcript.length - 1]
+    if (last && !finishRef.current) void audio.playLine(last, readingMs(last))
+  }, [transcript])
+
+  const [choice, setChoice] = useState<Choice | null>(null)
+  const ask = useCallback((options: ChoiceOption[], prompt?: string) => {
+    return new Promise<string>((resolve) => {
+      setChoice({
+        prompt,
+        options,
+        resolve: (id) => {
+          setChoice(null)
+          audio.uiTick()
+          resolve(id)
+        },
+      })
+    })
+  }, [])
+  const clearChoice = useCallback(() => setChoice(null), [])
+
+  const go = useCallback(
+    (phase: Phase) => {
+      setChoice(null)
+      patch({ phase })
+    },
+    [patch],
+  )
+
+  const reset = useCallback(() => {
+    stopDialogue()
+    setChoice(null)
+    comicRef.current = null
+    setComic(null)
+    setTranscript([])
+    setLine(null)
+    const tm = gsRef.current.timeMode
+    gsRef.current = initialGS(tm)
+    setGs(gsRef.current)
+  }, [stopDialogue])
+
+  const clearLine = useCallback(() => {
+    stopDialogue()
+    setLine(null)
+  }, [stopDialogue])
+
+  // ---------------------------------------------------------------- 動態漫畫
+  const [cinema, setCinemaState] = useState<Cinema>(() => (readPref(PREF_CINEMA) ? 'lite' : 'full'))
+  const cinemaRef = useRef(cinema)
+  const setCinema = useCallback((c: Cinema) => {
+    cinemaRef.current = c
+    setCinemaState(c)
+    writePref(PREF_CINEMA, c === 'lite')
+  }, [])
+  const [comic, setComic] = useState<ComicState | null>(null)
+  const [comicFade, setComicFade] = useState(false)
+  const comicRef = useRef<ComicState | null>(null)
+  const comicWait = useRef<(() => void) | null>(null)
+  const comicTimer = useRef<number | null>(null)
+  const monitorRef = useRef<HTMLElement | null>(null)
+  const comicKey = useRef(0)
+  const setComicBoth = (c: ComicState | null) => {
+    comicRef.current = c
+    setComic(c)
+  }
+  const dismissComic = useCallback((fade = false) => {
+    if (comicTimer.current) window.clearTimeout(comicTimer.current)
+    comicTimer.current = null
+    if (!comicRef.current) return
+    setComicFade(fade)
+    setComicBoth(null)
+    const w = comicWait.current
+    comicWait.current = null
+    w?.()
+  }, [])
+  const openComic = useCallback((id: ComicSceneId, param?: string) => {
+    if (cinemaRef.current === 'lite') return false
+    comicKey.current += 1
+    setComicFade(false)
+    setComicBoth({ id, key: comicKey.current, step: 0, param, waiting: false })
+    return true
+  }, [])
+  const comicStep = useCallback((n: number) => {
+    const c = comicRef.current
+    if (c) setComicBoth({ ...c, step: n })
+  }, [])
+  const endComic = useCallback(
+    (opts?: { autoMs?: number; fade?: boolean }) => {
+      const c = comicRef.current
+      if (!c) return Promise.resolve()
+      return new Promise<void>((resolve) => {
+        comicWait.current = resolve
+        if (opts?.autoMs !== undefined) comicTimer.current = window.setTimeout(() => dismissComic(!!opts.fade), opts.autoMs)
+        else setComicBoth({ ...c, waiting: true })
+      })
+    },
+    [dismissComic],
+  )
+
+  const [noteOpen, setNoteOpen] = useState(false)
+  const qa = useMemo(() => new URLSearchParams(window.location.search).has('qa'), [])
+  // QA 模式（?qa=1）：暴露除錯掛鉤；按 ] 跳過目前台詞（焦點在輸入框時不搶按鍵）
+  useEffect(() => {
+    if (!qa) return
+    ;(window as unknown as { __ci: unknown }).__ci = { gs: () => gsRef.current, patch, skip: () => finishRef.current?.() }
+    const h = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return
+      if (e.key === ']') {
+        audio.stopVo()
+        finishRef.current?.()
+      }
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [qa, patch])
+
+  const value: Engine = {
+    truth, script, gs, gsRef, patch, go, reset,
+    line, transcript, say, awaiting, speaking, skipLine, replayLast, stopDialogue,
+    autoPlay, setAutoPlay, subEn, setSubEn, logOpen, setLogOpen,
+    choice, ask, clearChoice, clearLine,
+    cinema, setCinema, comic, monitorRef, openComic, comicStep, endComic, dismissComic, comicFade,
+    noteOpen, setNoteOpen, qa,
+  }
+  return <EngineCtx.Provider value={value}>{children}</EngineCtx.Provider>
+}
+
+// ---------------------------------------------------------------------------
+// 可中止演出序列
+// ---------------------------------------------------------------------------
+export class Seq {
+  aborted = false
+  private timers = new Set<number>()
+  private engine: Engine
+  constructor(engine: Engine) {
+    this.engine = engine
+  }
+  private check() {
+    if (this.aborted) throw ABORT
+  }
+  async say(...ids: string[]) {
+    for (const id of ids) {
+      this.check()
+      await this.engine.say(id)
+      this.check()
+    }
+  }
+  /** 不等玩家點擊的台詞（開機過場、6B 補救）。 */
+  async sayAuto(...ids: string[]) {
+    for (const id of ids) {
+      this.check()
+      await this.engine.say(id, { auto: true })
+      this.check()
+    }
+  }
+  /** 等待外部承諾（例如 R 任務解出）；序列中止時立即拋出。 */
+  async until<T>(p: Promise<T>): Promise<T> {
+    this.check()
+    const r = await Promise.race([
+      p,
+      new Promise<T>((_, rej) => {
+        const iv = window.setInterval(() => {
+          if (this.aborted) {
+            window.clearInterval(iv)
+            rej(ABORT)
+          }
+        }, 100)
+        this.timers.add(iv)
+      }),
+    ])
+    this.check()
+    return r
+  }
+  wait(ms: number) {
+    this.check()
+    return new Promise<void>((res, rej) => {
+      const t = window.setTimeout(() => {
+        this.timers.delete(t)
+        if (this.aborted) rej(ABORT)
+        else res()
+      }, ms)
+      this.timers.add(t)
+    })
+  }
+  async ask(options: ChoiceOption[], prompt?: string) {
+    this.check()
+    const r = await Promise.race([
+      this.engine.ask(options, prompt),
+      new Promise<string>((_, rej) => {
+        const iv = window.setInterval(() => {
+          if (this.aborted) {
+            window.clearInterval(iv)
+            rej(ABORT)
+          }
+        }, 100)
+        this.timers.add(iv)
+      }),
+    ])
+    this.check()
+    return r
+  }
+  /** 左監視器展開全螢幕動態漫畫（精簡模式不展開）；等展開動畫完成。 */
+  async comic(id: ComicSceneId, param?: string) {
+    this.check()
+    if (this.engine.openComic(id, param)) {
+      this.comicOpen = true
+      await this.wait(560)
+    }
+  }
+  /** 演出完畢：等玩家點擊／Esc 返回工作站（或 autoMs 自動收回）。 */
+  async comicEnd(opts?: { autoMs?: number; fade?: boolean }) {
+    this.check()
+    if (!this.comicOpen) return
+    this.comicOpen = false
+    await this.until(this.engine.endComic(opts))
+  }
+  private comicOpen = false
+  abort() {
+    if (this.comicOpen) this.engine.dismissComic()
+    this.aborted = true
+    this.timers.forEach((t) => {
+      window.clearTimeout(t)
+      window.clearInterval(t)
+    })
+    this.timers.clear()
+    this.engine.stopDialogue()
+    this.engine.clearChoice()
+  }
+}
+
+/** 在 phase 進入時執行一次演出腳本；離開（unmount / deps 變化）自動中止。 */
+export function useSequence(fn: (s: Seq) => Promise<void>, deps: unknown[]) {
+  const engine = useEngine()
+  const engineRef = useRef(engine)
+  engineRef.current = engine
+  useEffect(() => {
+    const s = new Seq(engineRef.current)
+    fn(s).catch((e) => {
+      if (e !== ABORT) console.warn('[sequence]', e)
+    })
+    return () => s.abort()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps)
+}
