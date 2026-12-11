@@ -154,47 +154,30 @@ export function StartScreen() {
         }}
       />
 
-      {/* 左側極純粹的電影標題與無框主選單（完全零方框、零直線條、零 AI 標籤） */}
-      <div className="relative z-10 flex h-full w-[42vw] flex-col justify-between py-[12vh] pl-[7vw] pr-6">
+      {/* 左側高反差粗獷電影排印片名 LOGO ＋ 無框純文字主選單（徹底零 AI 直線、零方框） */}
+      <div className="relative z-10 flex h-full w-[44vw] flex-col justify-between py-[10vh] pl-[6.5vw] pr-6">
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="font-serif-tc text-[13px] tracking-[0.68em] text-[#C9A87C]/85">行動代號　子午線</div>
-
-          <div className="mt-3 flex items-end gap-4">
-            <h1
-              className="font-serif-tc text-[clamp(48px,6vw,78px)] font-bold leading-none tracking-[0.26em] text-[#F3EDE1]"
-              style={{ textShadow: '0 10px 36px rgba(0,0,0,0.82)' }}
-            >
-              信賴區間
-            </h1>
-            <span
-              className="mb-1.5 inline-block bg-[#7D2825] px-1.5 py-1 font-serif-tc text-[11px] leading-none tracking-[0.2em] text-[#F3EDE1]/92 shadow-md"
-              style={{ transform: 'rotate(-2deg)' }}
-            >
-              夜班
-            </span>
-          </div>
-
-          <div className="mt-3.5 font-serif text-[13px] italic tracking-[0.44em] text-[#A9B4BA]/72">Confidence Interval</div>
+          <NoirTitleLogo className="w-[min(440px,36vw)]" />
         </motion.div>
 
-        {/* 純文字主選單：暗室檯燈柔光照亮字體 */}
+        {/* 純文字遊戲主選單：與粗獷片名匹配的暗紅／暖光高張力選單 */}
         <motion.nav
           aria-label="主選單"
-          className="flex flex-col items-start gap-5"
+          className="flex flex-col items-start gap-5 pl-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.9, delay: 0.25 }}
+          transition={{ duration: 0.9, delay: 0.28 }}
         >
           <LampMenuItem label="開始值班" whisper="二十二時零四分・接上耳機" primary disabled={busy} testid="start-btn" onClick={launchCh1} />
-          <LampMenuItem label="檔案室" whisper="翻閱六起卷宗" testid="chapters-btn" onClick={() => setModal('archive')} />
-          <LampMenuItem label="設定" whisper="時間節奏與終端模式" testid="title-settings-btn" onClick={() => setModal('settings')} />
+          <LampMenuItem label="檔案室" whisper="翻閱六起實體卷宗" testid="chapters-btn" onClick={() => setModal('archive')} />
+          <LampMenuItem label="設定" whisper="時間節奏與終端難度" testid="title-settings-btn" onClick={() => setModal('settings')} />
         </motion.nav>
 
-        <div className="font-serif-tc text-[12px] tracking-[0.28em] text-[#98A4AC]/55">建議佩戴耳機</div>
+        <div className="pl-2 font-serif-tc text-[12px] tracking-[0.3em] text-[#98A4AC]/55">建議佩戴耳機</div>
       </div>
 
       {/* 實體泛黃牛皮紙 6 章節捲宗檔案室 */}
@@ -202,6 +185,81 @@ export function StartScreen() {
 
       {/* 極簡暗紙設定彈窗 */}
       <AnimatePresence>{modal === 'settings' && <MinimalTitleSettings onClose={() => setModal('none')} />}</AnimatePresence>
+    </div>
+  )
+}
+
+/** 高反差粗獷歐陸諜報電影排印 LOGO：修長特粗刻字＋乾刷斑駁版畫濾鏡＋不規則暗紅油墨刷痕＋濃縮電影英文副標。 */
+function NoirTitleLogo({ className = '' }: { className?: string }) {
+  return (
+    <div className={`relative select-none ${className}`} aria-label="信賴區間 Confidence Interval">
+      <svg viewBox="0 0 460 198" className="h-auto w-full overflow-visible" role="img" aria-label="信賴區間">
+        <defs>
+          {/* 版畫／粗獷手刷油墨邊緣濾鏡：消除電腦網頁字體的斯文平滑感 */}
+          <filter id="noir-carve" x="-8%" y="-10%" width="116%" height="125%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.042 0.085" numOctaves="3" seed="7" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="rough" />
+            <feDropShadow dx="3" dy="7" stdDeviation="4" floodColor="#04070B" floodOpacity="0.92" />
+          </filter>
+          {/* 乾刷斑駁紅墨濾鏡 */}
+          <filter id="crimson-brush" x="-10%" y="-15%" width="120%" height="130%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.03 0.14" numOctaves="3" seed="19" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="6.5" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          {/* 象牙墨白微泛陳舊紙光漸層 */}
+          <linearGradient id="logo-ivory" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#FAF5EA" />
+            <stop offset="68%" stopColor="#EAE1CF" />
+            <stop offset="100%" stopColor="#CFC4B0" />
+          </linearGradient>
+        </defs>
+
+        {/* 眉題：行動代號・子午線（手刷感小字） */}
+        <text
+          x="18"
+          y="22"
+          fill="#C9A574"
+          fontSize="12.5"
+          letterSpacing="9"
+          fontFamily='"Noto Serif TC","Songti TC",serif'
+          fontWeight="700"
+          opacity="0.88"
+        >
+          行動代號　子午線
+        </text>
+
+        {/* 不規則斜切暗紅乾刷油墨痕（打破工整，呼應冷戰諜報海報張力，絕非 AI 直線） */}
+        <path
+          d="M 188 54 L 418 32 L 434 114 L 168 134 Z"
+          fill="#7D2320"
+          opacity="0.72"
+          filter="url(#crimson-brush)"
+        />
+        {/* 細碎紅墨飛白點綴 */}
+        <path
+          d="M 14 134 L 154 128 L 146 135 L 18 140 Z"
+          fill="#8E2A26"
+          opacity="0.55"
+          filter="url(#crimson-brush)"
+        />
+
+        {/* 主片名：修長高反差特粗刻字（刻意做字體大小與基線高低張力，非機械排排坐；零左側直線！） */}
+        <g filter="url(#noir-carve)" fill="url(#logo-ivory)" fontFamily='"Noto Serif TC","Songti TC","PMingLiU",serif' fontWeight="900">
+          <g transform="translate(8, 0) scale(0.84, 1.26)">
+            <text x="0" y="96" fontSize="94">信</text>
+            <text x="108" y="103" fontSize="82">賴</text>
+            <text x="208" y="91" fontSize="88">區</text>
+            <text x="314" y="100" fontSize="96">間</text>
+          </g>
+        </g>
+
+        {/* 高濃縮冷戰海報英文副標：緊扣中文字底，單點朱紅焦點 */}
+        <g filter="url(#noir-carve)" fontFamily='"Oswald","Impact","Arial Narrow",sans-serif' fontWeight="700" fontSize="19" letterSpacing="8.5">
+          <text x="12" y="176" fill="#E6DEC9" opacity="0.92">
+            CONFIDENCE <tspan fill="#C2413B">I</tspan>NTERVAL
+          </text>
+        </g>
+      </svg>
     </div>
   )
 }
@@ -655,9 +713,8 @@ export function TitleCard() {
   }, [])
   return (
     <div className={`flex h-screen items-center justify-center ${skippable ? 'cursor-pointer' : ''}`} style={{ background: DARK }} onClick={() => skippable && go('HUB_EPILOGUE')}>
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: 3, times: [0, 0.25, 0.8, 1] }} className="text-center">
-        <div className="font-serif-tc text-5xl font-bold tracking-[0.35em] text-[#E4DFD4]">信賴區間</div>
-        <div className="mt-3 text-[15px] tracking-[0.5em] text-[#8FA1AB]">CONFIDENCE INTERVAL</div>
+      <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: [0, 1, 1, 0], scale: 1 }} transition={{ duration: 3, times: [0, 0.25, 0.8, 1] }} className="w-[min(460px,78vw)]">
+        <NoirTitleLogo />
       </motion.div>
     </div>
   )
