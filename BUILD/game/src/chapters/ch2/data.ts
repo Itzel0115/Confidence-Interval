@@ -153,7 +153,8 @@ export function ch2Env(t: Sp2Truth = sp2()): Map<string, RVal> {
   return env
 }
 
-const ENV_ORDER = ['travel_weeks', 'oscar_log', 'check_page', 'ppv', 'ci_list', 'hit_rate', 'lr', 'ci_lo', 'ci_hi', 'post_ci']
+/** 最新算出的變數優先（環境條最多 5 項：第四幕一定看得到 R4–R6 的結果） */
+const ENV_ORDER = ['post_ci', 'ci_lo', 'ci_hi', 'lr', 'hit_rate', 'check_page', 'oscar_log', 'ci_list', 'ppv', 'travel_weeks']
 /** R 終端頂部環境條（CH2 版） */
 export function describeCh2(env: Map<string, RVal>): string[] {
   const out: string[] = []
@@ -221,10 +222,10 @@ export function dataFramesR(t: Sp2Truth = sp2()): string {
 export function buildSp2Script(chunks: LogChunk[], meta: { mode: RMode; when: string; overall?: string; line?: string }): string {
   const header = [
     '# =============================================================================',
-    '# sp2_session.R — 《信賴區間》CH2 行李員・SP2《樣本與校準》本局 R 腳本',
+    '# sp2_session.R — 《信賴區間》第二章《行李員》・樣本與校準：本局 R 腳本',
     `# 匯出時間：${meta.when} ・ R 終端難度：${MODE_LABEL[meta.mode]}${meta.overall ? ` ・ 綜合評價：${meta.overall}` : ''}`,
     ...(meta.line ? [`# 本局路線：${meta.line}`] : []),
-    '# 用法：Rscript sp2_session.R（圖存成 sp2_session_01.png …）或在 RStudio 中 Source',
+    '# 用法：Rscript sp2_session.R（圖存成 sp2_session_01.png …），或在 RStudio 中按 Source with Echo 逐段看輸出',
     '# 資料：固定種子 20261120 的合成資料；所有數值與遊戲內 Python + R 驗證表一致',
     '# 變數對照（白話名／統計學名）：',
     '#   sens  ＝ 我們的人被抓到的比例（敏感度 sensitivity）  fpr ＝ 無辜者被誤標的比例（誤報率）',

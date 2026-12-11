@@ -8,12 +8,13 @@ function DrawerDice({ step }: { step: number }) {
   return (
     <div className="absolute inset-0" data-testid="ch2-dice">
       <Ch2Plate id="il_sp2_03_drawer_dice" kenBurns={0.07} className="absolute inset-0 h-full w-full" />
-      {/* 木抽屜裡滾動的影子 */}
+      {/* 抽屜關上時骰子在底板滾動：影子貼在骰子正下方的抽屜底板（約 51%, 68%），由左滾入後停住 */}
       <motion.div
-        className="pointer-events-none absolute left-[38%] top-[58%] h-[10%] w-[12%] rounded-[50%] bg-[#0D141A]/45 blur-md"
-        initial={{ x: -120, opacity: 0 }}
-        animate={step >= 1 ? { x: 0, opacity: 1 } : {}}
-        transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute left-[47.5%] top-[65.6%] h-[4.8%] w-[7%] rounded-[50%] bg-[#070B0F]/55 blur-[6px]"
+        initial={{ x: '-140%', opacity: 0 }}
+        animate={step >= 1 ? { x: ['-140%', '-30%', '0%'], opacity: [0, 0.9, 0.75] } : {}}
+        transition={{ duration: 1.1, times: [0, 0.6, 1], ease: [0.22, 1, 0.36, 1] }}
+        data-testid="ch2-dice-shadow"
       />
     </div>
   )

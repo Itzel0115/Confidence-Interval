@@ -199,7 +199,7 @@ class Parser {
   statement(): Node {
     const t = this.peek()
     if (t.t === 'id' && ['if', 'for', 'while', 'function', 'repeat'].includes(t.v))
-      throw new RError(`這台終端只開放 CH1 的基本功（不含 ${t.v}）；用向量運算就能完成這一步`)
+      throw new RError(`這台終端只開放向量運算的基本功（不含 ${t.v}）；用向量一次算完就能完成這一步`)
     return this.assignment()
   }
   assignment(): Node {
@@ -300,7 +300,7 @@ class Parser {
       if (t.v === 'NULL') return { k: 'null' }
       if (t.v === 'Inf') return { k: 'num', v: Infinity }
       if (['if', 'for', 'while', 'function', 'repeat'].includes(t.v))
-        throw new RError(`這台終端只開放 CH1 的基本功（不含 ${t.v}）`)
+        throw new RError(`這台終端只開放向量運算的基本功（不含 ${t.v}）`)
       return { k: 'id', name: t.v }
     }
     if (t.t === 'op') {
@@ -1352,6 +1352,26 @@ const BUILTINS: Record<string, Builtin> = {
     const m = new Map<number, number>()
     xs.forEach((k) => m.set(k, (m.get(k) ?? 0) + 1))
     return num([...m.values()], [...m.keys()].map((k) => fmtScalar(k)))
+  },
+  'prop.table': (args) => {
+    const x = args[0]?.val ?? NULLV
+    const mg = argOf(args, 'margin', 1)
+    const margin = mg && mg.t !== 'null' ? asNum(mg)[0] : 0
+    if (x.t === 'mat') {
+      const { nrow, ncol } = x
+      const sumOf = (pred: (r: number, c: number) => boolean) => x.v.reduce((s, v, i) => (pred(i % nrow, Math.floor(i / nrow)) ? s + v : s), 0)
+      const v = x.v.map((val, i) => {
+        const r = i % nrow
+        const c = Math.floor(i / nrow)
+        const d = margin === 1 ? sumOf((rr) => rr === r) : margin === 2 ? sumOf((_, cc) => cc === c) : sumOf(() => true)
+        return val / d
+      })
+      return { ...x, v, nrow, ncol }
+    }
+    if (margin) throw new RError("'x' is not an array")
+    const v = asNum(x)
+    const s = v.reduce((a, b) => a + b, 0)
+    return num(v.map((a) => a / s), names(x))
   },
   tapply: (_args, it, raw) => {
     const pos = raw.filter((a) => !a.name)

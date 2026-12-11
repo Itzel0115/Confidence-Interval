@@ -18,6 +18,8 @@ interface RLab {
   showAllHistory: boolean
   setShowAllHistory: (v: boolean) => void
   clearView: () => void
+  /** 換幕清場：清空可視 Console、圖紙與資料簡報（紀錄仍保留於「先前紀錄」與 .R 腳本） */
+  clearStage: () => void
   plot: PlotSpec | null
   task: RTask | null
   feedback: string | null
@@ -215,6 +217,15 @@ export function RLabProvider({ children }: { children: ReactNode }) {
     setShowAllHistory(false)
   }, [])
 
+  const clearStage = useCallback(() => {
+    setViewStart(linesLen.current)
+    setShowAllHistory(false)
+    setPlot(null)
+    setBrief(null)
+    setFeedback(null)
+    setView('code')
+  }, [])
+
   const record = useCallback((title: string, code: string) => setLog((l) => [...l, { title, code }]), [])
 
   const exec = useCallback(
@@ -316,7 +327,7 @@ export function RLabProvider({ children }: { children: ReactNode }) {
         sb2.plot = main.plot
         const r2 = runEchoed(sb2, exact)
         if (r2.ok && cur.t.check(sb2) === true) {
-          push([{ kind: 'note', text: '# 近似小數也算對！不過用分數（例如 10/3）更精準——已改用精確分數重算，讓之後每一步都精確：' }, ...r2.lines])
+          push([{ kind: 'note', text: cur.t.approxNote ?? '# 近似小數也算對！不過讓 R 直接算出精確值更準——已改用精確值重算，讓之後每一步都精確：' }, ...r2.lines])
           main.env = sb2.env
           main.plot = sb2.plot
           main.lastVisible = sb2.lastVisible
@@ -368,6 +379,7 @@ export function RLabProvider({ children }: { children: ReactNode }) {
       showAllHistory,
       setShowAllHistory,
       clearView,
+      clearStage,
       plot,
       task,
       feedback,
@@ -392,7 +404,7 @@ export function RLabProvider({ children }: { children: ReactNode }) {
       fails,
       hasVar,
     }),
-    [lines, viewStart, showAllHistory, clearView, plot, task, feedback, log, mode, setMode, exec, record, warn, request, submit, cancel, solvedCount, brief, envStrip, view, hoverCand, resetEnv, fails, hasVar],
+    [lines, viewStart, showAllHistory, clearView, clearStage, plot, task, feedback, log, mode, setMode, exec, record, warn, request, submit, cancel, solvedCount, brief, envStrip, view, hoverCand, resetEnv, fails, hasVar],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

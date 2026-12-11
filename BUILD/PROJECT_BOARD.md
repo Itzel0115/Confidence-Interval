@@ -111,6 +111,7 @@
 | `T-12b` | **CH2《行李員》完整正式第一章節前端實作（2.5D 辦公室↔工作站兩進兩出＋6 階漸進式 Base R＋`rmini.ts` 擴充）** | Claude Code Max | ✅ Done | Commit `9280791`；v2.4 劇本同步、8 張實圖全亮、雙線 `sp2_session.R` 實跑 R 4.3.1 exit 0 |
 | `T-12c` | **CH2 電影級美術產製（A15–A22 共 8 張）** | ChatGPT Plus | ✅ Done | **Wave 5 全部 8/8 滿分 QA 通過並已入庫！**（`media_manifest.json` 22 檔全數就緒） |
 | `T-12d` | **【QA Gate CH2】獨立 12 條預檢紅線全檢** | Antigravity | ✅ Done | 90 pytest 全過、SP1/SP2 Base R 4.3.1 雙驗過關、0 AI 視覺紅線、0 TS/chunk 警告、`ch2_script.json v2.4` 逐位元組一致 |
+| `T-12e` | **CH2《行李員》雙 AI 實機交叉審查精修＋Wave 6 視覺補完（A23–A26）** | Antigravity（合約／UI／QA）＋ Claude Code Max（程式）＋ ChatGPT Plus（美術） | ✅ Done | `ch2_script.json v2.5`（107 句）、`ch1_script.json v3.2` 專名統一、`ASSET_MANIFEST v1.4`（26 張實圖全亮）、P0 全部 10 項實機修畢、0 TS/chunk 警告、0 `border-l`、Base R 4.3.1 雙線過關 |
 | `T-13` | **CH3《潮線》（藍廳賭桌檢定／迴歸 Base R 實作＋Python/R 雙驗）** | 下輪主協作 + Claude Code Max | ⏳ Pending | 接續 CH2，完成三章完整漸進式 R 課綱 |
 | `T-14` | **統一批次英文配音（CH1–CH3 全量 Gemini TTS）＋無線電濾鏡＆雨聲驗收** | 製作人 + 下輪主協作 | ⏳ Deferred (after CH3) | 待前三章劇本全數鎖定後一次產齊，零返工 |
 | `T-15` | **12/18 課程最終交付封包（`Gxx/` 報告／PPT／影片／`SKILL.md`／`repro/`／`final-v1.0`）** | 製作人 + 下輪主協作 | ⏳ Pending | 目標 **2026-12-18 23:59**（忽略中間里程碑） |

@@ -105,7 +105,8 @@ function GlobalKeys() {
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null
-      const typing = !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)
+      // 滑桿（range）不是打字欄位：拉完後 Space 仍要能推進字幕
+      const typing = !!el && ((el.tagName === 'INPUT' && (el as HTMLInputElement).type !== 'range') || el.tagName === 'TEXTAREA' || el.isContentEditable)
       if (e.key === 'Tab' && !typing) {
         e.preventDefault()
         setNoteOpen((v) => !v)
@@ -114,6 +115,7 @@ function GlobalKeys() {
         setNoteOpen(false)
         setLogOpen(false)
       } else if ((e.key === ' ' || e.code === 'Space') && !typing && el?.tagName !== 'BUTTON' && !e.repeat) {
+        if (el?.tagName === 'INPUT') el.blur()
         // 手動推進對話：Space 繼續；動態漫畫演完後 Space 返回工作站
         if (awaiting || speaking) {
           e.preventDefault()

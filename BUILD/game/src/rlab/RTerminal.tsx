@@ -55,6 +55,20 @@ export function Code({ text }: { text: string }) {
   )
 }
 
+/** 積木選項的固定亂序：同一格每次順序一樣，但正解不會永遠排在第一個。 */
+function hashStr(s: string): number {
+  let h = 2166136261
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619)
+  return h >>> 0
+}
+function chipOrder<T extends { v: string }>(blankId: string, chips: T[]): T[] {
+  return chips
+    .slice(0, 3)
+    .map((c) => ({ c, k: hashStr(`${blankId}::${c.v}`) }))
+    .sort((a, b) => a.k - b.k)
+    .map((x) => x.c)
+}
+
 function ConsoleLineView({ kind, text }: { kind: string; text: string }) {
   if (kind === 'in') {
     const prompt = text.slice(0, 2)
@@ -77,6 +91,16 @@ export function RTerminal({ lit, tagsFor, gridData }: { lit: boolean; tagsFor?: 
   const showPlotInTask = plotTab && lab.view === 'plot'
   const shownLines = lab.showAllHistory ? lab.lines : lab.lines.slice(lab.viewStart)
   const hasHiddenHistory = lab.viewStart > 0
+  // 中欄變窄（敘事權重 34fr）時標頭改精簡：縮短「先前紀錄」、收緊間距，確保永遠單行
+  const headRef = useRef<HTMLDivElement>(null)
+  const [narrow, setNarrow] = useState(false)
+  useEffect(() => {
+    const el = headRef.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setNarrow(el.clientWidth < 470))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   useEffect(() => {
     const el = scroller.current
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
@@ -89,9 +113,9 @@ export function RTerminal({ lit, tagsFor, gridData }: { lit: boolean; tagsFor?: 
         className={`relative flex min-h-0 flex-col bg-[#090E13] shadow-[inset_0_3px_14px_rgba(0,0,0,0.85)] transition-shadow duration-500 ${hasTask ? 'flex-1' : lab.plot ? 'flex-[1]' : 'flex-1'}`}
         style={{ boxShadow: lit ? 'inset 0 3px 16px rgba(0,0,0,0.88), 0 0 0 1px rgba(227,218,199,0.08)' : 'inset 0 3px 14px rgba(0,0,0,0.85)' }}
       >
-        <div className="flex shrink-0 items-center gap-2 border-b border-[#E3DAC7]/10 px-3 py-1.5">
+        <div ref={headRef} className={`flex shrink-0 flex-nowrap items-center whitespace-nowrap border-b border-[#E3DAC7]/10 py-1.5 ${narrow ? 'gap-1.5 px-2' : 'gap-2 px-3'}`} data-testid="r-head">
           {plotTab ? (
-            <div className="flex items-center gap-3" role="tablist" aria-label="中欄檢視">
+            <div className={`flex shrink-0 items-center ${narrow ? 'gap-2' : 'gap-3'}`} role="tablist" aria-label="中欄檢視">
               {(
                 [
                   ['code', '分析終端'],
@@ -104,7 +128,7 @@ export function RTerminal({ lit, tagsFor, gridData }: { lit: boolean; tagsFor?: 
                   aria-selected={lab.view === v}
                   data-view={v}
                   onClick={() => lab.setView(v)}
-                  className={`font-serif-tc pb-0.5 text-[12px] tracking-[0.18em] transition-colors ${lab.view === v ? 'text-[#F2ECE0] underline decoration-[#9B3430] decoration-2 underline-offset-4' : 'text-[#8FA1AB] hover:text-[#E4DFD4]'}`}
+                  className={`font-serif-tc shrink-0 whitespace-nowrap pb-0.5 text-[12px] transition-colors ${narrow ? 'tracking-[0.06em]' : 'tracking-[0.18em]'} ${lab.view === v ? 'text-[#F2ECE0] underline decoration-[#9B3430] decoration-2 underline-offset-4' : 'text-[#8FA1AB] hover:text-[#E4DFD4]'}`}
                 >
                   {label}
                 </button>
@@ -117,14 +141,14 @@ export function RTerminal({ lit, tagsFor, gridData }: { lit: boolean; tagsFor?: 
           {hasHiddenHistory && (
             <button
               onClick={() => lab.setShowAllHistory(!lab.showAllHistory)}
-              className={`px-1.5 py-0.5 font-serif-tc text-[11px] tracking-[0.1em] transition-colors ${lab.showAllHistory ? 'text-[#F2ECE0] underline decoration-[#C8A679] underline-offset-4' : 'text-[#8FA1AB] hover:text-[#E4DFD4]'}`}
+              className={`shrink-0 whitespace-nowrap py-0.5 font-serif-tc text-[11px] transition-colors ${narrow ? 'px-0.5 tracking-normal' : 'px-1.5 tracking-[0.1em]'} ${lab.showAllHistory ? 'text-[#F2ECE0] underline decoration-[#C8A679] underline-offset-4' : 'text-[#8FA1AB] hover:text-[#E4DFD4]'}`}
               title="切換顯示整局 R 歷史或僅顯示本階段"
               data-testid="r-history-toggle"
             >
-              {lab.showAllHistory ? '僅看本段' : `先前紀錄 (${lab.viewStart})`}
+              {lab.showAllHistory ? '僅看本段' : narrow ? `紀錄 (${lab.viewStart})` : `先前紀錄 (${lab.viewStart})`}
             </button>
           )}
-          <ModeSwitch />
+          <ModeSwitch narrow={narrow} />
         </div>
         {lab.envStrip.length > 0 && (
           <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-0 bg-[#0D141B] px-3 py-1 font-mono text-[10.5px] leading-[1.55] text-[#8FA1AB]" aria-label="可用變數" data-testid="r-env">
@@ -216,19 +240,19 @@ function Brief() {
   )
 }
 
-function ModeSwitch() {
+function ModeSwitch({ narrow = false }: { narrow?: boolean }) {
   const lab = useRLab()
   return (
-    <div className="flex items-center gap-1" role="radiogroup" aria-label="R 難度">
+    <div className={`flex shrink-0 flex-nowrap items-center whitespace-nowrap ${narrow ? 'gap-0.5' : 'gap-1'}`} role="radiogroup" aria-label="R 難度">
       {(['blocks', 'cloze', 'free'] as RMode[]).map((m, i) => (
-        <span key={m} className="flex items-center gap-1">
+        <span key={m} className={`flex shrink-0 items-center ${narrow ? 'gap-0.5' : 'gap-1'}`}>
           {i > 0 && <span className="text-[#4B616E]">·</span>}
           <button
             role="radio"
             aria-checked={lab.mode === m}
             data-mode={m}
             onClick={() => lab.setMode(m)}
-            className={`px-1 py-0.5 font-serif-tc text-[11.5px] tracking-[0.12em] transition-colors ${lab.mode === m ? 'text-[#F2ECE0] underline decoration-[#9B3430] decoration-2 underline-offset-4' : 'text-[#8FA1AB] hover:text-[#E4DFD4]'}`}
+            className={`shrink-0 whitespace-nowrap py-0.5 font-serif-tc text-[11.5px] transition-colors ${narrow ? 'px-0.5 tracking-[0.04em]' : 'px-1 tracking-[0.12em]'} ${lab.mode === m ? 'text-[#F2ECE0] underline decoration-[#9B3430] decoration-2 underline-offset-4' : 'text-[#8FA1AB] hover:text-[#E4DFD4]'}`}
             title={`${MODE_LABEL[m]}（${MODE_SUB[m]}）`}
           >
             {MODE_LABEL[m]}
@@ -423,7 +447,7 @@ function TaskCell({ task }: { task: RTask }) {
             第 {ids.indexOf(focusBlank.id) + 1} 格要放什麼？<span className="opacity-70">（點一個）</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {focusBlank.chips.slice(0, 3).map((c) => (
+            {chipOrder(focusBlank.id, focusBlank.chips).map((c) => (
               <button
                 key={c.v}
                 data-chip={c.v}

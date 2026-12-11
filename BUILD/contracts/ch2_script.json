@@ -1,5 +1,5 @@
 {
-  "script_version": "2.4",
+  "script_version": "2.5",
   "chapter": "CH2_BELLHOP",
   "set_piece": "SP2_SAMPLE_AND_CALIBRATION",
   "voice_cast": {
@@ -31,9 +31,9 @@
     {
       "id": "CH2_002", "scene": "SC2-00_OPENING", "branch": "main", "speaker": "MILO",
       "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp2_02_briefing_desk",
-      "zh": "艾達，記憶卡根本沒設密碼，裡頭是一份叫《紅隼》的推銷簡報跟價目表。處長 6 點 50 就到了，已經在簡報桌前把兩支鋼筆排了好幾遍。",
-      "en_draft": "Ada, the card wasn't even password-protected—it's a sales deck for a system called Kestrel, plus a price sheet. The Director got here at 6:50 and has already lined up his two pens several times.",
-      "en_final": "Ada, the card wasn't even password-protected—it's a pitch deck for a system called Kestrel, plus a price sheet. Rainer got here at 6:50 and has been aligning his pens ever since.",
+      "zh": "艾達，記憶卡裡的東西我都印出來攤在桌上了。處長 6 點 50 就到了，已經在簡報桌前把兩支鋼筆排了好幾遍。",
+      "en_draft": "Ada, I printed everything from the card and laid it out on the table. The Director got here at 6:50 and has already lined up his two pens several times.",
+      "en_final": "Ada, I printed everything from the card and laid it out on the table. Rainer got here at 6:50 and has been aligning his pens ever since.",
       "voice_direction": "Earnest, slightly hurried update matching CH1 Milo"
     },
 
@@ -67,7 +67,7 @@
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
       "zh": "艾達，站過來。昨晚摸回來的記憶卡裡，有人在兜售一套叫《紅隼》的系統，宣稱靠商務差旅紀錄就能辨識出 93% 的情報員。一句話：這東西是真的嗎？",
       "en_draft": "Ada, step over. On the card brought in last night, someone is selling a system called Kestrel that claims it identifies 93% of intelligence officers from business travel records. One sentence: is it real?",
-      "en_final": "Ada, step over here. On the card you pulled last night, someone's selling a system called Kestrel—claims it identifies 93% of intelligence officers from business travel logs. One sentence: is this thing real?",
+      "en_final": "Ada, step over here. On the card brought in last night, someone's selling a system called Kestrel—claims it identifies 93% of intelligence officers from business travel logs. One sentence: is this thing real?",
       "voice_direction": "Authoritative 62yo chief, low and economical, eyes on the sheets"
     },
     {
@@ -162,9 +162,9 @@
     {
       "id": "CH2_013", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
-      "zh": "卡西米爾・羅許，老牌船運家族。停在 9 號碼頭那艘「子午線號」就是他的——三支大煙囪，最右邊那支其實是裝飾用的。他在安布拉 412 號房住了十一年，每天早上都要一份燙平的早報。",
-      "en_draft": "Casimir Roche, old shipping money. The Meridian at Pier 9 is his—three grand funnels, the rightmost purely decorative. He kept Room 412 at the Ambra for eleven years and wanted his morning paper pressed flat.",
-      "en_final": "Casimir Roche, old shipping money. The Meridian at Pier Nine is his—three tall funnels, the rightmost purely decorative. Eleven years in Room 412 at the Ambra; took his morning paper pressed flat.",
+      "zh": "卡西米爾・羅許，老牌船運家族。停在 9 號碼頭那艘「子午線號」就是他的——三支大煙囪，最右邊那支其實是裝飾用的。他在安布拉大飯店 412 號房住了十一年，每天早上都要一份燙平的早報。",
+      "en_draft": "Casimir Roche, old shipping money. The Meridian at Pier 9 is his—three grand funnels, the rightmost purely decorative. He kept Room 412 at the Ambra Hotel for eleven years and wanted his morning paper pressed flat.",
+      "en_final": "Casimir Roche, old shipping money. The Meridian at Pier Nine is his—three tall funnels, the rightmost purely decorative. Eleven years in Room 412 at the Ambra Hotel; took his morning paper pressed flat.",
       "voice_direction": "Unruffled concierge memory; faint hiss of steam iron right after"
     },
     {
@@ -251,9 +251,9 @@
     {
       "id": "CH2_022", "scene": "SC2-03_R1", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
-      "zh": "它抓得到我們的人，這只是問題的一半——真正決定它有多危險的，是它還會順手誤抓多少普通旅客。我先把奧斯塔文過去 12 週的商務客底數跑出來。",
-      "en_draft": "Catching ours is only half the question—what decides how dangerous it is, is how many ordinary travellers it drags onto the same list. Let me check Osthaven's last 12 weeks of business arrivals first.",
-      "en_final": "Catching ours is only half the question. What matters is how many ordinary travellers it drags onto the same list. Let me run Osthaven's last twelve weeks of business arrivals first.",
+      "zh": "它抓得到我們的人，這只是問題的一半——真正決定它有多危險的，是它還會順手誤抓多少普通旅客。我先把奧斯塔文那座港城過去 12 週的商務客底數跑出來。",
+      "en_draft": "Catching ours is only half the question—what decides how dangerous it is, is how many ordinary travellers it drags onto the same list. Let me check the port city of Osthaven's last 12 weeks of business arrivals first.",
+      "en_final": "Catching ours is only half the question. What matters is how many ordinary travellers it drags onto the same list. Let me pull the last twelve weeks of business arrivals for Osthaven port first.",
       "voice_direction": "Clear, calm setup for R1"
     },
     {
@@ -387,26 +387,34 @@
     {
       "id": "CH2_034AC", "scene": "SC2-04_FINK", "branch": "reply_AC", "speaker": "RAINER",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
-      "zh": "海倫娜說得對。這句「每週 14 個名字、一半是我們的人」，我可以帶上七樓。但 14 個只是平均——艾達，每週實際名單會晃多大？萬一我們派到 20 人，或誤報率其實是 1% 呢？",
-      "en_draft": "Helena's right. \"14 names a week, half ours\"—I can take that upstairs. Still, 14 is just an average: how wide is the weekly swing? And what if we send 20, or false alarms are really 1%?",
-      "en_final": "Helena's right. \"Fourteen names a week, half ours\"—I can take that upstairs. Still, fourteen is just an average. How wide is the weekly swing? And what if we send twenty, or false alarms hit 1%?",
+      "zh": "海倫娜說得對，20 分鐘剛好。「每週 14 個名字、一半是我們的人」可以帶上七樓。但 12 週的平均靠得住嗎？萬一派到 20 人或誤報 1% 呢？",
+      "en_draft": "Helena's right, and right on your 20 minutes. \"14 names a week, half ours\"—I can take that upstairs. Still, how solid is that 12-week average? And what if we send 20, or false alarms hit 1%?",
+      "en_final": "Helena's right—and right on twenty minutes. \"Fourteen names a week, half ours\" goes upstairs. Still, how solid is that twelve-week average? And what if we send twenty, or false alarms hit 1%?",
       "voice_direction": "Seasoned analyst instincts pushing deeper into R3"
     },
     {
       "id": "CH2_034B", "scene": "SC2-04_FINK", "branch": "reply_B", "speaker": "RAINER",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
-      "zh": "……14 個，一半。艾達，下次先講名單，別只丟一個九成嚇人。現在把後面算完：每週名單會晃多大？如果我們派到 20 人，或誤報率變 1% 呢？",
-      "en_draft": "...14, half ours. Lead with the list next time, Ada. Now finish the math: how wide does the list swing each week, and what if we send 20 or false alarms hit 1%?",
-      "en_final": "...Fourteen, half ours. Lead with the list next time, Ada. Now finish the math: how wide does the list swing each week, and what if we have twenty people or 1% false alarms?",
+      "zh": "……14 個，一半。艾達，下次先講名單，別只丟九成嚇人。20 分鐘到了，把後面算完：這 12 週的平均靠得住嗎？派到 20 人或誤報 1% 又怎樣？",
+      "en_draft": "...14, half ours. Lead with the list next time, Ada. Your 20 minutes are up—finish the math: how solid is that 12-week average, and what if we send 20 or false alarms hit 1%?",
+      "en_final": "...Fourteen, half ours. Lead with the list next time, Ada. Twenty minutes are up—finish the math: how solid is that twelve-week average, and what if we send twenty or hit 1% false alarms?",
       "voice_direction": "Picks his pen back up, exacting"
     },
     {
       "id": "CH2_035", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
-      "zh": "算出來了。以過去 12 週的波動來看，每週名單的 95% 信賴區間落在 12.2 到 14.8 人之間。如果我們增派到 20 人，名單裡我們的人會衝上 73%；反過來說，只要誤報率多五倍、變 1%，名單就暴增三倍，我們的佔比立刻掉到 16% 左右。",
-      "en_draft": "Done. From the 12-week sample, the 95% confidence interval for weekly list size sits at 12.2 to 14.8 names. Send 20 of ours and precision jumps to 73%; quintuple false alarms to 1% and the list triples, dropping our share to around 16%.",
-      "en_final": "Done. From the 12-week sample, the 95% confidence interval sits at 12.2 to 14.8 names a week. Send twenty of ours and precision jumps to 73%; quintuple false alarms to 1% and the list triples, dropping our share to roughly 16%.",
-      "voice_direction": "Crisp, clear synthesis"
+      "zh": "算出來了。名單長期平均的 95% 信賴區間是 12.2 到 14.8 人——跟宣稱的 13.5 吻合，但單週實際照樣會晃到 10 或 17。",
+      "en_draft": "Done. The 95% confidence interval for the long-run weekly average sits at 12.2 to 14.8 names—consistent with their claimed 13.5, though single weeks still swing from 10 to 17.",
+      "en_final": "Done. The 95% confidence interval for the long-run weekly average sits at 12.2 to 14.8 names—consistent with their claimed 13.5, though single weeks still swing between 10 and 17.",
+      "voice_direction": "Crisp, clear distinction between mean CI and single-week spread"
+    },
+    {
+      "id": "CH2_035b", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "另外，若我們增派到 20 人，名單裡我們的人會衝上 73%；反過來說，只要誤報率變五倍、到 1%，名單就會暴增三倍，我們的佔比掉到 16%。",
+      "en_draft": "Also, send 20 of ours and our share jumps to 73%; quintuple false alarms to 1% and the list triples, dropping our share to roughly 16%.",
+      "en_final": "Send twenty of ours and our share jumps to 73%; quintuple false alarms to 1% and the list triples, dropping our share to roughly 16%.",
+      "voice_direction": "Measured follow-up beat on sensitivity scenarios"
     },
     {
       "id": "CH2_036", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "MILO",
@@ -419,10 +427,18 @@
     {
       "id": "CH2_037", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
-      "zh": "或者……想辦法讓它多誤報一點。你看敏感度掉到 80%，名單幾乎沒動——《紅隼》真正在賣的不是敏感度，是那個 0.2% 的誤報率。米洛，簡報裡有寫 0.2% 是在哪一群人身上測的嗎？",
-      "en_draft": "Or find a way to make it throw more false alarms. Look—dropping sensitivity to 80% barely moves the chart. Kestrel isn't selling sensitivity; it's selling that 0.2% false-alarm rate. Milo, does the deck say who they measured 0.2% on?",
-      "en_final": "Or make it throw more false alarms. Look—dropping sensitivity to 80% barely moves the needle. Kestrel isn't selling sensitivity; it's selling that 0.2% false-alarm rate. Milo, does the deck say who they tested 0.2% on?",
+      "zh": "或者……想辦法讓它多誤報一點。敏感度掉到 80% 名單幾乎沒動——《紅隼》真正在賣的，是那個 0.2% 的誤報率。",
+      "en_draft": "Or find a way to make it throw more false alarms. Dropping sensitivity to 80% barely moves the chart—Kestrel isn't selling sensitivity; it's selling that 0.2% false-alarm rate.",
+      "en_final": "Or make it throw more false alarms. Dropping sensitivity to 80% barely moves the needle—Kestrel isn't selling sensitivity; it's selling that 0.2% false-alarm rate.",
       "voice_direction": "Quiet chill of insight"
+    },
+    {
+      "id": "CH2_037b", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "米洛，簡報裡有寫這 0.2% 是在哪一群人身上測的嗎？",
+      "en_draft": "Milo, does the deck say who they measured that 0.2% on?",
+      "en_final": "Milo, does the deck say who they tested that 0.2% on?",
+      "voice_direction": "Pointed, calm question"
     },
     {
       "id": "CH2_038", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "MILO",
@@ -462,7 +478,7 @@
       "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
       "zh": "提奧多，老兄。聽起來麻醉退得挺不錯。",
       "en_draft": "Teodor, old friend. Sounds like the anesthetic is wearing off nicely.",
-      "en_final": "Teodor, old friend. You sound remarkably spirited.",
+      "en_final": "Teodor, old friend. Sounds like the anesthetic is wearing off nicely.",
       "voice_direction": "Genuine, fond warmth matching CH1 '老兄'"
     },
     {
@@ -587,6 +603,14 @@
       "voice_direction": "Answered far too fast, quiet pride"
     },
     {
+      "id": "CH2_056B_PRE", "scene": "SC2-06_R4_DONE", "branch": "r4_base_rate", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "listening", "panel": null,
+      "zh": "正是如此，櫃檯。我這個外行想到的，也是同一件事——",
+      "en_draft": "Precisely, Front Desk. I was thinking the very same thing—",
+      "en_final": "Precisely, Front Desk. I was thinking the very same thing—",
+      "voice_direction": "Warm approval before pressing the thought experiment"
+    },
+    {
       "id": "CH2_056", "scene": "SC2-06_R4_DONE", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "phone", "expression": "listening", "panel": null,
       "zh": "說謊的命中率 83%，換成勝算是 5:1？櫃檯，容我這個外行請教一句——如果我走進一間坐滿老實人的房間，指著誰說他在說謊，難道也是 5:1 嗎？",
@@ -598,8 +622,8 @@
       "id": "CH2_057", "scene": "SC2-06_R4_DONE", "branch": "main", "speaker": "TEODOR",
       "radio": true, "audio_fx": "phone", "expression": "listening", "panel": null,
       "zh": "……那一年我們天天跟走私犯同桌吃飯。一桌子都在說謊。",
-      "en_draft": "...That year we had dinner with smugglers every week. The whole table was lying.",
-      "en_final": "...That year we ate dinner with smugglers every week. The whole table was lying.",
+      "en_draft": "...That year we had dinner with smugglers every night. The whole table was lying.",
+      "en_final": "...That year we ate dinner with smugglers every night. The whole table was lying.",
       "voice_direction": "Floating unexpectedly out of the hospital speaker"
     },
     {
@@ -613,7 +637,7 @@
     {
       "id": "CH2_059", "scene": "SC2-06_R5_DONE", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
-      "zh": "「他在說謊」值 4 倍、「他很緊張」只有 1.5 倍、「我就是知道」則是 1 倍——欸，我只在真的很棘手的時候才說最後那句話耶。",
+      "zh": "「他在說謊」值 4 倍、「他很緊張」只有 1.5 倍、「我就是知道」則是 1 倍——容我為自己辯解一句，我只在局面真的很棘手時，才會說最後那句話。",
       "en_draft": "4x on \"he's lying\", 1.5x on \"he's nervous\", and 1x on gut instinct? If I may speak in my own defence, I only say that last one when the call is genuinely difficult.",
       "en_final": "Four times on lying, one-point-five on nervous, and dead even on gut instinct? If I may speak in my own defence, I only say that last one when the call is truly tough.",
       "voice_direction": "Dignified, wryly wounded concierge tone—zero slang"
@@ -637,9 +661,9 @@
     {
       "id": "CH2_062", "scene": "SC2-06_R5_DONE", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
-      "zh": "昨天是我在月台上單憑那件灰風衣現場估的。現在這張，是四年累積下來的帳。",
-      "en_draft": "Yesterday was an on-the-spot estimate for one trench coat. This is four years of books.",
-      "en_final": "Yesterday was a platform estimate for one trench coat. This is four years of books.",
+      "zh": "昨天是我在無線電這頭，單憑月台上那件灰風衣現場估的。現在這張，是四年累積下來的帳。",
+      "en_draft": "Yesterday was an on-the-spot estimate over the radio for one trench coat on the platform. This is four years of books.",
+      "en_final": "Yesterday was an on-the-spot radio estimate for one trench coat. This is four years of books.",
       "voice_direction": "Matter-of-fact"
     },
     {
@@ -685,17 +709,17 @@
     {
       "id": "CH2_068", "scene": "SC2-06_R6_DONE", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
-      "zh": "這就是四年紀錄真正能撐起的信賴區間。今晚在藍廳，我原本懷疑 30%，只要你說「他在說謊」，就跳到 63%——最保守的下限也有 37%。這張判讀卡我鎖定了。",
-      "en_draft": "That's the trust four years of records truly earn. Tonight in the Blue Room, if I start at 30% and you call a lie, we jump to 63%—37% even at the conservative bound. Card locked.",
-      "en_final": "That's the trust four years of records truly earn. Tonight in the Blue Room, if I start at 30% and you call a lie, we jump to 63%—37% even at the lower bound. Card locked.",
+      "zh": "今晚在藍廳，假如我原本只懷疑 30%，只要你說「他在說謊」就跳到 63%——連最保守的下限也有 37%。這張判讀卡我鎖定了。",
+      "en_draft": "Tonight in the Blue Room, if I start at 30% and you call a lie, we jump to 63%—37% even at the conservative lower bound. Card locked.",
+      "en_final": "Tonight in the Blue Room, if I start at 30% and you call a lie, we jump to 63%—37% even at the lower bound. Card locked.",
       "voice_direction": "Quiet pride; hospital line clicks off softly"
     },
     {
       "id": "CH2_069", "scene": "SC2-06_R6_DONE", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
-      "zh": "4:1，我記住了。……喔，另一頭好像喀噠一聲掛掉了，護士總算把提奧多的聽筒放回原位。",
-      "en_draft": "4 to 1. Noted. ...It seems the other line just clicked off—the nurse finally put Teodor's receiver back.",
-      "en_final": "Four to one. Noted. ...It seems the other line just clicked off. Sounds like the nurse finally put Teodor's handset back.",
+      "zh": "4 倍，我記住了。……喔，另一頭好像喀噠一聲掛掉了，護士總算把提奧多的聽筒放回原位。",
+      "en_draft": "Four times. Noted. ...It seems the other line just clicked off—the nurse finally put Teodor's receiver back.",
+      "en_final": "Four times. Noted. ...It seems the other line just clicked off. Sounds like the nurse finally put Teodor's handset back.",
       "voice_direction": "Composed warmth, coat hanger clinking as he puts on his jacket"
     },
 
@@ -815,18 +839,42 @@
     {
       "id": "CH2_082", "scene": "SC2-08_TIE", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
-      "zh": "9 號碼頭，21:10。小心腳下。",
-      "en_draft": "Pier 9, 21:10. Watch your step.",
-      "en_final": "Pier Nine, 21:10. Watch your step.",
-      "voice_direction": "Steady, quiet care"
+      "zh": "9 號碼頭，21:10。小心腳下，行李員。",
+      "en_draft": "Pier 9, 21:10. Watch your step, Bellhop.",
+      "en_final": "Pier Nine, 21:10. Watch your step, Bellhop.",
+      "voice_direction": "Steady, quiet care with a rare dry smile"
     },
     {
       "id": "CH2_083", "scene": "SC2-08_TIE", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
-      "zh": "放心，我知道我的船停在哪裡。",
-      "en_draft": "Don't worry—I know where my ship is.",
-      "en_final": "Don't worry. I know where my ship is.",
-      "voice_direction": "Soft door click; distant laundry drum spinning"
+      "zh": "是禮賓，櫃檯。……放心，我知道我的船停在哪裡。",
+      "en_draft": "Concierge, Front Desk. ...Don't worry—I know where my ship is.",
+      "en_final": "Concierge, Front Desk. ...Don't worry. I know where my ship is.",
+      "voice_direction": "Soft chuckle, door click; distant laundry drum spinning"
+    },
+    {
+      "id": "CH2_084A", "scene": "SC2-09_SUMMARY", "branch": "grade_A", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "四倍。櫃檯，妳的帳比提奧多的整齊。",
+      "en_draft": "Four times. Front Desk, your books are tidier than Teodor's.",
+      "en_final": "Four times. Front Desk, your books are tidier than Teodor's.",
+      "voice_direction": "Warm, understated pride closing the chapter"
+    },
+    {
+      "id": "CH2_084B", "scene": "SC2-09_SUMMARY", "branch": "grade_B", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我今晚會記得我值多少。這比大部分的客人知道得多。",
+      "en_draft": "I'll remember what I'm worth tonight. That's more than most guests ever know.",
+      "en_final": "I'll remember what I'm worth tonight. That's more than most guests ever know.",
+      "voice_direction": "Quiet wry composure"
+    },
+    {
+      "id": "CH2_084C", "scene": "SC2-09_SUMMARY", "branch": "grade_C", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "至少領帶是對的。",
+      "en_draft": "At least the tie is right.",
+      "en_final": "At least the tie is right.",
+      "voice_direction": "Gentle dry humour"
     }
   ]
 }

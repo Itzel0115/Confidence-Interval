@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { audio } from '../../audio/AudioManager'
 import { ChoiceArea, SPEAKER_ZH, Subtitles } from '../../components/Comms'
-import { ASSET, MediaImage } from '../../components/Media'
+import { ASSET, MediaImage, hasMedia } from '../../components/Media'
 import { TopBar } from '../../components/TopBar'
 import { ABORT, Seq, useEngine, useSequence } from '../../engine'
 import type { Ch2State } from '../../engine'
@@ -25,7 +25,7 @@ interface Hotspot {
 
 type Modal = null | 'papers' | 'wall' | 'drawer' | 'cage' | 'tax'
 
-const PORTRAIT_OF: Partial<Record<string, 'rainer' | 'milo' | 'teodor_phone' | 'fink'>> = { RAINER: 'rainer', MILO: 'milo', TEODOR: 'teodor_phone', FINK: 'fink' }
+const PORTRAIT_OF: Partial<Record<string, 'rainer' | 'milo' | 'teodor_phone' | 'fink' | 'oscar'>> = { RAINER: 'rainer', MILO: 'milo', TEODOR: 'teodor_phone', FINK: 'fink', OSCAR: 'oscar' }
 
 export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
   const eng = useEngine()
@@ -55,6 +55,14 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
     setBusyState(v)
   }
   const [info, setInfo] = useState<string | null>(null)
+  // 提示條自動消失（不必手動點掉）
+  useEffect(() => {
+    if (!info) return
+    const t = window.setTimeout(() => setInfo(null), Math.min(7000, 2600 + info.length * 90))
+    return () => window.clearTimeout(t)
+  }, [info])
+  /** 進場演出（開場對話／醫院電話）期間：不准點熱點另起序列，避免互相砍台詞 */
+  const introRef = useRef(true)
   const [modal, setModal] = useState<Modal>(null)
   const modalRef = useRef(false)
   modalRef.current = noteOpen || logOpen || !!modal
@@ -92,30 +100,37 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
     ? { id: 'coat', at: { x: 560, y: 150 }, approach: { x: 570, y: 186 }, label: '椅背上的外套' }
     : { id: 'coat', at: { x: 794, y: 470 }, approach: { x: 760, y: 522 }, label: '門口衣架上的外套' }
   const chairReady = mode === 'brief' ? briefDone && ch2.wall : blue
+  // 依進度高亮「下一步主目標」：desk → wall → chair／drawer → cage → chair
+  const nextId = mode === 'brief' ? (!briefDone ? 'desk' : !ch2.wall ? 'wall' : 'chair') : !callDone ? null : !hasKey ? 'drawer' : !blue ? 'cage' : 'chair'
 
   const hotspots: Hotspot[] = useMemo(() => {
     if (mode === 'brief')
       return [
-        { id: 'desk', at: { x: 486, y: 442 }, approach: { x: 486, y: 528 }, label: briefDone ? '簡報桌（紙本）' : '簡報桌：處長在等', urgent: !briefDone },
-        { id: 'wall', at: { x: 490, y: 300 }, approach: { x: 520, y: 371 }, label: ch2.wall ? '情報牆' : '情報牆：釘上照片', locked: !briefDone },
+        { id: 'desk', at: { x: 486, y: 442 }, approach: { x: 486, y: 528 }, label: briefDone ? '簡報桌（紙本）' : '簡報桌：處長在等', urgent: nextId === 'desk' },
+        { id: 'wall', at: { x: 490, y: 300 }, approach: { x: 520, y: 371 }, label: ch2.wall ? '情報牆' : '情報牆：釘上照片', locked: !briefDone, urgent: nextId === 'wall' },
         { id: 'mug', at: { x: 440, y: 152 }, approach: { x: 440, y: 186 }, label: '桌上的白瓷杯' },
-        { id: 'chair', at: { x: 508, y: 156 }, approach: { x: 508, y: 186 }, label: '入座', locked: !chairReady },
+        { id: 'chair', at: { x: 508, y: 156 }, approach: { x: 508, y: 186 }, label: '入座', locked: !chairReady, urgent: nextId === 'chair' },
         coatAt,
         { id: 'coffee', at: { x: 96, y: 368 }, approach: { x: 146, y: 392 }, label: '咖啡機' },
       ]
     return [
-      { id: 'drawer', at: { x: 600, y: 156 }, approach: { x: 600, y: 186 }, label: hasKey ? '提奧多的抽屜（已開）' : '提奧多的抽屜', locked: !callDone },
-      { id: 'cage', at: { x: 150, y: 292 }, approach: { x: 200, y: 360 }, label: blue ? '檔案籠（已取）' : '檔案籠第三格', locked: !callDone },
-      { id: 'chair', at: { x: 508, y: 156 }, approach: { x: 508, y: 186 }, label: '入座', locked: !chairReady },
+      { id: 'drawer', at: { x: 600, y: 156 }, approach: { x: 600, y: 186 }, label: hasKey ? '提奧多的抽屜（已開）' : '提奧多的抽屜', locked: !callDone, urgent: nextId === 'drawer' },
+      { id: 'cage', at: { x: 150, y: 292 }, approach: { x: 200, y: 360 }, label: blue ? '檔案籠（已取）' : '檔案籠第三格', locked: !callDone || !hasKey, urgent: nextId === 'cage' },
+      { id: 'chair', at: { x: 508, y: 156 }, approach: { x: 508, y: 186 }, label: '入座', locked: !chairReady, urgent: nextId === 'chair' },
       { id: 'mug', at: { x: 440, y: 152 }, approach: { x: 440, y: 186 }, label: '桌上的白瓷杯' },
     ]
-  }, [mode, briefDone, ch2.wall, chairReady, coatAt, hasKey, blue, callDone])
-  const nearest = hotspots.find((h) => dist(vera, h.approach) < 44) ?? null
+  }, [mode, briefDone, ch2.wall, chairReady, coatAt, hasKey, blue, callDone, nextId])
+  const nearest =
+    hotspots
+      .filter((h) => dist(vera, h.approach) < 44)
+      .sort((a, b) => dist(vera, a.approach) - dist(vera, b.approach))[0] ?? null
 
   // ---------------------------------------------------------------- 進場演出
   useSequence(
     async (s) => {
       audio.setRain('indoor')
+      introRef.current = true
+      try {
       if (mode === 'brief') {
         audio.elevatorDing()
         await s.wait(900)
@@ -133,6 +148,9 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
         setCall('held')
         setCallDone(true)
       }
+      } finally {
+        introRef.current = false
+      }
     },
     [mode],
   )
@@ -143,13 +161,14 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
       if (lockRef.current) return
       const h = hotspots.find((x) => x.id === id)
       if (!h) return
-      if (busyRef.current && id !== 'coffee' && id !== 'coat') {
+      const e = engRef.current
+      if ((busyRef.current || introRef.current || e.speaking || e.awaiting || !!e.choice) && id !== 'coffee' && id !== 'coat') {
         setInfo('等這段話說完。')
         return
       }
       if (id === 'chair') {
         if (!chairReady) {
-          setInfo(mode === 'brief' ? (briefDone ? '先把照片釘上情報牆。' : '處長在簡報桌等妳。') : callDone ? '先去檔案籠拿藍色筆記本。' : '電話還沒講完。')
+          setInfo(mode === 'brief' ? (briefDone ? '先把照片釘上情報牆。' : '處長在簡報桌等妳。') : !callDone ? '電話還沒講完。' : !hasKey ? '先打開右手邊提奧多的抽屜，拿檔案籠鑰匙。' : '先去檔案籠拿藍色筆記本。')
           return
         }
         lockRef.current = true
@@ -161,9 +180,11 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
       }
       if (id === 'coat') {
         setInfo(
-          eng.gs.tookCoat
-            ? '墨藍呢絨外套搭在椅背上。昨晚她記得帶走了，今天又穿了回來。'
-            : '墨藍呢絨外套還掛在門口衣架上——昨晚她空手進了電梯，今天一進門就看見它在等。',
+          !eng.gs.ch1Known
+            ? '墨藍呢絨外套掛在門口衣架上。今晚雨不會停，出門前記得帶走。'
+            : eng.gs.tookCoat
+              ? '墨藍呢絨外套搭在椅背上。昨晚她記得帶走了，今天又穿了回來。'
+              : '墨藍呢絨外套還掛在門口衣架上——昨晚她空手進了電梯，今天一進門就看見它在等。',
         )
         return
       }
@@ -202,7 +223,12 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
           await s.say('CH2_007', 'CH2_008', 'CH2_009')
           setSpeaker(true)
           audio.uiTick()
-          await s.say('CH2_010', 'CH2_011', 'CH2_012', 'CH2_013', 'CH2_014', 'CH2_015', 'CH2_016', 'CH2_017')
+          await s.say('CH2_010')
+          // 擴音那頭：蒸氣熨斗嘶一聲
+          audio.steamHiss()
+          await s.say('CH2_011', 'CH2_012', 'CH2_013')
+          audio.steamHiss()
+          await s.say('CH2_014', 'CH2_015', 'CH2_016', 'CH2_017')
           const f = (await s.ask(
             [
               { id: 'A', label: '「羅許記得你嗎？」' },
@@ -241,7 +267,16 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
         if (drawer === 'shut') {
           audio.uiTick()
           setDrawer('stuck')
-          setInfo('抽屜卡住了——記得提奧多說要往上抬再拉。')
+          setInfo('抽屜卡住了——記得提奧多說要往上抬再拉。再按 E，或點下方按鈕。')
+          return
+        }
+        // 卡住時再按 E：依序「往上抬起」→「向外拉開」
+        if (drawer === 'stuck') {
+          liftDrawer()
+          return
+        }
+        if (drawer === 'lifted') {
+          pullDrawer()
           return
         }
         if (drawer === 'open') setModal('drawer')
@@ -264,6 +299,7 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
         setModal('cage')
       }
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [hotspots, chairReady, mode, briefDone, callDone, eng, go, stageCtl, ch2.mug, setCh2, run, hasKey, drawer, blue],
   )
 
@@ -409,10 +445,12 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
     setPinned(next)
     if (next.length === 3)
       run(async (s) => {
-        await s.wait(900)
+        // 讓米洛的便條掛上去，看一眼，再自然收起情報牆，處長才開口（字幕不再被彈窗壓住）
+        await s.wait(1700)
         setCh2({ wall: true })
-        await s.say('CH2_020')
         setModal(null)
+        await s.wait(350)
+        await s.say('CH2_020')
         setInfo('照片都釘好了。工作站的椅子在北側平台。')
       })
   }
@@ -470,7 +508,8 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
             ? '檔案籠第三格：藍色那本'
             : '回座位'
   const curSpeaker = eng.line && subActive ? eng.line.speaker : null
-  const portraitId = curSpeaker ? PORTRAIT_OF[curSpeaker] : undefined
+  // 第三幕右上已有醫院聽筒大圖：提奧多說話時不再在左下重複一張聽筒
+  const portraitId = curSpeaker && !(mode === 'notebook' && curSpeaker === 'TEODOR' && call) ? PORTRAIT_OF[curSpeaker] : undefined
   const clock = mode === 'brief' ? (briefDone ? '19:14' : '19:00') : callDone ? '20:12' : '20:05'
 
   return (
@@ -491,11 +530,15 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
           <RainCanvas />
           <MediaImage path={ASSET.officeRoom} alt="2304 室" className="absolute inset-0 h-full w-full object-cover" fallback={<RoomPlaceholder lit />} />
           <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(40% 32% at 49% 78%, rgba(214,190,150,0.07), transparent 70%)' }} />
-          {/* 情報牆已釘上的三張相紙（縮圖） */}
+          {/* 情報牆已釘上的照片：只留低調的小圖釘，不在牆面畫突兀的白矩形 */}
           {mode === 'brief' && pinned.length > 0 && (
-            <div className="pointer-events-none absolute flex gap-[0.4%]" style={{ left: '42.5%', top: '47.5%', width: '12%', zIndex: 300 }}>
-              {pinned.map((i) => (
-                <div key={i} className="h-[2.2vw] flex-1 bg-[#DBD3C3]/85 shadow-md" style={{ transform: `rotate(${[-3, 2, -1][i]}deg)` }} />
+            <div className="pointer-events-none absolute flex justify-between" style={{ left: '43.5%', top: '48.2%', width: '9.5%', zIndex: 300 }} data-testid="wall-pins">
+              {[0, 1, 2].map((i) => (
+                <span
+                  key={i}
+                  className="block h-[7px] w-[7px] rounded-full transition-opacity duration-500"
+                  style={{ background: '#7A2926', boxShadow: '0 1px 2px rgba(0,0,0,0.7)', opacity: pinned.includes(i) ? 0.85 : 0, transform: `translateY(${[0, -2, 1][i]}px)` }}
+                />
               ))}
             </div>
           )}
@@ -526,7 +569,7 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
                       className="absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap bg-[#111A22]/90 px-2.5 py-0.5 text-[12px] text-[#E4DFD4] shadow-md"
                       data-testid="hotspot-label"
                     >
-                      <span className="mr-1 font-mono text-[#D79563]">[E]</span>
+                      {near && <span className="mr-1 font-mono text-[#D79563]">[E]</span>}
                       {h.label}
                     </motion.div>
                   )}
@@ -599,10 +642,15 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="paper-sheet pointer-events-none absolute bottom-[104px] left-6 z-30 w-[96px] p-1 pb-1.5 shadow-[0_10px_24px_rgba(0,0,0,0.6)]"
+            className="paper-sheet pointer-events-none absolute bottom-[104px] left-6 z-[55] w-[96px] p-1 pb-1.5 shadow-[0_10px_24px_rgba(0,0,0,0.6)]"
             data-testid="speaker-portrait"
+            data-portrait={portraitId}
           >
-            <SidePortrait id={portraitId} className="h-[96px] w-full" />
+            {portraitId === 'oscar' ? (
+              <MediaImage path={ASSET.portrait(eng.gs.expression)} alt="奧斯卡" className="h-[96px] w-full object-cover object-[50%_18%]" fallback={<div className="h-[96px] w-full bg-[#1B252E]" />} />
+            ) : (
+              <SidePortrait id={portraitId} className="h-[96px] w-full" />
+            )}
             <div className="mt-1 text-center font-serif-tc text-[10.5px] font-bold tracking-[0.25em] text-[#262E36]">{curSpeaker ? SPEAKER_ZH[curSpeaker] : ''}</div>
           </motion.div>
         )}
@@ -614,7 +662,8 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
       >
         WASD／方向鍵移動 ・ 點地面自動走過去 ・ 靠近菱形標記按 <span className="font-mono text-[#D6CEBE]">E</span>
       </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-30 flex justify-center px-4">
+      {/* 字幕層高於紙感彈窗（z-50）：情報牆、綠本開著時也看得到、點得到 */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-[55] flex justify-center px-4">
         <div className="pointer-events-auto w-[min(860px,90vw)]">
           <Subtitles variant="overlay" />
         </div>
@@ -662,14 +711,24 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => modal !== 'wall' && closeModal()}
+            onClick={() => {
+              // 有台詞時點背景＝推進字幕；沒台詞才收起彈窗（情報牆除外）
+              const e = engRef.current
+              if (e.speaking || e.awaiting) e.skipLine()
+              else if (modal !== 'wall') closeModal()
+            }}
           >
             {modal === 'papers' && <PapersSheet onClose={closeModal} />}
             {modal === 'wall' && <WallBoard pinned={pinned} onPin={pin} done={ch2.wall} busy={busy} onClose={() => setModal(null)} />}
             {modal === 'drawer' && (
               <Sheet title="提奧多的抽屜" tag="往上抬，再拉" onClose={closeModal} wide>
-                <div className="relative h-[220px] overflow-hidden">
-                  <DrawerSvg dice={false} />
+                <div className="relative h-[230px] overflow-hidden" data-testid="drawer-art">
+                  <MediaImage
+                    path={ASSET.illustration('il_sp2_07_drawer_open')}
+                    alt="提奧多的抽屜：黃銅鑰匙、迴紋針、口香糖"
+                    className="h-full w-full object-cover object-bottom"
+                    fallback={<DrawerSvg dice={false} />}
+                  />
                 </div>
                 <p className="mt-3 text-[14px] leading-relaxed">一把黃銅鑰匙、一整盒迴紋針、一條沒拆的口香糖。鑰匙圈上貼著膠帶，提奧多的字：「籠」。</p>
                 <div className="mt-4 text-right">
@@ -680,12 +739,16 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
               </Sheet>
             )}
             {modal === 'cage' && (
-              <Sheet title="檔案籠・第三格" tag="鑰匙：籠" onClose={closeModal}>
-                <p className="text-[13.5px] leading-relaxed text-[#3B454D]">兩本一樣大小的硬殼筆記本並排立著。</p>
-                <div className="mt-4 flex justify-center gap-6">
-                  <NotebookSpine color="#22364A" label="藍色筆記本" onClick={takeBlue} testid="nb-blue" />
-                  <NotebookSpine color="#3E6B53" label="綠色筆記本" onClick={openGreen} testid="nb-green" />
-                </div>
+              <Sheet title="檔案籠・第三格" tag="鑰匙：籠" onClose={closeModal} wide={hasMedia(CAGE_ART)}>
+                <p className="text-[13.5px] leading-relaxed text-[#3B454D]">兩本一樣大小的硬殼筆記本並排躺著。</p>
+                {hasMedia(CAGE_ART) ? (
+                  <CageNotebooks onBlue={takeBlue} onGreen={openGreen} />
+                ) : (
+                  <div className="mt-4 flex justify-center gap-6">
+                    <NotebookSpine color="#22364A" label="藍色筆記本" onClick={takeBlue} testid="nb-blue" />
+                    <NotebookSpine color="#3E6B53" label="綠色筆記本" onClick={openGreen} testid="nb-green" />
+                  </div>
+                )}
               </Sheet>
             )}
             {modal === 'tax' && (
@@ -716,8 +779,8 @@ function Sheet({ title, tag, children, onClose, wide = false }: { title: string;
     <motion.div
       role="dialog"
       aria-label={title}
-      className={`${wide ? 'w-[min(620px,92vw)]' : 'w-[min(540px,92vw)]'} px-8 py-7 text-[#242D35] shadow-[0_24px_60px_rgba(0,0,0,0.75)]`}
-      style={{ background: '#E2DAC9' }}
+      className={`paper-sheet ${wide ? 'w-[min(620px,92vw)]' : 'w-[min(540px,92vw)]'} px-8 py-7 text-[#242D35] shadow-[0_24px_60px_rgba(0,0,0,0.75)]`}
+      style={{ backgroundColor: '#E2DAC9' }}
       initial={{ y: 18, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       exit={{ y: 14, opacity: 0 }}
@@ -750,7 +813,7 @@ function PapersSheet({ onClose }: { onClose: () => void }) {
       onClick={(e) => e.stopPropagation()}
       data-testid="papers"
     >
-      <div className="flex-[1.35] px-7 py-6 text-[#242D35] shadow-[0_24px_60px_rgba(0,0,0,0.75)]" style={{ background: '#E2DAC9', transform: 'rotate(-0.6deg)' }}>
+      <div className="paper-sheet flex-[1.35] px-7 py-6 text-[#242D35] shadow-[0_24px_60px_rgba(0,0,0,0.75)]" style={{ backgroundColor: '#E2DAC9', transform: 'rotate(-0.6deg)' }}>
         <div className="flex items-baseline justify-between border-b border-[#242D35]/20 pb-2">
           <span className="font-serif-tc text-[18px] font-bold tracking-[0.25em]">紅隼</span>
           <span className="font-mono text-[11px] text-[#5B473C]">簡報摘要・共 12 頁</span>
@@ -776,7 +839,7 @@ function PapersSheet({ onClose }: { onClose: () => void }) {
           </div>
         </dl>
       </div>
-      <div className="flex-1 px-7 py-6 text-[#242D35] shadow-[0_24px_60px_rgba(0,0,0,0.75)]" style={{ background: '#D9D0BD', transform: 'rotate(0.8deg)' }}>
+      <div className="paper-sheet flex-1 px-7 py-6 text-[#242D35] shadow-[0_24px_60px_rgba(0,0,0,0.75)]" style={{ backgroundColor: '#D9D0BD', transform: 'rotate(0.8deg)' }}>
         <div className="flex items-baseline justify-between border-b border-[#242D35]/20 pb-2">
           <span className="font-serif-tc text-[18px] font-bold tracking-[0.25em]">價目表</span>
           <span className="font-mono text-[11px] text-[#5B473C]">1 頁</span>
@@ -800,7 +863,7 @@ function PapersSheet({ onClose }: { onClose: () => void }) {
 
 const PHOTOS = [
   { title: '子午線號・九號碼頭', note: '三支煙囪，最右一支是裝飾' },
-  { title: '卡西米爾・羅許', note: '安布拉 412 號房，住了十一年' },
+  { title: '卡西米爾・羅許', note: '安布拉大飯店 412 號房，住了十一年' },
   { title: '籌碼牌背面徽記', note: '一條經線貫穿郵輪剪影' },
 ]
 
@@ -856,14 +919,46 @@ function PhotoArt({ i }: { i: number }) {
     )
   if (i === 1)
     return (
-      <svg viewBox="0 0 160 100" className="h-full w-full" aria-hidden>
-        <rect width="160" height="100" fill="#2A3036" />
-        <circle cx="80" cy="40" r="17" fill="#141A1F" />
-        <path d="M46 100 q4 -36 34 -38 q30 2 34 38 Z" fill="#141A1F" />
-        <rect x="70" y="62" width="20" height="5" fill="#6B2F2C" />
-      </svg>
+      <div className="relative h-full w-full" data-testid="roche-photo">
+        <MediaImage
+          path={ASSET.illustration('il_sp2_06_roche_dossier')}
+          alt="卡西米爾・羅許"
+          className={PHOTO_IMG}
+          style={{ objectPosition: '58% 42%' }}
+          fallback={<RocheClipping />}
+        />
+      </div>
     )
   return <PlaqueCrestSvg />
+}
+
+/** 羅許：檔案剪報質感（舊報網點剪影＋手寫標籤），沒有建檔近照 */
+function RocheClipping() {
+  return (
+    <div className="relative h-full w-full overflow-hidden" style={{ background: '#CFC5AF' }} data-testid="roche-clipping">
+      <svg viewBox="0 0 160 100" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden>
+        <defs>
+          <pattern id="roche-dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <circle cx="1.6" cy="1.6" r="1.05" fill="#2B2A27" />
+          </pattern>
+        </defs>
+        {[14, 20, 26, 32, 38, 44].map((y) => (
+          <rect key={y} x="8" y={y} width={y % 12 ? 44 : 38} height="2.2" fill="#5C564B" opacity="0.45" />
+        ))}
+        <rect x="64" y="8" width="80" height="74" fill="#B9AF98" />
+        <g opacity="0.72">
+          <circle cx="104" cy="36" r="14" fill="url(#roche-dots)" />
+          <path d="M76 82 q4 -28 28 -30 q24 2 28 30 Z" fill="url(#roche-dots)" />
+        </g>
+        {[88, 93].map((y) => (
+          <rect key={y} x="64" y={y} width={y === 88 ? 74 : 52} height="2" fill="#5C564B" opacity="0.5" />
+        ))}
+      </svg>
+      <div className="absolute left-1.5 top-[58%] -rotate-3 px-1 py-[1px] font-serif-tc text-[9.5px] leading-tight text-[#7A2926]" style={{ boxShadow: 'inset 0 0 0 1px rgba(122,41,38,0.6)', background: 'rgba(231,222,203,0.85)' }}>
+        安布拉 412 號・無建檔近照
+      </div>
+    </div>
+  )
 }
 
 function WallBoard({ pinned, onPin, done, busy, onClose }: { pinned: number[]; onPin: (i: number) => void; done: boolean; busy: boolean; onClose: () => void }) {
@@ -892,7 +987,8 @@ function WallBoard({ pinned, onPin, done, busy, onClose }: { pinned: number[]; o
               key={p.title}
               onClick={() => onPin(i)}
               disabled={on}
-              className="relative bg-[#E8E0CF] p-2 pb-3 text-left shadow-[0_10px_22px_rgba(0,0,0,0.55)]"
+              className="paper-sheet relative p-2 pb-3 text-left shadow-[0_10px_22px_rgba(0,0,0,0.55)]"
+              style={{ backgroundColor: '#E8E0CF' }}
               animate={on ? { rotate: [-3, 2, -1][i], y: 0, opacity: 1 } : { rotate: 0, y: 14, opacity: 0.72 }}
               whileHover={on ? {} : { y: 6, opacity: 1 }}
               transition={{ type: 'spring', stiffness: 260, damping: 20 }}
@@ -914,7 +1010,8 @@ function WallBoard({ pinned, onPin, done, busy, onClose }: { pinned: number[]; o
             initial={{ opacity: 0, y: -10, rotate: 4 }}
             animate={{ opacity: 1, y: 0, rotate: 2 }}
             transition={{ delay: 0.3 }}
-            className="mx-auto mt-6 w-[260px] bg-[#E7D9A0] px-4 py-3 text-center font-serif-tc text-[16px] text-[#2B3740] shadow-[0_8px_18px_rgba(0,0,0,0.5)]"
+            className="paper-sheet mx-auto mt-6 w-[260px] px-4 py-3 text-center font-serif-tc text-[16px] text-[#2B3740] shadow-[0_8px_18px_rgba(0,0,0,0.5)]"
+            style={{ backgroundColor: '#E7D9A0' }}
             data-testid="milo-note"
           >
             週日：船長晚宴＝？
@@ -930,6 +1027,39 @@ function WallBoard({ pinned, onPin, done, busy, onClose }: { pinned: number[]; o
         </div>
       )}
     </motion.div>
+  )
+}
+
+/** 安布拉 412 號：遠距跟拍照，手寫標籤註明沒有建檔近照 */
+const CAGE_ART = ASSET.illustration('il_sp2_08_cage_notebooks')
+
+/** A26 檔案籠第三格實繪：直接點畫面裡的兩本筆記本（左藍・右綠） */
+function CageNotebooks({ onBlue, onGreen }: { onBlue: () => void; onGreen: () => void }) {
+  const spots = [
+    { label: '藍色筆記本', sub: '磨損・摺角', onClick: onBlue, testid: 'nb-blue', box: { left: '15%', top: '25%', width: '33%', height: '57%' } },
+    { label: '綠色筆記本', sub: '橡皮筋綁著', onClick: onGreen, testid: 'nb-green', box: { left: '50%', top: '20%', width: '42%', height: '55%' } },
+  ]
+  return (
+    <div className="relative mt-3 aspect-video w-full overflow-hidden shadow-[inset_0_0_0_1px_rgba(36,45,53,0.35)]" data-testid="cage-art">
+      <img src={`./${CAGE_ART}`} alt="檔案籠第三格：藍色與綠色筆記本" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
+      {spots.map((s) => (
+        <motion.button
+          key={s.testid}
+          onClick={s.onClick}
+          className="group absolute flex items-end justify-center pb-2 outline-none"
+          style={s.box}
+          whileHover={{ y: -4 }}
+          data-testid={s.testid}
+          aria-label={s.label}
+        >
+          <span className="absolute inset-0 shadow-[inset_0_0_0_1.5px_rgba(200,154,91,0)] transition-shadow group-hover:shadow-[inset_0_0_0_1.5px_rgba(200,154,91,0.85)] group-focus-visible:shadow-[inset_0_0_0_1.5px_rgba(200,154,91,0.85)]" />
+          <span className="relative whitespace-nowrap bg-[#0D141A]/80 px-2 py-[2px] font-serif-tc text-[12.5px] tracking-[0.12em] text-[#EFE9DC]">
+            {s.label}
+            <span className="ml-1.5 text-[10.5px] text-[#D6CEBE]/75">{s.sub}</span>
+          </span>
+        </motion.button>
+      ))}
+    </div>
   )
 }
 

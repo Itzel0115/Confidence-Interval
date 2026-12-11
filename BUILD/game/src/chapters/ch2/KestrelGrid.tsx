@@ -39,6 +39,12 @@ export interface GridParams {
   fpr: number
 }
 export const CLAIM: GridParams = { ours: 7, sens: 0.93, fpr: 0.002 }
+/** 滑桿旁三顆快速情境（對應賴納問的「如果」） */
+const QUICK: [string, Partial<GridParams>][] = [
+  ['20 人', { ours: 20 }],
+  ['誤報 1%', { fpr: 0.01 }],
+  ['敏感 80%', { sens: 0.8 }],
+]
 
 /** 0：只有人群 1：標出我們的人 2：紅隼標記（R2 後） */
 export type GridStage = 0 | 1 | 2
@@ -218,12 +224,24 @@ export function KestrelGrid({
           <Slider label="我們的人" value={params.ours} min={0} max={60} step={1} fmt={(v) => `${v} 人`} onChange={(v) => set({ ours: v })} testid="sl-ours" />
           <Slider label="誤報率" value={params.fpr} min={0} max={0.05} step={0.0005} fmt={(v) => `${(v * 100).toFixed(2)}%`} onChange={(v) => set({ fpr: v })} testid="sl-fpr" />
           <Slider label="敏感度" value={params.sens} min={0.5} max={1} step={0.01} fmt={(v) => `${Math.round(v * 100)}%`} onChange={(v) => set({ sens: v })} testid="sl-sens" />
-          <div className="flex items-center gap-2 pt-0.5">
-            <button className="btn !px-2 !py-0.5 !text-[11.5px]" disabled={isClaim} onClick={() => onParams?.(CLAIM)} data-testid="sl-reset">
-              重設為簡報宣稱
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <button className="btn !px-2 !py-0.5 !text-[11.5px]" disabled={isClaim} onClick={(e) => { e.currentTarget.blur(); onParams?.(CLAIM) }} data-testid="sl-reset">
+              簡報宣稱
             </button>
+            {QUICK.map(([label, p]) => (
+              <button key={label} className="btn !px-2 !py-0.5 !text-[11.5px]" onClick={(e) => { e.currentTarget.blur(); onParams?.({ ...CLAIM, ...p }) }} data-testid={`sl-quick-${label}`}>
+                {label}
+              </button>
+            ))}
             {onFinish && (
-              <button className="choice choice-accent ml-auto !w-auto !px-3 !py-1 !text-[12.5px]" onClick={onFinish} data-testid="sl-finish">
+              <button
+                className="choice choice-accent ml-auto !w-auto !px-3 !py-1 !text-[12.5px]"
+                onClick={(e) => {
+                  e.currentTarget.blur()
+                  onFinish()
+                }}
+                data-testid="sl-finish"
+              >
                 結束試算 ▸
               </button>
             )}
@@ -254,6 +272,7 @@ function Slider({ label, value, min, max, step, fmt, onChange, testid }: { label
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
+        onPointerUp={(e) => e.currentTarget.blur()}
         className="h-1 flex-1 cursor-pointer accent-[#8E2F2B]"
         data-testid={testid}
       />

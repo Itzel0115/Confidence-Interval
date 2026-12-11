@@ -87,7 +87,7 @@ export function RemedyClock({ remaining, total, untimed }: { remaining: number; 
 }
 
 /** 非月台階段的全寬無框時刻顯示。 */
-export function SceneClock({ label, sub }: { label: string; sub: string }) {
+export function SceneClock({ label, sub, progress = 0.5 }: { label: string; sub: string; progress?: number }) {
   return (
     <div className="flex shrink-0 flex-col gap-1 px-0.5 py-0.5">
       <div className="flex items-baseline justify-between">
@@ -95,7 +95,7 @@ export function SceneClock({ label, sub }: { label: string; sub: string }) {
         <span className="font-mono text-[22px] leading-none tabular text-[#F0E9DC]">{label}</span>
       </div>
       <div className="h-[2px] w-full bg-[#222E38]">
-        <div className="h-full w-1/2 bg-[#8C2D2A]/75" />
+        <motion.div className="h-full bg-[#8C2D2A]/75" initial={false} animate={{ width: `${Math.round(Math.max(0, Math.min(1, progress)) * 1000) / 10}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} data-testid="scene-clock-bar" />
       </div>
     </div>
   )
@@ -171,6 +171,7 @@ export function Subtitles({ variant = 'panel', idleText }: { variant?: 'panel' |
   const { line, skipLine, awaiting, speaking, subEn } = useEngine()
   const active = awaiting || speaking
   if (variant === 'cinema') {
+    const fit = cinemaFit(line?.zh ?? '', subEn)
     return (
       <div
         className={`relative flex h-full w-full items-center justify-center px-8 ${active ? 'cursor-pointer' : ''}`}
@@ -190,16 +191,20 @@ export function Subtitles({ variant = 'panel', idleText }: { variant?: 'panel' |
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="flex w-full max-w-[920px] flex-col items-center text-center"
+              className="flex w-full max-w-[min(960px,calc(100%-330px))] flex-col items-center text-center"
+              data-fit={fit.key}
             >
-              <div className="font-serif-tc text-[11.5px] tracking-[0.36em] text-[#C8A679]">
-                {SPEAKER_ZH[line.speaker]}
-                {line.radio && FX_LABEL[line.audio_fx] && <span className="ml-2 tracking-[0.18em] text-[#8E9BA3]">・{FX_LABEL[line.audio_fx]}</span>}
-              </div>
-              <div className="font-serif-tc sub-balance mt-0.5 text-[18px] leading-[1.52] tracking-[0.04em] text-[#F5EFE3]" data-testid="subtitle">
+              {!fit.inline && (
+                <div className="font-serif-tc text-[11.5px] leading-[1.25] tracking-[0.36em] text-[#C8A679]">
+                  {SPEAKER_ZH[line.speaker]}
+                  {line.radio && FX_LABEL[line.audio_fx] && <span className="ml-2 tracking-[0.18em] text-[#8E9BA3]">・{FX_LABEL[line.audio_fx]}</span>}
+                </div>
+              )}
+              <div className={`font-serif-tc sub-balance tracking-[0.04em] text-[#F5EFE3] ${fit.zh}`} data-testid="subtitle">
+                {fit.inline && <span className="mr-2.5 align-[1px] text-[11px] tracking-[0.3em] text-[#C8A679]">{SPEAKER_ZH[line.speaker]}</span>}
                 {line.zh}
               </div>
-              {subEn && <div className="sub-balance text-[11.5px] italic text-[#8FA1AB]">{line.en_final ?? line.en_draft}</div>}
+              {subEn && <div className="sub-balance line-clamp-2 max-w-full text-[10.5px] italic leading-[1.25] text-[#8FA1AB]">{line.en_final ?? line.en_draft}</div>}
             </motion.div>
           ) : (
             <motion.div
@@ -214,7 +219,7 @@ export function Subtitles({ variant = 'panel', idleText }: { variant?: 'panel' |
           )}
         </AnimatePresence>
         {line && awaiting && (
-          <div className="hint-pulse absolute bottom-2 right-6 font-serif-tc text-[11px] tracking-[0.22em] text-[#C8A679]/85" data-testid="advance-hint">
+          <div className="hint-pulse pointer-events-none absolute bottom-2 right-5 font-serif-tc text-[11px] tracking-[0.16em] text-[#C8A679]/85" data-testid="advance-hint">
             點擊或按 Space 繼續 ▸
           </div>
         )}
@@ -299,6 +304,18 @@ export function Subtitles({ variant = 'panel', idleText }: { variant?: 'panel' |
   )
 }
 
+/**
+ * 74px 字幕帶防溢出：依字數與「附加英文」決定字級與說話者名的位置（上方獨立一行 ↔ 行首內嵌）。
+ * 1280×720 下中欄寬約 950px：18px 約 52 字一行、16px 約 59 字、15px 約 63 字；最長台詞 105 字＝兩行內。
+ */
+function cinemaFit(zh: string, en: boolean): { key: string; inline: boolean; zh: string } {
+  const n = [...zh].length
+  if (en) return { key: 'en', inline: true, zh: 'text-[15px] leading-[1.36]' }
+  if (n <= 44) return { key: 'short', inline: false, zh: 'mt-0.5 text-[18px] leading-[1.5]' }
+  if (n <= 60) return { key: 'mid', inline: false, zh: 'mt-0.5 text-[16.5px] leading-[1.42]' }
+  return { key: 'long', inline: true, zh: 'text-[16px] leading-[1.42]' }
+}
+
 /** TopBar「對話紀錄」抽屜：取代常駐逐字稿框。 */
 export function DialogueLog() {
   const { transcript, logOpen, setLogOpen, subEn, replayLast } = useEngine()
@@ -313,7 +330,7 @@ export function DialogueLog() {
           <motion.aside
             role="dialog"
             aria-label="對話紀錄"
-            className="absolute bottom-0 right-0 top-0 flex w-[min(420px,92vw)] flex-col border-l border-[#2F404B] bg-[#111A22]/97 shadow-2xl"
+            className="absolute bottom-0 right-0 top-0 flex w-[min(420px,92vw)] flex-col bg-[#111A22]/97 shadow-[inset_1px_0_0_#2F404B,0_25px_50px_-12px_rgba(0,0,0,0.25)]"
             initial={{ x: 40 }}
             animate={{ x: 0 }}
             exit={{ x: 40 }}

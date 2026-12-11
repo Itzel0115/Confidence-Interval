@@ -1,7 +1,8 @@
 // 暖紙 R 繪圖區：把直譯器產生的 PlotSpec 畫成「貼在情報桌上的實體統計圖紙」。
 // v2.2：陳舊製圖紙 #DBD3C3、沉降暗槽內陰影、極淡 16px 製圖方格與角落檔案標記 FIG. / R-4.3。
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { IconGrid } from '../components/Analysis'
 import type { Cand } from '../data/types'
 import type { PlotSpec } from './rmini'
@@ -18,7 +19,8 @@ export interface GridData {
 
 const VW = 600
 const VH = 300
-const M = { l: 52, r: 18, t: 44, b: 44 }
+/** 左邊界 58：四位數刻度（3700）不撞旋轉的 y 軸標籤 */
+const M = { l: 58, r: 18, t: 44, b: 44 }
 const LABEL_CAND: Record<string, Cand> = { 帽子: 'A', 綠圍巾: 'B', 灰風衣: 'C' }
 
 /** 無圖時折疊成 28px 紙緣細條。 */
@@ -37,9 +39,21 @@ export function PlotStrip() {
 
 export function PlotPane({ plot, tagsFor, gridData }: { plot: PlotSpec | null; tagsFor?: (label: string) => string[]; gridData?: GridData | null }) {
   const [mode, setMode] = useState<'chart' | 'grid'>('chart')
+  const [zoom, setZoom] = useState(false)
   useEffect(() => {
     if (!gridData) setMode('chart')
   }, [gridData])
+  useEffect(() => {
+    if (!zoom) return
+    const h = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation()
+        setZoom(false)
+      }
+    }
+    window.addEventListener('keydown', h, true)
+    return () => window.removeEventListener('keydown', h, true)
+  }, [zoom])
   const showGrid = mode === 'grid' && !!gridData
   return (
     <div
@@ -58,6 +72,45 @@ export function PlotPane({ plot, tagsFor, gridData }: { plot: PlotSpec | null; t
         </filter>
         <rect width="100%" height="100%" filter="url(#paper-grain)" />
       </svg>
+      {plot && !showGrid && (
+        <button
+          className="absolute left-2.5 top-1.5 z-10 font-serif-tc text-[11px] tracking-[0.12em] text-[#54606A] underline decoration-[#7A2926]/50 underline-offset-4 hover:text-[#1D252D]"
+          onClick={() => setZoom(true)}
+          data-testid="plot-zoom"
+        >
+          放大圖紙
+        </button>
+      )}
+      {zoom &&
+        plot &&
+        createPortal(
+          <AnimatePresence>
+            <motion.div
+              className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0C131A]/82 p-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              onClick={() => setZoom(false)}
+              data-testid="plot-zoom-layer"
+            >
+              <motion.div
+                className="relative aspect-[2/1] w-[min(1120px,92vw)] max-h-[86vh] shadow-[0_24px_60px_rgba(0,0,0,0.75)]"
+                style={{ background: '#DFD5C0', backgroundImage: 'linear-gradient(rgba(29,37,45,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(29,37,45,0.05) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
+                initial={{ scale: 0.94 }}
+                animate={{ scale: 1 }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <svg viewBox={`0 0 ${VW} ${VH}`} className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid meet">
+                  <Chart p={plot} tagsFor={tagsFor} />
+                </svg>
+                <button className="absolute right-3 top-2 font-serif-tc text-[12px] text-[#54606A] underline underline-offset-4 hover:text-[#1D252D]" onClick={() => setZoom(false)} data-testid="plot-zoom-close">
+                  收起（Esc）
+                </button>
+                <div className="absolute bottom-1.5 right-3 font-serif-tc text-[10px] tracking-[0.22em] text-[#1D252D]/45">霍芬分析科</div>
+              </motion.div>
+            </motion.div>
+          </AnimatePresence>,
+          document.body,
+        )}
       {plot && gridData && (
         <div className="absolute right-2.5 top-1.5 z-10 flex items-center gap-2 font-serif-tc text-[11px] tracking-[0.12em]" role="tablist" aria-label="圖紙檢視">
           {(
@@ -231,8 +284,9 @@ function Chart({ p, tagsFor }: { p: PlotSpec; tagsFor?: (label: string) => strin
             </g>
           )
         const pts = l.x.map((x, j) => [sx(x), sy(l.y[j])] as const)
+        // plot(type = "n")：只開座標框，不畫點也不畫線（森林圖先畫框、再疊參考線與區間、最後點）
         const line = l.type === 'l' || l.type === 'b' || l.type === 'o'
-        const dots = l.type !== 'l'
+        const dots = l.type !== 'l' && l.type !== 'n'
         return (
           <g key={i}>
             {line && (

@@ -173,6 +173,8 @@ export interface WorkstationShellProps {
   clock: ReactNode
   /** 奧斯卡相紙肖像是否收高（選項／行動卡出現時建議為 true，確保 1280×720 零裁切） */
   portraitCompact?: boolean
+  /** 可選主相框插槽：章節依說話者切換的大相紙（預設為奧斯卡相紙；需自行遵守 portraitCompact 收高） */
+  portrait?: ReactNode
   /** 奧斯卡肖像下方狀態短語（如「寫程式時，現場時鐘會暫停」） */
   statusNote?: ReactNode
   /** 瞬時提示條 */
@@ -214,6 +216,7 @@ export function WorkstationShell({
   gridData,
   clock,
   portraitCompact = false,
+  portrait,
   statusNote,
   toast,
   rightActions,
@@ -260,7 +263,7 @@ export function WorkstationShell({
           {/* 右：頂部全寬時計 → 獨立全寬奧斯卡相紙肖像 → 前線行動與收發 */}
           <WorkstationColumn on={bootStage >= 3} focus={focus === 'right'} label={rightLabel} locate={booting && bootStage === 3}>
             {clock}
-            <OscarPortrait compact={portraitCompact} />
+            {portrait ?? <OscarPortrait compact={portraitCompact} />}
             {statusNote}
             <AnimatePresence>
               {toast && (

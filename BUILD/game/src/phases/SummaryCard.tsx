@@ -1,6 +1,6 @@
 // 任務摘要卡（BUILD_SPEC v2.1 §3.5；v2.3 §10-7 機密卷宗化：「行動報告・第一章」頁眉＋ A/B/C 印章框）：自然語言標籤；本局 R 腳本可複製／下載為 sp1_session.R。
 import { AnimatePresence, motion } from 'framer-motion'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { audio } from '../audio/AudioManager'
 import { useEngine, useSequence } from '../engine'
 import { CANDS, CAND_LABEL, grade, pct } from '../logic/sp1'
@@ -10,7 +10,7 @@ import { Icon } from '../components/TopBar'
 import { useEscape } from '../components/useDismiss'
 import { useRLab } from '../rlab/RLab'
 import { EV_NATURAL, buildSessionScript } from '../rlab/tasks'
-import { useStartCh2 } from '../chapters/ch2/start'
+import { saveCh1Flags, useStartCh2 } from '../chapters/ch2/start'
 
 /** 'E1+E3+E4' → 「口袋＋看鞋＋丟籌碼」 */
 const SHORT: Record<Ev, string> = { E1: '口袋', E2: '閘口監視器', E3: '看鞋', E4: '丟籌碼' }
@@ -67,6 +67,10 @@ export function SummaryCard() {
     await s.wait(700)
     await s.say(LINE_FOR[result.overall])
   }, [])
+  // CH2 繼承旗標：之後從檔案室直接進第二章也讀得回來（外套、灰風衣小費彩蛋）
+  useEffect(() => {
+    saveCh1Flags({ wrongFirst: gs.wrongFirst, tookCoat: gs.tookCoat })
+  }, [gs.wrongFirst, gs.tookCoat])
 
   const script = useMemo(
     () => buildSessionScript(truth, lab.log, { mode: lab.mode, when: new Date().toLocaleString('zh-TW', { hour12: false }), overall: result.overall }),

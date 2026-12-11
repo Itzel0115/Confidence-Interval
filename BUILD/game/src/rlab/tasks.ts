@@ -42,8 +42,12 @@ export interface RTask {
   probe?: (it: Interp, verdict: true | string) => void
   /** （CH2 起）R 執行錯誤時的專屬偵探回饋；回傳 null 則用預設訊息 */
   explainError?: (err: string, code: string) => string | null
+  /** 挖空／自由模式以近似小數通過時的提示（預設通用句；CH1 出站倍率用分數提示、CH2 用 qt／qnorm 提示） */
+  approxNote?: string
 }
 
+/** CH1 倍率皆為分數：近似小數通過時提醒改用分數 */
+export const CH1_APPROX_NOTE = '# 近似小數也算對！不過用分數（例如 10/3）更精準——已改用精確分數重算，讓之後每一步都精確：'
 export const BLANK_RE = /⟦(\w+)⟧/g
 export const PAL = 'c("#B87333", "#3E6B53", "#6B2F2C")'
 const CAND_ORDER: Cand[] = ['A', 'B', 'C']
@@ -289,6 +293,7 @@ export function taskFirstUpdate(truth: Truth, ev: Ev, key: string, prevKey: stri
   const tail = '\nprob  <- score / ⟦norm⟧(score)   # 更新後的機率（統計稱後驗 posterior）\nround(prob, 3)'
   return {
     id: `upd1_${ev}`,
+    approxNote: CH1_APPROX_NOTE,
     goal: `把「${EV_NATURAL[ev]}」寫進 R：更新三個人的機率`,
     logTitle: `R 實作 2｜第一次機率更新（${EV_NATURAL[ev]}）`,
     brief: { title: '艾達的資料簡報 ・ R 實作 2', lines: [src.brief, `${vn} 是這條線索的倍率：乘上去、再除以總和，三人加起來仍是 100%。`], note: src.note },
@@ -325,6 +330,7 @@ export function taskOneClick(truth: Truth, ev: Ev, key: string): RTask {
   const src = EV_SOURCE[ev as 'E2' | 'E3' | 'E4']
   return {
     id: `updn_${ev}`,
+    approxNote: CH1_APPROX_NOTE,
     goal: `新線索「${EV_NATURAL[ev]}」到手——更新 prob，找出目前的頭號目標`,
     logTitle: `R 實作 2｜更新（${EV_NATURAL[ev]}）`,
     brief: { title: '艾達的資料簡報 ・ 線索更新', lines: [src.brief, '同樣兩步：乘上倍率、除以總和；再讓 R 直接說出誰最可能。'], note: src.note },
@@ -371,6 +377,7 @@ export function taskDependent(truth: Truth, ev: Ev, key: string, prevKey: string
   const tail = '\nprob  <- score / sum(score)\nround(prob, 3)'
   return {
     id: `dep_${ev}`,
+    approxNote: CH1_APPROX_NOTE,
     goal: '相依警告：閘口和鞋子在問同一件事——改用合併倍率重新計算',
     logTitle: 'R 實作 2｜相依陷阱：閘口＋鞋子改用合併倍率',
     warn: 'Warning: 閘口與鞋子都在篩選「是不是賭場員工」，不可當成兩條獨立線索連乘',
@@ -463,6 +470,7 @@ export function taskExitRisk(truth: Truth, cls: 'R' | 'S'): RTask {
   const label = truth.exit.class_label[cls]
   return {
     id: `exit_${cls}`,
+    approxNote: CH1_APPROX_NOTE,
     goal: '和算嫌疑人一模一樣：把兩支監視器的判讀寫進 R，看被跟機率有沒有衝破 50%',
     logTitle: `出站｜CAM-01 ＋ CAM-02 判讀（${label}）`,
     brief: {

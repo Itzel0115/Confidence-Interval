@@ -412,6 +412,36 @@ class AudioManagerImpl {
       }
   }
 
+  /** 擴音電話另一頭的蒸氣熨斗：帶通白噪「嘶——」由強轉弱（CH2_011／013）。 */
+  steamHiss() {
+    if (!this.ctx) return
+    const t = this.ctx.currentTime + 0.05
+    this.noiseBurst(t, 0.9, 0.09, 'bandpass', 5200, 0.9)
+    this.noiseBurst(t + 0.12, 0.55, 0.05, 'highpass', 3800, 0.7)
+  }
+
+  /** 醫院那頭掛上話筒：塑膠喀噠＋叉簧回彈＋一小段斷線嘟聲（CH2_069 前）。 */
+  phoneHangup() {
+    if (!this.ctx) return
+    const t = this.ctx.currentTime + 0.02
+    this.noiseBurst(t, 0.03, 0.45, 'bandpass', 1600, 1.2)
+    this.tone(240, t, 0.05, 0.12, 'square')
+    this.noiseBurst(t + 0.09, 0.02, 0.2, 'bandpass', 2600, 1.5)
+    this.tone(425, t + 0.45, 0.22, 0.035, 'sine')
+  }
+
+  /** 木抽屜關上：木軌低頻摩擦＋骰子在抽屜底輕滾三下（CH2_074）。 */
+  drawerRoll() {
+    if (!this.ctx) return
+    const t = this.ctx.currentTime + 0.02
+    this.noiseBurst(t, 0.42, 0.32, 'lowpass', 420, 0.9)
+    this.noiseBurst(t + 0.4, 0.05, 0.4, 'lowpass', 900, 1)
+    for (let i = 0; i < 3; i++) {
+      this.noiseBurst(t + 0.55 + i * 0.16 * (1 + i * 0.35), 0.025, 0.12 - i * 0.03, 'bandpass', 2400 - i * 300, 2.5)
+      this.tone(1500 - i * 160, t + 0.55 + i * 0.16 * (1 + i * 0.35), 0.03, 0.03 - i * 0.008, 'triangle')
+    }
+  }
+
   footstep(soft = false) {
     if (!this.ctx) return
     const t = this.ctx.currentTime

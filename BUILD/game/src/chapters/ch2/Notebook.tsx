@@ -12,6 +12,8 @@ const WINE = '#7A2926'
 const TYPE_INK: Record<ReadType, string> = { 說謊: '#7A2926', 緊張: '#8A5A2B', 直覺: '#55606A' }
 
 export type NotebookPage = 'log' | 'check'
+/** 第 1–2 頁的列高（橫格線同週期） */
+const ROW_H = 22
 
 export function BlueNotebook({
   page,
@@ -46,9 +48,7 @@ export function BlueNotebook({
         </motion.div>
       </div>
       <div className="relative flex min-h-0 flex-1 flex-col p-1.5 shadow-[0_14px_30px_rgba(0,0,0,0.55)]" style={{ background: NB_BLUE }}>
-        <div className="relative flex min-h-0 flex-1 flex-col px-3 py-2.5" style={{ background: PAPER, color: INK }}>
-          {/* 橫格線 */}
-          <div className="pointer-events-none absolute inset-0 opacity-50" style={{ backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 21px, rgba(34,54,74,0.16) 21px 22px)' }} />
+        <div className="paper-sheet relative flex min-h-0 flex-1 flex-col px-3 py-2.5" style={{ backgroundColor: PAPER, color: INK }}>
           <AnimatePresence mode="wait">
             {page === 'log' ? (
               <motion.div key="log" className="relative flex min-h-0 flex-1 flex-col" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
@@ -80,9 +80,19 @@ export function BlueNotebook({
                   <span>對象</span>
                   <span className="text-right">事後</span>
                 </div>
-                <div className="min-h-0 flex-1 overflow-y-auto pr-1" style={{ scrollbarWidth: 'thin', scrollbarColor: '#B9AE98 transparent' }} data-testid="nb-rows">
+                <div
+                  className="min-h-0 flex-1 overflow-y-auto pr-1"
+                  style={{
+                    scrollbarWidth: 'thin',
+                    scrollbarColor: '#B9AE98 transparent',
+                    // 橫格線跟著列一起捲動，且與 22px 列高對齊
+                    backgroundImage: `repeating-linear-gradient(180deg, transparent 0 ${ROW_H - 1}px, rgba(34,54,74,0.16) ${ROW_H - 1}px ${ROW_H}px)`,
+                    backgroundAttachment: 'local',
+                  }}
+                  data-testid="nb-rows"
+                >
                   {rows.map((r) => (
-                    <div key={r.read_id} className="grid grid-cols-[26px_40px_44px_1fr_40px] items-baseline gap-x-1.5 text-[11.5px] leading-[1.6]" data-nb-row={r.read_id}>
+                    <div key={r.read_id} className="grid grid-cols-[26px_40px_44px_1fr_40px] items-center gap-x-1.5 text-[11.5px]" style={{ height: ROW_H, lineHeight: `${ROW_H}px` }} data-nb-row={r.read_id}>
                       <span className="font-mono text-[10.5px] text-[#5B6670]">{r.read_id}</span>
                       <span className="truncate font-serif-tc text-[#4F5A62]">{r.op}</span>
                       <span className="font-serif-tc font-bold" style={{ color: TYPE_INK[r.read_type] }}>
@@ -157,14 +167,14 @@ function CheckPage() {
 function TwoByTwo({ c }: { c: Calib }) {
   const cell = 'flex items-center justify-center font-mono text-[14px]'
   return (
-    <div className="grid grid-cols-[92px_1fr] items-center gap-2" data-check={c.key}>
-      <div>
-        <div className="font-serif-tc text-[13px] font-bold" style={{ color: TYPE_INK[c.label] }}>
+    <div className="grid grid-cols-[minmax(104px,auto)_1fr] items-center gap-2" data-check={c.key}>
+      <div className="min-w-0">
+        <div className="whitespace-nowrap font-serif-tc text-[13px] font-bold" style={{ color: TYPE_INK[c.label] }}>
           {c.phrase}
         </div>
-        <div className="text-[10px] text-[#5B6670]">{c.unit}</div>
+        <div className="sub-balance text-[10px] leading-snug text-[#5B6670]">{c.unit}</div>
       </div>
-      <div className="grid grid-cols-[64px_1fr_1fr] text-[10.5px]">
+      <div className="grid grid-cols-[auto_1fr_1fr] gap-x-1.5 whitespace-nowrap text-[10.5px]">
         <span />
         <span className="text-center font-serif-tc text-[#5B473C]">他說了</span>
         <span className="text-center font-serif-tc text-[#5B473C]">他沒說</span>
@@ -181,7 +191,10 @@ function TwoByTwo({ c }: { c: Calib }) {
 
 // ----------------------------------------------------------------- 搭檔判讀卡（R6 後鎖定；全劇沿用）
 const LOG_MIN = Math.log(0.25)
-const LOG_MAX = Math.log(12)
+/** 與 R6 森林圖 xlim = c(0.25, 15) 同步 */
+const LOG_MAX = Math.log(15)
+/** 搭檔判讀卡底部白話（「直覺」那句區間跨過 1：證據不足） */
+const CARD_PLAIN: Record<Calib['key'], string> = { lying: '說謊 乘四', nervous: '緊張 乘一點五', gut: '直覺 證據不足（跨過 1）' }
 const xPct = (v: number) => ((Math.log(v) - LOG_MIN) / (LOG_MAX - LOG_MIN)) * 100
 
 export function PartnerCard({ locked }: { locked: boolean }) {
@@ -191,18 +204,32 @@ export function PartnerCard({ locked }: { locked: boolean }) {
       initial={{ opacity: 0, y: 14, rotate: -0.6 }}
       animate={{ opacity: 1, y: 0, rotate: 0 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="relative shrink-0 px-3.5 py-2.5 shadow-[0_14px_30px_rgba(0,0,0,0.6)]"
-      style={{ background: '#E8E0CF', color: INK }}
+      className="paper-sheet relative shrink-0 px-3.5 py-2.5 shadow-[0_14px_30px_rgba(0,0,0,0.6)]"
+      style={{ backgroundColor: '#E8E0CF', color: INK }}
       data-testid="partner-card"
     >
-      <div className="flex items-baseline justify-between">
-        <span className="font-serif-tc text-[13px] font-bold tracking-[0.2em]">搭檔判讀卡・奧斯卡</span>
-        <span className="text-[10px] text-[#5B473C]">四年 40 筆・95% 信賴區間</span>
+      <div className="flex min-h-[24px] items-center justify-between gap-2">
+        <span className="whitespace-nowrap font-serif-tc text-[13px] font-bold tracking-[0.2em]">搭檔判讀卡・奧斯卡</span>
+        <span className="flex items-center gap-2.5">
+          <span className="whitespace-nowrap text-[10px] text-[#5B473C]">四年 40 筆・95% 信賴區間</span>
+          {locked && (
+            <motion.span
+              className="pointer-events-none inline-block whitespace-nowrap border-2 px-1.5 py-0 font-serif-tc text-[12px] font-bold tracking-[0.3em]"
+              style={{ color: WINE, borderColor: WINE, opacity: 0.85, maskImage: 'radial-gradient(circle at 30% 35%, #000 55%, rgba(0,0,0,.7) 85%)', WebkitMaskImage: 'radial-gradient(circle at 30% 35%, #000 55%, rgba(0,0,0,.7) 85%)' }}
+              initial={{ scale: 1.6, opacity: 0, rotate: -14 }}
+              animate={{ scale: 1, opacity: 0.85, rotate: -6 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 18, delay: 0.5 }}
+              data-testid="partner-locked"
+            >
+              已鎖定
+            </motion.span>
+          )}
+        </span>
       </div>
       <div className="mt-1.5 space-y-1">
         {cal.map((c) => (
-          <div key={c.key} className="grid grid-cols-[94px_34px_1fr] items-center gap-2" data-card={c.key}>
-            <span className="truncate font-serif-tc text-[12px] font-bold" style={{ color: TYPE_INK[c.label] }}>
+          <div key={c.key} className="grid grid-cols-[104px_34px_1fr] items-center gap-2" data-card={c.key}>
+            <span className="whitespace-nowrap font-serif-tc text-[12px] font-bold" style={{ color: TYPE_INK[c.label] }}>
               {c.phrase}
             </span>
             <span className="text-right font-mono text-[13px] font-bold">{c.lr_pos.toFixed(1)}</span>
@@ -221,27 +248,18 @@ export function PartnerCard({ locked }: { locked: boolean }) {
           </div>
         ))}
       </div>
-      <div className="mt-1 grid grid-cols-[94px_34px_1fr] text-[9.5px] text-[#5B6670]">
-        <span>{cal.map((c) => c.plain).join('・')}</span>
+      <div className="mt-0.5 grid grid-cols-[104px_34px_1fr] gap-x-2 text-[9.5px] text-[#5B6670]">
         <span />
-        <span className="relative">
-          <span className="absolute -translate-x-1/2" style={{ left: `${xPct(1)}%` }}>
+        <span />
+        <span className="relative h-3">
+          <span className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${xPct(1)}%` }}>
             1＝沒有資訊
           </span>
         </span>
       </div>
-      {locked && (
-        <motion.div
-          className="pointer-events-none absolute right-3 top-6 border-2 px-2 py-0.5 font-serif-tc text-[13px] font-bold tracking-[0.3em]"
-          style={{ color: WINE, borderColor: WINE, opacity: 0.85 }}
-          initial={{ scale: 1.6, opacity: 0, rotate: -14 }}
-          animate={{ scale: 1, opacity: 0.85, rotate: -7 }}
-          transition={{ type: 'spring', stiffness: 380, damping: 18, delay: 0.5 }}
-          data-testid="partner-locked"
-        >
-          已鎖定
-        </motion.div>
-      )}
+      <div className="mt-0.5 whitespace-nowrap text-[10px] text-[#4F5A62]" data-testid="partner-plain">
+        {cal.map((c) => CARD_PLAIN[c.key]).join(' ・ ')}
+      </div>
     </motion.div>
   )
 }

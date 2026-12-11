@@ -1,12 +1,12 @@
 {
-  "script_version": "3.1",
+  "script_version": "3.2",
   "chapter": "CH1 換座 / Changing Seats",
   "set_piece": "SP1 月台上的三個人 / Three Men on the Platform",
   "language_mode": "en_voice_zh_subtitles",
   "voice_cast": {
     "OSCAR": {
       "name": "Oscar Lind (奧斯卡·林德)",
-      "direction": "54yo male, warm weathered European concierge poise—unfailingly courteous under rain and danger, quiet loneliness and deep unspoken loyalty to his partner Theodore"
+      "direction": "54yo male, warm weathered European concierge poise—unfailingly courteous under rain and danger, quiet loneliness and deep unspoken loyalty to his partner Teodor"
     },
     "VERA": {
       "name": "Ada Coren (艾達·柯倫)",
@@ -14,11 +14,11 @@
     },
     "MILO": {
       "name": "Milo Sand (米洛·尚德)",
-      "direction": "27yo male tech officer, genuinely rattled and breathless after seeing Theodore collapse, earnest and pleading"
+      "direction": "27yo male tech officer, genuinely rattled and breathless after seeing Teodor collapse, earnest and pleading"
     },
     "RAINER": {
       "name": "Otto Rainer (奧托·賴納)",
-      "direction": "49yo male division chief, gravelly and economical, gruff exterior hiding rare quiet care"
+      "direction": "62yo male veteran division chief, silver-haired former analyst, gravelly and economical, gruff exterior hiding rare quiet care"
     },
     "PA": {
       "name": "Station PA (車站廣播)",
@@ -50,8 +50,8 @@
       "expression": "listening",
       "panel": null,
       "zh": "提奧多？……聽得到我嗎？",
-      "en_draft": "Theodore? Can you hear me?",
-      "en_final": "Theodore? ... Can you hear me?",
+      "en_draft": "Teodor? Can you hear me?",
+      "en_final": "Teodor? ... Can you hear me?",
       "voice_direction": "Hushed, close to collar mic, calm but noticing the dead silence"
     },
     {
@@ -78,8 +78,8 @@
       "expression": "weary",
       "panel": null,
       "zh": "提奧多……到底是哪一個？",
-      "en_draft": "Theodore... which one is it?",
-      "en_final": "Theodore... which one am I looking for?",
+      "en_draft": "Teodor... which one is it?",
+      "en_final": "Teodor... which one am I looking for?",
       "voice_direction": "Quiet, slightly strained, left unanswered as static fades"
     },
     {
@@ -92,8 +92,8 @@
       "expression": null,
       "panel": null,
       "zh": "艾達！太好了妳還沒走——提奧多剛剛盲腸破了，痛到直接倒在桌子旁邊，救護車五分鐘前才把人抬走！",
-      "en_draft": "Ada! Thank god you're still here—Theodore's appendix just burst. He collapsed right beside the desk; the ambulance only took him five minutes ago!",
-      "en_final": "Ada! Thank God you're still here. Theodore's appendix burst—he collapsed beside the desk. The ambulance took him away barely five minutes ago!",
+      "en_draft": "Ada! Thank god you're still here—Teodor's appendix just burst. He collapsed right beside the desk; the ambulance only took him five minutes ago!",
+      "en_final": "Ada! Thank God you're still here. Teodor's appendix burst—he collapsed beside the desk. The ambulance took him away barely five minutes ago!",
       "voice_direction": "Out of breath, genuinely shaken, rushing down the office steps"
     },
     {
@@ -108,7 +108,7 @@
       "zh": "他還好嗎？送市立醫院了？……米洛，我只是回來拿我忘在椅背上的外套。",
       "en_draft": "Is he going to be all right? Did they take him to City General? ...Milo, I only came back up for the coat I left on the chair.",
       "en_final": "Is he all right? Did they take him to City General? ...Milo, I only came back for the coat I left over the back of my chair.",
-      "voice_direction": "First genuinely concerned for Theodore, then trying to stay grounded"
+      "voice_direction": "First genuinely concerned for Teodor, then trying to stay grounded"
     },
     {
       "id": "CH1_007",
@@ -148,8 +148,8 @@
       "expression": null,
       "panel": null,
       "zh": "耳機還開著，外勤叫奧斯卡，已經在冷雨裡呼叫了一整分鐘。他連提奧多送醫院都還不知道！",
-      "en_draft": "The headset's still live. Our man out there is Oscar—he's been calling in the pouring rain for over a minute, and he doesn't even know Theodore's in an ambulance!",
-      "en_final": "The headset's still live. Our man in the field is Oscar. He's been calling through the rain for a full minute, and he doesn't even know Theodore's been taken to hospital!",
+      "en_draft": "The headset's still live. Our man out there is Oscar—he's been calling in the pouring rain for over a minute, and he doesn't even know Teodor's in an ambulance!",
+      "en_final": "The headset's still live. Our man in the field is Oscar. He's been calling through the rain for a full minute, and he doesn't even know Teodor's been taken to hospital!",
       "voice_direction": "Pressing the headset into her hand, voice tight with worry"
     },
     {
@@ -162,8 +162,8 @@
       "expression": null,
       "panel": null,
       "zh": "今晚要從一名賭場交貨人身上攔截試用品。提奧多倒下前寫的便條都在桌上，妳平常慣用的 R 分析介面我也開好了——妳先走上台坐下，跟他說句話吧。",
-      "en_draft": "Tonight we're lifting a sample off a casino courier. Theodore's handwritten notes are right on the desk, and I pulled up your R console on the middle screen. Just get up to the chair and talk to him.",
-      "en_final": "We're supposed to intercept a prototype from a casino courier tonight. Theodore's notes are on the desk—everything he wrote before he went down. I've brought up your usual R analysis console, too. Just... come up to the station, take the chair, and speak to him.",
+      "en_draft": "Tonight we're lifting a sample off a casino courier. Teodor's handwritten notes are right on the desk, and I pulled up your R console on the middle screen. Just get up to the chair and talk to him.",
+      "en_final": "We're supposed to intercept a prototype from a casino courier tonight. Teodor's notes are on the desk—everything he wrote before he went down. I've brought up your usual R analysis console, too. Just... come up to the station, take the chair, and speak to him.",
       "voice_direction": "Steadier now, trusting Ada completely"
     },
     {
@@ -204,8 +204,8 @@
       "expression": "listening",
       "panel": null,
       "zh": "……提奧多？終於通了嗎？",
-      "en_draft": "...Theodore? Are you finally there?",
-      "en_final": "...Theodore? Have I got you at last?",
+      "en_draft": "...Teodor? Are you finally there?",
+      "en_final": "...Teodor? Have I got you at last?",
       "voice_direction": "Quiet relief tinged with concern as audio locks in"
     },
     {
@@ -218,8 +218,8 @@
       "expression": "listening",
       "panel": null,
       "zh": "呼叫「行李員」，這裡是總部霍芬。你聽得到我嗎？",
-      "en_draft": "Calling Bellboy, this is Hoffen headquarters. Do you read me?",
-      "en_final": "Calling Bellboy. Hoffen Headquarters here. Do you read me?",
+      "en_draft": "Calling Bellhop, this is Hoffen headquarters. Do you read me?",
+      "en_final": "Calling Bellhop. Hoffen Headquarters here. Do you read me?",
       "voice_direction": "Taking a quiet breath, stepping into command voice"
     },
     {
@@ -232,8 +232,8 @@
       "expression": "calm",
       "panel": null,
       "zh": "……是「禮賓」，小姐，不是行李員。霍芬請講——提奧多呢？",
-      "en_draft": "...Concierge, if you please, miss—not Bellboy. Go ahead, Hoffen. Where's Theodore?",
-      "en_final": "...Concierge, if you please, miss. Not Bellboy. Go ahead, Hoffen—where's Theodore?",
+      "en_draft": "...Concierge, if you please, miss—not Bellhop. Go ahead, Hoffen. Where's Teodor?",
+      "en_final": "...Concierge, if you please, miss. Not Bellhop. Go ahead, Hoffen—where's Teodor?",
       "voice_direction": "Momentary surprise at a woman's voice, politely correcting callsign while immediately noticing his old partner is missing"
     },
     {
@@ -246,8 +246,8 @@
       "expression": "listening",
       "panel": null,
       "zh": "提奧多今晚不在。現在由我接你的線——專心看月台，別管這邊。",
-      "en_draft": "Theodore isn't here tonight. I'm taking your line—keep your eyes on the platform, not on this room.",
-      "en_final": "Theodore isn't here tonight. I'm taking your line—keep your eyes on the platform, not on this room.",
+      "en_draft": "Teodor isn't here tonight. I'm taking your line—keep your eyes on the platform, not on this room.",
+      "en_final": "Teodor isn't here tonight. I'm taking your line—keep your eyes on the platform, not on this room.",
       "voice_direction": "Steady, deliberately holding back the hospital news so he stays sharp on the platform"
     },
     {
@@ -260,8 +260,8 @@
       "expression": "listening",
       "panel": null,
       "zh": "……好吧，既然妳這麼說。不過小姐，外頭這雨下得像要把港區淹了。七號車二十二點零四進站，提奧多總是知道它會不會誤點——妳能先幫我確認嗎？我得抓準車門開的那四十秒。",
-      "en_draft": "...Very well, if you say so. Though miss, it's pouring hard enough to drown the harbour out here. The seven's due at twenty-two oh four, and Theodore always knew if it would run late. Can you check for me? I need those forty seconds at the doors.",
-      "en_final": "...Very well, if you say so. Though, miss, it's raining hard enough to drown the harbour out here. The number seven is due at twenty-two oh four, and Theodore always knew if it was running late. Could you check for me? I need to time those forty seconds at the doors.",
+      "en_draft": "...Very well, if you say so. Though miss, it's pouring hard enough to drown the harbour out here. The seven's due at twenty-two oh four, and Teodor always knew if it would run late. Can you check for me? I need those forty seconds at the doors.",
+      "en_final": "...Very well, if you say so. Though, miss, it's raining hard enough to drown the harbour out here. The number seven is due at twenty-two oh four, and Teodor always knew if it was running late. Could you check for me? I need to time those forty seconds at the doors.",
       "voice_direction": "Senses she's deflecting, stays polite, and quietly tests whether the new voice in his ear knows what she's doing"
     },
     {
@@ -344,8 +344,8 @@
       "expression": "listening",
       "panel": "il_sp1_01_platform",
       "zh": "先別急著跟灰風衣。提奧多的便條寫線報對象是賭場的人、很可能是發牌員——光憑「緊張摸口袋」把握才六成，萬一他口袋裡只是私人物品就麻煩了。還有三分半，我們花點時間多查證，有把握再下手。",
-      "en_draft": "Hold off on Grey Coat for a moment. Theodore's notes say our courier works at the casino, likely a dealer—nervousness alone only puts him at sixty per cent, and we can't risk lifting the wrong man's pocket. We have three and a half minutes; let's check another lead first.",
-      "en_final": "Let's not move on the grey coat just yet. Theodore's note says the contact works at the casino, most likely as a dealer. Nervously patting a pocket gives us only sixty per cent confidence. If it's just his own belongings in there, we'll have made a very public mistake. We've three and a half minutes. Let's verify one more thing before we make our move.",
+      "en_draft": "Hold off on Grey Coat for a moment. Teodor's notes say our courier works at the casino, likely a dealer—nervousness alone only puts him at sixty per cent, and we can't risk lifting the wrong man's pocket. We have three and a half minutes; let's check another lead first.",
+      "en_final": "Let's not move on the grey coat just yet. Teodor's note says the contact works at the casino, most likely as a dealer. Nervously patting a pocket gives us only sixty per cent confidence. If it's just his own belongings in there, we'll have made a very public mistake. We've three and a half minutes. Let's verify one more thing before we make our move.",
       "voice_direction": "Thoughtful, respectful of his experience yet firm on evidence"
     },
     {
@@ -456,8 +456,8 @@
       "expression": "listening",
       "panel": "il_sp1_01_platform",
       "zh": "便條說你口袋裡還留著一枚賭場籌碼。走過去，假裝不小心掉在他們三個中間——丟完再撿回來。",
-      "en_draft": "Theodore's note says you still keep a casino chip in your pocket. Walk past and let it drop between the three of them—then pick it back up.",
-      "en_final": "Theodore's note says you still carry a casino chip. Walk past the three of them and let it fall between them—as if by accident. Then pick it up again.",
+      "en_draft": "Teodor's note says you still keep a casino chip in your pocket. Walk past and let it drop between the three of them—then pick it back up.",
+      "en_final": "Teodor's note says you still carry a casino chip. Walk past the three of them and let it fall between them—as if by accident. Then pick it up again.",
       "voice_direction": "Clever, calm tactical suggestion"
     },
     {
@@ -988,8 +988,8 @@
       "expression": "listening",
       "panel": null,
       "zh": "提奧多的便條寫「被跟的機率過五成就繞路」。我先判讀這次鏡頭算重複目擊還是單純巧合，馬上算給你看。",
-      "en_draft": "Theodore's rule is simple: above fifty per cent, you take the detour. Let me weigh this sighting and run the odds right now.",
-      "en_final": "Theodore's note says to take the detour if the chance of a tail is above fifty per cent. Let me work out whether these are two sightings of the same man or just coincidence. I'll have the odds in a moment.",
+      "en_draft": "Teodor's rule is simple: above fifty per cent, you take the detour. Let me weigh this sighting and run the odds right now.",
+      "en_final": "Teodor's note says to take the detour if the chance of a tail is above fifty per cent. Let me work out whether these are two sightings of the same man or just coincidence. I'll have the odds in a moment.",
       "voice_direction": "Calm resolve, bridging naturally into R3"
     },
     {
@@ -1408,8 +1408,8 @@
       "expression": "weary",
       "panel": "il_sp1_04_plaque_reveal",
       "zh": "……這徽記是一條經線穿過郵輪。子午線號。……是羅許的船。",
-      "en_draft": "...A meridian line through an ocean liner. The Meridian. ...That's Roch's ship.",
-      "en_final": "...The emblem—a meridian line running through an ocean liner. The Meridian. ...That's Roch's ship.",
+      "en_draft": "...A meridian line through an ocean liner. The Meridian. ...That's Roche's ship.",
+      "en_final": "...The emblem—a meridian line running through an ocean liner. The Meridian. ...That's Roche's ship.",
       "voice_direction": "Two seconds of heavy rain silence first; his polished warmth drops into quiet gravity"
     },
     {
@@ -1450,8 +1450,8 @@
       "expression": "weary",
       "panel": "il_sp1_04_plaque_reveal",
       "zh": "謝謝妳，柯倫小姐。……那現在任務結束了，可以告訴我提奧多究竟怎麼了嗎？",
-      "en_draft": "Thank you, Miss Coren. ...Now that the job is done, will you tell me what really happened to Theodore?",
-      "en_final": "Thank you, Miss Coren. ...Now that the job's done, will you tell me what happened to Theodore? The truth, if you please.",
+      "en_draft": "Thank you, Miss Coren. ...Now that the job is done, will you tell me what really happened to Teodor?",
+      "en_final": "Thank you, Miss Coren. ...Now that the job's done, will you tell me what happened to Teodor? The truth, if you please.",
       "voice_direction": "Tender, finally letting himself ask the question he held back all night"
     },
     {
@@ -1492,8 +1492,8 @@
       "expression": null,
       "panel": null,
       "zh": "這個是提奧多的安布拉馬克杯，他平常最寶貝，不給別人碰。不過今晚他一定不會介意——我先幫妳換個新杯子，明天寫上妳的名字。",
-      "en_draft": "That's Theodore's old Ambra mug—he's fiercely protective of it. Still, I don't think he'd mind tonight. Let me swap in a fresh one; I'll put your name on it tomorrow.",
-      "en_final": "That's Theodore's Ambra mug. He's terribly protective of it; no one else is allowed to touch it. But I don't think he'll mind tonight. Let me get you a clean one. I'll put your name on it tomorrow.",
+      "en_draft": "That's Teodor's old Ambra mug—he's fiercely protective of it. Still, I don't think he'd mind tonight. Let me swap in a fresh one; I'll put your name on it tomorrow.",
+      "en_final": "That's Teodor's Ambra mug. He's terribly protective of it; no one else is allowed to touch it. But I don't think he'll mind tonight. Let me get you a clean one. I'll put your name on it tomorrow.",
       "voice_direction": "Soft after-hours warmth, quiet gratitude"
     },
     {
@@ -1576,8 +1576,8 @@
       "expression": "calm",
       "panel": null,
       "zh": "櫃檯，妳這手精準度，提奧多醒來可要嫉妒了。",
-      "en_draft": "Front Desk, with precision like that, Theodore's going to be terribly jealous when he wakes up.",
-      "en_final": "Front Desk, with precision like that, Theodore will be green with envy when he wakes up.",
+      "en_draft": "Front Desk, with precision like that, Teodor's going to be terribly jealous when he wakes up.",
+      "en_final": "Front Desk, with precision like that, Teodor will be green with envy when he wakes up.",
       "voice_direction": "Warm, proud admiration (Grade A)"
     },
     {

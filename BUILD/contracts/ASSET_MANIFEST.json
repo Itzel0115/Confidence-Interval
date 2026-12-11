@@ -1,8 +1,8 @@
 {
-  "manifest_version": "1.3",
+  "manifest_version": "1.4",
   "project": "信賴區間（行動代號：子午線） / Confidence Interval: Operation Meridian",
-  "scope": "Phase 1–2 (CH1《換座》＋CH2《行李員》完整正式第一章節)",
-  "total_assets": 22,
+  "scope": "Phase 1–2 (CH1《換座》＋CH2《行李員》完整正式第一章節含 Wave 6 視覺補完)",
+  "total_assets": 26,
   "style_bible": {
     "style_name": "Angular Painterly Espionage Noir",
     "authoritative_references": [
@@ -445,6 +445,78 @@
       "qa_checklist": [
         "與 A21 構圖與人物位置完全對齊",
         "深藍針織領帶在脖子上、酒紅絲質領帶放回盒中，臉不入鏡，無文字"
+      ]
+    },
+    {
+      "id": "A23",
+      "wave": "wave6_ch2_polish",
+      "category": "portrait",
+      "filename": "portrait_fink.png",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_fink.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/角色設計.png", "BUILD/game/public/assets/portraits/portrait_rainer.png"],
+      "usage_in_game": "CH2–CH6 全劇沿用：反情報處長海倫娜・芬克（Helena Fink，58 歲）走廊插話與總部通訊頭像",
+      "prompt_template_zh": "用途：遊戲角色通訊頭像（半身特寫）｜比例：1:1｜主題：58 歲歐洲反情報處長海倫娜・芬克（Helena Fink），冷靜精準、不怒自威。銀灰挑染冷金褐髮緊束為俐落盤髮、硬邊幾何雕刻感顴骨與下顎線、目光冷冽側望如路過走廊門口丟下一句精準判斷。身穿剪裁俐落的深炭藍毛料大衣內搭高領霧灰白襯衫與極小銀質耳釘，無眼鏡、無耳機、無武器。背景同 A15 灰青暗色斜筆厚塗肌理底，臉緣僅帶極細琥珀走廊暖邊光（暖色 <= 1/10）。Angular Painterly Espionage Noir 畫風、圖上無文字。",
+      "prompt_template_en": "Square 1:1 (1024x1024) bust portrait strictly matching the Angular Painterly Espionage Noir brushwork, hard-edged geometric facial facets, dark slate-teal background, and camera framing of the attached Rainer portrait and Character Design Sheet. Subject: Helena Fink, a sharp, formidable 58-year-old European head of counterintelligence. Silver-streaked dark ash-blonde hair swept into a severe neat chignon, crisp angular cheekbones, thin composed lips, cool assessing eyes looking slightly sideward as if speaking a single crisp sentence while passing a corridor doorway. Wearing a structured dark charcoal-navy tailored wool coat over a high-collared muted ivory-grey blouse, minimal small silver stud earrings, NO earpieces, NO glasses, NO weapons. Muted ink-blue (#1D252D) and slate-teal (#303339 to #3C464A) textured impasto background with a razor-thin warm amber (#D79563) corridor rim light (warm area <= 1/10). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO anime, NO text.",
+      "qa_checklist": [
+        "與 A15 賴納頭像筆觸、背景色階與取景比例完全一致",
+        "無眼鏡、無耳機、無武器、圖上無文字，暖光 <= 1/10"
+      ]
+    },
+    {
+      "id": "A24",
+      "wave": "wave6_ch2_polish",
+      "category": "illustration",
+      "filename": "il_sp2_06_roche_dossier.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_06_roche_dossier.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.png"],
+      "usage_in_game": "CH2 第一幕 2304 室情報牆中央相片「卡西米爾・羅許」（替換 SVG 剪影），並供 CH3 登船主線沿用",
+      "prompt_template_zh": "用途：16:9 諜報建檔偷拍風敘事插畫（卡西米爾・羅許）｜比例：16:9｜主題：傍晚雨後歐洲豪華大飯店（安布拉大飯店）石柱階梯門廊外，遠距四分之三側拍五十多歲末歐洲老牌船運豪門卡西米爾・羅許：銀灰後梳髮、貴族般精瘦挺拔、半側冷峻側臉不看鏡頭，身穿午夜藍羊絨長大衣內露暗酒紅絲巾，腋下夾著一份燙得平整的摺疊早報（嚴禁可讀文字）；背景暗石柱、硬邊厚塗濕石板（零鏡面反光）與遠處等候的黑色老式轎車。墨藍冷影基底＋飯店門燈節制琥珀暖光（<= 1/10）。Angular Painterly Espionage Noir 畫風、圖上無文字。",
+      "prompt_template_en": "16:9 (1920x1080) candid espionage surveillance dossier photograph painted strictly in the Angular Painterly Espionage Noir style of the attached Poster and Meridian ship illustration. Subject: Casimir Roche, a wealthy late-50s European shipping magnate, captured from a discreet distant three-quarter angle stepping out beneath the rain-slicked stone portico of a grand European hotel (The Ambra) at dusk. Lean aristocratic posture, slicked dark silver-grey hair, sharp shadowed profile turned away, wearing a heavy midnight-navy cashmere overcoat with a muted burgundy silk scarf tucked inside, carrying a crisply pressed folded morning newspaper under one arm. Behind him: dark stone hotel columns, wet cobbles painted in opaque hard-edged strokes (NO mirror reflections), and a waiting dark vintage sedan. Deep ink-blue (#1D252D), charcoal (#303339), and slate-teal (#3C464A) shadows with restrained warm amber (#D79563) entrance sconce glow (<= 1/10). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO weapons, NO neon, NO readable text.",
+      "qa_checklist": [
+        "夾著燙平摺疊早報且零亂碼文字、濕石板無鏡面反光",
+        "與情報牆兩側 A18 子午線號與 A10 籌碼牌畫風無縫齊平"
+      ]
+    },
+    {
+      "id": "A25",
+      "wave": "wave6_ch2_polish",
+      "category": "illustration",
+      "filename": "il_sp2_07_drawer_open.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_07_drawer_open.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp2_03_drawer_dice.png"],
+      "usage_in_game": "CH2 第三幕 2304 室打開提奧多抽屜取檔案籠鑰匙彈窗插畫（A20 無手、無二十面骰之前傳變體，前端以 object-bottom 聚焦抽屜內部）",
+      "prompt_template_zh": "用途：16:9 敘事靜物前傳變體（提奧多的抽屜・尚無二十面骰）｜比例：16:9｜主題：嚴格以 A20 為像素級基準，完整保留同角度深色舊木抽屜、舊黃銅鑰匙、金屬迴紋針、未拆素色口香糖與冷暗厚塗光影，僅完全移除右側女性手掌／袖口與深紅二十面骰，讓抽屜中央木底留空。Angular Painterly Espionage Noir 畫風、圖上無文字。",
+      "prompt_template_en": "Exact before variation of A20 (il_sp2_03_drawer_dice.png), keeping the identical 16:9 high-angle dark wooden workstation drawer, brass key, paperclips, unopened foil chewing gum pack, lighting, impasto brushwork, and ink-blue/slate-teal palette, with ONLY two removals: completely remove the woman's hand and blazer cuff on the right, and completely remove the crimson twenty-sided die so the wood floor of the drawer is empty. Hand-painted digital impasto gouache, hard-edged geometric facets, NOT 3D render, NOT photography, NO text, NO hand, NO die.",
+      "qa_checklist": [
+        "與 A20 像素級對位，手與深紅二十面骰已完全移除且木紋自然",
+        "前端於第三幕抽屜彈窗套用 object-bottom 聚焦抽屜內鑰匙、迴紋針與口香糖"
+      ]
+    },
+    {
+      "id": "A26",
+      "wave": "wave6_ch2_polish",
+      "category": "illustration",
+      "filename": "il_sp2_08_cage_notebooks.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_08_cage_notebooks.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/場景.png", "BUILD/game/public/assets/illustrations/il_sp2_03_drawer_dice.png"],
+      "usage_in_game": "CH2 第三幕 2304 室打開檔案籠第三格彈窗插畫（左側磨損深藍判讀筆記本含摺角頁、右側米色橡皮筋綁住的墨綠報稅草稿本）",
+      "prompt_template_zh": "用途：16:9 敘事靜物插畫（檔案籠第三格・藍綠兩本硬殼筆記本）｜比例：16:9｜主題：夜間情報辦公室半開的深色鐵絲網檔案籠第三格內，冰冷金屬層板上並排平放兩本同尺寸硬殼布面筆記本：左側為明顯翻舊、邊角磨損的深藍布面本（#22364A），米白書頁間探出一個刻意摺起的紙角（呼應第 3 頁核對頁）；右側為保存完好、套著一條褪色米白橡皮筋的墨綠硬殼本（#3E6B53）。鐵絲網斜影落在層板上，僅一束節制琥珀暖光擦過書背（<= 1/10）。Angular Painterly Espionage Noir 畫風、圖上無文字。",
+      "prompt_template_en": "16:9 (1920x1080) close-up atmospheric still-life illustration strictly matching the Angular Painterly Espionage Noir style. Looking into an unlocked dark steel-mesh filing locker compartment (Slot 3) at night: resting side by side on the cold dark metal shelf are two identical-sized vintage hardbound cloth notebooks—on the left a worn deep slate-blue cloth notebook (#22364A) with frayed edges and one folded cream page corner peeking out, on the right a pristine dark forest-green cloth notebook (#3E6B53) bound with a faded cream rubber band. Diagonal steel-mesh cage shadows cross the shelf with a restrained warm amber (#D79563) corridor slant light (<= 1/10). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO neon, NO readable text.",
+      "qa_checklist": [
+        "藍本磨損摺角與綠本橡皮筋辨識度極高，呼應核對頁與報稅草稿劇情",
+        "鐵絲網格陰影與厚塗筆觸自然，零可讀文字"
       ]
     }
   ]

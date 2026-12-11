@@ -10,39 +10,42 @@ import { buildSp2Script, sp2 } from './data'
 import { useStartCh2 } from './start'
 
 export type Ch2Grade = 'A' | 'B' | 'C'
-const OSCAR_LINE: Record<Ch2Grade, string> = {
-  A: '四比一。櫃檯，妳的帳比提奧多的整齊。',
-  B: '我今晚會記得我值多少。這比大部分的客人知道得多。',
-  C: '至少領帶是對的。',
-}
+/** 結算一句話一律由劇本播放（ch2_script.json：CH2_084A／B／C） */
+const LINE_FOR: Record<Ch2Grade, string> = { A: 'CH2_084A', B: 'CH2_084B', C: 'CH2_084C' }
 const STAMP_INK: Record<Ch2Grade, string> = { A: '#9fc3a9', B: '#C89A5B', C: '#D0837B' }
+/** 與 CH1 結算卡同款的斑駁印泥 */
+const STAMP_MASK = 'radial-gradient(circle at 30% 35%, #000 55%, rgba(0,0,0,.72) 80%)'
 const REPLY_TEXT: Record<'A' | 'B' | 'C', string> = {
   A: '「它每週交出十四個名字，一半是我們的人。」',
   B: '「我們在那邊的人，十個裡它抓得到九個。」',
   C: '「如果它沒吹牛：每週十四個名字，一半是我們的人。」',
 }
-const TIE_TEXT: Record<NonNullable<Ch2State['tie']>, string> = { CRIMSON: '酒紅絲質', NAVY: '深藍針織', SELF: '讓他自己挑（酒紅）' }
+const TIE_TEXT: Record<NonNullable<Ch2State['tie']>, string> = { CRIMSON: '酒紅絲質', NAVY: '深藍針織', SELF: '讓他自己挑' }
+const TIE_WHY: Record<NonNullable<Ch2State['tie']>, string> = {
+  CRIMSON: '提奧多在病床上就猜到了：又是那條酒紅的。',
+  SELF: '交給他自己——他伸手就拿了酒紅，連提奧多都沒猜錯。',
+  NAVY: '四年來第一次沒挑酒紅。深藍在藍廳的燈下比較不顯眼。',
+}
 
 export interface Ch2Result {
   overall: Ch2Grade
   reply: Ch2Grade
   analysis: Ch2Grade
-  discipline: Ch2Grade
   score: number
 }
-/** 給處長的一句話 C＋2／A＋1／B 0；R 未通過 0–1 次＋2、2–4 次＋1；放反電話簿 −1；沒翻綠色筆記本＋1。≥4＝A、≥2＝B。 */
+/**
+ * 給處長的一句話 C＋2／A＋1／B 0；R 送出未通過 0–1 次＋2、2–4 次＋1、5 次以上 0。≥3＝A、≥1＝B、0＝C。
+ * 公平性：放反成電話簿那一次已算在「未通過」裡，不再重複扣分；翻綠色筆記本、電話簿都只記成彩蛋，不懲罰探索。
+ */
 export function gradeCh2(ch2: Ch2State, fails: number): Ch2Result {
   const replyPts = ch2.reply === 'C' ? 2 : ch2.reply === 'A' ? 1 : 0
-  let rPts = fails <= 1 ? 2 : fails <= 4 ? 1 : 0
-  if (ch2.trap) rPts = Math.max(0, rPts - 1)
-  const dPts = ch2.green ? 0 : 1
-  const score = replyPts + rPts + dPts
+  const rPts = fails <= 1 ? 2 : fails <= 4 ? 1 : 0
+  const score = replyPts + rPts
   const g3 = (p: number): Ch2Grade => (p >= 2 ? 'A' : p === 1 ? 'B' : 'C')
   return {
-    overall: score >= 4 ? 'A' : score >= 2 ? 'B' : 'C',
+    overall: score >= 3 ? 'A' : score >= 1 ? 'B' : 'C',
     reply: g3(replyPts),
     analysis: g3(rPts),
-    discipline: dPts ? 'A' : 'C',
     score,
   }
 }
@@ -53,7 +56,7 @@ function Stamp({ g, size = 'md', delay = 0 }: { g: Ch2Grade; size?: 'md' | 'lg';
   return (
     <motion.span
       className={`relative inline-flex shrink-0 items-center justify-center font-serif-tc font-bold ${box}`}
-      style={{ color: ink, border: `2px solid ${ink}`, outline: `1px solid ${ink}`, outlineOffset: 2, opacity: 0.92 }}
+      style={{ color: ink, border: `2px solid ${ink}`, outline: `1px solid ${ink}`, outlineOffset: 2, opacity: 0.92, maskImage: STAMP_MASK, WebkitMaskImage: STAMP_MASK }}
       initial={{ scale: 1.6, opacity: 0, rotate: -14 }}
       animate={{ scale: 1, opacity: 0.92, rotate: -6 }}
       transition={{ delay, type: 'spring', stiffness: 380, damping: 18 }}
@@ -65,7 +68,7 @@ function Stamp({ g, size = 'md', delay = 0 }: { g: Ch2Grade; size?: 'md' | 'lg';
 }
 
 export function Ch2Summary() {
-  const { gs, reset, go } = useEngine()
+  const { gs, reset, go, script: lines } = useEngine()
   const lab = useRLab()
   const startCh2 = useStartCh2()
   const ch2 = gs.ch2
@@ -75,9 +78,12 @@ export function Ch2Summary() {
   const [copied, setCopied] = useState(false)
   const [busy, setBusy] = useState(false)
 
+  const lineId = LINE_FOR[result.overall]
+  const oscarLine = lines[lineId]?.zh ?? ''
   useSequence(async (s) => {
     audio.setRain('indoor')
-    await s.wait(500)
+    await s.wait(700)
+    await s.say(lineId)
   }, [])
 
   // 產出 CH3 繼承旗標
@@ -92,6 +98,7 @@ export function Ch2Summary() {
   const lineDesc = [
     `給處長：${ch2.reply === 'C' ? '名單＋前提' : ch2.reply === 'A' ? '名單' : '覆蓋'}`,
     `電話簿：${ch2.trap ? '放反過一次' : '未觸發'}`,
+    `5 倍：${ch2.five === 'B' ? '先看現場有多少騙子' : ch2.five === 'A' ? '先當 5 倍用' : '—'}`,
     `綠色筆記本：${ch2.green ? '翻過' : '沒翻'}`,
     `領帶：${ch2.tie ? TIE_TEXT[ch2.tie] : '未選'}`,
   ].join(' ・ ')
@@ -132,17 +139,17 @@ export function Ch2Summary() {
   const cal = T.calibration
   const cols: [string, Ch2Grade | null, string, string][] = [
     ['給處長的一句話', result.reply, ch2.reply ? REPLY_TEXT[ch2.reply] : '—', ch2.reply === 'C' ? '名單和前提一起帶上七樓' : ch2.reply === 'A' ? '講了名單，沒講它可能吹牛' : '講了覆蓋率，處長差點把七個人叫回來'],
-    ['R 分析', result.analysis, `送出未通過 ${fails} 次`, ch2.trap ? '敏感度與誤報率放反過一次（電話簿）' : '沒有把兩個比例放反'],
-    ['紀律', result.discipline, ch2.green ? '翻了綠色那本' : '只拿了藍色那本', ch2.green ? '提奧多說了那是他的報稅' : '提奧多交代的事照做'],
-    ['領帶', null, ch2.tie ? TIE_TEXT[ch2.tie] : '—', ch2.tie === 'NAVY' ? '四年來第一次沒挑酒紅' : '提奧多猜對了'],
+    ['R 分析', result.analysis, `送出未通過 ${fails} 次`, ch2.trap ? '放反過一次，名單變電話簿——已算在未通過次數裡' : '沒有把兩個比例放反'],
+    ['彩蛋', null, ch2.green ? '翻了綠色那本' : '只拿了藍色那本', ch2.green ? '提奧多的報稅草稿：「醫療費用今年會很多」。米洛當場抓包。' : '綠色那本還立在第三格，提奧多的祕密保住了。'],
+    ['領帶', null, ch2.tie ? TIE_TEXT[ch2.tie] : '—', ch2.tie ? TIE_WHY[ch2.tie] : '—'],
   ]
 
   return (
-    <div className="flex h-screen items-center justify-center overflow-hidden bg-[#17222C] p-4" data-testid="ch2-summary">
+    <div className="flex h-screen items-start justify-center overflow-y-auto bg-[#17222C] p-4" data-testid="ch2-summary">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-[min(900px,96vw)] bg-[#17222C] px-7 py-5 shadow-2xl"
+        className="my-auto w-[min(900px,96vw)] bg-[#17222C] px-7 py-5 shadow-2xl"
         style={{ backgroundImage: 'repeating-linear-gradient(0deg, rgba(214,206,190,0.018) 0 1px, transparent 1px 4px)', boxShadow: '0 0 0 1px #2F404B, 0 30px 70px rgba(0,0,0,0.6)' }}
         aria-label="CH2 行動報告卡"
       >
@@ -157,7 +164,7 @@ export function Ch2Summary() {
         <div className="mt-4 flex items-start gap-4">
           <div className="min-w-0 flex-1">
             <div className="font-serif-tc text-[26px] leading-snug text-[#E4DFD4]" data-testid="ch2-summary-line">
-              「{OSCAR_LINE[result.overall]}」
+              「{oscarLine}」
             </div>
             <div className="mt-1 text-right text-[13px] text-[#8FA1AB]">— 奧斯卡，九號碼頭</div>
           </div>
@@ -172,10 +179,19 @@ export function Ch2Summary() {
           <div className="bg-[#111A22] px-3 py-2">
             <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">紅隼名單：我們的人佔比</div>
             <div className="mt-0.5 font-mono text-[20px] text-[#E7A39B]">{(B.ppv * 100).toFixed(1)}%</div>
-            <div className="text-[11px] text-[#8FA1AB]">每週約 {B.list_len.toFixed(1)} 人・「如果它沒吹牛」</div>
+            <div className="text-[11px] text-[#8FA1AB]">
+              每週約 {B.list_len.toFixed(1)} 人・
+              {ch2.reply === 'C'
+                ? '妳加了前提「如果它沒吹牛」'
+                : ch2.reply === 'A'
+                  ? '前提「沒吹牛」當時沒講'
+                  : ch2.reply === 'B'
+                    ? '當時只報了九成覆蓋'
+                    : '「如果它沒吹牛」'}
+            </div>
           </div>
           <div className="bg-[#111A22] px-3 py-2">
-            <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">名單長度 95% 信賴區間</div>
+            <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">每週平均名單長度 95% 信賴區間</div>
             <div className="mt-0.5 font-mono text-[20px] text-[#E4DFD4]">
               {L.ci95_lo.toFixed(1)}–{L.ci95_hi.toFixed(1)}
             </div>
@@ -189,7 +205,10 @@ export function Ch2Summary() {
             </div>
           </div>
         </div>
-        <div className="mt-2 flex flex-wrap gap-x-4 text-[12px] text-[#8FA1AB]" data-testid="ch2-partner-line">
+        <div className="mt-2.5 font-serif-tc text-[13px] leading-relaxed text-[#C9C2B3]" data-testid="ch2-title-callback">
+          紅隼的名單、奧斯卡的一句話——今晚都只能信到它們的<span className="text-[#E7A39B]">信賴區間</span>為止。
+        </div>
+        <div className="mt-1.5 flex flex-wrap gap-x-4 text-[12px] text-[#8FA1AB]" data-testid="ch2-partner-line">
           <span className="text-[#C8A679]">搭檔判讀卡</span>
           {cal.map((c) => (
             <span key={c.key}>
@@ -250,7 +269,7 @@ export function Ch2Summary() {
             disabled={busy}
             onClick={async () => {
               setBusy(true)
-              if (!(await startCh2({ wrongFirst: gs.wrongFirst, tookCoat: gs.tookCoat }))) setBusy(false)
+              if (!(await startCh2(gs.ch1Known ? { wrongFirst: gs.wrongFirst, tookCoat: gs.tookCoat } : undefined))) setBusy(false)
             }}
             data-testid="ch2-replay"
           >

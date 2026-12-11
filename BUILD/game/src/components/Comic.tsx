@@ -417,7 +417,7 @@ export function FullscreenComicStage() {
             </div>
           </div>
           <div className="absolute right-4 top-3 z-10 flex items-center gap-2 text-[11px] tracking-[0.2em] text-[#8FA1AB]/80">
-            <span className="font-mono">LIVE ・ {sceneTag(comic)}</span>
+            <span className="font-mono">{LIVE_SCENES.includes(comic.id) ? `LIVE ・ ${sceneTag(comic)}` : sceneTag(comic)}</span>
             <button
               className="btn btn-ghost !px-1.5 !py-0 !text-[11px]"
               onClick={(e) => {
@@ -457,6 +457,8 @@ const EXTRA_SCENES: Partial<Record<ComicState['id'], ExtraComicScene>> = {}
 export function registerComicScene(id: ComicState['id'], def: ExtraComicScene) {
   EXTRA_SCENES[id] = def
 }
+/** 只有監視器（CCTV）畫面才標 LIVE；CH2 抽屜與領帶等室內定格只顯示時刻地點 */
+const LIVE_SCENES: ComicState['id'][] = ['platform_lock', 'harbor_tail']
 const sceneTag = (c: ComicState) => SCENE_TAG[c.id] ?? EXTRA_SCENES[c.id]?.tag(c) ?? ''
 
 const SCENE_TAG: Partial<Record<ComicState['id'], string>> = {

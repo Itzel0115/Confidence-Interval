@@ -54,6 +54,8 @@ export interface Ch2State {
   green: boolean
   /** R4 前對奧斯卡的提問（055A/B/C） */
   ask: 'A' | 'B' | 'C' | null
+  /** R4 後「這句話直接值 5 倍嗎？」：A 直接當 5 倍／B 還要看現場本來有多少騙子 */
+  five: 'A' | 'B' | null
   tie: 'CRIMSON' | 'NAVY' | 'SELF' | null
   /** R5 完成後封存的搭檔判讀卡（概似比） */
   partnerCard: { lying: number; nervous: number; gut: number } | null
@@ -62,7 +64,7 @@ export interface Ch2State {
 }
 export const initialCh2 = (): Ch2State => ({
   brief: null, follow: null, wall: false, mug: false, coffee: false,
-  reply: null, trap: false, green: false, ask: null, tie: null, partnerCard: null, rFails: 0,
+  reply: null, trap: false, green: false, ask: null, five: null, tie: null, partnerCard: null, rFails: 0,
 })
 
 export interface GS {
@@ -93,6 +95,8 @@ export interface GS {
   offPlan: boolean
   arrival: string | null
   tookCoat: boolean
+  /** 是否讀得到 CH1 結算旗標（直接從檔案室進 CH2 且沒玩過 CH1 時為 false：外套文案改中性） */
+  ch1Known: boolean
   expression: Expression
   pinStep: number
   remedyRemaining: number | null
@@ -127,6 +131,7 @@ export const initialGS = (timeMode: TimeMode = 'standard'): GS => ({
   offPlan: false,
   arrival: null,
   tookCoat: false,
+  ch1Known: false,
   expression: 'listening',
   pinStep: 0,
   remedyRemaining: null,
