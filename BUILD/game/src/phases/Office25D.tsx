@@ -181,6 +181,9 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
   const [info, setInfo] = useState<string | null>(null)
   const [toast, setToast] = useState<string | null>(null)
   const [introDone, setIntroDone] = useState(false)
+  const [phoneState, setPhoneState] = useState<'idle' | 'ringing' | 'done'>('idle')
+  const [docModal, setDocModal] = useState<null | 'doc02' | 'doc03' | 'milo'>(null)
+  const [miloTopic, setMiloTopic] = useState<number>(0)
   const [chairReady, setChairReady] = useState(mode === 'epilogue')
   const chairReadyRef = useRef(chairReady)
   chairReadyRef.current = chairReady
@@ -190,23 +193,27 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
   const stageCtl = useAnimationControls()
   const stageRef = useRef<HTMLDivElement>(null)
   const lockRef = useRef(false)
-  // 便條或對話紀錄開著時鎖定 WASD／E／點地面
+  const phoneAnsweredRef = useRef<(() => void) | null>(null)
+  // 便條、對話紀錄或收尾文件彈窗開著時鎖定 WASD／E／點地面
   const modalRef = useRef(false)
-  modalRef.current = noteOpen || logOpen
+  modalRef.current = noteOpen || logOpen || !!docModal
 
   const hotspots: Hotspot[] = useMemo(
     () =>
       mode === 'arrive'
         ? [{ id: 'chair', at: { x: 508, y: 156 }, approach: { x: 508, y: 186 }, label: '入座' }]
         : [
+            ...(phoneState === 'ringing' ? [{ id: 'phone', at: { x: 432, y: 152 }, approach: { x: 432, y: 186 }, label: '接聽來電：賴納' }] : []),
             { id: 'coat', at: { x: 540, y: 150 }, approach: { x: 540, y: 186 }, label: coatTaken ? '外套（已拿）' : '拿外套' },
-            { id: 'wall', at: { x: 490, y: 300 }, approach: { x: 490, y: 370 }, label: '情報板' },
-            { id: 'mug', at: { x: 800, y: 280 }, approach: { x: 760, y: 366 }, label: '提奧多的杯子' },
+            { id: 'wall', at: { x: 490, y: 300 }, approach: { x: 490, y: 370 }, label: '情報板・證物單' },
+            { id: 'roster', at: { x: 205, y: 292 }, approach: { x: 280, y: 332 }, label: '夜間值勤表' },
+            { id: 'coffee', at: { x: 96, y: 368 }, approach: { x: 146, y: 392 }, label: '咖啡機' },
+            { id: 'milo', at: { x: 830, y: 296 }, approach: { x: 760, y: 366 }, label: '跟米洛聊兩句' },
             { id: 'elevator', at: { x: 915, y: 440 }, approach: { x: 905, y: 528 }, label: '進電梯' },
           ],
-    [mode, coatTaken],
+    [mode, coatTaken, phoneState],
   )
-  const nearest = hotspots.find((h) => dist(vera, h.approach) < 40) ?? null
+  const nearest = hotspots.find((h) => dist(vera, h.approach) < 44) ?? null
 
   // ---------------------------------------------------------------- 演出
   useSequence(
@@ -223,15 +230,18 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
         await s.wait(15000)
         if (!lockRef.current) await s.sayAuto('CH1_010')
       } else {
-        await s.wait(800)
+        await s.wait(700)
         await s.say('CH1_093')
-        await s.wait(600)
+        await s.wait(500)
+        setPhoneState('ringing')
         audio.phoneRing()
-        await s.wait(2200)
+        // 等玩家親自走去工作站接起賴納的電話
+        await s.until(new Promise<void>((res) => (phoneAnsweredRef.current = res)))
+        setPhoneState('done')
         await s.say('CH1_094', 'CH1_095', 'CH1_096')
         setIntroDone(true)
-        await s.wait(60000)
-        setToast('右螢幕亮了一次｜櫃檯：咖啡館的咖啡機是壞的。我留了一張紙條給老闆。')
+        await s.wait(45000)
+        setToast('右螢幕亮了一次｜奧斯卡：咖啡館的咖啡機是壞的。我留了張紙條給老闆。')
       }
     },
     [mode],
@@ -254,17 +264,45 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
         go('WORKSTATION_BOOT')
         return
       }
+      if (id === 'phone') {
+        setInfo(null)
+        phoneAnsweredRef.current?.()
+        phoneAnsweredRef.current = null
+        return
+      }
       if (id === 'coat') {
         if (!coatTaken) {
           setCoatTaken(true)
           patch({ tookCoat: true })
         }
-        setInfo('墨藍色。今晚她就是為了這件外套回來的。')
+        setInfo('墨藍呢絨外套。今晚她原本只是上樓拿回這件衣服的。')
         return
       }
-      if (id === 'wall') return setInfo('情報板：子午線號徽記照片——一條經線穿過一艘船的剪影。旁邊空著。')
-      if (id === 'mug') return setInfo('提奧多的杯子（米洛拿到技術台了）：白色瓷杯，安布拉大飯店的徽記，杯口有一個小缺角。')
+      if (id === 'wall') {
+        setInfo(null)
+        setDocModal('doc03')
+        return
+      }
+      if (id === 'roster') {
+        setInfo(null)
+        setDocModal('doc02')
+        return
+      }
+      if (id === 'coffee') {
+        setInfo('咖啡機水箱邊緣結了一圈白白的鈣質水垢——少說三個月沒清過。旁邊的咖啡罐只剩不到兩匙。')
+        return
+      }
+      if (id === 'milo') {
+        setInfo(null)
+        setMiloTopic(0)
+        setDocModal('milo')
+        return
+      }
       if (id === 'elevator') {
+        if (phoneState === 'ringing') {
+          setInfo('桌上的內線電話還在響——先接一下賴納處長再走吧。')
+          return
+        }
         lockRef.current = true
         setInfo(null)
         audio.elevatorDing()
@@ -277,7 +315,7 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
         go('SUMMARY_CARD')
       }
     },
-    [coatTaken, eng, go, patch, say, stageCtl],
+    [coatTaken, eng, go, patch, phoneState, say, stageCtl],
   )
 
   const walkTo = useCallback((target: P, then?: string) => {
@@ -291,6 +329,10 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
   // ---------------------------------------------------------------- 輸入
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && docModal) {
+        setDocModal(null)
+        return
+      }
       if (modalRef.current) return
       const el = e.target as HTMLElement | null
       if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) return
@@ -302,7 +344,7 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
         e.preventDefault()
       }
       if (k === 'e' || k === 'enter') {
-        const h = hotspots.find((x) => dist(veraRef.current, x.approach) < 40)
+        const h = hotspots.find((x) => dist(veraRef.current, x.approach) < 44)
         if (h) void interact(h.id)
       }
     }
@@ -313,15 +355,15 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
       window.removeEventListener('keydown', down)
       window.removeEventListener('keyup', up)
     }
-  }, [hotspots, interact])
+  }, [hotspots, interact, docModal])
 
   useEffect(() => {
-    if (noteOpen || logOpen) {
+    if (noteOpen || logOpen || docModal) {
       keys.current.clear()
       pathRef.current = []
       pendingRef.current = null
     }
-  }, [noteOpen, logOpen])
+  }, [noteOpen, logOpen, docModal])
 
   useEffect(() => {
     let raf = 0
@@ -414,9 +456,11 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
       ? chairReady
         ? '走上北側平台，坐到工作站前'
         : '聽米洛說明狀況'
-      : introDone
-        ? '自由走動・走進電梯結束本章'
-        : '收尾'
+      : phoneState === 'ringing'
+        ? '工作站的內線電話在響——接聽賴納處長來電'
+        : introDone
+          ? '自由看看辦公室・搭電梯結束今晚值班'
+          : '值班收尾'
 
   return (
     <div className="fixed inset-0 overflow-hidden bg-[#111A22] select-none" data-testid="office-root">
@@ -447,6 +491,7 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
           {hotspots.map((h) => {
             const near = nearest?.id === h.id
             const locked = h.id === 'chair' && !chairReady
+            const urgent = h.id === 'phone'
             return (
               <div
                 key={h.id}
@@ -456,20 +501,23 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
               >
                 <motion.div
                   className="mx-auto h-[11px] w-[11px] rotate-45 border"
-                  style={{ borderColor: near ? '#D6CEBE' : 'rgba(214,206,190,0.5)', background: near ? 'rgba(214,206,190,0.22)' : 'transparent' }}
-                  animate={locked ? { opacity: 0.3 } : { opacity: [0.5, 1, 0.5] }}
-                  transition={locked ? { duration: 0.3 } : { repeat: Infinity, duration: 2.4 }}
+                  style={{
+                    borderColor: urgent ? '#D79563' : near ? '#D6CEBE' : 'rgba(214,206,190,0.5)',
+                    background: urgent ? 'rgba(215,149,99,0.4)' : near ? 'rgba(214,206,190,0.22)' : 'transparent',
+                  }}
+                  animate={locked ? { opacity: 0.3 } : urgent ? { scale: [1, 1.35, 1], opacity: [0.7, 1, 0.7] } : { opacity: [0.5, 1, 0.5] }}
+                  transition={locked ? { duration: 0.3 } : { repeat: Infinity, duration: urgent ? 1.1 : 2.4 }}
                 />
                 <AnimatePresence>
-                  {near && !locked && (
+                  {(near || urgent) && !locked && (
                     <motion.div
                       initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
-                      className="absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap border border-[#2F404B] bg-[#111A22]/85 px-2 py-0.5 text-[12px] text-[#E4DFD4]"
+                      className="absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap bg-[#111A22]/90 px-2.5 py-0.5 text-[12px] text-[#E4DFD4] shadow-md"
                       data-testid="hotspot-label"
                     >
-                      <span className="mr-1 font-mono text-[#D6CEBE]">[E]</span>
+                      <span className="mr-1 font-mono text-[#D79563]">[E]</span>
                       {h.label}
                     </motion.div>
                   )}
@@ -565,12 +613,163 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
       </AnimatePresence>
       {toast && (
         <div
-          className="absolute right-4 top-16 z-40 max-w-xs cursor-pointer border border-[#2F404B] bg-[#111A22]/92 px-3 py-2 text-[13px] text-[#E4DFD4]"
+          className="absolute right-4 top-16 z-40 max-w-xs cursor-pointer bg-[#111A22]/94 px-3.5 py-2 text-[13px] text-[#E4DFD4] shadow-xl"
           onClick={() => setToast(null)}
         >
           {toast}
         </div>
       )}
+      {/* ------------------------------------------------ 收尾文件與米洛閒聊（實體紙感，零 AI 直線） */}
+      <AnimatePresence>
+        {docModal && (
+          <motion.div
+            key={docModal}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C131A]/75 px-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setDocModal(null)}
+          >
+            {docModal === 'doc02' && (
+              <motion.div
+                role="dialog"
+                aria-label="DOC-02 夜間值勤表"
+                className="w-[min(540px,92vw)] px-8 py-7 text-[#242D35] shadow-[0_24px_60px_rgba(0,0,0,0.75)]"
+                style={{ background: '#E2DAC9' }}
+                initial={{ y: 18, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: 14, opacity: 0 }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-baseline justify-between border-b border-[#242D35]/20 pb-2">
+                  <span className="font-serif-tc text-[17px] font-bold tracking-[0.2em]">二三零四室・夜間值勤表</span>
+                  <span className="font-mono text-[11px] text-[#5B473C]">十一月第三週</span>
+                </div>
+                <div className="mt-4 space-y-2.5 font-serif-tc text-[14.5px] leading-relaxed">
+                  <div className="flex justify-between border-b border-[#242D35]/10 pb-1.5 text-[#58636C]">
+                    <span>11/18（三） 21:00–02:00</span>
+                    <span>提奧多・林德奎斯特 ／ 米洛</span>
+                  </div>
+                  <div className="flex justify-between border-b border-[#242D35]/10 pb-1.5">
+                    <span>11/19（四） 21:00–02:00</span>
+                    <span>
+                      <s className="mr-2 text-[#6F7880]">提奧多</s>
+                      <span className="font-bold text-[#7A2926]">艾達・柯倫（臨時接線）</span>
+                    </span>
+                  </div>
+                  <div className="flex justify-between pb-1">
+                    <span>11/20（五） 19:00</span>
+                    <span className="font-bold">全員簡報・子午線號記憶卡（賴納親批）</span>
+                  </div>
+                </div>
+                <p className="mt-4 text-[12.5px] leading-relaxed text-[#4F5A62]">
+                  鉛筆註記（米洛筆跡）：提奧多在市立醫院 408 病房，手術順利。安布拉那個缺角馬克杯我先幫他收在技術台抽屜。
+                </p>
+                <div className="mt-5 text-right text-[11.5px] text-[#5B473C]">
+                  <button className="underline underline-offset-4 hover:text-[#1D252D]" onClick={() => setDocModal(null)}>
+                    合上值勤表（Esc）
+                  </button>
+                </div>
+              </motion.div>
+            )}
+            {docModal === 'doc03' && (
+              <motion.div
+                role="dialog"
+                aria-label="DOC-03 證物登記單"
+                className="w-[min(540px,92vw)] px-8 py-7 text-[#242D35] shadow-[0_24px_60px_rgba(0,0,0,0.75)]"
+                style={{ background: '#E2DAC9' }}
+                initial={{ y: 18, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: 14, opacity: 0 }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-baseline justify-between border-b border-[#242D35]/20 pb-2">
+                  <span className="font-serif-tc text-[17px] font-bold tracking-[0.2em]">證物登記單・鐘樓站案</span>
+                  <span className="font-mono text-[11px] text-[#7A2926]">待解封</span>
+                </div>
+                <dl className="mt-4 space-y-2.5 text-[14px] leading-relaxed">
+                  <div className="grid grid-cols-[96px_1fr] gap-2">
+                    <dt className="font-serif-tc text-[#5B473C]">入庫物品</dt>
+                    <dd>深墨藍大額賭場籌碼牌一枚（中空改裝）、微型記憶卡一張</dd>
+                  </div>
+                  <div className="grid grid-cols-[96px_1fr] gap-2">
+                    <dt className="font-serif-tc text-[#5B473C]">背蓋徽記</dt>
+                    <dd>一條垂直經線貫穿遠洋郵輪剪影——奧斯卡確認為「子午線號」（羅許名下）</dd>
+                  </div>
+                  <div className="grid grid-cols-[96px_1fr] gap-2">
+                    <dt className="font-serif-tc text-[#5B473C]">取得時間</dt>
+                    <dd>11 月 19 日 22:04（{eng.gs.wrongFirst ? '車門口補救得手' : '首次指定命中'}，{eng.gs.arrival ?? '22:14'} 抵達安全點）</dd>
+                  </div>
+                  <div className="grid grid-cols-[96px_1fr] gap-2">
+                    <dt className="font-serif-tc text-[#5B473C]">加密內容</dt>
+                    <dd className="text-[#7A2926]">留待明晚 19:00 簡報由分析科接手拆解</dd>
+                  </div>
+                </dl>
+                <div className="mt-5 text-right text-[11.5px] text-[#5B473C]">
+                  <button className="underline underline-offset-4 hover:text-[#1D252D]" onClick={() => setDocModal(null)}>
+                    收好登記單（Esc）
+                  </button>
+                </div>
+              </motion.div>
+            )}
+            {docModal === 'milo' && (
+              <motion.div
+                role="dialog"
+                aria-label="與米洛對話"
+                className="w-[min(580px,92vw)] bg-[#141D26] px-7 py-6 text-[#E5DDD0] shadow-[0_24px_60px_rgba(0,0,0,0.82)]"
+                initial={{ y: 18, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: 14, opacity: 0 }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-baseline justify-between pb-3">
+                  <span className="font-serif-tc text-[17px] font-bold tracking-[0.2em] text-[#F2ECE0]">米洛・技術台邊</span>
+                  <span className="text-[12px] text-[#8E9BA3]">他正把提奧多的安布拉缺角杯收進抽屜</span>
+                </div>
+                <div className="flex flex-wrap gap-2 pb-4">
+                  {['提奧多的那條歪線', '奧斯卡這個人', '你不早點回家嗎？'].map((title, idx) => (
+                    <button
+                      key={title}
+                      onClick={() => setMiloTopic(idx)}
+                      className={`px-3 py-1.5 font-serif-tc text-[13px] tracking-[0.06em] transition-colors ${
+                        miloTopic === idx ? 'bg-[#E2DAC9] font-bold text-[#1D252D]' : 'bg-[#1D2834] text-[#C8C0B2] hover:bg-[#243240]'
+                      }`}
+                    >
+                      {title}
+                    </button>
+                  ))}
+                </div>
+                <div className="min-h-[112px] bg-[#0E151C] px-5 py-4 text-[14.5px] leading-[1.8] text-[#E5DDD0]">
+                  {miloTopic === 0 && (
+                    <p>
+                      「妳有注意到便條最底下『22:04 七號』後面那條斜掉的筆劃嗎？他就是寫到那裡突然彎下腰的。救護員來的時候，他還死抓著那張紙不放，一直念著奧斯卡在三號月台淋雨……今晚還好妳剛好上來拿外套。」
+                    </p>
+                  )}
+                  {miloTopic === 1 && (
+                    <p>
+                      「奧斯卡以前在安布拉大飯店當了十幾年首席禮賓，跟提奧多搭檔最久。他這個人啊，妳只要跟他說『你決定』，他永遠會選對別人最省事的那條路，不太會顧自己。
+                      {eng.gs.wrongFirst
+                        ? '對了，剛才車門口那麼趕，他摸錯人之後居然還順手把小費跟鋼筆好好塞回人家口袋——真是拿他沒辦法。'
+                        : '不過剛才聽他在耳機裡跟妳開玩笑的語氣，他已經把妳當自己人了。'}
+                      」
+                    </p>
+                  )}
+                  {miloTopic === 2 && (
+                    <p>
+                      「我等外頭這場雨變得比較有禮貌再走吧。況且賴納說明晚七點簡報，我得先把三號月台的監視器片段備份乾淨——倒是妳，別忘了把椅子上的墨藍外套拿走，明天見，艾達。」
+                    </p>
+                  )}
+                </div>
+                <div className="mt-4 text-right text-[12px] text-[#8E9BA3]">
+                  <button className="underline underline-offset-4 hover:text-[#F2ECE0]" onClick={() => setDocModal(null)}>
+                    先忙你的吧（Esc）
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

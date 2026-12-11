@@ -106,37 +106,14 @@ export function PlatformBars({ post, excluded = [], frozenLabel }: { post: ProbM
   )
 }
 
-export function FollowBar({ p, threshold, hist }: { p: number; threshold: number; hist: number[] }) {
-  return (
-    <section aria-label="被跟機率" className="space-y-2">
-      <div className="panel-title">有人跟著他？（這一路，不是此刻）</div>
-      <div className="relative h-8 rounded-sm bg-[#17222C] border border-[#2F404B] overflow-hidden">
-        <motion.div className="absolute inset-y-0 left-0 bg-[#6B2F2C]" animate={{ width: `${p * 100}%` }} transition={spring} />
-        <div className="absolute inset-y-0 border-l-2 border-dashed border-[#964641]" style={{ left: `${threshold * 100}%` }} />
-        <div className="absolute -top-0.5 text-[10px] text-[#D0837B]" style={{ left: `calc(${threshold * 100}% + 4px)` }}>
-          50% 五成以上就繞
-        </div>
-        <div className="absolute right-2 inset-y-0 flex items-center font-mono text-[15px] tabular-nums" data-testid="follow-p">
-          {pct(p, 1)}
-        </div>
-      </div>
-      <div className="flex gap-1 text-[11px] text-[#8FA1AB] font-mono">
-        <span>25.0%</span>
-        {hist.map((h, i) => (
-          <span key={i}>→ {pct(h, 1)}</span>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 // ---------------------------------------------------------------- 千次圖示網格
-export function IconGrid({ probs, labels, colors, seed, caption }: {
+export function IconGrid({ probs, labels, colors, seed, caption, paper = false }: {
   probs: number[]
   labels: string[]
   colors: string[]
   seed: number
   caption: string
+  paper?: boolean
 }) {
   const cells = useMemo(() => {
     const q = quotas(probs, 1000)
@@ -150,22 +127,25 @@ export function IconGrid({ probs, labels, colors, seed, caption }: {
     return { out, q }
   }, [probs, seed])
   return (
-    <div aria-label="千次圖示網格">
-      <div className="text-[12px] text-[#8FA1AB] mb-1">{caption}</div>
-      <svg viewBox="0 0 500 200" className="w-full rounded-sm bg-[#17222C] border border-[#2F404B]">
+    <div aria-label="千次圖示網格" className={paper ? 'flex h-full flex-col justify-center px-4 py-2.5 text-[#1D252D]' : ''}>
+      <div className={paper ? 'mb-1.5 font-serif-tc text-[12px] tracking-[0.06em] text-[#283038]' : 'mb-1 text-[12px] text-[#8FA1AB]'}>{caption}</div>
+      <svg
+        viewBox="0 0 500 200"
+        className={paper ? 'w-full max-h-[68%] bg-[#D4C9B2]/75' : 'w-full rounded-sm border border-[#2F404B] bg-[#17222C]'}
+      >
         {cells.out.map((k, i) => (
           <rect key={i} x={(i % 50) * 10 + 1.5} y={Math.floor(i / 50) * 10 + 1.5} width={7} height={7} rx={1.5} fill={colors[k]} />
         ))}
       </svg>
-      <div className="mt-1 flex flex-wrap gap-3 text-[12px]">
+      <div className={`mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[12px] ${paper ? 'text-[#1D252D]' : ''}`}>
         {labels.map((l, k) => (
-          <span key={l} className="flex items-center gap-1">
-            <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: colors[k] }} />
-            {l} <b className="font-mono">{cells.q[k]}</b> / 1000
+          <span key={l} className="flex items-center gap-1.5">
+            <span className="inline-block h-2.5 w-2.5" style={{ background: colors[k] }} />
+            <span className="font-serif-tc">{l}</span> <b className="font-mono">{cells.q[k]}</b> / 1000
           </span>
         ))}
       </div>
-      <div className="text-[10px] text-[#8FA1AB]/70 mt-0.5">固定種子 {seed}（只影響圖示排列位置）</div>
+      {!paper && <div className="mt-0.5 text-[10px] text-[#8FA1AB]/70">固定種子 {seed}（只影響圖示排列位置）</div>}
     </div>
   )
 }

@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { PlotPane, PlotStrip } from './PlotPane'
+import type { GridData } from './PlotPane'
 import { useRLab } from './RLab'
 import { BLANK_RE, MODE_LABEL, MODE_SUB, answers, blankIds, fillTemplate, isOneClick, parseFree, solution, templateFor } from './tasks'
 import type { RMode, RTask } from './tasks'
@@ -68,7 +69,7 @@ function ConsoleLineView({ kind, text }: { kind: string; text: string }) {
   return <div style={{ ...WRAP, color, opacity: kind === 'out' ? 0.92 : 1 }}>{text}</div>
 }
 
-export function RTerminal({ lit, tagsFor }: { lit: boolean; tagsFor?: (label: string) => string[] }) {
+export function RTerminal({ lit, tagsFor, gridData }: { lit: boolean; tagsFor?: (label: string) => string[]; gridData?: GridData | null }) {
   const lab = useRLab()
   const scroller = useRef<HTMLDivElement>(null)
   const hasTask = !!lab.task
@@ -137,7 +138,7 @@ export function RTerminal({ lit, tagsFor }: { lit: boolean; tagsFor?: (label: st
         )}
         {showPlotInTask && (
           <div className="min-h-0 flex-1 p-1.5" data-testid="task-plot-view">
-            <PlotPane plot={lab.plot} tagsFor={tagsFor} />
+            <PlotPane plot={lab.plot} tagsFor={tagsFor} gridData={gridData} />
           </div>
         )}
         <div className={`flex min-h-0 flex-1 flex-col ${showPlotInTask ? 'hidden' : ''}`}>
@@ -158,7 +159,7 @@ export function RTerminal({ lit, tagsFor }: { lit: boolean; tagsFor?: (label: st
       {!hasTask &&
         (lab.plot ? (
           <div className="min-h-[150px] flex-[1.15]">
-            <PlotPane plot={lab.plot} tagsFor={tagsFor} />
+            <PlotPane plot={lab.plot} tagsFor={tagsFor} gridData={gridData} />
           </div>
         ) : (
           <PlotStrip />

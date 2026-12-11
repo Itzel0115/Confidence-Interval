@@ -15,7 +15,7 @@
 | 角色 | 工具 | 唯一職責 | 擁有路徑 | 禁止事項 |
 |---|---|---|---|---|
 | **製作人（人類）** | — | 拍板方向、串接派工、試聽配音、最終交件與口頭簡報 | 全案決策 | — |
-| **製作總管 & 獨立 QA 守門員** | **Google Antigravity** | 檢視美術實圖、制定與維護合約、獨立覆核 Python／R 驗算、瀏覽器實測遊戲畫面／動畫／音訊／全分支驗收 | `BUILD/PROJECT_BOARD.md`<br>`BUILD/contracts/*`<br>`BUILD/qa/*` | **不直接搶改** `BUILD/game/`、`BUILD/stats_py/`、`BUILD/stats_r/` 主程式碼 |
+| **製作總管 & 獨立 QA 守門員** | **Google Antigravity** | 檢視美術實圖、制定與維護合約、獨立覆核 Python／R 驗算、瀏覽器實測驗收；自 M1.8 起經製作人授權直接負責前端 UI/UX 視覺精修與乾淨收口 | `BUILD/PROJECT_BOARD.md`<br>`BUILD/contracts/*`<br>`BUILD/qa/*`<br>（M1.8+ 前端 UI 精修） | 不修改 `V2/` 封存庫；不自行更動已鎖定統計模型 |
 | **主程式架構師** | **Claude Code Max** | 唯一程式碼擁有者：Python/R 雙重驗證、`sp1_truth.json`、React/TS/Vite Web 遊戲、單元測試、TTS 批次產音腳本 | `BUILD/game/*`<br>`BUILD/stats_py/*`<br>`BUILD/stats_r/*`<br>`BUILD/tools/*` | 不修改 `V2/` 與 `BUILD/contracts/`；不自行更動已鎖定統計模型 |
 | **美術與英文潤飾** | **ChatGPT Plus** | 嚴格依 `ASSET_MANIFEST.json` 與 `references/` 基準圖生成美術資產；潤飾 `ch1_script.json` 電影感英文台詞 | 產出交由製作人放入 `BUILD/game/public/assets/` 與回填 `en_final` | 不更動畫風、不畫武器／霓虹／科幻 HUD、不在圖上加文字 |
 
@@ -54,23 +54,21 @@
 - [x] 建立 `BUILD/contracts/ASSET_MANIFEST.json`（10 張核心資產規格＋Prompt 模板）
 - [x] 建立 `BUILD/contracts/ch1_script.json`（精煉全分支約 100 句，含雙語草稿與演出欄位）
 
-### M1｜數理真理層＋可玩佔位原型＋TTS 試聽（Owner: Claude Code Max / 製作人）
-- [ ] **環境確認**：確認本機 Python 3.x 與 R (`Rscript`) 安裝路徑（註：沙盒探測顯示系統目前僅有 `node.exe`，尚未偵測到本機 Python／R，需在開工前確認或安裝）
-- [ ] **`BUILD/stats_py/`**：以 `fractions.Fraction` 實作 SP1 完整求解器、事前命中率枚舉器、出站更新器與 `V1–V16` 單元測試，產出 `sp1_truth.json` 與 `sp1_py_check.csv`
-- [ ] **`BUILD/stats_r/`**：以 R 獨立重算相同表格，產出 `sp1_r_check.csv` 與 `sp1_cross_check.csv`（最大誤差 `< 1e-12`），附 `sessionInfo()` 與環境重現說明
-- [ ] **`BUILD/game/`（佔位可玩版）**：Vite + React + TS + Tailwind + Framer Motion 骨架，完整串通 CH1 全部狀態機與分支（圖片先以帶標註之色塊／SVG 佔位，音訊無檔時自動走計時字幕）
-- [ ] **`BUILD/tools/tts_batch.py`**：串接 Google AI Studio Gemini TTS（`edge-tts` 備援），先產出 3 句試聽檔供製作人定音色
-- [ ] **【QA Gate M1 — Antigravity 獨立驗收】**
-  - 覆核 `sp1_truth.json`、`sp1_cross_check.csv` 與單元測試全綠
-  - 啟動本機 dev server，透過瀏覽器實測 4 條必測路徑：① 參考局 `E4→E2→B→拱廊` ② 陷阱補救局 `E2→E3→C→6B 40s 補救→海關路` ③ 逾時自動接管局 ④ 逆證據運氣局 `E1→B`
+### M1｜數理真理層＋可玩原型＋Base R 互動終端（Owner: Claude Code Max / Antigravity）
+- [x] **環境確認**：Python 3.11.5、R 4.3.1（`C:\Program Files\R\R-4.3.1\bin\Rscript.exe`）、Node v24.13.1 皆已驗證就緒
+- [x] **`BUILD/stats_py/`**：以 `fractions.Fraction` 實作 SP1 完整求解器、事前命中率枚舉器、出站更新器、`tram_log` 90 天誤點資料與 83 項單元測試，產出 `sp1_truth.json` 與 `sp1_py_check.csv`
+- [x] **`BUILD/stats_r/`**：以 R 獨立重算 129 列相同表格，產出 `sp1_r_check.csv` 與 `sp1_cross_check.csv`（最大誤差 `5.551e-16 < 1e-12`），附 `sessionInfo()` 與環境重現說明
+- [x] **`BUILD/game/`（CH1 精品可玩版）**：Vite + React + TS + Tailwind + Framer Motion，完整串通 CH1 全部狀態機、Base R 互動終端（積木／挖空／自由三模式＋匯出 `sp1_session.R` 實跑 R 4.3.1 過關）、C2 類比情報桌 UI 與 74px 獨立寬銀幕字幕帶
+- [x] **`BUILD/tools/tts_batch.py`**：已建立 Gemini TTS 批次產音工具（`edge-tts` 備援，`--dry-run` 驗證通過）
+- [x] **【QA Gate M1–M1.8 — Antigravity 驗收通過】**
 
-### M2｜高美術整合＋2.5D 辦公室＋英文配音＆無線電音效（Owner: ChatGPT Plus + Claude Code Max）
-- [ ] **美術產出（ChatGPT Plus）**：依 `ASSET_MANIFEST.json` 產出 10 張圖檔（3 張辦公室與精靈＋3 張奧斯卡表情頭像＋4 張前線插畫格），由 Antigravity 逐張檢核畫風一致性
-- [ ] **2.5D 辦公室實裝（Claude Code Max）**：4 層視差（雨夜城市＋Canvas 雨絲 → 乾淨 2304 室 → 透視地板＋艾達 6 格走路精靈 → 前景暖燈遮罩），點椅子 `0.6s` 透視縮放切入三欄工作站
-- [ ] **英文台詞潤飾與全量配音**：ChatGPT Plus 潤飾 `ch1_script.json` 全部 `en_final` → 執行 `tts_batch.py` 產出全部 VO 音檔 → 前端啟用 Web Audio API 無線電濾鏡（Bandpass `300–3200Hz`＋底噪）＋CC0 雨聲與籌碼落地等核心音效
-- [ ] **動態漫畫演出**：Framer Motion 斜切分格、緩推鏡頭、Beat 7 地圖溶接成街道過場、籌碼落地留白節拍
-- [ ] **【QA Gate M2 — Antigravity 獨立驗收】**
-  - 瀏覽器逐幕截圖檢查 1280×720 與 1920×1080 排版零跑版、中文字幕可讀性、無障礙時間模式、音訊濾鏡與靜音控制
+### M2｜高美術整合＋2.5D 辦公室＋英文配音＆無線電音效（Owner: ChatGPT Plus + Claude Code Max + Antigravity）
+- [x] **美術產出（ChatGPT Plus）**：14 張美術資產全數入庫（A01–A14，含 16:9 艾達標題畫、Base R 海報、空椅序幕與奧斯卡大衣前景層）
+- [x] **2.5D 辦公室實裝**：4 層視差（雨夜城市 → 拱窗後方 Canvas 雨絲不淋螢幕 → 乾淨 2304 室 → 透視地板＋艾達 4 格走路精靈＋互動熱點），點椅子 `0.6s` 透視縮放切入工作站；收尾實裝賴納來電互動、米洛三話題閒聊、可讀紙本 `DOC-02`/`DOC-03` 與咖啡機細節
+- [x] **動態漫畫演出**：4 格序幕漫畫＋5 個關鍵決定全螢幕動態漫畫展開／縮回＋地圖溶接＋出站雙鏡頭判讀
+- [ ] **英文配音批次產製與音訊驗收**：依 `ch1_script.json v3.1`（113 句 `en_final`）以 Gemini TTS 產出 3 句試聽定音色 → 批次產出全部 VO 音檔 → 驗收 Web Audio 無線電濾鏡（Bandpass `300–3200Hz`＋底噪）＋CC0 雨聲／環境音效
+- [ ] **【QA Gate M2 — Antigravity 音訊與全分支驗收】**
+  - 瀏覽器逐幕驗證 1280×720 與 1920×1080 音訊同步、靜音／音量滑桿、無障礙時間模式與中英字幕切換
 
 ### M3｜精品打磨與課程交付封包（Owner: 全員協作）
 - [ ] 純靜態建置驗證（`npm run build` 輸出至靜態目錄，相對路徑載入零 404）
@@ -100,5 +98,7 @@
 | `T-08` | **M1.6 精品拋光：電影感劇本 v3.0＋去 Claude 橘＋全螢幕 2.5D＋R1–R3 深化＋5 Bug 修復** | Claude Code Max | ✅ Done | 83 pytest、129 列 R 比對、實機 0 console errors；三職能實機審查收斂為 M1.7 |
 | `T-09` | 海報螢幕局部改 R 語法（`key_art_poster.png`）＋2 張動態漫畫高槓桿圖層（`A11` / `A12`） | ChatGPT Plus | ✅ Done | **Wave 3 全部 3/3 滿分通過並已入庫！**（海報已改純 Base R、空椅序幕＋透明奧斯卡大衣皆 10/10） |
 | `T-10` | **M1.7 電影動態漫畫＋零捲動親民 R＋解放左欄＋出站方案 1** | Claude Code Max | ✅ Done | 已完成本機 Git 還原點 commit `311587d` |
-| `T-11` | **M1.8 UI/UX 視覺精修（Antigravity 直接操刀）** | Antigravity | ✅ Built (待瀏覽器實機最終試玩) | 移海報遮罩、辦公室雨絲置於透明窗後不淋螢幕、全螢幕正中平衡字幕、右欄戰術通訊台、R 換段自動清空、6B 零負高度錯誤、海關路石板街溶接、「交貨人／三折報紙暗號」自然語境；`tsc + vite build` 零錯誤通過 |
-| `T-12` | **M2 英文配音（Gemini TTS 107 句）＋無線電濾鏡驗收** | Claude Code Max + 製作人 | ⏳ Ready | M1.8 試玩滿意後即刻開跑 3 句試聽與批次產音 |
+| `T-11` | **M1.8 UI/UX 視覺精修：C2 類比情報桌＋16:9 艾達首頁＋木刻 LOGO＋全寬奧斯卡頭像** | Antigravity | ✅ Done | 零 AI 直線、74px 獨立電影字幕帶、牛皮紙六章檔案室、主角定名「艾達 Ada Coren」 |
+| `T-11b` | **CH1 收口：6 項 V2 人性化劇本＆收尾室深度＋千次網格切換＋死碼清除＋推上 GitHub** | Antigravity | ✅ Done | `ch1_script.json v3.1`（113 句）、收尾來電／米洛閒聊／紙本檔案、Vite 分包、同步合約與 GitHub `main` |
+| `T-12` | **M2 英文配音（Gemini TTS 113 句）＋無線電濾鏡＆雨聲驗收** | 製作人 + 下輪主協作 | ⏳ Next | 先跑 3 句試聽定音色 → 批次產音 → 瀏覽器實機音訊驗收 |
+| `T-13` | **M3 12/18 課程最終交付封包（`Gxx/` 報告／PPT／影片／`SKILL.md`／`repro/`）** | 製作人 + 下輪主協作 | ⏳ Pending | 目標 **2026-12-18 23:59**（忽略中間里程碑，直攻最終高完成度交件） |

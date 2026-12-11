@@ -1,12 +1,12 @@
 {
-  "script_version": "3.0",
+  "script_version": "3.1",
   "chapter": "CH1 換座 / Changing Seats",
   "set_piece": "SP1 月台上的三個人 / Three Men on the Platform",
   "language_mode": "en_voice_zh_subtitles",
   "voice_cast": {
     "OSCAR": {
       "name": "Oscar Lind (奧斯卡·林德)",
-      "direction": "43yo male, warm weathered European concierge poise—unfailingly courteous under rain and danger, quiet loneliness and deep unspoken loyalty to his partner Theodore"
+      "direction": "54yo male, warm weathered European concierge poise—unfailingly courteous under rain and danger, quiet loneliness and deep unspoken loyalty to his partner Theodore"
     },
     "VERA": {
       "name": "Ada Coren (艾達·柯倫)",
@@ -161,7 +161,7 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "今晚要從一名賭場信差身上攔截試用品。提奧多倒下前寫的便條都在桌上，妳平常慣用的 R 分析介面我也開好了——妳先走上台坐下，跟他說句話吧。",
+      "zh": "今晚要從一名賭場交貨人身上攔截試用品。提奧多倒下前寫的便條都在桌上，妳平常慣用的 R 分析介面我也開好了——妳先走上台坐下，跟他說句話吧。",
       "en_draft": "Tonight we're lifting a sample off a casino courier. Theodore's handwritten notes are right on the desk, and I pulled up your R console on the middle screen. Just get up to the chair and talk to him.",
       "en_final": "We're supposed to intercept a prototype from a casino courier tonight. Theodore's notes are on the desk—everything he wrote before he went down. I've brought up your usual R analysis console, too. Just... come up to the station, take the chair, and speak to him.",
       "voice_direction": "Steadier now, trusting Ada completely"
@@ -231,10 +231,10 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": null,
-      "zh": "……是「禮賓」，小姐，不是行李員。霍芬請講——請問提奧多他今晚還好嗎？",
-      "en_draft": "...Concierge, if you please, miss—not Bellboy. Go ahead, Hoffen. Might I ask if Theodore is quite all right tonight?",
-      "en_final": "...Concierge, if you please, miss. Not Bellboy. Hoffen, go ahead. How is Theodore? Is he all right tonight?",
-      "voice_direction": "Momentary surprise at a woman's voice, politely correcting callsign while genuinely worried for his old partner"
+      "zh": "……是「禮賓」，小姐，不是行李員。霍芬請講——提奧多呢？",
+      "en_draft": "...Concierge, if you please, miss—not Bellboy. Go ahead, Hoffen. Where's Theodore?",
+      "en_final": "...Concierge, if you please, miss. Not Bellboy. Go ahead, Hoffen—where's Theodore?",
+      "voice_direction": "Momentary surprise at a woman's voice, politely correcting callsign while immediately noticing his old partner is missing"
     },
     {
       "id": "CH1_015",
@@ -245,10 +245,10 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": null,
-      "zh": "他臨時送去休息了，人沒事。今晚由我接手你的頻道——別把注意力花在擔心我上面。",
-      "en_draft": "He had to step away tonight, but he's safe. I'm taking your channel—don't waste your focus worrying about who's in the chair.",
-      "en_final": "He's had to step away unexpectedly. He's safe. I'll be taking over your channel tonight—so save your attention for the job, not for worrying about me.",
-      "voice_direction": "Steady, protective of his focus, calm warmth under professionalism"
+      "zh": "提奧多今晚不在。現在由我接你的線——專心看月台，別管這邊。",
+      "en_draft": "Theodore isn't here tonight. I'm taking your line—keep your eyes on the platform, not on this room.",
+      "en_final": "Theodore isn't here tonight. I'm taking your line—keep your eyes on the platform, not on this room.",
+      "voice_direction": "Steady, deliberately holding back the hospital news so he stays sharp on the platform"
     },
     {
       "id": "CH1_015b",
@@ -259,10 +259,10 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": null,
-      "zh": "好吧，既然人沒事……不過小姐，外頭這雨下得像要把港區淹了。七號車二十二點零四進站，提奧多總是知道它會不會誤點——妳能先幫我確認今晚準不準點嗎？我得抓準車門開的那四十秒靠過去。",
-      "en_draft": "Very well, if he's safe... Though miss, it's pouring hard enough to drown the harbour out here. The seven's due at twenty-two oh four, and Theodore always knew if it would run late. Can you check whether it'll be on time tonight? I need those forty seconds at the doors.",
-      "en_final": "Very well, so long as he's all right... Though, miss, it's raining hard enough to wash the harbour away out here. The number seven is due at twenty-two oh four. Theodore always knew whether it was running late. Could you check for me? I need to time my approach to those forty seconds when the doors are open.",
-      "voice_direction": "Polite veteran quietly testing whether the new voice in his ear actually knows what she's doing"
+      "zh": "……好吧，既然妳這麼說。不過小姐，外頭這雨下得像要把港區淹了。七號車二十二點零四進站，提奧多總是知道它會不會誤點——妳能先幫我確認嗎？我得抓準車門開的那四十秒。",
+      "en_draft": "...Very well, if you say so. Though miss, it's pouring hard enough to drown the harbour out here. The seven's due at twenty-two oh four, and Theodore always knew if it would run late. Can you check for me? I need those forty seconds at the doors.",
+      "en_final": "...Very well, if you say so. Though, miss, it's raining hard enough to drown the harbour out here. The number seven is due at twenty-two oh four, and Theodore always knew if it was running late. Could you check for me? I need to time those forty seconds at the doors.",
+      "voice_direction": "Senses she's deflecting, stays polite, and quietly tests whether the new voice in his ear knows what she's doing"
     },
     {
       "id": "CH1_016",
@@ -501,6 +501,20 @@
       "en_draft": "And don't worry—I picked the chip back up as promised.",
       "en_final": "And, just as promised, I've retrieved the chip.",
       "voice_direction": "Light, affectionate dryness"
+    },
+    {
+      "id": "CH1_031b",
+      "scene": "SC1-05_ASSESS",
+      "branch": "dep_realize",
+      "speaker": "VERA",
+      "radio": false,
+      "audio_fx": "room",
+      "expression": "listening",
+      "panel": "il_sp1_01_platform",
+      "zh": "……不對。我等於把「是不是賭場員工」這個問題，換個方式問了兩遍。",
+      "en_draft": "...Wait. I just asked the same question twice—whether they work at the casino—only in two different ways.",
+      "en_final": "...Wait. I just asked the same question twice—whether they work at the casino—only in two different ways.",
+      "voice_direction": "Quiet self-reproach, catching her own statistical overlap before running the numbers"
     },
     {
       "id": "CH1_032",
@@ -895,6 +909,48 @@
       "voice_direction": "Quietly steadying him"
     },
     {
+      "id": "CH1_059b",
+      "scene": "SC1-07_EXIT_SEG1",
+      "branch": "second_scarf_only",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "calm",
+      "panel": null,
+      "zh": "對了，我順手把長椅上那條多出來的綠圍巾交給站務員了。萬一失主回來找，至少不用淋雨白跑一趟。",
+      "en_draft": "By the way, I handed that stray green scarf from the bench to the station attendant. If the owner comes back for it, at least it'll be dry.",
+      "en_final": "By the way, I handed that stray green scarf from the bench to the station attendant. If the owner comes back for it, at least it'll be dry.",
+      "voice_direction": "Unapologetically courteous concierge habit mid-extraction"
+    },
+    {
+      "id": "CH1_059c",
+      "scene": "SC1-07_EXIT_SEG1",
+      "branch": "second_scarf_only",
+      "speaker": "VERA",
+      "radio": false,
+      "audio_fx": "room",
+      "expression": "calm",
+      "panel": null,
+      "zh": "……你現在手裡還捏著剛摸來的東西，結果停下來做失物招領？快走。",
+      "en_draft": "...You've got a lifted casino plaque in your pocket and you stopped to visit the lost-and-found? Keep moving.",
+      "en_final": "...You've got a lifted casino plaque in your pocket and you stopped to visit the lost-and-found? Keep moving.",
+      "voice_direction": "Half-exasperated, half-amused warmth"
+    },
+    {
+      "id": "CH1_059d",
+      "scene": "SC1-07_EXIT_SEG1",
+      "branch": "second_scarf_only",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "calm",
+      "panel": null,
+      "zh": "放心，我有在走。真要跑起來的時候，我會提前跟櫃檯報備一聲的。",
+      "en_draft": "Easy now, I am walking. If I ever have to run, Front Desk will be the first to know.",
+      "en_final": "Easy now, I am walking. If I ever have to run, Front Desk will be the first to know.",
+      "voice_direction": "Dry, affectionate poise"
+    },
+    {
       "id": "CH1_060",
       "scene": "SC1-07_EXIT_SEG1",
       "branch": "main",
@@ -1075,6 +1131,34 @@
       "en_draft": "There's a shut café at the far end—the owner's an old client of mine, keeps a spare key under the third flowerpot. I'll duck inside out of the rain and see what we've got.",
       "en_final": "There's a café at the far end of the arcade. It's closed now; the owner used to be one of my regular guests. He keeps a spare key under the third flowerpot. I'll slip inside, get out of the rain, and see what we've found.",
       "voice_direction": "Warm, unhurried professionalism"
+    },
+    {
+      "id": "CH1_070b",
+      "scene": "SC1-07A_ARCADE",
+      "branch": "exit_arcade",
+      "speaker": "VERA",
+      "radio": false,
+      "audio_fx": "room",
+      "expression": "calm",
+      "panel": "il_sp1_03_arcade_escape",
+      "zh": "老闆知道你曉得他把鑰匙藏在哪裡嗎？",
+      "en_draft": "Does the owner know you know where his spare key is?",
+      "en_final": "Does the owner know you know where his spare key is?",
+      "voice_direction": "Dryly amused curiosity"
+    },
+    {
+      "id": "CH1_070c",
+      "scene": "SC1-07A_ARCADE",
+      "branch": "exit_arcade",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "calm",
+      "panel": "il_sp1_03_arcade_escape",
+      "zh": "這座城裡的老闆不知道的事可多了，小姐。這正是禮賓這份工作迷人的地方。",
+      "en_draft": "There's a great deal the owners in this city don't know, miss. That's half the charm of being a concierge.",
+      "en_final": "There's a great deal the owners in this city don't know, miss. That's half the charm of being a concierge.",
+      "voice_direction": "Light, suave wryness before the lock turns"
     },
     {
       "id": "CH1_071",

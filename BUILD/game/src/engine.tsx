@@ -7,7 +7,6 @@ import type { Cand, Ev, Expression, ScriptLine, ScriptFile, TimeMode, Truth } fr
 export type Phase =
   | 'START'
   | 'COLD_OPEN'
-  | 'CHAPTER_CARD'
   | 'HUB_ARRIVE'
   | 'WORKSTATION_BOOT'
   | 'FIRST_CONTACT'
@@ -29,20 +28,11 @@ export const WORKSTATION_PHASES: Phase[] = [
   'EXIT_SEG1', 'ROUTE_DECISION', 'EXIT_ARCADE', 'EXIT_HARBOR', 'CAFE_REVEAL',
 ]
 
-export interface EventCard {
-  title: string
-  cls: 'N' | 'S' | 'R' | 'C'
-  from: number
-  to: number
-  tag?: string
-}
-
 export interface GS {
   phase: Phase
   timeMode: TimeMode
   bootStage: number
   panel: string | null
-  panelFocus: boolean
   leftMode: 'platform' | 'route'
   acquired: Ev[]
   /** 已在 R 中完成更新、顯示在畫面上的線索（R 任務待解時落後 acquired 一步） */
@@ -63,8 +53,6 @@ export interface GS {
   seg1Class: 'R' | 'S' | null
   routeChoice: 'arcade' | 'harbor' | 'oscar' | null
   routeLit: 'arcade' | 'harbor' | null
-  dissolve: boolean
-  eventCard: EventCard | null
   offPlan: boolean
   arrival: string | null
   tookCoat: boolean
@@ -79,7 +67,6 @@ export const initialGS = (timeMode: TimeMode = 'standard'): GS => ({
   timeMode,
   bootStage: 0,
   panel: null,
-  panelFocus: false,
   leftMode: 'platform',
   acquired: [],
   shownAcq: [],
@@ -99,8 +86,6 @@ export const initialGS = (timeMode: TimeMode = 'standard'): GS => ({
   seg1Class: null,
   routeChoice: null,
   routeLit: null,
-  dissolve: false,
-  eventCard: null,
   offPlan: false,
   arrival: null,
   tookCoat: false,

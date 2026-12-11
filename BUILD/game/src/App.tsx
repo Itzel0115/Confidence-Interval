@@ -6,7 +6,7 @@ import { FullscreenComicStage } from './components/Comic'
 import { TheoNote } from './components/TheoNote'
 import { EngineProvider, WORKSTATION_PHASES, useEngine } from './engine'
 import type { ScriptFile, Truth } from './data/types'
-import { ChapterCard, ColdOpen, StartScreen, TitleCard } from './phases/Cards'
+import { ColdOpen, StartScreen, TitleCard } from './phases/Cards'
 import { Office25D } from './phases/Office25D'
 import { SummaryCard } from './phases/SummaryCard'
 import { Workstation } from './phases/Workstation'
@@ -66,7 +66,6 @@ function Router() {
   let view
   if (p === 'START') view = <StartScreen />
   else if (p === 'COLD_OPEN') view = <ColdOpen />
-  else if (p === 'CHAPTER_CARD') view = <ChapterCard />
   else if (p === 'HUB_ARRIVE') view = <Office25D mode="arrive" />
   else if (p === 'HUB_EPILOGUE') view = <Office25D mode="epilogue" />
   else if (p === 'TITLE_CARD') view = <TitleCard />

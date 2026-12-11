@@ -19,6 +19,5 @@ function walk(dir) {
 walk(join(root, 'assets'))
 walk(join(root, 'audio'))
 files.sort()
-writeFileSync(join(root, 'media_manifest.json'),
-  JSON.stringify({ generated: new Date().toISOString(), files }, null, 2) + '\n')
+writeFileSync(join(root, 'media_manifest.json'), JSON.stringify({ files }, null, 2) + '\n')
 console.log(`[scan-media] ${files.length} media file(s) listed in public/media_manifest.json`)

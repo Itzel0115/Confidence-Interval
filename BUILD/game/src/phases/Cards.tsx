@@ -12,7 +12,6 @@ import { useRLab } from '../rlab/RLab'
 import { MODE_LABEL, MODE_SUB } from '../rlab/tasks'
 import type { RMode } from '../rlab/tasks'
 
-const SEEN_KEY = 'ci_meridian_cold_open_seen'
 const DARK = '#0D141A' // 合約禁止純黑 #000 大面積死塊
 
 interface ChapterMeta {
@@ -532,11 +531,6 @@ export function ColdOpen() {
           await s.wait(k === 3 ? 520 : 380)
           await s.say(ids[k - 1])
         }
-        try {
-          localStorage.setItem(SEEN_KEY, '1')
-        } catch {
-          /* private mode */
-        }
         await s.wait(300)
         setChapter(true)
         return
@@ -566,7 +560,7 @@ export function ColdOpen() {
           <LivingComicFrame src={ASSET.poster} aspect={1024 / 1536} crop={{ x: 0.18, y: 0.55, w: 0.64, h: 0.3 }} sway={SWAY.poster} lights={[{ x: 53.6, y: 61, r: 6 }]} rain="heavy" kenBurns={0.05} className="h-full w-full" fallback={<Placeholder className="h-full w-full" label="石板街雨夜" file="key_art_poster.png" />} />
           <div className="absolute bottom-3 left-3 font-mono text-[11px] tracking-[0.25em] text-[#D0837B]">
             <motion.span className="mr-1.5 inline-block h-1.5 w-1.5 rotate-45 bg-[#D0837B]" animate={{ opacity: [1, 0.2, 1] }} transition={{ repeat: Infinity, duration: 1 }} />
-            CH-04 // NO RESPONSE
+            CH-04 ・ 無回應
           </div>
         </ComicCell>
         {/* 格 3：中下三聯窄條（CH1_003，快門三連切 150ms） */}
@@ -674,27 +668,6 @@ function PaperTag({ children, className = '' }: { children: ReactNode; className
   return (
     <div className={`absolute bg-[#DBD3C3]/92 px-2.5 py-0.5 text-[12.5px] tracking-[0.12em] text-[#1D252D] shadow-md ${className}`} style={{ fontFamily: 'var(--font-serif)' }}>
       {children}
-    </div>
-  )
-}
-
-export function ChapterCard() {
-  const { go } = useEngine()
-  const HOLD = 3200 // 完全清晰的停留時間；前後各加淡入 0.6s、淡出 0.5s
-  const TOTAL = HOLD + 1100
-  useSequence(async (s) => {
-    await s.wait(TOTAL)
-    go('HUB_ARRIVE')
-  }, [])
-  return (
-    <div className="flex h-screen cursor-pointer items-center justify-center" style={{ background: DARK }} onClick={() => go('HUB_ARRIVE')} title="點擊繼續">
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: [0, 1, 1, 0] }} transition={{ duration: TOTAL / 1000, times: [0, 600 / TOTAL, (600 + HOLD) / TOTAL, 1] }} className="text-center">
-        <div className="font-serif-tc text-[44px] font-bold tracking-[0.4em] text-[#E4DFD4]">換座</div>
-        <div className="mt-2 text-[14px] tracking-[0.5em] text-[#8FA1AB]">CHANGING SEATS</div>
-        <div className="mx-auto mt-6 h-px w-12 bg-[#C89A5B]/60" />
-        <div className="mt-4 font-mono text-[13px] tracking-wider text-[#D6CEBE]">11月19日 星期四 21:58 霍芬</div>
-      </motion.div>
-      <div className="absolute bottom-6 right-8 text-[11px] tracking-widest text-[#8FA1AB]/50">點擊略過</div>
     </div>
   )
 }

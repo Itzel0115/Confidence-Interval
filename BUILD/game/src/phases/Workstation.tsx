@@ -29,14 +29,13 @@ import type { RTask } from '../rlab/tasks'
 
 const PLATFORM_PHASES = ['WORKSTATION_BOOT', 'FIRST_CONTACT', 'PLATFORM_ASSESS', 'LIFT_OK', 'LIFT_WRONG', 'REMEDY_RT']
 const EXIT_PHASES = ['EXIT_SEG1', 'ROUTE_DECISION', 'EXIT_ARCADE', 'EXIT_HARBOR']
-const HI = 'font-medium underline decoration-current/35 underline-offset-2'
 const COLS_STORY = '44fr 34fr 22fr'
 const COLS_WRITE = '30fr 48fr 22fr'
 
 const REQUEST_CARDS: { ev: Ev; who: string; cost: string; desc: ReactNode }[] = [
-  { ev: 'E2', who: '米洛', cost: '1:00', desc: <>看誰從港區側進站——<b className={HI}>篩「是不是賭場員工」</b></> },
-  { ev: 'E3', who: '奧斯卡', cost: '1:00', desc: <>看誰穿久站的軟底黑鞋——<b className={HI}>同樣在篩「是不是賭場員工」</b></> },
-  { ev: 'E4', who: '奧斯卡', cost: '1:30', desc: <>籌碼落地，發牌員一定會看——<b className={HI}>直接分辨誰是發牌員</b></> },
+  { ev: 'E2', who: '米洛', cost: '1:00', desc: '調港區側進站畫面——判斷他們是不是從賭場那頭下班過來的' },
+  { ev: 'E3', who: '奧斯卡', cost: '1:00', desc: '近看三人的鞋款——站整晚的軟底黑鞋，同樣指向賭場一帶的從業人員' },
+  { ev: 'E4', who: '奧斯卡', cost: '1:30', desc: '假裝在三人中間掉一枚籌碼——職業習慣會讓發牌員本能看過去（須靠得很近）' },
 ]
 
 const MEMO = [
@@ -254,6 +253,7 @@ export function Workstation() {
           await waitFor(s, exitPick)
           setExitStage('cams')
           await s.say('CH1_056', 'CH1_057', 'CH1_058', 'CH1_059')
+          if (secondScarf) await s.say('CH1_059b', 'CH1_059c', 'CH1_059d')
           setActiveCams(['stairs', 'concourse'])
           await s.say('CH1_060', 'CH1_061', 'CH1_061b')
           setExitStage('judge')
@@ -309,7 +309,7 @@ export function Workstation() {
           }
           await s.say('CH1_069')
           await escapeStep(s, { title: '回報：員工走廊——無人', classes: ['N'], points: [seq[2]] })
-          await s.say('CH1_070')
+          await s.say('CH1_070', 'CH1_070b', 'CH1_070c')
           patch({ pinStep: 4, arrival: '22:14', panel: 'il_sp1_04_plaque_reveal' })
           audio.setRain('indoor')
           await s.say('CH1_071', cautious ? 'CH1_072b' : 'CH1_072', 'CH1_073', 'CH1_074')
@@ -348,7 +348,7 @@ export function Workstation() {
           return
         }
         case 'CAFE_REVEAL': {
-          patch({ panel: 'il_sp1_04_plaque_reveal', eventCard: null })
+          patch({ panel: 'il_sp1_04_plaque_reveal' })
           setEscape(null)
           audio.setRain('indoor')
           // §6.3-5 全章高潮：真正全螢幕終幕
@@ -521,13 +521,13 @@ export function Workstation() {
           await tweenClock(s, cost)
           add('E2')
           await s.say('CH1_022')
-          if (eng.gsRef.current.acquired.includes('E3')) await s.say('CH1_023')
+          if (eng.gsRef.current.acquired.includes('E3')) await s.say('CH1_023', 'CH1_031b')
         } else if (ev === 'E3') {
           await s.say('CH1_024', 'CH1_025')
           await tweenClock(s, cost)
           add('E3')
           await s.say('CH1_026')
-          if (eng.gsRef.current.acquired.includes('E2')) await s.say('CH1_027')
+          if (eng.gsRef.current.acquired.includes('E2')) await s.say('CH1_027', 'CH1_031b')
         } else {
           await s.say('CH1_028', 'CH1_029')
           const t = tweenClock(s, cost, 1800)
@@ -668,6 +668,27 @@ export function Workstation() {
   const booting = phase === 'WORKSTATION_BOOT'
   const cols = writingR ? COLS_WRITE : COLS_STORY
   const exitP = gs.exitP ?? truth.exit.p0
+  const gridData = useMemo(() => {
+    if (isPlatform && shown.length > 0) {
+      return {
+        probs: [platformPost.A ?? 0, platformPost.B ?? 0, platformPost.C ?? 0],
+        labels: ['帽子', '綠圍巾', '灰風衣'],
+        colors: ['#5E727F', '#3E6B53', '#7E7F85'],
+        seed: 20261119,
+        caption: '如果今晚這樣的月台重來 1,000 次，機率落點分布：',
+      }
+    }
+    if (isExit && gs.seg1Class !== null) {
+      return {
+        probs: [exitP, 1 - exitP],
+        labels: ['有人跟蹤', '沒被盯上'],
+        colors: ['#8B3A35', '#3E6B53'],
+        seed: 20261120,
+        caption: '如果同樣的出站路口重演 1,000 次，被跟與安全的格數：',
+      }
+    }
+    return null
+  }, [isPlatform, isExit, shown.length, platformPost, gs.seg1Class, exitP])
 
   // ================================================================ 左欄內容（依階段）
   let left: ReactNode
@@ -865,7 +886,7 @@ export function Workstation() {
                 </motion.div>
               )}
             </AnimatePresence>
-            <RTerminal lit={focus === 'center'} tagsFor={tagsForLabel} />
+            <RTerminal lit={focus === 'center'} tagsFor={tagsForLabel} gridData={gridData} />
           </Column>
 
           {/* ------------------------------------------------ 右：頂部全寬時計 → 獨立全寬奧斯卡相紙肖像 → 前線行動與收發 */}

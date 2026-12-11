@@ -1,10 +1,20 @@
 // 暖紙 R 繪圖區：把直譯器產生的 PlotSpec 畫成「貼在情報桌上的實體統計圖紙」。
 // v2.2：陳舊製圖紙 #DBD3C3、沉降暗槽內陰影、極淡 16px 製圖方格與角落檔案標記 FIG. / R-4.3。
 import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { IconGrid } from '../components/Analysis'
 import type { Cand } from '../data/types'
 import type { PlotSpec } from './rmini'
 import { PAPER, formatNums, pretty } from './rmini'
 import { useRLab } from './RLab'
+
+export interface GridData {
+  probs: number[]
+  labels: string[]
+  colors: string[]
+  seed: number
+  caption: string
+}
 
 const VW = 600
 const VH = 300
@@ -25,7 +35,12 @@ export function PlotStrip() {
   )
 }
 
-export function PlotPane({ plot, tagsFor }: { plot: PlotSpec | null; tagsFor?: (label: string) => string[] }) {
+export function PlotPane({ plot, tagsFor, gridData }: { plot: PlotSpec | null; tagsFor?: (label: string) => string[]; gridData?: GridData | null }) {
+  const [mode, setMode] = useState<'chart' | 'grid'>('chart')
+  useEffect(() => {
+    if (!gridData) setMode('chart')
+  }, [gridData])
+  const showGrid = mode === 'grid' && !!gridData
   return (
     <div
       className="relative h-full w-full overflow-hidden shadow-[0_14px_32px_rgba(0,0,0,0.65)]"
@@ -43,8 +58,33 @@ export function PlotPane({ plot, tagsFor }: { plot: PlotSpec | null; tagsFor?: (
         </filter>
         <rect width="100%" height="100%" filter="url(#paper-grain)" />
       </svg>
+      {plot && gridData && (
+        <div className="absolute right-2.5 top-1.5 z-10 flex items-center gap-2 font-serif-tc text-[11px] tracking-[0.12em]" role="tablist" aria-label="圖紙檢視">
+          {(
+            [
+              ['chart', '統計圖'],
+              ['grid', '千次網格'],
+            ] as const
+          ).map(([k, label]) => (
+            <button
+              key={k}
+              role="tab"
+              aria-selected={mode === k}
+              data-plotmode={k}
+              onClick={() => setMode(k)}
+              className={`pb-0.5 transition-colors ${mode === k ? 'font-bold text-[#1D252D] underline decoration-[#7A2926] decoration-2 underline-offset-4' : 'text-[#54606A] hover:text-[#1D252D]'}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="absolute bottom-1 right-2.5 font-serif-tc text-[10px] tracking-[0.22em] text-[#1D252D]/45">霍芬分析科</div>
-      {plot ? (
+      {showGrid && gridData ? (
+        <div className="relative z-[1] h-full w-full pt-4" data-testid="paper-icon-grid">
+          <IconGrid {...gridData} paper />
+        </div>
+      ) : plot ? (
         <motion.svg
           key={plot.main ?? 'plot'}
           viewBox={`0 0 ${VW} ${VH}`}

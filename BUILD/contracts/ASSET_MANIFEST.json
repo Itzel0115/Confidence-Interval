@@ -1,14 +1,14 @@
 {
-  "manifest_version": "1.0",
+  "manifest_version": "1.2",
   "project": "信賴區間（行動代號：子午線） / Confidence Interval: Operation Meridian",
   "scope": "Phase 1 (M1–M3): CH1 / SP1《月台上的三個人》完整可玩版",
-  "total_assets": 10,
+  "total_assets": 14,
   "style_bible": {
     "style_name": "Angular Painterly Espionage Noir",
     "authoritative_references": [
       {
         "file": "references/角色設計.png",
-        "role": "角色臉部切面、筆觸質感、薇拉完整造型與灰青素底基準"
+        "role": "角色臉部切面、筆觸質感、艾達（原名薇拉）完整造型與灰青素底基準"
       },
       {
         "file": "references/海報.png",
@@ -36,7 +36,8 @@
         "office_scene": "<= 1/5 of frame (functional desk/work lamps only)"
       }
     },
-    "protagonist_vera_lock": {
+    "protagonist_ada_lock": {
+      "display_name": "艾達·柯倫 (Ada Coren；檔名沿用 sprite_vera_walk.png)",
       "hair": "深棕黑色不對稱側分短髮，右側瀏海長過眉骨，左側露耳",
       "headset": "左耳單邊霧黑細麥克風通訊耳機",
       "outfit": "墨藍（#1D252D）修身西裝外套與九分直筒西裝褲、灰白襯衫、領口打結酒紅領巾（#5B312E）、左胸銀灰識別證、黑色皮質樂福鞋",
@@ -57,8 +58,8 @@
       "transparent_required": false,
       "reference_images_to_attach": ["references/角色設計.png"],
       "usage_in_game": "右欄通訊面板—奧斯卡預設表情（冷靜、禮貌微微笑意，日常評估與正常路線）",
-      "prompt_template_zh": "用途：遊戲角色通訊頭像（半身特寫）｜比例：1:1｜主題：43 歲歐洲男性外勤情報官奧斯卡·林德，原為高級飯店首席禮賓，精瘦挺拔、灰黑短髮梳理得一絲不苟、臉部眉骨顴骨與下顎線有清晰硬邊幾何切面、眼角有克制細微的職業微笑紋。身穿深炭灰厚毛呢大衣內搭深色西裝與乾淨襯衫領，肩頭略帶雨夜微濕光澤（以硬邊冷色色塊呈現），不戴外露耳機、無武器。背景為同《角色設計.png》的灰青暗色厚塗肌理底（#303339 至 #3C464A），僅右側臉緣帶一道節制琥珀月台燈側光（暖色不超過 1/10）。構圖與臉部切面筆觸嚴格比照《角色設計.png》右上半身特寫。｜圖上文字：無。",
-      "prompt_template_en": "Square 1:1 bust portrait for an espionage game comms panel, strictly matching the faceted painterly brushwork and framing of the top-right close-up in the attached Character Design Sheet. Subject: Oscar Lind, a lean 43-year-old European undercover intelligence officer and former grand hotel chief concierge. Neatly combed salt-and-pepper dark hair, sharp angular facial planes on brow, cheekbones, and jaw, subtle composed professional smile with faint eye crinkles, calm courteous demeanor. Wearing a dark charcoal wool overcoat over a dark tailored suit and crisp collared shirt, faint damp rain sheen on shoulders painted as hard-edged slate-blue strokes, NO visible earpieces or weapons. Muted dark slate-teal textured painterly background (#303339 to #3C464A), single restrained warm amber (#D79563) rim light along one cheekbone (warm area under 1/10). Hand-painted digital impasto, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO anime, NO text.",
+      "prompt_template_zh": "用途：遊戲角色通訊頭像（半身特寫）｜比例：1:1｜主題：54 歲歐洲男性外勤情報官奧斯卡·林德，原為高級飯店首席禮賓，精瘦挺拔、灰黑短髮梳理得一絲不苟、臉部眉骨顴骨與下顎線有清晰硬邊幾何切面、眼角有克制細微的職業微笑紋。身穿深炭灰厚毛呢大衣內搭深色西裝與乾淨襯衫領，肩頭略帶雨夜微濕光澤（以硬邊冷色色塊呈現），不戴外露耳機、無武器。背景為同《角色設計.png》的灰青暗色厚塗肌理底（#303339 至 #3C464A），僅右側臉緣帶一道節制琥珀月台燈側光（暖色不超過 1/10）。構圖與臉部切面筆觸嚴格比照《角色設計.png》右上半身特寫。｜圖上文字：無。",
+      "prompt_template_en": "Square 1:1 bust portrait for an espionage game comms panel, strictly matching the faceted painterly brushwork and framing of the top-right close-up in the attached Character Design Sheet. Subject: Oscar Lind, a lean 54-year-old European undercover intelligence officer and former grand hotel chief concierge. Neatly combed salt-and-pepper dark hair, sharp angular facial planes on brow, cheekbones, and jaw, subtle composed professional smile with faint eye crinkles, calm courteous demeanor. Wearing a dark charcoal wool overcoat over a dark tailored suit and crisp collared shirt, faint damp rain sheen on shoulders painted as hard-edged slate-blue strokes, NO visible earpieces or weapons. Muted dark slate-teal textured painterly background (#303339 to #3C464A), single restrained warm amber (#D79563) rim light along one cheekbone (warm area under 1/10). Hand-painted digital impasto, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO anime, NO text.",
       "qa_checklist": [
         "臉部切面與筆觸厚度與角色設計.png 一致",
         "無外露耳機、無武器、圖上無文字",
@@ -149,7 +150,7 @@
       "aspect_ratio": "16:9",
       "transparent_required": true,
       "reference_images_to_attach": ["references/場景.png", "references/海報.png"],
-      "usage_in_game": "2.5D 辦公室 Layer 1 室內主場景底圖（移除原本畫死在地板上的薇拉；三扇拱窗玻璃挖空透明供 Layer 0 雨夜視差透出）",
+      "usage_in_game": "2.5D 辦公室 Layer 1 室內主場景底圖（移除原本畫死在地板上的主角；三扇拱窗玻璃挖空透明供 Layer 0 雨夜視差透出）",
       "prompt_template_zh": "用途：2.5D 辦公室主場景乾淨底圖（無人物）｜比例：16:9｜主題：嚴格保留《場景.png》的 50 度斜俯視弱透視格局、拱形後窗、三階北側平台、三螢幕工作站、左側檔案室、中央情報板、右側技術工作台、左下沙發咖啡區、中下地圖簡報桌與右下電梯廳，但【完全移除原本站在地板上走路的女性人物】，讓地板走道完全清空供遊戲精靈行走！工作站椅子稍微推離桌子半公尺，椅背上隨意搭著一件墨藍色西裝外套（#1D252D）。三扇大拱窗內的玻璃區域請保持均勻深冷純色或透明以便後續去背疊加雨夜動態（若工具不支援真透明，請用純色深青 #0F171E 填滿窗格方便精準去背）。暖光僅限工作站桌燈與各區檯燈（總暖色 <= 1/5）。｜圖上文字：無。",
       "prompt_template_en": "16:9 architectural top-down cutaway interior matching the EXACT layout, ~50-degree angled weak-perspective camera, furniture placement, lighting, and painterly brushwork of the attached Office Scene reference (場景.png), with two crucial production edits: (1) COMPLETELY REMOVE the walking woman figure from the floor so the entire floor and walkways are clean and empty for a playable character sprite; (2) slightly push the workstation swivel chair back half a meter with a dark ink-navy blazer (#1D252D) draped over the chair backrest. Keep the exact single triple-monitor workstation on the north 3-step raised platform, three arched back windows (render window panes cleanly dark/open for parallax rain compositing), left filing/safe alcove, center freestanding evidence board, right tech workbench, bottom-left leather sofa lounge, bottom-center map briefing table, and bottom-right elevator vestibule. Cold ink-blue (#1D252D) and slate-teal (#3C464A) base, warm amber (#D79563) task lamps limited to <= 1/5 of frame, muted burgundy (#5B312E) rugs. Hand-painted digital impasto, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT dollhouse miniature, NO mirror floor, NO text.",
       "qa_checklist": [
@@ -186,7 +187,7 @@
       "aspect_ratio": "4:1 (4 equal 256x256 frames horizontal)",
       "transparent_required": true,
       "reference_images_to_attach": ["references/角色設計.png", "references/場景.png"],
-      "usage_in_game": "2.5D 辦公室 Layer 2 薇拉 4 格從容步行精靈圖（7.5 頭身修長寫實比例；程式依方向翻轉並隨 Y 軸透視縮放）",
+      "usage_in_game": "2.5D 辦公室 Layer 2 艾達 4 格從容步行精靈圖（7.5 頭身修長寫實比例；檔名保留 sprite_vera_walk.png，程式依方向翻轉並隨 Y 軸透視縮放）",
       "prompt_template_zh": "用途：2.5D 遊戲角色走路精靈圖（Sprite Sheet，改為 4 格橫排以鎖死修長寫實比例）｜比例：4:1（4 格等寬等高，最終輸出 1024×256 透明 PNG，每格 256×256）｜主題：嚴格對齊《場景.png》中原本薇拉的【修長 7.5 頭身成人比例、冷暗環境光色調與 45–50 度斜俯視角】（絕不可畫成 4.5 頭身大頭短腿 Q 版！頭要小、腿要修長、肩寬自然），並保留《角色設計.png》造型（深棕不對稱短髮、左耳耳機、墨藍修身西裝外套與九分褲、灰白襯衫、酒紅領巾、左胸識別證、黑色樂福鞋、左手自然夾著酒紅資料夾）。繪製冷靜優雅、小步幅的 4 格步行循環（向右走，絕不大幅甩手或高抬膝蓋慢跑）：第 1 格左腳前跨步、第 2 格右腳收回通過站直（頭頂略高 3px）、第 3 格右腳前跨步、第 4 格左腳收回通過站直（頭頂略高 3px）。光影壓回與《場景.png》一致的冷藍暗部基底＋右側極淡暖輪廓光，避免臉與頭髮過亮出戲。100% 透明背景、無地板陰影、無格線、無文字。",
       "prompt_template_en": "2.5D game character walk-cycle sprite sheet arranged in a single clean horizontal row of EXACTLY 4 evenly spaced frames (final 1024x256 transparent PNG, 256x256 per frame). CRITICAL PROPORTION LOCK: Strictly match the slender 7.5-head-tall realistic adult proportions, small refined head, long tailored legs, muted nocturnal ink-blue ambient shading, and ~45-degree slightly elevated side-3/4 camera angle of the walking woman in 場景.png (DO NOT draw chibi, bobblehead, oversized head, or short legs!). Character: Vera Coren (dark asymmetric side-parted bob, ink-navy tailored blazer and slim ankle trousers #1D252D, off-white shirt, burgundy neckerchief #5B312E, left-chest ID badge, black loafers, left arm calmly holding her burgundy folio close to her hip). Depict a poised, unhurried, small-stride professional walk moving right (NO high jogging knees, NO exaggerated swinging arms): Frame 1 = left foot forward modest stride (right arm slightly forward); Frame 2 = passing upright stance, legs close, head 3px higher; Frame 3 = right foot forward modest stride (right arm slightly back); Frame 4 = passing upright stance, legs close, head 3px higher. Keep lighting muted cool nocturnal slate matching the dark office interior with only a subtle warm rim highlight. 100% transparent PNG alpha background, NO ground shadow, NO grid lines, NO text. Hand-painted digital impasto, hard-edged geometric facets, NOT 3D render, NOT chibi.",
       "qa_checklist": [
@@ -268,6 +269,38 @@
         "背景 100% 真透明 Alpha（RGBA），邊緣乾淨無白邊或殘影",
         "大衣下擺與姿態自然、冷暗色調能融入月台／拱廊夜景且不發亮出戲",
         "無武器、無文字、無地面陰影"
+      ]
+    },
+    {
+      "id": "A13",
+      "wave": "wave3_motion_comic",
+      "category": "ui",
+      "filename": "key_art_poster.png",
+      "target_path": "BUILD/game/public/assets/ui/key_art_poster.png",
+      "dimensions": { "width": 1024, "height": 1536 },
+      "aspect_ratio": "2:3",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png"],
+      "usage_in_game": "序幕第 2 格石板街雨夜背景與專案宣傳海報（螢幕程式碼已更新為純 Base R，移除原版 Python）",
+      "qa_checklist": [
+        "畫面風格與原海報一致，中控螢幕僅顯示 Base R 統計圖與語法",
+        "無任何多餘水印或武器"
+      ]
+    },
+    {
+      "id": "A14",
+      "wave": "wave4_title_ui",
+      "category": "ui",
+      "filename": "bg_title_screen.jpg",
+      "target_path": "BUILD/game/public/assets/ui/bg_title_screen.jpg",
+      "dimensions": { "width": 1024, "height": 576 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/角色設計.png", "references/場景.png"],
+      "usage_in_game": "主標題起始畫面 16:9 滿版厚塗主視覺（右側艾達於三螢幕分析工作站側影，左側留白深墨藍陰影承接木刻感主標題與牛皮紙檔案卷宗）",
+      "qa_checklist": [
+        "左半側大面積深冷墨藍負空間供片名 LOGO 呼吸，絕不遮臉",
+        "三螢幕保留地圖、程式碼、常態分布圖抽象線條，零可讀文字"
       ]
     }
   ]
