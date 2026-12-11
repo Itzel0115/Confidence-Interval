@@ -51,7 +51,7 @@ export function useRainOverlay(): [boolean, (v: boolean) => void] {
   return [v, set]
 }
 
-export function TopBar({ extra, floating = false, center }: { extra?: ReactNode; floating?: boolean; showRain?: boolean; center?: ReactNode }) {
+export function TopBar({ extra, floating = false, center, title, subtitle }: { extra?: ReactNode; floating?: boolean; showRain?: boolean; center?: ReactNode; title?: string; subtitle?: string }) {
   const { gs, patch, setNoteOpen, noteOpen, autoPlay, setAutoPlay, subEn, setSubEn, logOpen, setLogOpen, cinema, setCinema } = useEngine()
   const [muted, setMuted] = useState(audio.muted)
   const [vol, setVol] = useState(audio.volume)
@@ -60,74 +60,112 @@ export function TopBar({ extra, floating = false, center }: { extra?: ReactNode;
   const boxRef = useRef<HTMLDivElement>(null)
   const close = useCallback(() => setOpen(false), [])
   useDismiss(boxRef, open, close)
-  const ghost = floating ? 'btn-ghost' : ''
   return (
     <div
-      className={`relative flex h-9 shrink-0 items-center gap-1.5 px-3 text-[13px] ${floating ? 'absolute inset-x-0 top-0 z-30 h-12 items-start pt-2' : 'border-b border-[#2F404B] bg-[#111A22]/95'}`}
-      style={floating ? { background: 'linear-gradient(180deg, rgba(17,26,34,0.84) 0%, rgba(17,26,34,0.35) 60%, transparent 100%)' } : undefined}
+      className={`relative flex shrink-0 items-center justify-between px-5 text-[13px] ${
+        floating ? 'absolute inset-x-0 top-0 z-30 h-12 items-start pt-3' : 'h-10'
+      }`}
+      style={floating ? { background: 'linear-gradient(180deg, rgba(11,17,23,0.82) 0%, rgba(11,17,23,0.32) 60%, transparent 100%)' } : undefined}
     >
-      <button className={`btn ${ghost} ${noteOpen ? 'btn-on' : ''}`} onClick={() => setNoteOpen((v) => !v)} title="提奧多的便條（Tab）">
-        <Icon name="note" /> 便條 <kbd className="kbd">Tab</kbd>
-      </button>
-      <button className={`btn ${ghost} ${logOpen ? 'btn-on' : ''}`} onClick={() => setLogOpen((v) => !v)} data-testid="log-btn">
-        <Icon name="log" /> 通話紀錄
-      </button>
-      <div className="relative" ref={boxRef}>
-        <button className={`btn ${ghost} ${open ? 'btn-on' : ''}`} onClick={() => setOpen((v) => !v)} aria-expanded={open} data-testid="settings-btn">
-          <Icon name={muted ? 'mute' : 'sound'} /> 設定／音量
+      {/* 左：無框電影場景地標（工作站顯示地點與日期；辦公室保持乾淨留白） */}
+      <div className="flex items-baseline gap-3">
+        {title && (
+          <span className="font-serif-tc text-[14.5px] tracking-[0.3em] text-[#E5DDD0]/92">
+            {title}
+          </span>
+        )}
+        {subtitle && (
+          <span className="hidden font-serif-tc text-[11.5px] tracking-[0.2em] text-[#8E9BA3] sm:inline">
+            {subtitle}
+          </span>
+        )}
+        {extra}
+      </div>
+
+      {center && <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">{center}</div>}
+
+      {/* 右：極簡無框純文字操作（去網頁按鈕盒感） */}
+      <div className="flex items-center gap-5 font-serif-tc text-[13px] tracking-[0.16em]">
+        <button
+          className={`inline-flex items-center gap-1.5 transition-colors ${noteOpen ? 'text-[#F5EFE3] underline decoration-[#8C2D2A] decoration-2 underline-offset-4' : 'text-[#A6B1B8] hover:text-[#F5EFE3]'}`}
+          onClick={() => setNoteOpen((v) => !v)}
+          title="提奧多的便條（Tab）"
+        >
+          <Icon name="note" className="opacity-75" />
+          <span>提奧多的便條</span>
+          <span className="font-mono text-[10px] tracking-normal opacity-55">[Tab]</span>
         </button>
-        {open && (
-          <div className="absolute left-0 z-50 mt-1 w-[300px] border border-[#2F404B] bg-[#17222C] p-3 text-[12.5px] shadow-2xl" role="dialog" aria-label="設定" data-testid="settings-pop">
-            <div className="mb-1 text-[10.5px] tracking-[0.3em] text-[#8FA1AB]">對話</div>
-            <Row label="自動播放" hint="關：每句說完停住，點擊或按 Space 繼續">
-              <Seg value={autoPlay ? 'on' : 'off'} opts={[['off', '關'], ['on', '開']]} onChange={(v) => setAutoPlay(v === 'on')} />
-            </Row>
-            <Row label="字幕附加英文">
-              <Seg value={subEn ? 'on' : 'off'} opts={[['off', '關'], ['on', '開']]} onChange={(v) => setSubEn(v === 'on')} />
-            </Row>
-            <div className="mb-1 mt-2.5 text-[10.5px] tracking-[0.3em] text-[#8FA1AB]">演出</div>
-            <Row label="演出" hint="精簡：關鍵決定不展開全螢幕動態漫畫，便於重刷路線">
-              <Seg value={cinema} opts={[['full', '完整'], ['lite', '精簡']]} onChange={(v) => setCinema(v as 'full' | 'lite')} testid="cinema" />
-            </Row>
-            <Row label="雨霧特效" hint="動態漫畫格的三景深雨霧">
-              <Seg value={rain ? 'on' : 'off'} opts={[['off', '關'], ['on', '開']]} onChange={(v) => setRain(v === 'on')} />
-            </Row>
-            <Row label="時間模式" hint={gs.phase === 'REMEDY_RT' ? '補救倒數進行中，結束後可切換' : TIME_MODES.find((m) => m.id === gs.timeMode)?.hint}>
-              <Seg value={gs.timeMode} disabled={gs.phase === 'REMEDY_RT'} opts={TIME_MODES.map((m) => [m.id, m.label])} onChange={(v) => patch({ timeMode: v as TimeMode })} />
-            </Row>
-            <div className="mb-1 mt-2.5 text-[10.5px] tracking-[0.3em] text-[#8FA1AB]">音量</div>
-            <label className="flex items-center gap-2">
+
+        <button
+          className={`inline-flex items-center gap-1.5 transition-colors ${logOpen ? 'text-[#F5EFE3] underline decoration-[#8C2D2A] decoration-2 underline-offset-4' : 'text-[#A6B1B8] hover:text-[#F5EFE3]'}`}
+          onClick={() => setLogOpen((v) => !v)}
+          data-testid="log-btn"
+        >
+          <Icon name="log" className="opacity-75" />
+          <span>通話紀錄</span>
+        </button>
+
+        <div className="relative" ref={boxRef}>
+          <button
+            className={`inline-flex items-center gap-1.5 transition-colors ${open ? 'text-[#F5EFE3] underline decoration-[#8C2D2A] decoration-2 underline-offset-4' : 'text-[#A6B1B8] hover:text-[#F5EFE3]'}`}
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            data-testid="settings-btn"
+          >
+            <Icon name={muted ? 'mute' : 'sound'} className="opacity-75" />
+            <span>設定</span>
+          </button>
+          {open && (
+            <div className="absolute right-0 z-50 mt-2 w-[300px] bg-[#131C24] p-4 font-sans text-[12.5px] tracking-normal shadow-[0_20px_50px_rgba(0,0,0,0.75)]" role="dialog" aria-label="設定" data-testid="settings-pop">
+              <div className="mb-1.5 font-serif-tc text-[11px] tracking-[0.28em] text-[#8FA1AB]">對話</div>
+              <Row label="自動播放" hint="關：每句說完停住，點擊或按 Space 繼續">
+                <Seg value={autoPlay ? 'on' : 'off'} opts={[['off', '關'], ['on', '開']]} onChange={(v) => setAutoPlay(v === 'on')} />
+              </Row>
+              <Row label="字幕附加英文">
+                <Seg value={subEn ? 'on' : 'off'} opts={[['off', '關'], ['on', '開']]} onChange={(v) => setSubEn(v === 'on')} />
+              </Row>
+              <div className="mb-1.5 mt-3 font-serif-tc text-[11px] tracking-[0.28em] text-[#8FA1AB]">演出</div>
+              <Row label="演出" hint="精簡：關鍵決定不展開全螢幕動態漫畫，便於重刷路線">
+                <Seg value={cinema} opts={[['full', '完整'], ['lite', '精簡']]} onChange={(v) => setCinema(v as 'full' | 'lite')} testid="cinema" />
+              </Row>
+              <Row label="雨霧特效" hint="動態漫畫格的三景深雨霧">
+                <Seg value={rain ? 'on' : 'off'} opts={[['off', '關'], ['on', '開']]} onChange={(v) => setRain(v === 'on')} />
+              </Row>
+              <Row label="時間模式" hint={gs.phase === 'REMEDY_RT' ? '補救倒數進行中，結束後可切換' : TIME_MODES.find((m) => m.id === gs.timeMode)?.hint}>
+                <Seg value={gs.timeMode} disabled={gs.phase === 'REMEDY_RT'} opts={TIME_MODES.map((m) => [m.id, m.label])} onChange={(v) => patch({ timeMode: v as TimeMode })} />
+              </Row>
+              <div className="mb-1.5 mt-3 font-serif-tc text-[11px] tracking-[0.28em] text-[#8FA1AB]">音量</div>
+              <label className="flex items-center gap-2 text-[#E4DFD4]">
+                <input
+                  type="checkbox"
+                  checked={muted}
+                  className="accent-[#A33632]"
+                  onChange={(e) => {
+                    setMuted(e.target.checked)
+                    audio.setMuted(e.target.checked)
+                  }}
+                />
+                靜音
+                <span className="ml-auto font-mono tabular text-[#8FA1AB]">{Math.round(vol * 100)}%</span>
+              </label>
               <input
-                type="checkbox"
-                checked={muted}
-                className="accent-[#D6CEBE]"
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={vol}
+                aria-label="主音量"
+                className="mt-1.5 w-full accent-[#A33632]"
                 onChange={(e) => {
-                  setMuted(e.target.checked)
-                  audio.setMuted(e.target.checked)
+                  const v = Number(e.target.value)
+                  setVol(v)
+                  audio.setVolume(v)
                 }}
               />
-              靜音
-              <span className="ml-auto font-mono tabular text-[#8FA1AB]">{Math.round(vol * 100)}%</span>
-            </label>
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.05}
-              value={vol}
-              aria-label="主音量"
-              className="mt-1 w-full accent-[#D6CEBE]"
-              onChange={(e) => {
-                const v = Number(e.target.value)
-                setVol(v)
-                audio.setVolume(v)
-              }}
-            />
-          </div>
-        )}
+            </div>
+          )}
+        </div>
       </div>
-      {extra}
-      {center && <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">{center}</div>}
     </div>
   )
 }

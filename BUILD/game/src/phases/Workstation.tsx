@@ -29,7 +29,7 @@ import type { RTask } from '../rlab/tasks'
 
 const PLATFORM_PHASES = ['WORKSTATION_BOOT', 'FIRST_CONTACT', 'PLATFORM_ASSESS', 'LIFT_OK', 'LIFT_WRONG', 'REMEDY_RT']
 const EXIT_PHASES = ['EXIT_SEG1', 'ROUTE_DECISION', 'EXIT_ARCADE', 'EXIT_HARBOR']
-const HI = 'font-normal text-[#D6CEBE]'
+const HI = 'font-medium underline decoration-current/35 underline-offset-2'
 const COLS_STORY = '44fr 34fr 22fr'
 const COLS_WRITE = '30fr 48fr 22fr'
 
@@ -68,7 +68,7 @@ function Column({ on, focus, children, label, locate, className = '' }: { on: bo
   return (
     <motion.section
       aria-label={label}
-      className={`ws-panel relative flex min-h-0 min-w-0 flex-col gap-1.5 overflow-hidden border border-[#2F404B] bg-[#17222C] p-2 transition-colors ${focus ? 'col-focus-line' : ''} ${className}`}
+      className={`ws-panel relative flex min-h-0 min-w-0 flex-col gap-2.5 overflow-hidden px-0.5 py-0.5 transition-colors ${focus ? 'col-focus-line' : ''} ${className}`}
       animate={{ opacity: on ? 1 : 0.06, filter: on ? 'brightness(1)' : 'brightness(0.3)' }}
       transition={{ duration: 0.35 }}
     >
@@ -801,30 +801,36 @@ export function Workstation() {
 
   return (
     <div
-      className="flex h-screen flex-col overflow-hidden bg-[#111A22]"
+      className="desk-surface flex h-screen flex-col overflow-hidden"
       onClick={() => {
         if (booting) bootSkip.current?.()
       }}
     >
-      <TopBar center={eng.qa ? <QAPanel /> : undefined} />
-      <div className="relative min-h-0 flex-1">
-        <div className="grid h-full gap-2 p-2" style={{ gridTemplateColumns: cols, transition: 'grid-template-columns 0.55s cubic-bezier(0.22,1,0.36,1)' }} data-testid="ws-grid" data-cols={cols}>
-          {/* ------------------------------------------------ 左欄：現場情報 */}
+      <TopBar
+        title={isExit ? '鐘樓站・出站撤離' : phase === 'CAFE_REVEAL' ? '打烊咖啡館' : '鐘樓站・三號月台'}
+        subtitle="十一月十九日"
+        center={eng.qa ? <QAPanel /> : undefined}
+      />
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        <div
+          className="grid min-h-0 flex-1 gap-4 px-5 pb-2.5 pt-1"
+          style={{ gridTemplateColumns: cols, transition: 'grid-template-columns 0.55s cubic-bezier(0.22,1,0.36,1)' }}
+          data-testid="ws-grid"
+          data-cols={cols}
+        >
+          {/* ------------------------------------------------ 左：沉入暗桌的監視器與嫌疑人便籤 */}
           <Column on={gs.bootStage >= 1} focus={focus === 'left'} label="現場情報" locate={booting && gs.bootStage === 1}>
             {left}
           </Column>
 
-          {/* ------------------------------------------------ 中欄：薇拉的 R 分析終端 */}
+          {/* ------------------------------------------------ 中：老式墨黑終端與陳舊製圖紙 */}
           <Column on={gs.bootStage >= 2} focus={focus === 'center'} label="R 分析終端" locate={booting && gs.bootStage === 2}>
-            <div className="flex shrink-0 items-center gap-2 border-b border-[#2F404B] pb-1">
-              <span className="text-[#D6CEBE]/70" aria-hidden>
-                ▸
-              </span>
-              <div className="min-w-0 flex-1 truncate text-[13.5px] text-[#E4DFD4]" data-testid="goal-bar" title={goal}>
+            <div className="flex shrink-0 items-baseline gap-2 pb-0.5">
+              <div className="min-w-0 flex-1 truncate font-serif-tc text-[13.5px] tracking-[0.06em] text-[#E5DDD0]" data-testid="goal-bar" title={goal}>
                 {goal}
               </div>
               {(isPlatform || isExit) && (
-                <button className="shrink-0 text-[11.5px] text-[#8FA1AB] underline decoration-[#8FA1AB]/40 underline-offset-4 hover:text-[#D6CEBE]" onClick={() => setDetail(true)}>
+                <button className="shrink-0 font-serif-tc text-[11.5px] tracking-[0.12em] text-[#8E9BA3] underline decoration-[#8E9BA3]/40 underline-offset-4 hover:text-[#F2ECE0]" onClick={() => setDetail(true)}>
                   統計明細
                 </button>
               )}
@@ -835,7 +841,7 @@ export function Workstation() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="shrink-0 px-5 pb-3"
+                  className="shrink-0 px-5 pb-3 shadow-[0_14px_34px_rgba(0,0,0,0.6)]"
                   style={{ background: 'repeating-linear-gradient(#e2dccd 0 25px, #bfb7a6 25px 26px)', color: '#25303a', paddingTop: 26 }}
                   data-testid="brief"
                 >
@@ -846,11 +852,10 @@ export function Workstation() {
                       {v}
                     </div>
                   ))}
-                  <div className="mt-2 text-[11.5px] leading-snug text-[#3a4752]">提示：R 終端右上角可隨時切換「積木（點選）／挖空（打字）／自由（手寫）」；完整便條按 Tab。</div>
+                  <div className="mt-2 text-[11.5px] leading-snug text-[#3a4752]">提示：終端右上角可隨時切換「積木／挖空／自由」；完整便條按 Tab。</div>
                   <div className="mt-2 flex justify-end">
                     <button
-                      className="border border-[#25303a]/60 px-3 py-1 text-[13px] hover:bg-[#25303a]/10"
-                      style={{ boxShadow: 'inset 0 0 0 1px rgba(200,154,91,.55)' }}
+                      className="bg-[#1E2730] px-4 py-1 font-serif-tc text-[13px] tracking-[0.2em] text-[#EFE9DC] shadow-sm transition-colors hover:bg-[#7A2926]"
                       onClick={() => memoDone.current?.()}
                       data-testid="brief-ok"
                     >
@@ -863,10 +868,10 @@ export function Workstation() {
             <RTerminal lit={focus === 'center'} tagsFor={tagsForLabel} />
           </Column>
 
-          {/* ------------------------------------------------ 右欄：精簡通訊指令台 */}
+          {/* ------------------------------------------------ 右：實體相紙奧斯卡肖像、類比時計與紙本前線行動 */}
           <Column on={gs.bootStage >= 3} focus={focus === 'right'} label="無線電通訊" locate={booting && gs.bootStage === 3}>
-            <div className="flex shrink-0 gap-1.5" style={{ height: 112 }}>
-              <OscarPortrait size={112} />
+            <div className="flex shrink-0 items-end gap-3 pt-0.5" style={{ minHeight: 112 }}>
+              <OscarPortrait size={92} />
               {phase === 'REMEDY_RT' && remedy.total !== null ? (
                 <RemedyClock remaining={gs.remedyRemaining ?? remedy.total} total={remedy.total} untimed={gs.timeMode === 'untimed'} />
               ) : isPlatform ? (
@@ -875,59 +880,63 @@ export function Workstation() {
                 <SceneClock label={phase === 'CAFE_REVEAL' ? gs.arrival ?? '22:14' : '22:05'} sub={phase === 'CAFE_REVEAL' ? '抵達咖啡館' : '出站護送'} />
               )}
             </div>
-            {assessing && writingR && <div className="shrink-0 text-[11px] text-[#8FA1AB]">— 寫 R 時現場時鐘暫停</div>}
+            {assessing && writingR && <div className="shrink-0 font-serif-tc text-[11px] tracking-[0.12em] text-[#8E9BA3]">寫程式時，現場時鐘會暫停</div>}
             <AnimatePresence>
               {toast && (
-                <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="shrink-0 bg-[#283743] px-2 py-1 text-[12.5px] text-[#D6CEBE]">
+                <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="shrink-0 bg-[#1B2631] px-2.5 py-1 text-[12.5px] text-[#E5DDD0] shadow-md">
                   {toast}
                 </motion.div>
               )}
             </AnimatePresence>
-            <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
+            <div className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto">
               <ChoiceArea>
                 {assessing && !gs.designation && !gs.timedOut && !eng.choice && (
-                  <div className="space-y-1.5" aria-label="可請求的線索">
-                    <div className="text-[11px] leading-snug text-[#8FA1AB]">
-                      {atDeadline && untimed ? '時限已到：線索卡停用，請在左邊監視器指定交貨人' : '請求線索：點卡片看時間成本，再按右側確認'}
+                  <div className="space-y-2" aria-label="可請求的線索">
+                    <div className="font-serif-tc text-[11.5px] tracking-[0.18em] text-[#9EAAB2]">
+                      {atDeadline && untimed ? '時限已到：請在左邊監視器指定交貨人' : '可下達的前線行動'}
                     </div>
                     {REQUEST_CARDS.map((c) => {
                       const got = gs.acquired.includes(c.ev)
                       const ok = canRequest(truth, c.ev, gs.clockS, gs.acquired)
                       const sel = gs.previewEv === c.ev
                       const blocked = got || !ok || gs.busy || !!pendingDes || !!lab.task
+                      const paper = sel && !blocked
                       return (
-                        <div key={c.ev} className="relative overflow-hidden">
+                        <div key={c.ev} className="relative overflow-hidden shadow-[0_6px_16px_rgba(0,0,0,0.45)]">
                           <button
                             data-request={c.ev}
                             disabled={blocked}
                             onClick={() => preview(c.ev)}
-                            className={`choice !px-2 !py-1 transition-[padding] ${sel && !blocked ? '!border-[#D6CEBE]/50 !bg-[#283743] !pr-[96px]' : ''}`}
+                            className={`block w-full px-3 py-2 text-left transition-all ${
+                              paper ? 'paper-sheet pr-[96px]' : 'bg-[#161F28] text-[#DDD6C8] hover:bg-[#1D2834]'
+                            } ${blocked ? 'cursor-not-allowed opacity-40' : 'cursor-pointer'}`}
                           >
-                            <div className="flex justify-between gap-1 text-[13px]">
-                              <span>
-                                {EV_NATURAL[c.ev]} <span className="text-[10.5px] text-[#8FA1AB]">— {c.who}</span>
+                            <div className="flex items-baseline justify-between gap-1 text-[13.5px]">
+                              <span className="font-serif-tc font-bold tracking-[0.08em]">
+                                {paper && <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#7A2926] align-middle" />}
+                                {EV_NATURAL[c.ev]}
+                                <span className={`ml-1 font-sans text-[10.5px] font-normal ${paper ? 'text-[#5A534B]' : 'text-[#8E9BA3]'}`}>・{c.who}</span>
                               </span>
                               {!sel && (
-                                <span className={`shrink-0 font-mono text-[11.5px] ${!got && !ok ? 'text-[#D0837B]' : 'text-[#8FA1AB]'}`}>{got ? '已取得' : !ok ? '超過時限' : c.cost}</span>
+                                <span className={`shrink-0 font-mono text-[11px] ${!got && !ok ? 'text-[#D0837B]' : 'text-[#8E9BA3]'}`}>{got ? '已取得' : !ok ? '逾時' : c.cost}</span>
                               )}
                             </div>
-                            <div className="text-[11px] leading-snug text-[#8FA1AB]">{c.desc}</div>
+                            <div className={`mt-0.5 text-[11px] leading-snug ${paper ? 'text-[#3F464D]' : 'text-[#8E9BA3]'}`}>{c.desc}</div>
                           </button>
                           <AnimatePresence>
-                            {sel && !blocked && (
+                            {paper && (
                               <motion.button
                                 key="confirm"
                                 initial={{ x: '100%' }}
                                 animate={{ x: 0 }}
                                 exit={{ x: '100%' }}
-                                transition={{ duration: 0.22, ease: 'easeOut' }}
+                                transition={{ duration: 0.2, ease: 'easeOut' }}
                                 onClick={() => void request(c.ev)}
                                 data-confirm={c.ev}
-                                className="absolute inset-y-0 right-0 flex w-[92px] flex-col items-center justify-center border-l border-[#2F404B] bg-[#202D38] text-[#E4DFD4] hover:bg-[#283743]"
-                                style={{ boxShadow: 'inset 0 0 0 1px rgba(200,154,91,.55)' }}
+                                className="absolute inset-y-0 right-0 flex w-[90px] flex-col items-center justify-center bg-[#7A2926] text-[#F2ECE0] transition-colors hover:bg-[#91322F]"
                               >
-                                <span className="text-[12.5px]">確認 −{c.cost}</span>
-                                <span className="font-mono text-[10px] text-[#8FA1AB]">→ {clockLabel(gs.clockS + truth.platform.evidence[c.ev].cost_s)}</span>
+                                <span className="font-serif-tc text-[12.5px] tracking-[0.1em]">確認 −{c.cost}</span>
+                                <span className="font-mono text-[10px] text-[#E8CFCB]">→ {clockLabel(gs.clockS + truth.platform.evidence[c.ev].cost_s)}</span>
                               </motion.button>
                             )}
                           </AnimatePresence>
@@ -946,11 +955,13 @@ export function Workstation() {
           </Column>
         </div>
 
-        {/* ------------------------------------------------ 電影底置字幕：真正全螢幕正中央置底，無人說話時完全淡出 */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-3.5 z-30 flex justify-center px-4" data-testid="ws-subtitles">
-          <div className="pointer-events-auto w-[min(880px,88vw)]">
-            <Subtitles variant="overlay" />
-          </div>
+        {/* ------------------------------------------------ C2 專屬底部電影寬銀幕字幕帶（獨立佔位 74px，0% 遮擋任何按鈕或圖紙！） */}
+        <div
+          className="relative h-[74px] shrink-0"
+          style={{ background: 'linear-gradient(180deg, rgba(9,14,19,0.55) 0%, #070B10 100%)' }}
+          data-testid="ws-subtitles"
+        >
+          <Subtitles variant="cinema" idleText={goal} />
         </div>
 
         {/* ------------------------------------------------ 出站喘息轉場卡（1.5s 黑邊） */}
@@ -977,10 +988,10 @@ export function Workstation() {
 // 右欄：前線戰術進度＋最近無線電收發速記（消滅右欄空洞感，兼顧諜報監聽沉浸感）
 // =============================================================================
 const OP_STEPS = [
-  { id: 0, code: '01', label: '核對列車準點' },
-  { id: 1, code: '02', label: '月台鎖定交貨人' },
-  { id: 2, code: '03', label: '出站反跟監撤離' },
-  { id: 3, code: '04', label: '咖啡館檢視樣本' },
+  { id: 0, code: '壹', label: '核對列車準點' },
+  { id: 1, code: '貳', label: '月台鎖定交貨人' },
+  { id: 2, code: '參', label: '出站反跟監撤離' },
+  { id: 3, code: '肆', label: '咖啡館檢視樣本' },
 ]
 
 function stageIndexOf(phase: string): number {
@@ -991,26 +1002,23 @@ function stageIndexOf(phase: string): number {
 }
 
 function TacticalDossier({ phase, compact }: { phase: string; compact: boolean }) {
-  const { transcript, setLogOpen, setNoteOpen } = useEngine()
+  const { transcript, setLogOpen } = useEngine()
   const idx = stageIndexOf(phase)
   const recent = transcript.slice(-3)
   return (
-    <div className="mt-auto flex flex-col gap-2 pt-1" data-testid="tactical-dossier">
-      <div className="border border-[#2F404B]/80 bg-[#111A22]/90 px-2.5 py-2">
-        <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] tracking-[0.22em] text-[#8FA1AB]">
-          <span>OP // 行動進度</span>
-          <span className="text-[#C89A5B]">{idx + 1} / 4</span>
+    <div className="mt-auto flex flex-col gap-3 pt-1" data-testid="tactical-dossier">
+      <div className="bg-[#111820]/85 px-3 py-2.5 shadow-[0_4px_14px_rgba(0,0,0,0.35)]">
+        <div className="mb-1.5 flex items-baseline justify-between font-serif-tc text-[11px] tracking-[0.22em] text-[#8E9BA3]">
+          <span>行動進度</span>
+          <span className="font-mono text-[10.5px] text-[#C8A679]">{idx + 1} / 4</span>
         </div>
         <div className={compact ? 'grid grid-cols-2 gap-x-2 gap-y-1' : 'space-y-1.5'}>
           {OP_STEPS.map((st) => {
             const done = st.id < idx
             const cur = st.id === idx
             return (
-              <div key={st.code} className={`flex items-center gap-1.5 text-[11.5px] ${cur ? 'text-[#E4DFD4]' : done ? 'text-[#729684]' : 'text-[#8FA1AB]/45'}`}>
-                <span
-                  className={`inline-block h-1.5 w-1.5 shrink-0 rotate-45 ${cur ? 'bg-[#C89A5B]' : done ? 'bg-[#6E9481]' : 'border border-[#4B616E]'}`}
-                />
-                <span className="font-mono text-[10px] opacity-70">{st.code}</span>
+              <div key={st.code} className={`flex items-center gap-1.5 font-serif-tc text-[12px] ${cur ? 'text-[#F0E9DC]' : done ? 'text-[#7A9C88]' : 'text-[#8E9BA3]/45'}`}>
+                <span className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${cur ? 'bg-[#9B3430]' : done ? 'bg-[#6E9481]' : 'bg-[#36444E]'}`} />
                 <span className="truncate">{st.label}</span>
               </div>
             )
@@ -1018,42 +1026,31 @@ function TacticalDossier({ phase, compact }: { phase: string; compact: boolean }
         </div>
       </div>
       {!compact && (
-        <div className="flex flex-1 flex-col border border-[#2F404B]/80 bg-[#111A22]/90 px-2.5 py-2">
-          <div className="mb-1.5 flex items-center justify-between">
-            <span className="font-mono text-[10px] tracking-[0.22em] text-[#8FA1AB]">CH-04 // 最近收發</span>
+        <div className="flex flex-1 flex-col bg-[#111820]/85 px-3 py-2.5 shadow-[0_4px_14px_rgba(0,0,0,0.35)]">
+          <div className="mb-2 flex items-baseline justify-between">
+            <span className="font-serif-tc text-[11px] tracking-[0.22em] text-[#8E9BA3]">最近無線電收發</span>
             <button
-              className="text-[10.5px] text-[#8FA1AB] underline decoration-[#4B616E] underline-offset-2 hover:text-[#D6CEBE]"
+              className="font-serif-tc text-[11px] text-[#8E9BA3] underline decoration-[#4B616E] underline-offset-4 hover:text-[#F0E9DC]"
               onClick={() => setLogOpen(true)}
             >
               完整紀錄
             </button>
           </div>
           {recent.length === 0 ? (
-            <div className="text-[11.5px] leading-relaxed text-[#8FA1AB]/70">
-              等待前線回報……
-              <div className="mt-1 text-[10.5px]">
-                隨時按 <kbd className="kbd">Tab</kbd> 檢視提奧多的便條
-              </div>
-            </div>
+            <div className="font-serif-tc text-[12px] leading-relaxed text-[#8E9BA3]/70">等待前線回報……</div>
           ) : (
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               {recent.map((l, i) => (
                 <div
                   key={`${l.id}-${i}`}
-                  className={`border-l pl-2 text-[11.5px] leading-[1.45] ${i === recent.length - 1 ? 'border-[#C89A5B]/70 text-[#E4DFD4]' : 'border-[#2F404B] text-[#8FA1AB]/80'}`}
+                  className={`text-[12px] leading-[1.5] ${i === recent.length - 1 ? 'text-[#EFE9DC]' : 'text-[#8E9BA3]/80'}`}
                 >
-                  <span className="mr-1 font-mono text-[10px] text-[#D6CEBE]/75">{SPEAKER_ZH[l.speaker]}</span>
+                  <span className="mr-1.5 font-serif-tc text-[10.5px] tracking-[0.15em] text-[#C8A679]/85">{SPEAKER_ZH[l.speaker]}</span>
                   <span className="line-clamp-2">{l.zh}</span>
                 </div>
               ))}
             </div>
           )}
-          <button
-            className="mt-2.5 self-start border border-[#2F404B] bg-[#17222C] px-2 py-0.5 text-[11px] text-[#8FA1AB] transition-colors hover:border-[#4B616E] hover:text-[#E4DFD4]"
-            onClick={() => setNoteOpen(true)}
-          >
-            翻閱提奧多的便條 [Tab]
-          </button>
         </div>
       )}
     </div>

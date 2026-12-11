@@ -11,16 +11,16 @@ const VH = 300
 const M = { l: 52, r: 18, t: 44, b: 44 }
 const LABEL_CAND: Record<string, Cand> = { 帽子: 'A', 綠圍巾: 'B', 灰風衣: 'C' }
 
-/** 無圖時折疊成 28px 狀態細條。 */
+/** 無圖時折疊成 28px 紙緣細條。 */
 export function PlotStrip() {
   return (
     <div
-      className="flex h-[28px] shrink-0 items-center gap-3 px-2.5 font-mono text-[10.5px] tracking-[0.15em] text-[#1D252D]/60"
-      style={{ background: PAPER.paper, boxShadow: 'inset 0 2px 6px rgba(10,16,22,0.5)' }}
+      className="flex h-[28px] shrink-0 items-center justify-between px-3 font-serif-tc text-[11px] tracking-[0.18em] text-[#283038]/75 shadow-[0_6px_16px_rgba(0,0,0,0.45)]"
+      style={{ background: '#DFD5C0' }}
       data-testid="plot-strip"
     >
-      <span>FIG. / R-4.3</span>
-      <span className="font-sans tracking-normal">— 執行 R 後圖表會畫在這裡</span>
+      <span>霍芬分析科・圖紙</span>
+      <span className="opacity-70">執行後繪製於此</span>
     </div>
   )
 }
@@ -28,12 +28,11 @@ export function PlotStrip() {
 export function PlotPane({ plot, tagsFor }: { plot: PlotSpec | null; tagsFor?: (label: string) => string[] }) {
   return (
     <div
-      className="relative h-full w-full overflow-hidden"
+      className="relative h-full w-full overflow-hidden shadow-[0_14px_32px_rgba(0,0,0,0.65)]"
       style={{
-        background: PAPER.paper,
-        backgroundImage: 'linear-gradient(rgba(29,37,45,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(29,37,45,0.045) 1px, transparent 1px)',
-        backgroundSize: '16px 16px',
-        boxShadow: 'inset 0 2px 10px rgba(10,16,22,0.55), inset 0 0 0 1px rgba(29,37,45,0.3)',
+        background: '#DFD5C0',
+        backgroundImage: 'linear-gradient(rgba(29,37,45,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(29,37,45,0.05) 1px, transparent 1px)',
+        backgroundSize: '18px 18px',
       }}
       aria-label="R 繪圖區"
     >
@@ -44,8 +43,7 @@ export function PlotPane({ plot, tagsFor }: { plot: PlotSpec | null; tagsFor?: (
         </filter>
         <rect width="100%" height="100%" filter="url(#paper-grain)" />
       </svg>
-      <div className="absolute left-2 top-1 font-mono text-[10px] tracking-[0.2em] text-[#1D252D]/55">FIG. / R-4.3</div>
-      <div className="absolute bottom-1 right-2 font-mono text-[9px] tracking-[0.2em] text-[#1D252D]/40">PLOTS ・ 霍芬分析科</div>
+      <div className="absolute bottom-1 right-2.5 font-serif-tc text-[10px] tracking-[0.22em] text-[#1D252D]/45">霍芬分析科</div>
       {plot ? (
         <motion.svg
           key={plot.main ?? 'plot'}

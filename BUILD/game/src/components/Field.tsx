@@ -35,7 +35,7 @@ export function MotionPanel({ panel, className = '' }: { panel: string | null; c
   const info = panel ? PANEL_INFO[panel] : null
   const fx = (panel && panelFx()[panel]) || {}
   return (
-    <div className={`film-frame vf-corners relative h-full overflow-hidden bg-[#111A22] ${className}`}>
+    <div className={`relative h-full overflow-hidden bg-[#080C10] shadow-[0_14px_38px_rgba(0,0,0,0.68),inset_0_0_0_2px_rgba(255,255,255,0.04)] ${className}`}>
       <AnimatePresence mode="wait">
         {panel && info ? (
           <motion.div
@@ -71,7 +71,7 @@ export function MotionPanel({ panel, className = '' }: { panel: string | null; c
 
 /** 開機至 CH1_018：雨夜月台空鏡 CCTV（取代 NO FEED）。 */
 export function CctvIdle() {
-  return <CctvFeed src={PLAT} crop={{ x: 0.66, y: 0.36, w: 0.34, h: 0.46 }} label="CAM-03 // LIVE" sub="鐘樓站 3 號月台" className="h-full w-full !border-0" />
+  return <CctvFeed src={PLAT} crop={{ x: 0.66, y: 0.36, w: 0.34, h: 0.46 }} label="三號月台・待機" sub="鐘樓站" className="h-full w-full !border-0" />
 }
 
 // ---------------------------------------------------------------- 月台實景監視器（目標框＋機率柱＋望遠微距＋就地確認）
@@ -99,7 +99,7 @@ export function PlatformLive({ post, excluded, onPick, disabled, pickLabel = '�
   const [rain] = useRainOverlay()
   const hover = lab.hoverCand
   return (
-    <div className="film-frame vf-corners relative h-full overflow-hidden" data-testid="platform-live">
+    <div className="relative h-full overflow-hidden bg-[#080C10] shadow-[0_14px_38px_rgba(0,0,0,0.68),inset_0_0_0_2px_rgba(255,255,255,0.04)]" data-testid="platform-live">
       <LivingComicFrame
         src={PLAT}
         crop={LIVE_CROP}
@@ -184,9 +184,11 @@ export function PlatformLive({ post, excluded, onPick, disabled, pickLabel = '�
           </>
         )}
       />
-      <div className="pointer-events-none absolute left-1.5 top-1 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] text-[#C9D6DA]/80">
-        <motion.span className="inline-block h-1.5 w-1.5 rotate-45 bg-[#6E9481]" animate={{ opacity: [1, 0.25, 1] }} transition={{ repeat: Infinity, duration: 1.2 }} />
-        CAM-03 // LIVE{onPick && !disabled ? ` ・ 點人物可${pickLabel}` : ''}
+      <div
+        className="pointer-events-none absolute left-3.5 top-2.5 px-2.5 py-0.5 font-serif-tc text-[11.5px] tracking-[0.2em] text-[#222930] shadow-md"
+        style={{ background: '#DFD5C0', transform: 'rotate(-1.1deg)' }}
+      >
+        三號月台・實景{onPick && !disabled ? `（點人物${pickLabel}）` : ''}
       </div>
     </div>
   )
@@ -249,7 +251,7 @@ function InlineConfirm({ confirm, map, box }: { confirm: PickConfirm; map: (x: n
   )
 }
 
-/** 監視器下方：精簡候選人速覽（＋已取得線索條由呼叫端放）。 */
+/** 監視器下方：C2 實體紙本嫌疑人便籤（聚焦／選中亮起泛黃紙質，點擊直接指定）。 */
 export function CandidateStrip({ post, excluded, onPick, disabled, pickLabel = '指定', target }: {
   post: ProbMap
   excluded: Cand[]
@@ -259,13 +261,17 @@ export function CandidateStrip({ post, excluded, onPick, disabled, pickLabel = '
   target: Cand | null
 }) {
   const lab = useRLab()
+  const topCand = CANDS.filter((c) => !excluded.includes(c)).reduce<Cand | null>((best, c) => {
+    if (!best) return c
+    return (post[c] ?? 0) > (post[best] ?? 0) ? c : best
+  }, null)
   return (
-    <div className="grid shrink-0 grid-cols-3 gap-1" aria-label="候選人">
+    <div className="grid shrink-0 grid-cols-3 gap-2" aria-label="候選人">
       {CANDS.map((c) => {
         const gone = excluded.includes(c) || post[c] === undefined
         const v = post[c]
         const can = !!onPick && !disabled && !gone
-        const aim = lab.hoverCand === c || target === c
+        const paper = !gone && (lab.hoverCand === c || target === c || (!lab.hoverCand && !target && topCand === c && (v ?? 0) >= 0.5))
         return (
           <button
             key={c}
@@ -274,13 +280,15 @@ export function CandidateStrip({ post, excluded, onPick, disabled, pickLabel = '
             onMouseEnter={() => lab.setHoverCand(c)}
             onMouseLeave={() => lab.setHoverCand(null)}
             onClick={() => can && onPick?.(c)}
-            className={`flex items-baseline justify-between gap-1 border px-2 py-0.5 transition-colors ${aim && !gone ? 'border-[#D6CEBE]/60 bg-[#283743]' : 'border-[#2F404B]'} ${can ? 'cursor-pointer hover:border-[#4B616E] hover:bg-[#283743]' : 'cursor-default'} ${gone ? 'opacity-35' : ''}`}
+            className={`flex items-baseline justify-between gap-1 px-2.5 py-1.5 text-left transition-all ${
+              paper ? 'paper-sheet shadow-[0_8px_20px_rgba(0,0,0,0.55)]' : 'bg-[#161F28] text-[#D8D1C4] shadow-[0_4px_12px_rgba(0,0,0,0.4)]'
+            } ${can ? 'cursor-pointer hover:-translate-y-0.5' : 'cursor-default'} ${gone ? 'opacity-30' : ''}`}
           >
-            <span className="text-[12px] text-[#8FA1AB]">{CAND_LABEL[c]}</span>
-            <span className="font-mono text-[15px] tabular text-[#E4DFD4]" data-testid={`prob-${c}`}>
+            <span className={`font-serif-tc text-[13px] font-bold tracking-[0.12em] ${paper ? 'text-[#1D242B]' : 'text-[#D6CEBE]'}`}>{CAND_LABEL[c]}</span>
+            <span className={`font-mono text-[15px] font-semibold tabular ${paper ? 'text-[#1D242B]' : 'text-[#F0E9DC]'}`} data-testid={`prob-${c}`}>
               {gone ? '排除' : v === undefined ? '—' : pct(v, v > 0 && v < 1 && (v < 0.005 || v >= 0.995) ? 1 : 0)}
             </span>
-            {onPick && <span className={`text-[10.5px] ${can ? 'text-[#D6CEBE]' : 'text-[#8FA1AB]/50'}`}>{pickLabel}▸</span>}
+            {onPick && <span className={`font-serif-tc text-[10.5px] ${paper ? 'text-[#7A2926]' : can ? 'text-[#C8A679]' : 'text-[#8FA1AB]/45'}`}>{pickLabel}▸</span>}
           </button>
         )
       })}
@@ -288,15 +296,15 @@ export function CandidateStrip({ post, excluded, onPick, disabled, pickLabel = '
   )
 }
 
-// ---------------------------------------------------------------- 出站：CAM-01 樓梯 vs CAM-02 通道雙鏡頭
+// ---------------------------------------------------------------- 出站：樓梯 vs 通道雙鏡頭
 export function DualCams({ children }: { children?: ReactNode }) {
   return (
-    <div className="flex h-full flex-col gap-1.5" data-testid="dual-cams">
-      <div className="grid min-h-0 flex-1 grid-cols-2 gap-1.5">
-        <CctvFeed src={LIFT} crop={STAIRS_CROP} label="CAM-01 月台樓梯" baseTime="22:05" alert className="h-full">
+    <div className="flex h-full flex-col gap-2" data-testid="dual-cams">
+      <div className="grid min-h-0 flex-1 grid-cols-2 gap-2">
+        <CctvFeed src={LIFT} crop={STAIRS_CROP} label="一號鏡・月台樓梯" baseTime="22:05" alert className="h-full">
           <div className="pointer-events-none absolute inset-x-[30%] inset-y-[14%] border border-dashed border-[#D0837B]/80" />
         </CctvFeed>
-        <CctvFeed src={LIFT} crop={{ x: 0.83, y: 0.3, w: 0.17, h: 0.34 }} label="CAM-02 站內通道" baseTime="22:05" alert mirror className="h-full">
+        <CctvFeed src={LIFT} crop={{ x: 0.83, y: 0.3, w: 0.17, h: 0.34 }} label="二號鏡・站內通道" baseTime="22:05" alert mirror className="h-full">
           <div className="pointer-events-none absolute inset-x-[28%] inset-y-[16%] border border-dashed border-[#D0837B]/80" />
         </CctvFeed>
       </div>

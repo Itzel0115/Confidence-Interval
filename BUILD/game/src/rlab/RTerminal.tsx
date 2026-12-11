@@ -82,19 +82,19 @@ export function RTerminal({ lit, tagsFor }: { lit: boolean; tagsFor?: (label: st
   }, [shownLines.length, lab.task?.id, lab.feedback, showPlotInTask, lab.showAllHistory])
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-1.5" aria-label="薇拉的 R 分析終端">
+    <div className="flex min-h-0 flex-1 flex-col gap-2.5" aria-label="薇拉的 R 分析終端">
       <Brief />
       <div
-        className={`relative flex min-h-0 flex-col border transition-colors duration-500 ${hasTask ? 'flex-1' : lab.plot ? 'flex-[1]' : 'flex-1'}`}
-        style={{ background: '#111A22', borderColor: lit ? '#4B616E' : '#2F404B' }}
+        className={`relative flex min-h-0 flex-col bg-[#090E13] shadow-[inset_0_3px_14px_rgba(0,0,0,0.85)] transition-shadow duration-500 ${hasTask ? 'flex-1' : lab.plot ? 'flex-[1]' : 'flex-1'}`}
+        style={{ boxShadow: lit ? 'inset 0 3px 16px rgba(0,0,0,0.88), 0 0 0 1px rgba(227,218,199,0.08)' : 'inset 0 3px 14px rgba(0,0,0,0.85)' }}
       >
-        <div className="flex shrink-0 items-center gap-2 border-b border-[#2F404B] px-2 py-1">
+        <div className="flex shrink-0 items-center gap-2 border-b border-[#E3DAC7]/10 px-3 py-1.5">
           {plotTab ? (
-            <div className="flex items-center gap-0.5" role="tablist" aria-label="中欄檢視">
+            <div className="flex items-center gap-3" role="tablist" aria-label="中欄檢視">
               {(
                 [
-                  ['code', '寫 R 程式碼'],
-                  ['plot', '看圖表 FIG.'],
+                  ['code', '分析終端'],
+                  ['plot', '檢視圖紙'],
                 ] as const
               ).map(([v, label]) => (
                 <button
@@ -103,20 +103,20 @@ export function RTerminal({ lit, tagsFor }: { lit: boolean; tagsFor?: (label: st
                   aria-selected={lab.view === v}
                   data-view={v}
                   onClick={() => lab.setView(v)}
-                  className={`border-b px-2 py-0.5 text-[12px] transition-colors ${lab.view === v ? 'border-[#D6CEBE] text-[#D6CEBE]' : 'border-transparent text-[#8FA1AB] hover:text-[#E4DFD4]'}`}
+                  className={`font-serif-tc pb-0.5 text-[12px] tracking-[0.18em] transition-colors ${lab.view === v ? 'text-[#F2ECE0] underline decoration-[#9B3430] decoration-2 underline-offset-4' : 'text-[#8FA1AB] hover:text-[#E4DFD4]'}`}
                 >
                   {label}
                 </button>
               ))}
             </div>
           ) : (
-            <span className="min-w-0 truncate whitespace-nowrap font-mono text-[11px] tracking-wider text-[#8FA1AB]" title="R Console ・ R 4.3.1">R Console ・ R 4.3.1</span>
+            <span className="min-w-0 truncate whitespace-nowrap font-serif-tc text-[12px] tracking-[0.22em] text-[#8E9BA3]" title="R 分析終端">分析終端 ・ R 4.3</span>
           )}
           <span className="ml-auto" />
           {hasHiddenHistory && (
             <button
               onClick={() => lab.setShowAllHistory(!lab.showAllHistory)}
-              className={`border px-1.5 py-0.5 text-[10.5px] transition-colors ${lab.showAllHistory ? 'border-[#D6CEBE]/50 bg-[#283743] text-[#D6CEBE]' : 'border-[#2F404B] text-[#8FA1AB] hover:border-[#4B616E] hover:text-[#E4DFD4]'}`}
+              className={`px-1.5 py-0.5 font-serif-tc text-[11px] tracking-[0.1em] transition-colors ${lab.showAllHistory ? 'text-[#F2ECE0] underline decoration-[#C8A679] underline-offset-4' : 'text-[#8FA1AB] hover:text-[#E4DFD4]'}`}
               title="切換顯示整局 R 歷史或僅顯示本階段"
               data-testid="r-history-toggle"
             >
@@ -126,8 +126,8 @@ export function RTerminal({ lit, tagsFor }: { lit: boolean; tagsFor?: (label: st
           <ModeSwitch />
         </div>
         {lab.envStrip.length > 0 && (
-          <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-0 border-b border-[#2F404B]/70 bg-[#17222C] px-2.5 py-0.5 font-mono text-[10.5px] leading-[1.6] text-[#8FA1AB]" aria-label="可用變數" data-testid="r-env">
-            <span className="text-[#729684]">可用變數</span>
+          <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-0 bg-[#0D141B] px-3 py-1 font-mono text-[10.5px] leading-[1.55] text-[#8FA1AB]" aria-label="可用變數" data-testid="r-env">
+            <span className="text-[#729684]">變數</span>
             {lab.envStrip.map((v) => (
               <span key={v} className="text-[#C9C2B3]">
                 {v}
@@ -185,24 +185,24 @@ function Brief() {
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
-          className="shrink-0 border border-[#2F404B] border-l-2 border-l-[#D6CEBE]/50 bg-[#202D38] px-2.5 py-1"
+          className="shrink-0 bg-[#141D26] px-3 py-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.38)]"
           data-testid="r-brief"
         >
-          <div className="flex items-center gap-2">
-            <div className="text-[10.5px] tracking-[0.25em] text-[#8FA1AB]">{b.title}</div>
+          <div className="flex items-center gap-2.5">
+            <div className="font-serif-tc text-[11px] tracking-[0.22em] text-[#C8A679]">{b.title}</div>
             {b.note && !collapsed && (
               <button className="text-[10.5px] text-[#729684] underline decoration-dotted underline-offset-2 hover:text-[#9fc3a9]" onClick={() => setSrc((v) => !v)}>
                 {src ? '收起來源' : '數字從哪來？'}
               </button>
             )}
-            <button className="ml-auto text-[10.5px] text-[#8FA1AB] hover:text-[#D6CEBE]" onClick={() => setCollapsed((v) => !v)} data-testid="brief-toggle">
-              {collapsed ? '[展開]' : '[收合]'}
+            <button className="ml-auto text-[10.5px] text-[#8FA1AB] hover:text-[#E4DFD4]" onClick={() => setCollapsed((v) => !v)} data-testid="brief-toggle">
+              {collapsed ? '展開' : '收合'}
             </button>
           </div>
           {!collapsed && (
             <>
               {b.lines.map((l, i) => (
-                <div key={i} className="text-[12.5px] leading-[1.5] text-[#E4DFD4]">
+                <div key={i} className="mt-0.5 text-[12.5px] leading-[1.52] text-[#E4DFD4]">
                   {l}
                 </div>
               ))}
@@ -218,19 +218,19 @@ function Brief() {
 function ModeSwitch() {
   const lab = useRLab()
   return (
-    <div className="flex items-center" role="radiogroup" aria-label="R 難度">
+    <div className="flex items-center gap-1" role="radiogroup" aria-label="R 難度">
       {(['blocks', 'cloze', 'free'] as RMode[]).map((m, i) => (
-        <span key={m} className="flex items-center">
-          {i > 0 && <span className="px-0.5 text-[#2F404B]">|</span>}
+        <span key={m} className="flex items-center gap-1">
+          {i > 0 && <span className="text-[#4B616E]">·</span>}
           <button
             role="radio"
             aria-checked={lab.mode === m}
             data-mode={m}
             onClick={() => lab.setMode(m)}
-            className={`px-1.5 py-0.5 text-[11px] transition-colors ${lab.mode === m ? 'bg-[#283743] text-[#D6CEBE]' : 'text-[#8FA1AB] hover:text-[#E4DFD4]'}`}
+            className={`px-1 py-0.5 font-serif-tc text-[11.5px] tracking-[0.12em] transition-colors ${lab.mode === m ? 'text-[#F2ECE0] underline decoration-[#9B3430] decoration-2 underline-offset-4' : 'text-[#8FA1AB] hover:text-[#E4DFD4]'}`}
+            title={`${MODE_LABEL[m]}（${MODE_SUB[m]}）`}
           >
             {MODE_LABEL[m]}
-            <span className="opacity-70">（{MODE_SUB[m]}）</span>
           </button>
         </span>
       ))}
@@ -312,7 +312,7 @@ function TaskCell({ task }: { task: RTask }) {
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
-      className="flex max-h-[78%] shrink-0 flex-col border-l-2 border-t border-l-[#C89A5B]/80 border-t-[#2F404B] bg-[#0E161E] px-3 pb-2.5 pt-2 shadow-[inset_0_1px_0_rgba(214,206,190,0.06)]"
+      className="flex max-h-[78%] shrink-0 flex-col border-t border-[#E3DAC7]/12 bg-[#0E161E] px-3.5 pb-2.5 pt-2"
       data-testid="r-task"
       onKeyDown={(e) => {
         if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {

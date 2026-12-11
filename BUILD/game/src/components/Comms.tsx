@@ -16,7 +16,7 @@ export const SPEAKER_ZH: Record<Speaker, string> = {
   PA: '車站廣播',
 }
 
-// ---------------------------------------------------------------- 現場時鐘（精簡版，置於頭像右側）
+// ---------------------------------------------------------------- 現場時鐘（C2 無框類比桌面時計）
 export function PlatformClock({ clockS, deadline, preview, signal }: {
   clockS: number
   deadline: number
@@ -26,12 +26,12 @@ export function PlatformClock({ clockS, deadline, preview, signal }: {
   const span = 240 // 顯示 22:00:00–22:04:00
   const late = clockS >= deadline - 60
   return (
-    <div className="flex h-full min-w-0 flex-1 flex-col justify-between border border-[#2F404B] bg-[#111A22] px-2 py-1.5" aria-label="現場時鐘">
-      <div className="text-[10px] tracking-[0.25em] text-[#8FA1AB]">月台現場時間</div>
-      <div className={`font-mono text-[24px] leading-none tabular ${late ? 'text-[#D0837B]' : 'text-[#E4DFD4]'}`} data-testid="field-clock">
+    <div className="flex h-full min-w-0 flex-1 flex-col justify-between px-1 py-0.5" aria-label="現場時鐘">
+      <div className="font-serif-tc text-[11px] tracking-[0.22em] text-[#8E9BA3]">七號車進站前</div>
+      <div className={`font-mono text-[25px] leading-none tabular ${late ? 'text-[#D0837B]' : 'text-[#F0E9DC]'}`} data-testid="field-clock">
         {clockLabel(clockS)}
       </div>
-      <div className="flex items-baseline justify-between text-[10.5px] text-[#8FA1AB]">
+      <div className="flex items-baseline justify-between text-[10.5px] text-[#8E9BA3]">
         <span>
           截止 <span className="font-mono text-[#D0837B]">22:03:30</span>
         </span>
@@ -39,27 +39,27 @@ export function PlatformClock({ clockS, deadline, preview, signal }: {
           剩 <span className="font-mono tabular text-[#E4DFD4]">{clockLabel(Math.max(0, deadline - clockS), 0).slice(3)}</span>
         </span>
       </div>
-      <div className="relative h-2 bg-[#202D38]">
-        <div className="absolute inset-y-0 left-0 bg-[#4B616E]" style={{ width: `${(Math.min(clockS, span) / span) * 100}%` }} />
+      <div className="relative h-[3px] bg-[#222E38]">
+        <div className="absolute inset-y-0 left-0 bg-[#8C2D2A]" style={{ width: `${(Math.min(clockS, span) / span) * 100}%` }} />
         {preview !== null && (
           <motion.div
             className="absolute inset-y-0"
             style={{
               left: `${(clockS / span) * 100}%`,
               width: `${(Math.min(preview, span - clockS) / span) * 100}%`,
-              background: clockS + preview > deadline ? '#964641' : 'rgba(214,206,190,0.45)',
+              background: clockS + preview > deadline ? '#C84B45' : 'rgba(227,218,199,0.55)',
             }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           />
         )}
-        <div className="absolute -inset-y-0.5 w-0.5 bg-[#964641]" style={{ left: `${(deadline / span) * 100}%` }} />
+        <div className="absolute -inset-y-1 w-[1.5px] bg-[#D0837B]" style={{ left: `${(deadline / span) * 100}%` }} />
       </div>
-      <div className="flex items-center justify-between text-[10px] text-[#8FA1AB]">
+      <div className="flex items-center justify-between text-[10px] text-[#8E9BA3]">
         <span className="font-mono">22:00</span>
         <span className="flex items-center gap-1">
-          隧道號誌
-          <span className={`inline-block h-2 w-2 rotate-45 ${signal === 'yellow' ? 'bg-[#D0837B]' : 'bg-[#6E9481]'}`} />
+          號誌
+          <span className={`inline-block h-1.5 w-1.5 rounded-full ${signal === 'yellow' ? 'bg-[#D0837B]' : 'bg-[#6E9481]'}`} />
         </span>
         <span className="font-mono">22:04</span>
       </div>
@@ -71,109 +71,162 @@ export function RemedyClock({ remaining, total, untimed }: { remaining: number; 
   const s = Math.max(0, remaining)
   const label = `00:${String(Math.ceil(s - 1e-9)).padStart(2, '0')}`
   return (
-    <div className="flex h-full min-w-0 flex-1 flex-col justify-between border border-[#964641] bg-[#6B2F2C]/25 px-2 py-1.5" aria-label="補救倒數">
+    <div className="flex h-full min-w-0 flex-1 flex-col justify-between bg-[#6B2F2C]/28 px-2.5 py-1.5 shadow-[0_6px_18px_rgba(0,0,0,0.4)]" aria-label="補救倒數">
       <div className="flex items-baseline justify-between">
-        <div className="text-[11px] tracking-[0.2em] text-[#D0837B]">車門關閉</div>
-        <div className="font-mono text-[28px] leading-none tabular text-[#D0837B]" data-testid="remedy-countdown">
+        <div className="font-serif-tc text-[11px] tracking-[0.2em] text-[#E09A92]">車門關閉</div>
+        <div className="font-mono text-[26px] leading-none tabular text-[#F2B5AE]" data-testid="remedy-countdown">
           {untimed ? '不計時' : total > 99 ? `${Math.ceil(s)}s` : label}
         </div>
       </div>
-      <div className="relative h-2 overflow-hidden bg-[#202D38]">
-        <div className="absolute inset-y-0 left-0 bg-[#964641]" style={{ width: `${(s / total) * 100}%` }} />
-        <div className="absolute inset-y-0 w-px bg-[#E4DFD4]" style={{ left: `${(10 / total) * 100}%` }} />
+      <div className="relative h-[3px] overflow-hidden bg-[#241618]">
+        <div className="absolute inset-y-0 left-0 bg-[#A83A35]" style={{ width: `${(s / total) * 100}%` }} />
+        <div className="absolute inset-y-0 w-px bg-[#F2ECE0]" style={{ left: `${(10 / total) * 100}%` }} />
       </div>
-      <div className="text-[10px] leading-snug text-[#8FA1AB]">
-        剩 10 秒奧斯卡自動接管
-        <br />
-        {untimed ? '行動節拍：每個動作仍扣秒數' : `總 ${total}s ・ 剩 ${s.toFixed(1)}s`}
+      <div className="text-[10px] leading-snug text-[#C9A8A4]">
+        剩 10 秒奧斯卡自動接管 ・ {untimed ? '行動節拍' : `剩 ${s.toFixed(1)}s`}
       </div>
     </div>
   )
 }
 
-/** 非月台階段的精簡時刻卡（與頭像並排）。 */
+/** 非月台階段的無框時刻顯示（與相紙肖像並排）。 */
 export function SceneClock({ label, sub }: { label: string; sub: string }) {
   return (
-    <div className="flex h-full min-w-0 flex-1 flex-col justify-center gap-1 border border-[#2F404B] bg-[#111A22] px-2 py-1.5">
-      <div className="text-[10px] tracking-[0.25em] text-[#8FA1AB]">{sub}</div>
-      <div className="font-mono text-[24px] leading-none tabular text-[#E4DFD4]">{label}</div>
+    <div className="flex h-full min-w-0 flex-1 flex-col justify-end gap-1 px-1 pb-1">
+      <div className="font-serif-tc text-[11px] tracking-[0.22em] text-[#8E9BA3]">{sub}</div>
+      <div className="font-mono text-[26px] leading-none tabular text-[#F0E9DC]">{label}</div>
+      <div className="mt-1 h-[2px] w-full bg-[#222E38]">
+        <div className="h-full w-1/2 bg-[#8C2D2A]/75" />
+      </div>
     </div>
   )
 }
 
-// ---------------------------------------------------------------- 頭像（固定 112px 方形，永不壓縮）
-export function OscarPortrait({ size = 112 }: { size?: number }) {
+// ---------------------------------------------------------------- 實體相紙奧斯卡肖像（C2 風格）
+export function OscarPortrait({ size = 96 }: { size?: number }) {
   const { gs, line, speaking } = useEngine()
   const oscar = line?.speaker === 'OSCAR'
   return (
     <motion.div
-      className="relative shrink-0 overflow-hidden border border-[#2F404B]"
-      style={{ width: size, height: size }}
-      animate={{ opacity: oscar ? 1 : 0.62 }}
+      className="paper-sheet relative shrink-0 p-1 pb-2 shadow-[0_10px_24px_rgba(0,0,0,0.62)]"
+      style={{ width: size + 8, transform: 'rotate(-1.3deg)' }}
+      animate={{ opacity: oscar ? 1 : 0.78 }}
       transition={{ duration: 0.35 }}
       data-testid="oscar-portrait"
     >
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={gs.expression}
-          className="absolute inset-0"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
-        >
-          <MediaImage
-            path={ASSET.portrait(gs.expression)}
-            alt="奧斯卡"
-            className="h-full w-full object-cover"
-            fallback={
-              <Placeholder
-                className="h-full w-full"
-                label={`奧斯卡 · ${{ calm: '冷靜', listening: '專注聆聽', weary: '緊繃疲憊' }[gs.expression]}`}
-                sub="1:1 表情頭像"
-                file={`portrait_oscar_${gs.expression}.png`}
-              />
-            }
-          />
-        </motion.div>
-      </AnimatePresence>
-      {oscar && speaking && (
-        <div className="absolute bottom-1.5 right-1.5 flex items-end gap-0.5" aria-label="語音聲波">
-          {[0, 1, 2, 3].map((i) => (
-            <motion.span
-              key={i}
-              className="w-[3px] bg-[#D6CEBE]/80"
-              animate={{ height: [3, 11, 5, 9, 3] }}
-              transition={{ repeat: Infinity, duration: 0.7 + i * 0.13 }}
+      <div className="relative overflow-hidden bg-[#111A22]" style={{ width: size, height: size }}>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={gs.expression}
+            className="absolute inset-0"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <MediaImage
+              path={ASSET.portrait(gs.expression)}
+              alt="奧斯卡"
+              className="h-full w-full object-cover"
+              fallback={
+                <Placeholder
+                  className="h-full w-full"
+                  label={`奧斯卡 · ${{ calm: '冷靜', listening: '專注聆聽', weary: '緊繃疲憊' }[gs.expression]}`}
+                  sub="1:1 表情頭像"
+                  file={`portrait_oscar_${gs.expression}.png`}
+                />
+              }
             />
-          ))}
-        </div>
-      )}
+          </motion.div>
+        </AnimatePresence>
+        {oscar && speaking && (
+          <div className="absolute bottom-1.5 right-1.5 flex items-end gap-0.5" aria-label="語音聲波">
+            {[0, 1, 2, 3].map((i) => (
+              <motion.span
+                key={i}
+                className="w-[3px] bg-[#F2ECE0]/90"
+                animate={{ height: [3, 11, 5, 9, 3] }}
+                transition={{ repeat: Infinity, duration: 0.7 + i * 0.13 }}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="mt-1 text-center font-serif-tc text-[10px] tracking-[0.28em] text-[#283038]">奧斯卡</div>
     </motion.div>
   )
 }
 
 const FX_LABEL: Record<string, string> = { phone: '電話', pa: '廣播', radio: '無線電' }
 
-/** 字幕：panel＝右欄常駐框；overlay＝電影字幕浮層（沒人講話時完全淡出）。 */
-export function Subtitles({ variant = 'panel' }: { variant?: 'panel' | 'overlay' }) {
+/** 字幕：cinema＝工作站底部專屬無框寬銀幕字幕帶（永不遮擋上方按鈕）；overlay＝辦公室／全螢幕動態漫畫無框字幕；panel＝備用。 */
+export function Subtitles({ variant = 'panel', idleText }: { variant?: 'panel' | 'overlay' | 'cinema'; idleText?: string }) {
   const { line, skipLine, awaiting, speaking, subEn } = useEngine()
   const active = awaiting || speaking
+  if (variant === 'cinema') {
+    return (
+      <div
+        className={`relative flex h-full w-full items-center justify-center px-8 ${active ? 'cursor-pointer' : ''}`}
+        onClick={(e) => {
+          if (!active) return
+          e.stopPropagation()
+          skipLine()
+        }}
+        aria-live="polite"
+        data-testid="subtitle-box"
+      >
+        <AnimatePresence mode="wait">
+          {line && active ? (
+            <motion.div
+              key={line.id}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="flex w-full max-w-[920px] flex-col items-center text-center"
+            >
+              <div className="font-serif-tc text-[11.5px] tracking-[0.36em] text-[#C8A679]">
+                {SPEAKER_ZH[line.speaker]}
+                {line.radio && FX_LABEL[line.audio_fx] && <span className="ml-2 tracking-[0.18em] text-[#8E9BA3]">・{FX_LABEL[line.audio_fx]}</span>}
+              </div>
+              <div className="font-serif-tc sub-balance mt-0.5 text-[18px] leading-[1.52] tracking-[0.04em] text-[#F5EFE3]" data-testid="subtitle">
+                {line.zh}
+              </div>
+              {subEn && <div className="sub-balance text-[11.5px] italic text-[#8FA1AB]">{line.en_final ?? line.en_draft}</div>}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="idle"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.45 }}
+              exit={{ opacity: 0 }}
+              className="font-serif-tc text-[12px] tracking-[0.28em] text-[#8E9BA3]"
+            >
+              {idleText ?? '桌燈微亮 ・ 等待下一個指令'}
+            </motion.div>
+          )}
+        </AnimatePresence>
+        {line && awaiting && (
+          <div className="hint-pulse absolute bottom-2 right-6 font-serif-tc text-[11px] tracking-[0.22em] text-[#C8A679]/85" data-testid="advance-hint">
+            點擊或按 Space 繼續 ▸
+          </div>
+        )}
+      </div>
+    )
+  }
   if (variant === 'overlay') {
     return (
       <AnimatePresence>
         {line && active && (
           <motion.div
             key="sub"
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 5 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: 4 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="relative cursor-pointer px-8 pb-6 pt-3 text-center"
             style={{
-              background: 'linear-gradient(180deg, rgba(13,20,27,0.84) 0%, rgba(11,17,23,0.94) 100%)',
-              backdropFilter: 'blur(8px)',
-              boxShadow: '0 10px 32px rgba(5,10,15,0.6), inset 0 1px 0 rgba(200,154,91,0.32), 0 0 0 1px rgba(47,64,75,0.72)',
+              background: 'radial-gradient(ellipse 72% 85% at 50% 55%, rgba(8,13,18,0.86) 0%, rgba(8,13,18,0.52) 65%, transparent 100%)',
             }}
             onClick={(e) => {
               e.stopPropagation()
@@ -182,21 +235,24 @@ export function Subtitles({ variant = 'panel' }: { variant?: 'panel' | 'overlay'
             aria-live="polite"
             data-testid="subtitle-box"
           >
-            <div className="inline-flex items-center gap-2 text-[11.5px] tracking-[0.28em] text-[#D6CEBE]">
-              <span
-                className={`inline-block h-1.5 w-1.5 rotate-45 ${line.speaker === 'OSCAR' ? 'bg-[#C89A5B]' : line.speaker === 'VERA' ? 'bg-[#8EB0B8]' : 'bg-[#729684]'}`}
-              />
-              <span>{SPEAKER_ZH[line.speaker]}</span>
-              {line.radio && FX_LABEL[line.audio_fx] && (
-                <span className="font-mono text-[10px] tracking-[0.16em] text-[#8FA1AB]">// {FX_LABEL[line.audio_fx]}</span>
-              )}
+            <div className="font-serif-tc text-[12px] tracking-[0.36em] text-[#C8A679]" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.95)' }}>
+              {SPEAKER_ZH[line.speaker]}
+              {line.radio && FX_LABEL[line.audio_fx] && <span className="ml-2 tracking-[0.18em] text-[#A2AEB5]">・{FX_LABEL[line.audio_fx]}</span>}
             </div>
-            <div className="font-serif-tc sub-balance mx-auto mt-1.5 max-w-[44em] text-[18.5px] leading-[1.68] text-[#E4DFD4]" data-testid="subtitle">
+            <div
+              className="font-serif-tc sub-balance mx-auto mt-1 max-w-[44em] text-[19.5px] leading-[1.68] text-[#F7F3EA]"
+              style={{ textShadow: '0 2px 14px rgba(0,0,0,0.98), 0 0 28px rgba(0,0,0,0.88)' }}
+              data-testid="subtitle"
+            >
               {line.zh}
             </div>
-            {subEn && <div className="sub-balance mx-auto mt-1 max-w-[54em] text-[12.5px] italic leading-snug text-[#8FA1AB]">{line.en_final ?? line.en_draft}</div>}
+            {subEn && (
+              <div className="sub-balance mx-auto mt-1 max-w-[54em] text-[12.5px] italic leading-snug text-[#B0BBC1]" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.95)' }}>
+                {line.en_final ?? line.en_draft}
+              </div>
+            )}
             {awaiting && (
-              <div className="hint-pulse absolute bottom-1.5 right-4 font-mono text-[10.5px] tracking-[0.18em] text-[#C89A5B]/90" data-testid="advance-hint">
+              <div className="hint-pulse absolute bottom-1 right-4 font-serif-tc text-[11px] tracking-[0.22em] text-[#C8A679]/90" data-testid="advance-hint">
                 點擊或按 Space 繼續 ▸
               </div>
             )}

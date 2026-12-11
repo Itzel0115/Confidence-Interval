@@ -347,7 +347,7 @@ export function CctvFeed({ src, crop, label, sub, baseTime = '22:01', alert = fa
   }, [])
   const sec = Math.floor(t / 1000) % 60
   return (
-    <div className={`vf-corners relative overflow-hidden border ${alert ? 'border-[#964641]' : 'border-[#2F404B]'} ${className}`} data-cctv={label}>
+    <div className={`relative overflow-hidden bg-[#080C10] shadow-[0_10px_28px_rgba(0,0,0,0.6)] ${alert ? 'ring-1 ring-[#964641]' : ''} ${className}`} data-cctv={label}>
       <div className="absolute inset-0" style={{ transform: mirror ? 'scaleX(-1)' : undefined }}>
         <LivingComicFrame
           src={src}

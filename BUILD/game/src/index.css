@@ -88,24 +88,38 @@ html, body, #root {
   .panel-title {
     @apply mb-1 text-[11px] tracking-[0.2em] text-[#8FA1AB];
   }
-  /* 主行動鈕（執行 R）：古銅金內細線 */
+  /* 主行動鈕（執行計算）：實體暗紅印章按鈕（去 AI 細框） */
   .r-run {
-    @apply inline-flex items-center gap-1.5 bg-[#202D38] px-3 py-1 font-mono text-[12.5px] text-[#E4DFD4] transition-colors;
-    border: 1px solid #2F404B;
-    box-shadow: inset 0 0 0 1px rgba(200,154,91,.55);
+    @apply inline-flex items-center gap-2 bg-[#7A2926] px-4 py-1.5 text-[13px] tracking-[0.18em] text-[#F2ECE0] shadow-[0_6px_16px_rgba(0,0,0,0.45)] transition-colors;
+    font-family: var(--font-serif);
+    border: none;
     border-radius: 1px;
   }
-  .r-run:hover { background: var(--ivory-bg); color: var(--ivory); }
+  .r-run:hover { background: #91322F; color: #FFFBF2; }
   .r-help {
-    @apply border border-[#2F404B] px-2 py-0.5 text-[11.5px] text-[#8FA1AB] transition-colors;
+    @apply px-2 py-0.5 text-[12px] text-[#8FA1AB] transition-colors;
+    border: none;
+    background: transparent;
+  }
+  .r-help:hover:not(:disabled) { color: #F2ECE0; }
+  .r-help:disabled { opacity: .32; }
+  /* 紙本便籤選項（取代冷冰冰網頁膠囊） */
+  .file-tag {
+    @apply inline-flex items-center bg-[#18222B] px-2.5 py-1 text-[12px] text-[#E4DFD4] shadow-[0_3px_10px_rgba(0,0,0,0.38)] transition-colors;
     border-radius: 1px;
   }
-  .r-help:hover:not(:disabled) { color: var(--text); border-color: #729684; }
-  .r-help:disabled { opacity: .35; }
-  /* 銳角切面檔案標籤（取代 SaaS 膠囊） */
-  .file-tag {
-    @apply inline-flex items-center border border-[#2F404B] bg-[#202D38] px-2 py-px text-[12px] text-[#E4DFD4];
-    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+  .file-tag:hover { background: #22303D; color: #FFFBF2; }
+  /* 實體暗室桌面與泛黃紙張材質 */
+  .desk-surface {
+    background-color: #0C1218;
+    background-image:
+      radial-gradient(62% 52% at 50% 0%, rgba(200,154,91,0.085), transparent 72%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+  }
+  .paper-sheet {
+    background-color: #E3DAC7;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    color: #1D242B;
   }
 }
 
@@ -114,39 +128,17 @@ html, body, #root {
 @keyframes hint-pulse { 0%, 100% { opacity: .5; } 50% { opacity: .95; } }
 @keyframes hint-in { from { opacity: 0; } }
 
-/* 單一焦點：頂部 2px 古銅細線＋極淡內沿高光，強化情報工作站質感 */
+/* C2 去網頁方框：以柔光層次取代 1px 網格框與 AI 直線 */
 .ws-panel {
-  box-shadow: inset 0 1px 0 rgba(214,206,190,0.05), 0 4px 18px rgba(7,12,17,0.35);
+  background: transparent;
 }
 .col-focus-line {
-  border-color: #3B4F5C;
-  box-shadow: inset 0 2px 0 0 var(--brass), inset 0 12px 24px -18px rgba(200,154,91,0.28), 0 4px 20px rgba(7,12,17,0.45);
+  background: radial-gradient(85% 45% at 50% 0%, rgba(200,154,91,0.06), transparent 75%);
 }
 
 /* 電影平衡斷行字幕（避免第二行只剩兩三個孤字） */
 .sub-balance {
   text-wrap: balance;
-}
-
-/* 監視器四角準星線 */
-.vf-corners::before,
-.vf-corners::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  z-index: 15;
-}
-.vf-corners::before {
-  inset: 5px;
-  background:
-    linear-gradient(to right, rgba(214,206,190,0.42) 8px, transparent 8px) 0 0 / 100% 1px no-repeat,
-    linear-gradient(to bottom, rgba(214,206,190,0.42) 8px, transparent 8px) 0 0 / 1px 100% no-repeat,
-    linear-gradient(to left, rgba(214,206,190,0.42) 8px, transparent 8px) 100% 0 / 100% 1px no-repeat,
-    linear-gradient(to bottom, rgba(214,206,190,0.42) 8px, transparent 8px) 100% 0 / 1px 100% no-repeat,
-    linear-gradient(to right, rgba(214,206,190,0.42) 8px, transparent 8px) 0 100% / 100% 1px no-repeat,
-    linear-gradient(to top, rgba(214,206,190,0.42) 8px, transparent 8px) 0 100% / 1px 100% no-repeat,
-    linear-gradient(to left, rgba(214,206,190,0.42) 8px, transparent 8px) 100% 100% / 100% 1px no-repeat,
-    linear-gradient(to top, rgba(214,206,190,0.42) 8px, transparent 8px) 100% 100% / 1px 100% no-repeat;
 }
 
 /* 動態漫畫格：微顆粒膠片邊框 */

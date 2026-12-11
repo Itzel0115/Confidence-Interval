@@ -520,15 +520,18 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
 
       {/* ------------------------------------------------ 浮動電影 HUD */}
       <TopBar floating />
-      <div className="pointer-events-none absolute left-5 top-14 z-30 max-w-[44vw] border-l-2 border-[#C89A5B]/75 bg-gradient-to-r from-[#0E161E]/85 via-[#0E161E]/55 to-transparent py-1.5 pl-3 pr-8">
-        <div className="font-mono text-[10px] tracking-[0.35em] text-[#8FA1AB]">OBJECTIVE // 當前目標</div>
+      <div className="pointer-events-none absolute left-6 top-14 z-30 max-w-[44vw]">
+        <div className="font-serif-tc text-[11px] tracking-[0.35em] text-[#C8A679]/85" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.9)' }}>
+          當前目標
+        </div>
         <AnimatePresence mode="wait">
           <motion.div
             key={goal}
             initial={{ opacity: 0, y: 2 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="font-serif-tc mt-0.5 text-[15px] text-[#E4DFD4]"
+            className="font-serif-tc mt-0.5 text-[15.5px] text-[#F2ECE0]"
+            style={{ textShadow: '0 2px 12px rgba(0,0,0,0.95)' }}
             data-testid="office-goal"
           >
             {goal}
