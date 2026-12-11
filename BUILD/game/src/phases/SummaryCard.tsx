@@ -1,4 +1,4 @@
-// 任務摘要卡（BUILD_SPEC v2.1 §3.5；v2.3 §10-7 機密卷宗化：FIELD DEBRIEF 頁眉＋ A/B/C 印章框）：自然語言標籤；本局 R 腳本可複製／下載為 sp1_session.R。
+// 任務摘要卡（BUILD_SPEC v2.1 §3.5；v2.3 §10-7 機密卷宗化：「行動報告・第一章」頁眉＋ A/B/C 印章框）：自然語言標籤；本局 R 腳本可複製／下載為 sp1_session.R。
 import { AnimatePresence, motion } from 'framer-motion'
 import { useMemo, useState } from 'react'
 import { audio } from '../audio/AudioManager'
@@ -10,6 +10,7 @@ import { Icon } from '../components/TopBar'
 import { useEscape } from '../components/useDismiss'
 import { useRLab } from '../rlab/RLab'
 import { EV_NATURAL, buildSessionScript } from '../rlab/tasks'
+import { useStartCh2 } from '../chapters/ch2/start'
 
 /** 'E1+E3+E4' → 「口袋＋看鞋＋丟籌碼」 */
 const SHORT: Record<Ev, string> = { E1: '口袋', E2: '閘口監視器', E3: '看鞋', E4: '丟籌碼' }
@@ -48,6 +49,8 @@ export function SummaryCard() {
   const [expanded, setExpanded] = useState(false)
   const [verify, setVerify] = useState(false)
   const [copied, setCopied] = useState(false)
+  const startCh2 = useStartCh2()
+  const [nextBusy, setNextBusy] = useState(false)
   const result = useMemo(
     () =>
       grade(truth, {
@@ -130,7 +133,7 @@ export function SummaryCard() {
         aria-label="任務摘要卡"
       >
         <div className="flex items-center gap-3 border-b border-[#2F404B] pb-2" data-testid="debrief-header">
-          <span className="font-mono text-[13px] tracking-[0.35em] text-[#D6CEBE]">FIELD DEBRIEF // SP1-2304</span>
+          <span className="font-serif-tc text-[14px] font-bold tracking-[0.35em] text-[#D6CEBE]">行動報告・第一章</span>
           <span className="text-[12px] tracking-[0.25em] text-[#8FA1AB]">任務摘要 ・ 月台上的三個人</span>
           <span className="ml-auto border border-[#6B2F2C] px-1.5 text-[10.5px] tracking-[0.3em] text-[#D0837B]">CONFIDENTIAL</span>
         </div>
@@ -244,13 +247,24 @@ export function SummaryCard() {
         </div>
         <div className="mt-6 flex justify-end gap-2">
           <button
-            className="choice !w-auto px-6" style={{ boxShadow: 'inset 0 0 0 1px rgba(200,154,91,.55)' }}
+            className="choice !w-auto px-6"
             onClick={() => {
               reset()
               go('COLD_OPEN')
             }}
           >
             再玩一次（試試不同策略） ▸
+          </button>
+          <button
+            className="choice !w-auto px-6" style={{ boxShadow: 'inset 0 0 0 1px rgba(200,154,91,.55)' }}
+            disabled={nextBusy}
+            onClick={async () => {
+              setNextBusy(true)
+              if (!(await startCh2({ wrongFirst: gs.wrongFirst, tookCoat: gs.tookCoat }))) setNextBusy(false)
+            }}
+            data-testid="next-chapter"
+          >
+            繼續下一章：貳・行李員 ▸
           </button>
         </div>
         {verify && <VerifyModal onClose={() => setVerify(false)} />}

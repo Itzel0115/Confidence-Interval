@@ -4,13 +4,17 @@
 //       df$col、df[["col"]]、df[i, ]、subset()/with() 非標準求值、常用彙總函式與 plot/barplot/abline。
 // 不支援 if / for / function（CH1 只教基本功，遇到會給清楚的中文錯誤）。
 
-export type RVal = RNum | RLgl | RChr | RDf | RMat | RNull
-export interface RNum { t: 'num'; v: number[]; names?: string[] }
+export type RVal = RNum | RLgl | RChr | RDf | RMat | RNull | RList
+/** attr：額外屬性（例如 t.test()$conf.int 的 conf.level），列印時比照 R 顯示 attr(,"name")。 */
+export interface RNum { t: 'num'; v: number[]; names?: string[]; attr?: [string, RVal][] }
 export interface RLgl { t: 'lgl'; v: boolean[]; names?: string[] }
-export interface RChr { t: 'chr'; v: string[]; names?: string[] }
+/** levels：因子（factor）的水準順序；tapply／table 依此排序（比照 R 的 factor）。 */
+export interface RChr { t: 'chr'; v: string[]; names?: string[]; levels?: string[] }
 export interface RDf { t: 'df'; cols: [string, RVal][]; nrow: number; rows: number[] }
 export interface RMat { t: 'mat'; v: number[]; nrow: number; ncol: number; rownames?: string[]; colnames?: string[] }
 export interface RNull { t: 'null' }
+/** 具名清單（$name／[["name"]] 存取）；pretty＝自訂列印行（例如 t.test 的標準摘要）。 */
+export interface RList { t: 'list'; items: [string, RVal][]; pretty?: string[] }
 type RAtomic = RNum | RLgl | RChr
 
 export interface ConsoleLine { kind: 'in' | 'out' | 'err' | 'warn' | 'note'; text: string }
@@ -20,7 +24,13 @@ export interface BarSpec { k: 'bars'; heights: number[][]; groupLabels: string[]
 export interface XYSpec { k: 'xy'; x: number[]; y: number[]; type: string; colors: string[]; pch: number }
 export interface HLineSpec { k: 'hline'; h: number; color: string; lty: number }
 export interface VLineSpec { k: 'vline'; v: number; color: string; lty: number }
-export type PlotLayer = BarSpec | XYSpec | HLineSpec | VLineSpec
+/** 線段（誤差棒／信賴區間）：暖紙圖紙會在兩端加短帽。 */
+export interface SegSpec { k: 'seg'; x0: number[]; y0: number[]; x1: number[]; y1: number[]; colors: string[]; lwd: number }
+/** 資料標籤：pos 比照 R（1 下、2 左、3 上、4 右；0＝置中）。 */
+export interface TextSpec { k: 'text'; x: number[]; y: number[]; labels: string[]; colors: string[]; pos: number }
+/** 自訂座標軸刻度：side 1＝下方 x 軸、2＝左側 y 軸。 */
+export interface AxisSpec { k: 'axis'; side: number; at: number[]; labels: string[] }
+export type PlotLayer = BarSpec | XYSpec | HLineSpec | VLineSpec | SegSpec | TextSpec | AxisSpec
 export interface PlotSpec {
   kind: 'bar' | 'xy'
   xlim: [number, number]
@@ -28,6 +38,11 @@ export interface PlotSpec {
   main?: string
   xlab?: string
   ylab?: string
+  /** log = "x"：x 軸取對數尺度（森林圖） */
+  xlog?: boolean
+  /** xaxt／yaxt = "n"：不畫預設刻度（改由 axis() 自訂） */
+  xaxt?: boolean
+  yaxt?: boolean
   layers: PlotLayer[]
 }
 
@@ -344,6 +359,7 @@ function len(x: RVal): number {
   if (isAtomic(x)) return x.v.length
   if (x.t === 'df') return x.cols.length
   if (x.t === 'mat') return x.v.length
+  if (x.t === 'list') return x.items.length
   return 0
 }
 function names(x: RVal): string[] | undefined {
@@ -390,7 +406,7 @@ const padR = (s: string, w: number) => s + ' '.repeat(Math.max(0, w - dispWidth(
 function formatAtomic(x: RAtomic): string[] {
   if (x.t === 'num') return formatNums(x.v)
   if (x.t === 'lgl') return x.v.map((b) => (b ? 'TRUE' : 'FALSE'))
-  return x.v.map((s) => `"${s}"`)
+  return (x as RChr & { factorCells?: boolean }).factorCells ? x.v : x.v.map((s) => `"${s}"`)
 }
 
 export const CONSOLE_WIDTH = 58
@@ -399,6 +415,21 @@ export function printValue(x: RVal, width = CONSOLE_WIDTH): string[] {
   if (x.t === 'null') return ['NULL']
   if (x.t === 'df') return printDf(x)
   if (x.t === 'mat') return printMat(x)
+  if (x.t === 'list') {
+    if (x.pretty) return x.pretty
+    const out: string[] = []
+    x.items.forEach(([k, v]) => out.push(`$${k}`, ...printValue(v, width), ''))
+    return out
+  }
+  if (x.t === 'chr' && x.levels) {
+    // 因子：不加引號，最後列出 Levels
+    const lv = x.levels
+    return [...printValue({ t: 'chr', v: x.v, names: x.names, levels: undefined, factorCells: true } as RChr, width), `Levels: ${lv.join(' ')}`]
+  }
+  if (x.t === 'num' && x.attr?.length) {
+    const base = printValue({ t: 'num', v: x.v, names: x.names }, width)
+    return [...base, ...x.attr.flatMap(([k, v]) => [`attr(,"${k}")`, ...printValue(v, width)])]
+  }
   const cells = formatAtomic(x)
   if (cells.length === 0) return [x.t === 'num' ? 'numeric(0)' : x.t === 'lgl' ? 'logical(0)' : 'character(0)']
   const left = x.t === 'chr'
@@ -600,6 +631,13 @@ export class Interp {
           const c = o.cols.find(([k]) => k === n.name)
           return c ? c[1] : NULLV
         }
+        if (o.t === 'list') {
+          // R 的 $ 支援名稱前綴部分比對；此處先找完全相同，再找唯一前綴
+          const exact = o.items.find(([k]) => k === n.name)
+          if (exact) return exact[1]
+          const pre = o.items.filter(([k]) => k.startsWith(n.name))
+          return pre.length === 1 ? pre[0][1] : NULLV
+        }
         if (isAtomic(o)) throw new RError('$ operator is invalid for atomic vectors')
         return NULLV
       }
@@ -698,6 +736,18 @@ export class Interp {
   }
 
   index(o: RVal, argNodes: (Node | null)[], dbl: boolean): RVal {
+    if (o.t === 'list') {
+      const a = argNodes[0]
+      if (!a) return o
+      const keys = o.items.map(([k]) => k)
+      const idx = this.resolveIdx(this.eval(a), keys.length, keys)
+      if (dbl) {
+        const it = o.items[idx[0]]
+        if (!it) throw new RError('subscript out of bounds')
+        return it[1]
+      }
+      return { t: 'list', items: idx.map((i) => o.items[i]) }
+    }
     if (o.t === 'df') {
       if (dbl || argNodes.length === 1) {
         const a = argNodes[0]
@@ -820,7 +870,218 @@ export class Interp {
   }
 }
 
-const NSE = new Set(['subset', 'with'])
+const NSE = new Set(['subset', 'with', 'tapply'])
+
+// ----------------------------------------------------------------- 機率分配（高精度，與 R 4.3.1 誤差 < 1e-12）
+/** 標準常態反函數：Wichura AS241（PPND16），即 R 的 qnorm.c 演算法。 */
+export function qnormStd(p: number): number {
+  if (Number.isNaN(p) || p < 0 || p > 1) return NaN
+  if (p === 0) return -Infinity
+  if (p === 1) return Infinity
+  const q = p - 0.5
+  let val: number
+  if (Math.abs(q) <= 0.425) {
+    const r = 0.180625 - q * q
+    val =
+      (q *
+        (((((((r * 2509.0809287301226727 + 33430.575583588128105) * r + 67265.770927008700853) * r + 45921.953931549871457) * r + 13731.693765509461125) * r +
+          1971.5909503065514427) *
+          r +
+          133.14166789178437745) *
+          r +
+          3.387132872796366608)) /
+      (((((((r * 5226.495278852545925 + 28729.085735721942674) * r + 39307.89580009271061) * r + 21213.794301586595867) * r + 5394.1960214247511077) * r +
+        687.1870074920579083) *
+        r +
+        42.313330701600911252) *
+        r +
+        1)
+    return val
+  }
+  let r = q < 0 ? p : 1 - p
+  r = Math.sqrt(-Math.log(r))
+  if (r <= 5) {
+    r -= 1.6
+    val =
+      (((((((r * 7.7454501427834140764e-4 + 0.0227238449892691845833) * r + 0.24178072517745061177) * r + 1.27045825245236838258) * r + 3.64784832476320460504) * r +
+        5.7694972214606914055) *
+        r +
+        4.6303378461565452959) *
+        r +
+        1.42343711074968357734) /
+      (((((((r * 1.05075007164441684324e-9 + 5.475938084995344946e-4) * r + 0.0151986665636164571966) * r + 0.14810397642748007459) * r + 0.68976733498510000455) * r +
+        1.6763848301838038494) *
+        r +
+        2.05319162663775882187) *
+        r +
+        1)
+  } else {
+    r -= 5
+    val =
+      (((((((r * 2.01033439929228813265e-7 + 2.71155556874348757815e-5) * r + 0.0012426609473880784386) * r + 0.026532189526576123093) * r + 0.29656057182850489123) * r +
+        1.7848265399172913358) *
+        r +
+        5.4637849111641143699) *
+        r +
+        6.6579046435011037772) /
+      (((((((r * 2.04426310338993978564e-15 + 1.4215117583164458887e-7) * r + 1.8463183175100546818e-5) * r + 7.868691311456132591e-4) * r + 0.0148753612908506148525) * r +
+        0.13692988092273580531) *
+        r +
+        0.59983220655588793769) *
+        r +
+        1)
+  }
+  return q < 0 ? -val : val
+}
+
+const LANCZOS = [
+  0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012,
+  9.9843695780195716e-6, 1.5056327351493116e-7,
+]
+/** log Γ(x)（Lanczos g = 7，相對誤差 ~1e-15）。 */
+export function lgammaFn(x: number): number {
+  if (x < 0.5) return Math.log(Math.PI / Math.abs(Math.sin(Math.PI * x))) - lgammaFn(1 - x)
+  x -= 1
+  let a = LANCZOS[0]
+  const t = x + 7.5
+  for (let i = 1; i < 9; i++) a += LANCZOS[i] / (x + i)
+  return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a)
+}
+/** 不完全 Beta 連分式（修正 Lentz 法）。 */
+function betacf(a: number, b: number, x: number): number {
+  const TINY = 1e-300
+  const qab = a + b
+  const qap = a + 1
+  const qam = a - 1
+  let c = 1
+  let d = 1 - (qab * x) / qap
+  if (Math.abs(d) < TINY) d = TINY
+  d = 1 / d
+  let h = d
+  for (let m = 1; m <= 2000; m++) {
+    const m2 = 2 * m
+    let aa = (m * (b - m) * x) / ((qam + m2) * (a + m2))
+    d = 1 + aa * d
+    if (Math.abs(d) < TINY) d = TINY
+    c = 1 + aa / c
+    if (Math.abs(c) < TINY) c = TINY
+    d = 1 / d
+    h *= d * c
+    aa = (-(a + m) * (qab + m) * x) / ((a + m2) * (qap + m2))
+    d = 1 + aa * d
+    if (Math.abs(d) < TINY) d = TINY
+    c = 1 + aa / c
+    if (Math.abs(c) < TINY) c = TINY
+    d = 1 / d
+    const del = d * c
+    h *= del
+    if (Math.abs(del - 1) < 1e-16) break
+  }
+  return h
+}
+/** 正則化不完全 Beta I_x(a, b)。 */
+function ibeta(x: number, a: number, b: number): number {
+  if (x <= 0) return 0
+  if (x >= 1) return 1
+  const lbt = lgammaFn(a + b) - lgammaFn(a) - lgammaFn(b) + a * Math.log(x) + b * Math.log1p(-x)
+  const bt = Math.exp(lbt)
+  if (x < (a + 1) / (a + b + 2)) return (bt * betacf(a, b, x)) / a
+  return 1 - (bt * betacf(b, a, 1 - x)) / b
+}
+/** Student t 上尾機率 P(T > t)，t ≥ 0。 */
+function ptUpper(t: number, df: number): number {
+  const x = df / (df + t * t)
+  return 0.5 * ibeta(x, df / 2, 0.5)
+}
+export function ptFn(t: number, df: number): number {
+  if (!Number.isFinite(t)) return t > 0 ? 1 : 0
+  return t >= 0 ? 1 - ptUpper(t, df) : ptUpper(-t, df)
+}
+function dtFn(t: number, df: number): number {
+  return Math.exp(lgammaFn((df + 1) / 2) - lgammaFn(df / 2) - 0.5 * Math.log(df * Math.PI) - ((df + 1) / 2) * Math.log1p((t * t) / df))
+}
+/** Student t 反函數：以常態近似起步，於尾機率上做 Newton＋二分保護（與 R 4.3.1 誤差 < 1e-12）。 */
+export function qtFn(p: number, df: number): number {
+  if (Number.isNaN(p) || Number.isNaN(df) || p < 0 || p > 1 || df <= 0) return NaN
+  if (p === 0.5) return 0
+  if (p === 0) return -Infinity
+  if (p === 1) return Infinity
+  if (!Number.isFinite(df)) return qnormStd(p)
+  const upper = p > 0.5
+  const tail = upper ? 1 - p : p // 目標上尾機率（以 |t| 計）
+  let lo = 0
+  let hi = 1
+  while (ptUpper(hi, df) > tail) {
+    lo = hi
+    hi *= 2
+    if (hi > 1e300) break
+  }
+  let t = Math.min(Math.max(Math.abs(qnormStd(p)), lo), hi)
+  for (let i = 0; i < 200; i++) {
+    const f = ptUpper(t, df) - tail
+    if (f > 0) lo = t
+    else hi = t
+    let next = t + f / dtFn(t, df)
+    if (!(next > lo && next < hi)) next = (lo + hi) / 2
+    if (Math.abs(next - t) <= 1e-15 * Math.max(1, Math.abs(t))) {
+      t = next
+      break
+    }
+    t = next
+  }
+  return upper ? t : -t
+}
+export function pnormStd(x: number): number {
+  // 互補誤差函數（W. J. Cody 有理逼近的簡化：以 t 分配大自由度不夠精確，故採 erfc 連分式）
+  if (!Number.isFinite(x)) return x > 0 ? 1 : 0
+  const z = Math.abs(x) / Math.SQRT2
+  let erfc: number
+  if (z < 3) {
+    // 泰勒級數求 erf
+    let sum = z
+    let term = z
+    for (let n = 1; n < 200; n++) {
+      term *= (-z * z) / n
+      const add = term / (2 * n + 1)
+      sum += add
+      if (Math.abs(add) < 1e-17 * Math.abs(sum)) break
+    }
+    erfc = 1 - (2 / Math.sqrt(Math.PI)) * sum
+  } else {
+    // 連分式求 erfc
+    let f = 0
+    for (let n = 60; n >= 1; n--) f = n / 2 / (z + f)
+    erfc = Math.exp(-z * z) / Math.sqrt(Math.PI) / (z + f)
+  }
+  return x >= 0 ? 1 - erfc / 2 : erfc / 2
+}
+
+/** R 的 format(x, digits = d)：有效位數格式（供 t.test 摘要列印）。 */
+function signifStr(x: number, d: number): string {
+  if (!Number.isFinite(x)) return fmtScalar(x)
+  if (x !== 0 && (Math.abs(x) < 1e-4 || Math.abs(x) >= 1e15)) {
+    const [m, e] = x.toExponential(d - 1).split('e')
+    const mm = m.includes('.') ? m.replace(/0+$/, '').replace(/\.$/, '') : m
+    const ee = Number(e)
+    return `${mm}e${ee < 0 ? '-' : '+'}${String(Math.abs(ee)).padStart(2, '0')}`
+  }
+  return formatNums([Number(x.toPrecision(d))], d)[0]
+}
+function formatPval(p: number): string {
+  if (p < 2.2e-16) return '< 2.2e-16'
+  return `= ${signifStr(p, 4)}`
+}
+/** 以 R 的 factor 規則取得分組水準：有 levels 用 levels，否則排序後的唯一值。 */
+function groupKeys(x: RVal): { keys: string[]; codes: string[] } {
+  if (x.t === 'chr') return { keys: x.levels ?? [...new Set(x.v)].sort(), codes: x.v }
+  if (x.t === 'lgl') {
+    const codes: string[] = x.v.map((b) => (b ? 'TRUE' : 'FALSE'))
+    return { keys: ['FALSE', 'TRUE'].filter((k) => codes.includes(k)), codes }
+  }
+  const xs = asNum(x)
+  const uniq = [...new Set(xs)].sort((a, b) => a - b)
+  return { keys: uniq.map(fmtScalar), codes: xs.map(fmtScalar) }
+}
 
 function concat(args: EvalArg[]): RVal {
   const vals = args.filter((a) => a.val.t !== 'null')
@@ -1056,6 +1317,26 @@ const BUILTINS: Record<string, Builtin> = {
   },
   table: (args) => {
     const x = args[0]?.val ?? NULLV
+    const pos = args.filter((a) => !a.name)
+    if (pos.length >= 3) throw new RError('all arguments must have the same length')
+    if (pos.length === 2) {
+      // 二維列聯表：列＝第一個變數的水準、欄＝第二個變數的水準
+      const y = pos[1].val
+      if (len(x) !== len(y)) throw new RError('all arguments must have the same length')
+      const gx = groupKeys(x)
+      const gy = groupKeys(y)
+      const v = new Array<number>(gx.keys.length * gy.keys.length).fill(0)
+      gx.codes.forEach((cx, i) => {
+        const r = gx.keys.indexOf(cx)
+        const c = gy.keys.indexOf(gy.codes[i])
+        if (r >= 0 && c >= 0) v[c * gx.keys.length + r] += 1
+      })
+      return { t: 'mat', v, nrow: gx.keys.length, ncol: gy.keys.length, rownames: gx.keys, colnames: gy.keys }
+    }
+    if (x.t === 'chr' && x.levels) {
+      const lv = x.levels
+      return num(lv.map((k) => x.v.filter((s) => s === k).length), [...lv])
+    }
     if (x.t === 'lgl') {
       const t = x.v.filter(Boolean).length
       const keys: [string, number][] = [['FALSE', x.v.length - t], ['TRUE', t]]
@@ -1071,6 +1352,141 @@ const BUILTINS: Record<string, Builtin> = {
     const m = new Map<number, number>()
     xs.forEach((k) => m.set(k, (m.get(k) ?? 0) + 1))
     return num([...m.values()], [...m.keys()].map((k) => fmtScalar(k)))
+  },
+  tapply: (_args, it, raw) => {
+    const pos = raw.filter((a) => !a.name)
+    const xNode = raw.find((a) => a.name === 'X') ?? pos[0]
+    const iNode = raw.find((a) => a.name === 'INDEX') ?? pos[1]
+    const fNode = raw.find((a) => a.name === 'FUN') ?? pos[2]
+    if (!xNode?.value || !iNode?.value) throw new RError('argument "INDEX" is missing, with no default')
+    const x = it.eval(xNode.value)
+    const g = it.eval(iNode.value)
+    if (len(x) !== len(g)) throw new RError('arguments must have same length')
+    let fn = 'identity'
+    const fv = fNode?.value
+    if (fv?.k === 'id') fn = fv.name
+    else if (fv?.k === 'str') fn = fv.v
+    else if (fv) throw new RError("'FUN' 請直接寫函式名稱（例如 mean）")
+    const f = BUILTINS[fn]
+    if (!f || fn === 'identity') throw new RError(`could not find function "${fn}"`)
+    const { keys, codes } = groupKeys(g)
+    const xs = x.t === 'lgl' ? x : num(asNum(x))
+    const out = keys.map((k) => {
+      const idx = codes.map((c, i) => (c === k ? i : -1)).filter((i) => i >= 0)
+      const sub = xs.t === 'lgl' ? lgl(idx.map((i) => xs.v[i])) : num(idx.map((i) => (xs as RNum).v[i]))
+      const r = f([{ val: sub, node: null }], it, [])
+      const rv = 'invisible' in r ? r.invisible : r
+      const n = asNum(rv)
+      if (n.length !== 1) throw new RError(`tapply 的 FUN 必須每組回傳一個數字（${fn} 回傳了 ${n.length} 個）`)
+      return n[0]
+    })
+    return num(out, keys)
+  },
+  factor: (args) => {
+    const x = args[0]?.val ?? NULLV
+    const lvArg = args.find((a) => a.name === 'levels')
+    const v = asStr(x)
+    const levels = lvArg ? asStr(lvArg.val) : [...new Set(v)].sort()
+    return { t: 'chr', v: v.map((s) => (levels.includes(s) ? s : 'NA')), levels }
+  },
+  levels: (args) => {
+    const x = args[0]?.val ?? NULLV
+    return x.t === 'chr' && x.levels ? chr([...x.levels]) : NULLV
+  },
+  qnorm: (args) => {
+    const p = asNum(argOf(args, 'p', 0) ?? NULLV)
+    const m = argOf(args, 'mean', 1)
+    const s = argOf(args, 'sd', 2)
+    if (args.some((a) => a.name && !['p', 'mean', 'sd', 'lower.tail'].includes(a.name))) {
+      const bad = args.find((a) => a.name && !['p', 'mean', 'sd', 'lower.tail'].includes(a.name))!
+      throw new RError(`unused argument (${bad.name} = ...)`)
+    }
+    const mu = m ? scalarNum(m, 'mean') : 0
+    const sd = s ? scalarNum(s, 'sd') : 1
+    const lower = args.find((a) => a.name === 'lower.tail')
+    const lt = lower ? asLgl(lower.val)[0] : true
+    return num(p.map((x) => mu + sd * qnormStd(lt ? x : 1 - x)))
+  },
+  pnorm: (args) => {
+    const q = asNum(argOf(args, 'q', 0) ?? NULLV)
+    const m = argOf(args, 'mean', 1)
+    const s = argOf(args, 'sd', 2)
+    const mu = m ? scalarNum(m, 'mean') : 0
+    const sd = s ? scalarNum(s, 'sd') : 1
+    return num(q.map((x) => pnormStd((x - mu) / sd)))
+  },
+  qt: (args) => {
+    const p = asNum(argOf(args, 'p', 0) ?? NULLV)
+    const dfV = argOf(args, 'df', 1)
+    if (!dfV) throw new RError('argument "df" is missing, with no default')
+    const df = scalarNum(dfV, 'df')
+    const lower = args.find((a) => a.name === 'lower.tail')
+    const lt = lower ? asLgl(lower.val)[0] : true
+    return num(p.map((x) => qtFn(lt ? x : 1 - x, df)))
+  },
+  pt: (args) => {
+    const q = asNum(argOf(args, 'q', 0) ?? NULLV)
+    const dfV = argOf(args, 'df', 1)
+    if (!dfV) throw new RError('argument "df" is missing, with no default')
+    const df = scalarNum(dfV, 'df')
+    return num(q.map((x) => ptFn(x, df)))
+  },
+  't.test': (args) => {
+    const xv = argOf(args, 'x', 0)
+    if (!xv) throw new RError('argument "x" is missing, with no default')
+    const xs = asNum(xv)
+    const n = xs.length
+    if (n < 2) throw new RError('not enough \'x\' observations')
+    const cl = args.find((a) => a.name === 'conf.level')
+    const level = cl ? scalarNum(cl.val, 'conf.level') : 0.95
+    const muA = args.find((a) => a.name === 'mu')
+    const mu = muA ? scalarNum(muA.val, 'mu') : 0
+    const mean = xs.reduce((a, b) => a + b, 0) / n
+    const sd = Math.sqrt(xs.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1))
+    const se = sd / Math.sqrt(n)
+    const df = n - 1
+    const tstat = (mean - mu) / se
+    const pval = 2 * ptFn(-Math.abs(tstat), df)
+    const tc = qtFn(1 - (1 - level) / 2, df)
+    const ci = [mean - tc * se, mean + tc * se]
+    const dataName = (() => {
+      const nd = (args.find((a) => a.name === 'x') ?? args.filter((a) => !a.name)[0])?.node
+      if (!nd) return 'x'
+      if (nd.k === 'id') return nd.name
+      if (nd.k === 'dollar' && nd.obj.k === 'id') return `${nd.obj.name}$${nd.name}`
+      return 'x'
+    })()
+    const ciCells = formatNums(ci)
+    const pretty = [
+      '',
+      '\tOne Sample t-test',
+      '',
+      `data:  ${dataName}`,
+      `t = ${signifStr(tstat, 5)}, df = ${df}, p-value ${formatPval(pval)}`,
+      `alternative hypothesis: true mean is not equal to ${fmtScalar(mu)}`,
+      `${fmtScalar(level * 100)} percent confidence interval:`,
+      ` ${ciCells.join(' ')}`,
+      'sample estimates:',
+      'mean of x ',
+      padL(formatNums([mean])[0], 9) + ' ',
+      '',
+    ]
+    return {
+      t: 'list',
+      pretty,
+      items: [
+        ['statistic', num([tstat], ['t'])],
+        ['parameter', num([df], ['df'])],
+        ['p.value', num([pval])],
+        ['conf.int', { t: 'num', v: ci, attr: [['conf.level', num([level])]] }],
+        ['estimate', num([mean], ['mean of x'])],
+        ['null.value', num([mu], ['mean'])],
+        ['stderr', num([se])],
+        ['alternative', chr(['two.sided'])],
+        ['method', chr(['One Sample t-test'])],
+        ['data.name', chr([dataName])],
+      ],
+    }
   },
   quantile: (args) => {
     const xs = asNum(args[0].val)
@@ -1256,6 +1672,14 @@ const BUILTINS: Record<string, Builtin> = {
     for (let j = 0; j < ncol; j++) for (let i = 0; i < nrow; i++) v.push(rowsV[i].v[j % rowsV[i].v.length])
     return { t: 'mat', v, nrow, ncol, rownames: rowsV.map((r) => r.name), colnames: rowsV.find((r) => r.cn)?.cn }
   },
+  cbind: (args) => {
+    const colsV = args.map((a) => ({ name: a.name ?? (a.node?.k === 'id' ? a.node.name : ''), v: asNum(a.val), rn: names(a.val) }))
+    const nrow = Math.max(...colsV.map((c) => c.v.length))
+    const ncol = colsV.length
+    const v: number[] = []
+    for (let j = 0; j < ncol; j++) for (let i = 0; i < nrow; i++) v.push(colsV[j].v[i % colsV[j].v.length])
+    return { t: 'mat', v, nrow, ncol, rownames: colsV.find((c) => c.rn)?.rn, colnames: colsV.map((c) => c.name) }
+  },
   // ----------------------------------------------------------- 繪圖（暖紙 Plot Pane）
   barplot: (args, it) => {
     const h = args[0]?.val
@@ -1299,13 +1723,20 @@ const BUILTINS: Record<string, Builtin> = {
     const x = b ? asNum(a) : y.map((_, i) => i + 1)
     if (x.length !== y.length) throw new RError("'x' and 'y' lengths differ", 'xy.coords(x, y)')
     const pchV = args.find((a2) => a2.name === 'pch')?.val
+    const logArg = strArg(args, 'log') ?? ''
+    const xlog = logArg.includes('x')
+    if (xlog && x.some((v) => v <= 0)) throw new RError('對數尺度的 x 必須都大於 0')
+    const xr = limArg(args, 'xlim') ?? (xlog ? (plotRange(x.map(Math.log10)).map((v) => 10 ** v) as [number, number]) : plotRange(x))
     it.newPlot({
       kind: 'xy',
-      xlim: limArg(args, 'xlim') ?? plotRange(x),
+      xlim: xr,
       ylim: limArg(args, 'ylim') ?? plotRange(y),
       main: strArg(args, 'main'),
       xlab: strArg(args, 'xlab') ?? (b ? undefined : 'Index'),
       ylab: strArg(args, 'ylab'),
+      xlog: xlog || undefined,
+      xaxt: strArg(args, 'xaxt') === 'n' || undefined,
+      yaxt: strArg(args, 'yaxt') === 'n' || undefined,
       layers: [{ k: 'xy', x, y, type: strArg(args, 'type') ?? 'p', colors: colorsArg(args, y.length, PAPER.ink), pch: pchV ? asNum(pchV)[0] : 1 }],
     })
     return { invisible: NULLV }
@@ -1338,6 +1769,54 @@ const BUILTINS: Record<string, Builtin> = {
     if (v) asNum(v).forEach((x) => it.addLayer({ k: 'vline', v: x, color: col, lty }, 'abline'))
     return { invisible: NULLV }
   },
+  segments: (args, it) => {
+    const x0 = asNum(argOf(args, 'x0', 0) ?? NULLV)
+    const y0 = asNum(argOf(args, 'y0', 1) ?? NULLV)
+    const x1v = argOf(args, 'x1', 2)
+    const y1v = argOf(args, 'y1', 3)
+    const x1 = x1v ? asNum(x1v) : x0
+    const y1 = y1v ? asNum(y1v) : y0
+    const n = Math.max(x0.length, y0.length, x1.length, y1.length)
+    if (!n) throw new RError('argument "x0" is missing, with no default')
+    const rec = (v: number[]) => Array.from({ length: n }, (_, i) => v[i % v.length])
+    const lwdV = args.find((a) => a.name === 'lwd')?.val
+    it.addLayer({ k: 'seg', x0: rec(x0), y0: rec(y0), x1: rec(x1), y1: rec(y1), colors: colorsArg(args, n, PAPER.ink), lwd: lwdV ? scalarNum(lwdV, 'lwd') : 1 }, 'segments')
+    return { invisible: NULLV }
+  },
+  text: (args, it) => {
+    const a = argOf(args, 'x', 0)
+    if (!a) throw new RError('argument "x" is missing, with no default')
+    const b = argOf(args, 'y', 1)
+    const y = b ? asNum(b) : asNum(a)
+    const x = b ? asNum(a) : y.map((_, i) => i + 1)
+    const lab = argOf(args, 'labels', 2)
+    const labels = lab ? asStr(lab) : y.map((v) => fmtScalar(v))
+    const n = Math.max(x.length, y.length)
+    const posV = args.find((a2) => a2.name === 'pos')?.val
+    it.addLayer(
+      {
+        k: 'text',
+        x: Array.from({ length: n }, (_, i) => x[i % x.length]),
+        y: Array.from({ length: n }, (_, i) => y[i % y.length]),
+        labels: Array.from({ length: n }, (_, i) => labels[i % labels.length]),
+        colors: colorsArg(args, n, PAPER.ink),
+        pos: posV ? scalarNum(posV, 'pos') : 0,
+      },
+      'text',
+    )
+    return { invisible: NULLV }
+  },
+  axis: (args, it) => {
+    const side = scalarNum(argOf(args, 'side', 0) ?? num([1]), 'side')
+    const atV = argOf(args, 'at', 1)
+    if (!atV) throw new RError('此終端的 axis() 請給 at = 刻度位置')
+    const at = asNum(atV)
+    const labV = argOf(args, 'labels', 2)
+    const labels = labV ? asStr(labV) : formatNums(at)
+    it.addLayer({ k: 'axis', side, at, labels: at.map((_, i) => labels[i % labels.length]) }, 'axis')
+    return { invisible: NULLV }
+  },
+  box: () => ({ invisible: NULLV }),
   title: (args, it) => {
     if (!it.plot) throw new RError('plot.new has not been called yet')
     const m = strArg(args, 'main') ?? (args[0] && !args[0].name ? asStr(args[0].val)[0] : undefined)

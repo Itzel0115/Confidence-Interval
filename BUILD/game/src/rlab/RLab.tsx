@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from 'react'
 import { useEngine } from '../engine'
 import { CHECK_TOL, Interp } from './rmini'
-import type { ConsoleLine, PlotSpec } from './rmini'
+import type { ConsoleLine, PlotSpec, RVal } from './rmini'
 import { describeEnv, initialEnv, solution } from './tasks'
 import type { LogChunk, RBrief, RMode, RTask } from './tasks'
 import type { Cand } from '../data/types'
@@ -42,6 +42,12 @@ interface RLab {
   /** 左欄人物 ↔ 中欄圖表長條的雙向 Hover 高亮 */
   hoverCand: Cand | null
   setHoverCand: (c: Cand | null) => void
+  /** 換章：清空 lines／viewStart／plot／task／log／brief，載入該章初始變數（CH1 ↔ CH2 零污染） */
+  resetEnv: (env: Map<string, RVal>, opts?: { describe?: (env: Map<string, RVal>) => string[] }) => void
+  /** 本章送出 R 後判定未通過（含執行錯誤）的次數 */
+  fails: number
+  /** 目前直譯器環境是否已有某變數（換章防呆用） */
+  hasVar: (name: string) => boolean
 }
 
 const Ctx = createContext<RLab | null>(null)
@@ -124,7 +130,9 @@ export function RLabProvider({ children }: { children: ReactNode }) {
   const [solvedCount, setSolved] = useState(0)
   const [brief, setBrief] = useState<RBrief | null>(null)
   const [envStrip, setEnvStrip] = useState<string[]>([])
-  const refreshEnv = useCallback(() => setEnvStrip(describeEnv(interp.current.env)), [])
+  const [fails, setFails] = useState(0)
+  const describeRef = useRef<(env: Map<string, RVal>) => string[]>(describeEnv)
+  const refreshEnv = useCallback(() => setEnvStrip(describeRef.current(interp.current.env)), [])
   const [mode, setModeState] = useState<RMode>(() => {
     try {
       const m = localStorage.getItem(MODE_KEY)
@@ -151,6 +159,8 @@ export function RLabProvider({ children }: { children: ReactNode }) {
   // 新的一局（冷開場）→ 全新環境
   useEffect(() => {
     if (gs.phase !== 'COLD_OPEN' && gs.phase !== 'START') return
+    describeRef.current = describeEnv
+    setFails(0)
     interp.current = new Interp(initialEnv(truth))
     taskRef.current = null
     linesLen.current = 0
@@ -165,6 +175,26 @@ export function RLabProvider({ children }: { children: ReactNode }) {
     setBrief(null)
     setEnvStrip(describeEnv(interp.current.env))
   }, [gs.phase, truth])
+
+  const resetEnv = useCallback((env: Map<string, RVal>, opts?: { describe?: (env: Map<string, RVal>) => string[] }) => {
+    describeRef.current = opts?.describe ?? describeEnv
+    interp.current = new Interp(env)
+    taskRef.current = null
+    linesLen.current = 0
+    setLines([])
+    setViewStart(0)
+    setShowAllHistory(false)
+    setPlot(null)
+    setTask(null)
+    setFeedback(null)
+    setLog([])
+    setSolved(0)
+    setFails(0)
+    setBrief(null)
+    setView('code')
+    setEnvStrip(describeRef.current(interp.current.env))
+  }, [])
+  const hasVar = useCallback((name: string) => interp.current.env.has(name), [])
 
   const push = useCallback((ls: ConsoleLine[]) => {
     setLines((prev) => {
@@ -263,10 +293,13 @@ export function RLabProvider({ children }: { children: ReactNode }) {
       const { ok, lines } = runEchoed(sandbox, code)
       push(lines)
       if (!ok) {
-        setFeedback('R 回報錯誤（見上方 Console）。可以用提示，或切換難度。')
+        const err = [...lines].reverse().find((l) => l.kind === 'err')?.text ?? ''
+        setFeedback(cur.t.explainError?.(err, code) ?? 'R 回報錯誤（見上方 Console）。可以用提示，或切換難度。')
+        setFails((n) => n + 1)
         return false
       }
       let verdict = cur.t.check(sandbox)
+      cur.t.probe?.(sandbox, verdict)
       let approx = false
       // 挖空／自由：依統計表輸入近似小數（如 3.333）也算對（tol = 5e-4），改用精確分數重算
       if (verdict !== true && modeRef.current !== 'blocks') {
@@ -295,6 +328,7 @@ export function RLabProvider({ children }: { children: ReactNode }) {
       }
       if (verdict !== true) {
         setFeedback(verdict)
+        setFails((n) => n + 1)
         return false
       }
       main.env = sandbox.env
@@ -354,8 +388,11 @@ export function RLabProvider({ children }: { children: ReactNode }) {
       setView,
       hoverCand,
       setHoverCand,
+      resetEnv,
+      fails,
+      hasVar,
     }),
-    [lines, viewStart, showAllHistory, clearView, plot, task, feedback, log, mode, setMode, exec, record, warn, request, submit, cancel, solvedCount, brief, envStrip, view, hoverCand],
+    [lines, viewStart, showAllHistory, clearView, plot, task, feedback, log, mode, setMode, exec, record, warn, request, submit, cancel, solvedCount, brief, envStrip, view, hoverCand, resetEnv, fails, hasVar],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

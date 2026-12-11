@@ -38,6 +38,10 @@ export interface RTask {
   check: (it: Interp) => true | string
   /** 解出後自動執行的收尾（繪圖、狀態銜接），一併寫入 sp1_session.R */
   after?: string
+  /** （CH2 起）每次判題後回呼：讓章節偵測特定誤區（例如放反敏感度與誤報率）並觸發演出 */
+  probe?: (it: Interp, verdict: true | string) => void
+  /** （CH2 起）R 執行錯誤時的專屬偵探回饋；回傳 null 則用預設訊息 */
+  explainError?: (err: string, code: string) => string | null
 }
 
 export const BLANK_RE = /⟦(\w+)⟧/g

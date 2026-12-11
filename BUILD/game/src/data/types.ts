@@ -2,7 +2,7 @@ export type Cand = 'A' | 'B' | 'C'
 export type Ev = 'E1' | 'E2' | 'E3' | 'E4'
 export type Expression = 'calm' | 'listening' | 'weary'
 export type AudioFx = 'radio' | 'pa' | 'phone' | 'room'
-export type Speaker = 'OSCAR' | 'VERA' | 'MILO' | 'RAINER' | 'PA'
+export type Speaker = 'OSCAR' | 'VERA' | 'MILO' | 'RAINER' | 'PA' | 'TEODOR' | 'FINK'
 export type TimeMode = 'standard' | 'relaxed' | 'untimed'
 export type ExitClass = 'N' | 'S' | 'R' | 'C'
 
@@ -25,7 +25,7 @@ export interface ScriptFile {
   script_version: string
   chapter: string
   set_piece: string
-  voice_cast: Record<Speaker, { name: string; direction: string }>
+  voice_cast: Partial<Record<Speaker, { name: string; direction: string }>>
   lines: ScriptLine[]
 }
 

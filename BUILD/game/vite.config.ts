@@ -13,8 +13,10 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          react: ['react', 'react-dom'],
+          react: ['react', 'react-dom', 'react-dom/client'],
           motion: ['framer-motion'],
+          // 純 TS 的 Base R 直譯器（零相依），CH1／CH2 共用
+          rmini: ['./src/rlab/rmini.ts'],
         },
       },
     },

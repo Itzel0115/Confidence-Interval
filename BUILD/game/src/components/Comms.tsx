@@ -14,6 +14,8 @@ export const SPEAKER_ZH: Record<Speaker, string> = {
   MILO: '米洛',
   RAINER: '賴納',
   PA: '車站廣播',
+  TEODOR: '提奧多',
+  FINK: '芬克',
 }
 
 // ---------------------------------------------------------------- 現場時鐘（C2 無框全寬類比桌面時計）

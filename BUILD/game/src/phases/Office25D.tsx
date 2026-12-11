@@ -9,11 +9,11 @@ import { Subtitles } from '../components/Comms'
 import { TopBar } from '../components/TopBar'
 import { useEngine, useSequence } from '../engine'
 
-type P = { x: number; y: number }
+export type P = { x: number; y: number }
 type Rect = { x: number; y: number; w: number; h: number }
 // 邏輯座標＝底圖 1920×1080 ÷ 1.92
-const W = 1000
-const H = 562.5
+export const W = 1000
+export const H = 562.5
 
 // 可行走區（對齊 bg_office_room_clean.png）：北側平台走道 → 寬幅中央樓梯 → 下層地板
 const WALK: Rect[] = [
@@ -51,12 +51,12 @@ function archPath(ctx: CanvasRenderingContext2D, w: Rect, sx: number, sy: number
   ctx.lineTo((w.x + w.w) * sx, bottom)
   ctx.closePath()
 }
-const Y_TOP = 172
-const Y_BOTTOM = 552
+export const Y_TOP = 172
+export const Y_BOTTOM = 552
 
 const inRect = (p: P, r: Rect) => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h
-const walkable = (p: P) => WALK.some((r) => inRect(p, r)) && !BLOCK.some((r) => inRect(p, r))
-const dist = (a: P, b: P) => Math.hypot(a.x - b.x, a.y - b.y)
+export const walkable = (p: P) => WALK.some((r) => inRect(p, r)) && !BLOCK.some((r) => inRect(p, r))
+export const dist = (a: P, b: P) => Math.hypot(a.x - b.x, a.y - b.y)
 
 // ---------------------------------------------------------------- 網格尋路（BFS＋視線拉直）
 const CELL = 6
@@ -73,7 +73,7 @@ const cellOf = (p: P): [number, number] => [
   Math.min(GH - 1, Math.max(0, Math.floor(p.y / CELL))),
 ]
 
-function nearestWalkable(p: P, maxD = 120): P | null {
+export function nearestWalkable(p: P, maxD = 120): P | null {
   if (walkable(p)) return p
   let best: P | null = null
   let bd = Infinity
@@ -101,7 +101,7 @@ function lineClear(a: P, b: P): boolean {
 
 const DIRS: [number, number][] = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]
 
-function planPath(from: P, to: P): P[] {
+export function planPath(from: P, to: P): P[] {
   if (lineClear(from, to)) return [to]
   const [si, sj] = cellOf(from)
   const [ti, tj] = cellOf(to)
@@ -793,7 +793,7 @@ function useSpriteFrames(path: string) {
   return spriteInfo
 }
 
-function VeraSprite({ frame, walking, facing, height }: { frame: number; walking: boolean; facing: 1 | -1; height: number }) {
+export function VeraSprite({ frame, walking, facing, height }: { frame: number; walking: boolean; facing: 1 | -1; height: number }) {
   const has = hasMedia(ASSET.veraSprite)
   const info = useSpriteFrames(ASSET.veraSprite)
   if (has) {
@@ -833,7 +833,7 @@ function VeraSprite({ frame, walking, facing, height }: { frame: number; walking
   )
 }
 
-function CitySkyline() {
+export function CitySkyline() {
   return (
     <svg className="absolute -left-[2%] top-0 h-[24%] w-[104%]" viewBox="0 0 1040 135" preserveAspectRatio="none">
       <rect width="1040" height="135" fill="#18222b" />
@@ -848,7 +848,7 @@ function CitySkyline() {
   )
 }
 
-function RoomPlaceholder({ lit }: { lit: boolean }) {
+export function RoomPlaceholder({ lit }: { lit: boolean }) {
   return (
     <svg className="absolute inset-0 h-full w-full" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
       <rect width={W} height={H} fill={lit ? '#202D38' : '#17222C'} />
@@ -866,7 +866,7 @@ function RoomPlaceholder({ lit }: { lit: boolean }) {
   )
 }
 
-function RainCanvas() {
+export function RainCanvas() {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const cv = ref.current!

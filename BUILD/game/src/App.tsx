@@ -4,7 +4,9 @@ import { audio } from './audio/AudioManager'
 import { setMediaManifest } from './components/Media'
 import { FullscreenComicStage } from './components/Comic'
 import { TheoNote } from './components/TheoNote'
-import { EngineProvider, WORKSTATION_PHASES, useEngine } from './engine'
+import { CH2_WS_PHASES, EngineProvider, WORKSTATION_PHASES, useEngine } from './engine'
+import { Ch2Office, Ch2Opening, Ch2Summary, Ch2Workstation, registerCh2Comics, setSp2Truth } from './chapters/ch2'
+import type { Sp2Truth } from './chapters/ch2'
 import type { ScriptFile, Truth } from './data/types'
 import { ColdOpen, StartScreen, TitleCard } from './phases/Cards'
 import { Office25D } from './phases/Office25D'
@@ -14,6 +16,9 @@ import { RLabProvider } from './rlab/RLab'
 import { DialogueLog } from './components/Comms'
 
 type Loaded = { truth: Truth; script: ScriptFile }
+
+registerCh2Comics()
+const COMIC_PHASES = [...WORKSTATION_PHASES, ...CH2_WS_PHASES]
 
 async function loadJson<T>(path: string): Promise<T> {
   const r = await fetch(path, { cache: 'no-cache' })
@@ -29,11 +34,16 @@ export default function App() {
       loadJson<Truth>('./data/sp1_truth.json'),
       loadJson<ScriptFile>('./data/ch1_script.json'),
       loadJson<{ files: string[] }>('./media_manifest.json').catch(() => ({ files: [] as string[] })),
+      // CH2：缺檔時不影響 CH1（檔案室與結算卡的入口自動停用）
+      loadJson<ScriptFile>('./data/ch2_script.json').catch(() => null),
+      loadJson<Sp2Truth>('./data/sp2_truth.json').catch(() => null),
     ])
-      .then(([truth, script, media]) => {
+      .then(([truth, script, media, ch2Script, sp2]) => {
         setMediaManifest(media.files)
         audio.setManifest(media.files)
-        setData({ truth, script })
+        setSp2Truth(ch2Script && sp2 ? sp2 : null)
+        const merged = ch2Script ? { ...script, lines: [...script.lines, ...ch2Script.lines] } : script
+        setData({ truth, script: merged })
       })
       .catch((e: Error) => setErr(e.message))
   }, [])
@@ -70,6 +80,12 @@ function Router() {
   else if (p === 'HUB_EPILOGUE') view = <Office25D mode="epilogue" />
   else if (p === 'TITLE_CARD') view = <TitleCard />
   else if (p === 'SUMMARY_CARD') view = <SummaryCard />
+  else if (p === 'CH2_OPENING') view = <Ch2Opening />
+  else if (p === 'CH2_HUB_BRIEF') view = <Ch2Office mode="brief" />
+  else if (p === 'CH2_WS_KESTREL') view = <Ch2Workstation act="kestrel" />
+  else if (p === 'CH2_HUB_NOTEBOOK') view = <Ch2Office mode="notebook" />
+  else if (p === 'CH2_WS_CALIB') view = <Ch2Workstation act="calib" />
+  else if (p === 'CH2_SUMMARY') view = <Ch2Summary />
   else view = <Workstation />
   return (
     <AnimatePresence mode="wait">
@@ -84,7 +100,7 @@ function GlobalKeys() {
   const { setNoteOpen, setLogOpen, skipLine, awaiting, speaking, comic, dismissComic, gs } = useEngine()
   // 離開工作站（例如咖啡館終幕 → 標題卡）時，全螢幕動態漫畫直接淡出
   useEffect(() => {
-    if (!WORKSTATION_PHASES.includes(gs.phase)) dismissComic(true)
+    if (!COMIC_PHASES.includes(gs.phase)) dismissComic(true)
   }, [gs.phase, dismissComic])
   useEffect(() => {
     const h = (e: KeyboardEvent) => {

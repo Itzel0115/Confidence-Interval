@@ -417,7 +417,7 @@ export function FullscreenComicStage() {
             </div>
           </div>
           <div className="absolute right-4 top-3 z-10 flex items-center gap-2 text-[11px] tracking-[0.2em] text-[#8FA1AB]/80">
-            <span className="font-mono">LIVE ・ {SCENE_TAG[comic.id]}</span>
+            <span className="font-mono">LIVE ・ {sceneTag(comic)}</span>
             <button
               className="btn btn-ghost !px-1.5 !py-0 !text-[11px]"
               onClick={(e) => {
@@ -448,7 +448,18 @@ export function FullscreenComicStage() {
   )
 }
 
-const SCENE_TAG: Record<ComicState['id'], string> = {
+/** 章節外掛場景（CH2 起）：由章節模組註冊，避免 Comic ↔ 章節循環相依。 */
+export interface ExtraComicScene {
+  tag: (c: ComicState) => string
+  render: (c: ComicState) => ReactNode
+}
+const EXTRA_SCENES: Partial<Record<ComicState['id'], ExtraComicScene>> = {}
+export function registerComicScene(id: ComicState['id'], def: ExtraComicScene) {
+  EXTRA_SCENES[id] = def
+}
+const sceneTag = (c: ComicState) => SCENE_TAG[c.id] ?? EXTRA_SCENES[c.id]?.tag(c) ?? ''
+
+const SCENE_TAG: Partial<Record<ComicState['id'], string>> = {
   platform_lock: 'CAM-03 鐘樓站 3 號月台',
   chip_flash: 'PLAT-3 籌碼落地',
   lift_ok: '22:04 七號電車・車門口',
@@ -518,6 +529,8 @@ function ComicScene({ c }: { c: ComicState }) {
       return <HarborTail />
     case 'cafe':
       return <Cafe step={c.step} />
+    default:
+      return <>{EXTRA_SCENES[c.id]?.render(c) ?? null}</>
   }
 }
 

@@ -9,6 +9,7 @@ import { ASSET, Placeholder, hasMedia } from '../components/Media'
 import { useEngine, useSequence } from '../engine'
 import type { TimeMode } from '../data/types'
 import { useRLab } from '../rlab/RLab'
+import { useStartCh2 } from '../chapters/ch2/start'
 import { MODE_LABEL, MODE_SUB } from '../rlab/tasks'
 import type { RMode } from '../rlab/tasks'
 
@@ -40,11 +41,11 @@ const CHAPTERS: ChapterMeta[] = [
     num: '貳',
     roman: 'II',
     title: '行李員',
-    place: '安布拉飯店・夜班名冊',
-    status: 'sealed',
-    stamp: '封存',
-    rTopic: 'data.frame 篩選 ・ 條件機率 ・ 列聯表交叉比對',
-    brief: '籌碼牌夾層裡的微型記憶卡指向飯店內線。交叉比對住客登記與班表紀錄，找出異常接觸時段。',
+    place: '2304 室・子午線簡報',
+    status: 'playable',
+    stamp: '已啟封',
+    rTopic: 'mean / sd / quantile ・ t.test 與 qt 95% 信賴區間 ・ tapply 分組摘要 ・ 對數概似比區間森林圖',
+    brief: '籌碼牌裡的記憶卡沒有加密：一份《紅隼》簡報、一張沒有價格的價目表。艾達有二十分鐘告訴處長它危不危險；奧斯卡今晚九點十分登上子午線號之前，她還得替他四年的判讀重新記帳。',
   },
   {
     num: '參',
@@ -113,6 +114,12 @@ export function StartScreen() {
     await audio.unlock()
     go('COLD_OPEN')
   }
+  const startCh2 = useStartCh2()
+  const launchCh2 = async () => {
+    if (busy) return
+    setBusy(true)
+    if (!(await startCh2())) setBusy(false)
+  }
 
   return (
     <div
@@ -180,7 +187,7 @@ export function StartScreen() {
       </div>
 
       {/* 實體泛黃牛皮紙 6 章節捲宗檔案室 */}
-      <AnimatePresence>{modal === 'archive' && <PhysicalArchive onClose={() => setModal('none')} onLaunch={launchCh1} busy={busy} />}</AnimatePresence>
+      <AnimatePresence>{modal === 'archive' && <PhysicalArchive onClose={() => setModal('none')} onLaunch={(i) => void (i === 1 ? launchCh2() : launchCh1())} busy={busy} />}</AnimatePresence>
 
       {/* 極簡暗紙設定彈窗 */}
       <AnimatePresence>{modal === 'settings' && <MinimalTitleSettings onClose={() => setModal('none')} />}</AnimatePresence>
@@ -323,7 +330,7 @@ function LampMenuItem({
   )
 }
 
-function PhysicalArchive({ onClose, onLaunch, busy }: { onClose: () => void; onLaunch: () => void; busy: boolean }) {
+function PhysicalArchive({ onClose, onLaunch, busy }: { onClose: () => void; onLaunch: (index: number) => void; busy: boolean }) {
   const [sel, setSel] = useState(0)
   const ch = CHAPTERS[sel]
   const open = ch.status === 'playable'
@@ -416,7 +423,7 @@ function PhysicalArchive({ onClose, onLaunch, busy }: { onClose: () => void; onL
               {open ? (
                 <button
                   disabled={busy}
-                  onClick={onLaunch}
+                  onClick={() => onLaunch(sel)}
                   data-testid="dossier-launch"
                   className="group inline-flex items-center gap-3 bg-[#1E2730] px-7 py-2.5 font-serif-tc text-[16px] tracking-[0.3em] text-[#EFE9DC] shadow-md transition-colors hover:bg-[#7A2926] disabled:opacity-50"
                 >
@@ -424,7 +431,7 @@ function PhysicalArchive({ onClose, onLaunch, busy }: { onClose: () => void; onL
                   <span className="transition-transform group-hover:translate-x-1">▸</span>
                 </button>
               ) : (
-                <div className="font-serif-tc text-[14px] italic tracking-[0.15em] text-[#5F594F]">檔案仍待總部解密——目前開放卷宗第壹號《換座》。</div>
+                <div className="font-serif-tc text-[14px] italic tracking-[0.15em] text-[#5F594F]">檔案仍待總部解密——目前開放卷宗第壹號《換座》與第貳號《行李員》。</div>
               )}
               <div className="font-mono text-[11px] tracking-[0.2em] text-[#665C50]/70">NO. 2304-{ch.roman}</div>
             </div>
@@ -637,7 +644,7 @@ const G = 8 // 深墨藍留白槽
 const CHAPTER_IN = 600
 const CHAPTER_HOLD = 3200
 
-function ComicCell({ show, style, clip, children, delay = 0, testid }: { show: boolean; style: CSSProperties; clip: string; children: ReactNode; delay?: number; testid?: string }) {
+export function ComicCell({ show, style, clip, children, delay = 0, testid }: { show: boolean; style: CSSProperties; clip: string; children: ReactNode; delay?: number; testid?: string }) {
   return (
     <AnimatePresence>
       {show && (
@@ -664,7 +671,7 @@ function ComicCell({ show, style, clip, children, delay = 0, testid }: { show: b
   )
 }
 
-function PaperTag({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function PaperTag({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div className={`absolute bg-[#DBD3C3]/92 px-2.5 py-0.5 text-[12.5px] tracking-[0.12em] text-[#1D252D] shadow-md ${className}`} style={{ fontFamily: 'var(--font-serif)' }}>
       {children}

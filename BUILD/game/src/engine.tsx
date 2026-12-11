@@ -22,11 +22,48 @@ export type Phase =
   | 'TITLE_CARD'
   | 'HUB_EPILOGUE'
   | 'SUMMARY_CARD'
+  // CH2 行李員・SP2《樣本與校準》
+  | 'CH2_OPENING'
+  | 'CH2_HUB_BRIEF'
+  | 'CH2_WS_KESTREL'
+  | 'CH2_HUB_NOTEBOOK'
+  | 'CH2_WS_CALIB'
+  | 'CH2_SUMMARY'
 
 export const WORKSTATION_PHASES: Phase[] = [
   'WORKSTATION_BOOT', 'FIRST_CONTACT', 'PLATFORM_ASSESS', 'LIFT_OK', 'LIFT_WRONG', 'REMEDY_RT',
   'EXIT_SEG1', 'ROUTE_DECISION', 'EXIT_ARCADE', 'EXIT_HARBOR', 'CAFE_REVEAL',
 ]
+/** CH2 工作站階段（全螢幕動態漫畫可在這兩段展開） */
+export const CH2_WS_PHASES: Phase[] = ['CH2_WS_KESTREL', 'CH2_WS_CALIB']
+
+/** CH2 章節狀態：與 CH1 欄位分開，換章 reset() 時一併歸零。 */
+export interface Ch2State {
+  /** CH2_003 之後的第一個表態（004A/B/C） */
+  brief: 'A' | 'B' | 'C' | null
+  /** 擴音電話後的追問（018A/B/C） */
+  follow: 'A' | 'B' | 'C' | null
+  wall: boolean
+  mug: boolean
+  coffee: boolean
+  /** R2 後回給處長的一句話：A 名單／B 覆蓋／C 名單＋前提 */
+  reply: 'A' | 'B' | 'C' | null
+  /** R2 把敏感度與誤報率放反過 */
+  trap: boolean
+  /** 抽屜與檔案籠：看了綠色筆記本（稅務草稿） */
+  green: boolean
+  /** R4 前對奧斯卡的提問（055A/B/C） */
+  ask: 'A' | 'B' | 'C' | null
+  tie: 'CRIMSON' | 'NAVY' | 'SELF' | null
+  /** R5 完成後封存的搭檔判讀卡（概似比） */
+  partnerCard: { lying: number; nervous: number; gut: number } | null
+  /** 本章 R 未通過次數（結算用；換章後由 RLab.fails 帶入） */
+  rFails: number
+}
+export const initialCh2 = (): Ch2State => ({
+  brief: null, follow: null, wall: false, mug: false, coffee: false,
+  reply: null, trap: false, green: false, ask: null, tie: null, partnerCard: null, rFails: 0,
+})
 
 export interface GS {
   phase: Phase
@@ -60,6 +97,7 @@ export interface GS {
   pinStep: number
   remedyRemaining: number | null
   remedyTotal: number | null
+  ch2: Ch2State
 }
 
 export const initialGS = (timeMode: TimeMode = 'standard'): GS => ({
@@ -93,6 +131,7 @@ export const initialGS = (timeMode: TimeMode = 'standard'): GS => ({
   pinStep: 0,
   remedyRemaining: null,
   remedyTotal: null,
+  ch2: initialCh2(),
 })
 
 export interface ChoiceOption {
@@ -109,7 +148,7 @@ export interface Choice {
 }
 
 /** 全螢幕動態漫畫（§6.3）：由左監視器原位展開；點擊或 Esc 原路縮回。 */
-export type ComicSceneId = 'platform_lock' | 'chip_flash' | 'lift_ok' | 'lift_wrong' | 'route_escape' | 'harbor_tail' | 'cafe'
+export type ComicSceneId = 'platform_lock' | 'chip_flash' | 'lift_ok' | 'lift_wrong' | 'route_escape' | 'harbor_tail' | 'cafe' | 'ch2_dice' | 'ch2_tie'
 export interface ComicState {
   id: ComicSceneId
   key: number

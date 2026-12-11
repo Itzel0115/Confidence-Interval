@@ -105,14 +105,33 @@ export function PlotPane({ plot, tagsFor, gridData }: { plot: PlotSpec | null; t
   )
 }
 
+/** 數值是否全落在 0–1（CH1 機率圖：標籤顯示百分比；其餘顯示原始數值）。 */
+const isProb = (v: number[]) => v.length > 0 && v.every((x) => x >= 0 && x <= 1)
+/** 一般數值標籤：最多 2 位小數、去尾 0。 */
+const numLabel = (v: number) => (Math.abs(v) >= 100 ? v.toFixed(0) : String(Number(v.toFixed(Math.abs(v) >= 10 ? 1 : 2))))
+/** 對數軸刻度（1–2–5 序列）。 */
+function logTicks(lo: number, hi: number): number[] {
+  const out: number[] = []
+  for (let e = Math.floor(Math.log10(lo)) - 1; e <= Math.ceil(Math.log10(hi)) + 1; e++)
+    for (const m of [1, 2, 5]) {
+      const t = m * 10 ** e
+      if (t >= lo * (1 - 1e-9) && t <= hi * (1 + 1e-9)) out.push(Number(t.toPrecision(6)))
+    }
+  return out
+}
+
 function Chart({ p, tagsFor }: { p: PlotSpec; tagsFor?: (label: string) => string[] }) {
   const [x0, x1] = p.kind === 'bar' ? [0, 1] : p.xlim
   const [y0, y1] = p.ylim
   const pw = VW - M.l - M.r
   const ph = VH - M.t - M.b
-  const sx = (x: number) => M.l + ((x - x0) / (x1 - x0 || 1)) * pw
+  const lx0 = p.xlog ? Math.log10(x0) : x0
+  const lx1 = p.xlog ? Math.log10(x1) : x1
+  const sx = (x: number) => M.l + (((p.xlog ? Math.log10(x) : x) - lx0) / (lx1 - lx0 || 1)) * pw
   const sy = (y: number) => M.t + ph - ((y - y0) / (y1 - y0 || 1)) * ph
-  const yt = pretty(y0, y1, 5).filter((t) => t >= y0 - 1e-9 && t <= y1 + 1e-9)
+  const customY = p.layers.some((l) => l.k === 'axis' && l.side === 2)
+  const customX = p.layers.some((l) => l.k === 'axis' && l.side === 1)
+  const yt = p.yaxt || customY ? [] : pretty(y0, y1, 5).filter((t) => t >= y0 - 1e-9 && t <= y1 + 1e-9)
   const ytl = formatNums(yt)
   const ink = PAPER.ink
   return (
@@ -142,7 +161,7 @@ function Chart({ p, tagsFor }: { p: PlotSpec; tagsFor?: (label: string) => strin
           {p.xlab}
         </text>
       )}
-      {p.kind === 'xy' && <XAxis x0={x0} x1={x1} sx={sx} y={sy(y0)} />}
+      {p.kind === 'xy' && !p.xaxt && !customX && <XAxis x0={x0} x1={x1} sx={sx} y={sy(y0)} log={!!p.xlog} />}
       {p.kind === 'xy' && <rect x={M.l} y={M.t} width={pw} height={ph} fill="none" stroke={ink} strokeWidth="0.8" />}
       {p.layers.map((l, i) => {
         if (l.k === 'bars') return <Bars key={i} l={l} sy={sy} y0={y0} tagsFor={tagsFor} />
@@ -150,6 +169,67 @@ function Chart({ p, tagsFor }: { p: PlotSpec; tagsFor?: (label: string) => strin
           return <line key={i} x1={M.l} x2={M.l + pw} y1={sy(l.h)} y2={sy(l.h)} stroke={l.color} strokeWidth="1.4" strokeDasharray={l.lty === 1 ? undefined : '6 4'} />
         if (l.k === 'vline')
           return <line key={i} y1={M.t} y2={M.t + ph} x1={sx(l.v)} x2={sx(l.v)} stroke={l.color} strokeWidth="1.4" strokeDasharray={l.lty === 1 ? undefined : '6 4'} />
+        if (l.k === 'seg')
+          return (
+            <g key={i}>
+              {l.x0.map((_, j) => {
+                const ax = sx(l.x0[j])
+                const ay = sy(l.y0[j])
+                const bx = sx(l.x1[j])
+                const by = sy(l.y1[j])
+                const horiz = Math.abs(ay - by) < 0.5
+                const vert = Math.abs(ax - bx) < 0.5
+                const cap = 6
+                const w = 1.2 + l.lwd * 0.9
+                return (
+                  <g key={j} stroke={l.colors[j]} strokeWidth={w} strokeLinecap="butt">
+                    <motion.line x1={ax} y1={ay} x2={bx} y2={by} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.5, delay: j * 0.12 }} />
+                    {horiz && <line x1={ax} x2={ax} y1={ay - cap} y2={ay + cap} strokeWidth={w * 0.8} />}
+                    {horiz && <line x1={bx} x2={bx} y1={by - cap} y2={by + cap} strokeWidth={w * 0.8} />}
+                    {vert && <line y1={ay} y2={ay} x1={ax - cap} x2={ax + cap} strokeWidth={w * 0.8} />}
+                    {vert && <line y1={by} y2={by} x1={bx - cap} x2={bx + cap} strokeWidth={w * 0.8} />}
+                  </g>
+                )
+              })}
+            </g>
+          )
+        if (l.k === 'text')
+          return (
+            <g key={i} fontSize="11.5" fontFamily='"Noto Sans TC",sans-serif'>
+              {l.x.map((x, j) => {
+                const dx = l.pos === 2 ? -8 : l.pos === 4 ? 8 : 0
+                const dy = l.pos === 1 ? 15 : l.pos === 3 ? -9 : 4
+                const anchor = l.pos === 2 ? 'end' : l.pos === 4 ? 'start' : 'middle'
+                return (
+                  <text key={j} x={sx(x) + dx} y={sy(l.y[j]) + dy} textAnchor={anchor} fill={l.colors[j]}>
+                    {l.labels[j]}
+                  </text>
+                )
+              })}
+            </g>
+          )
+        if (l.k === 'axis')
+          return (
+            <g key={i}>
+              {l.at.map((t, j) =>
+                l.side === 2 ? (
+                  <g key={j}>
+                    <line x1={M.l - 5} x2={M.l} y1={sy(t)} y2={sy(t)} stroke={ink} />
+                    <text x={M.l - 8} y={sy(t) + 4} fontSize="12" textAnchor="end" fill={ink} fontFamily='"Noto Sans TC",sans-serif'>
+                      {l.labels[j]}
+                    </text>
+                  </g>
+                ) : (
+                  <g key={j}>
+                    <line x1={sx(t)} x2={sx(t)} y1={sy(y0)} y2={sy(y0) + 5} stroke={ink} />
+                    <text x={sx(t)} y={sy(y0) + 17} fontSize="11" textAnchor="middle" fill={ink}>
+                      {l.labels[j]}
+                    </text>
+                  </g>
+                ),
+              )}
+            </g>
+          )
         const pts = l.x.map((x, j) => [sx(x), sy(l.y[j])] as const)
         const line = l.type === 'l' || l.type === 'b' || l.type === 'o'
         const dots = l.type !== 'l'
@@ -172,7 +252,7 @@ function Chart({ p, tagsFor }: { p: PlotSpec; tagsFor?: (label: string) => strin
                 const r = l.x.length > 40 ? 2.6 : 4
                 return <circle key={j} cx={cx} cy={cy} r={r} fill={filled ? l.colors[j] : PAPER.paper} stroke={l.colors[j]} strokeWidth="1.2" />
               })}
-            {line && l.x.length <= 12 &&
+            {line && l.x.length <= 12 && isProb(l.y) &&
               pts.map(([cx, cy], j) => (
                 <text key={`t${j}`} x={cx} y={cy - 9} fontSize="10.5" textAnchor="middle" fill={ink}>
                   {(l.y[j] * 100).toFixed(1)}%
@@ -185,11 +265,11 @@ function Chart({ p, tagsFor }: { p: PlotSpec; tagsFor?: (label: string) => strin
   )
 }
 
-function XAxis({ x0, x1, sx, y }: { x0: number; x1: number; sx: (x: number) => number; y: number }) {
+function XAxis({ x0, x1, sx, y, log = false }: { x0: number; x1: number; sx: (x: number) => number; y: number; log?: boolean }) {
   // 回報序號這類整數 x：只標整數刻度（1, 2, 3 …）
-  const intRange = Number.isInteger(x0) && Number.isInteger(x1) && x1 - x0 <= 12
-  const xt = intRange ? Array.from({ length: x1 - x0 + 1 }, (_, i) => x0 + i) : pretty(x0, x1, 6).filter((t) => t >= x0 && t <= x1)
-  const lab = formatNums(xt)
+  const intRange = !log && Number.isInteger(x0) && Number.isInteger(x1) && x1 - x0 <= 12
+  const xt = log ? logTicks(x0, x1) : intRange ? Array.from({ length: x1 - x0 + 1 }, (_, i) => x0 + i) : pretty(x0, x1, 6).filter((t) => t >= x0 && t <= x1)
+  const lab = log ? xt.map((t) => String(t)) : formatNums(xt)
   return (
     <g>
       {xt.map((t, i) => (
@@ -213,6 +293,7 @@ function Bars({ l, sy, y0, tagsFor }: { l: Extract<PlotSpec['layers'][number], {
   const slot = pw / groups
   const barW = Math.min(70, (slot * 0.62) / series)
   const base = sy(Math.max(0, y0))
+  const prob = isProb(l.heights.flat())
   return (
     <g>
       {l.heights.map((g, gi) => {
@@ -247,7 +328,7 @@ function Bars({ l, sy, y0, tagsFor }: { l: Extract<PlotSpec['layers'][number], {
                     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   />
                   <text x={x + barW / 2} y={Math.max(M.t + 10, Math.min(y, base) - 5)} fontSize={series > 1 ? 9.5 : 11.5} textAnchor="middle" fill={PAPER.ink}>
-                    {(h * 100).toFixed(1)}%
+                    {prob ? `${(h * 100).toFixed(1)}%` : numLabel(h)}
                   </text>
                 </g>
               )

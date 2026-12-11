@@ -10,6 +10,8 @@ export const hasMedia = (path: string) => available.has(path)
 
 export const ASSET = {
   portrait: (expr: string) => `assets/portraits/portrait_oscar_${expr}.png`,
+  /** CH2 起的配角頭像：rainer（A15）、milo（A16）、teodor_phone（A17 醫院聽筒意象） */
+  portraitById: (id: 'rainer' | 'milo' | 'teodor_phone' | string) => `assets/portraits/portrait_${id}.png`,
   illustration: (id: string) => `assets/illustrations/${id}.png`,
   officeRoom: 'assets/office/bg_office_room_clean.png',
   officeCity: 'assets/office/bg_office_city_night.png',
@@ -23,6 +25,11 @@ export const PANEL_INFO: Record<string, { id: string; title: string; desc: strin
   il_sp1_02_tram_lift: { id: 'A05', title: '7 號電車進站・車門口下手', desc: '綠圍巾擦肩＋遠端寬肩剪影回頭' },
   il_sp1_03_arcade_escape: { id: 'A09', title: '聖艾琳拱廊・安布拉後門', desc: '玻璃頂雨水、清潔工、琥珀門燈' },
   il_sp1_04_plaque_reveal: { id: 'A10', title: '咖啡館・撬開籌碼牌', desc: '奶油刀、記憶卡、子午線號徽記' },
+  il_sp2_01_meridian_ship: { id: 'A18', title: '九號碼頭・子午線號', desc: '雨夜遠景、三支煙囪（最右一支是裝飾）' },
+  il_sp2_02_briefing_desk: { id: 'A19', title: '二三零四室・簡報桌', desc: '三疊紙本、兩支排平的鋼筆、記憶卡' },
+  il_sp2_03_drawer_dice: { id: 'A20', title: '提奧多的抽屜', desc: '黃銅鑰匙、迴紋針、深紅二十面骰' },
+  il_sp2_04_tie_crimson: { id: 'A21', title: '白鴿洗衣店樓上・酒紅', desc: '鏡前繫上酒紅絲質領帶' },
+  il_sp2_05_tie_navy: { id: 'A22', title: '白鴿洗衣店樓上・深藍', desc: '鏡前改繫深藍針織領帶' },
 }
 
 interface PHProps {
