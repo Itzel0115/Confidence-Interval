@@ -102,7 +102,7 @@ export function RTerminal({ lit, tagsFor, gridData }: { lit: boolean; tagsFor?: 
   useEffect(() => {
     const el = headRef.current
     if (!el) return
-    const ro = new ResizeObserver(() => setNarrow(el.clientWidth < 470))
+    const ro = new ResizeObserver(() => setNarrow(el.clientWidth < 590))
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
@@ -450,14 +450,14 @@ function ScriptEditor({ task, narrow, hidden, scratch, setScratch }: { task: RTa
       }}
     >
       {/* 編輯區工具列：腳本分頁＋難度切換＋執行鈕（永遠在同一列、零捲動可見） */}
-      <div className={`flex shrink-0 flex-nowrap items-center whitespace-nowrap bg-[#121C25] py-1 ${narrow ? 'gap-1.5 pl-2 pr-1.5' : 'gap-2 pl-3 pr-2'}`} data-testid="r-editor-bar">
-        <span className="font-serif-tc text-[11.5px] tracking-[0.16em] text-[#D6CEBE]">腳本</span>
+      <div className={`flex shrink-0 flex-nowrap items-center whitespace-nowrap bg-[#121C25] py-1 ${narrow ? 'gap-1 pl-2 pr-1.5' : 'gap-2 pl-3 pr-2'}`} data-testid="r-editor-bar">
+        {!narrow && <span className="font-serif-tc text-[11.5px] tracking-[0.16em] text-[#D6CEBE]">腳本</span>}
         {!narrow && <span className="min-w-0 truncate font-serif-tc text-[11px] text-[#8E9BA3]">・{short}</span>}
-        <div className="ml-1.5 flex shrink-0 items-center bg-[#0B1218] p-[2px]" role="tablist" aria-label="腳本區切換">
+        <div className={`${narrow ? '' : 'ml-1.5'} flex shrink-0 items-center bg-[#0B1218] p-[2px]`} role="tablist" aria-label="腳本區切換">
           {(
             [
-              ['task', '任務腳本'],
-              ['try', '自由試跑'],
+              ['task', narrow ? '任務' : '任務腳本'],
+              ['try', narrow ? '試跑' : '自由試跑'],
             ] as const
           ).map(([k, label]) => (
             <button
@@ -469,7 +469,7 @@ function ScriptEditor({ task, narrow, hidden, scratch, setScratch }: { task: RTa
                 setTab(k)
                 setFocusId(null)
               }}
-              className={`whitespace-nowrap px-2 py-[1px] font-serif-tc text-[11px] tracking-[0.08em] transition-colors disabled:opacity-50 ${tab === k ? 'bg-[#2A3946] text-[#F2ECE0]' : 'text-[#8FA1AB] hover:text-[#E4DFD4]'}`}
+              className={`whitespace-nowrap ${narrow ? 'px-1.5' : 'px-2'} py-[1px] font-serif-tc text-[11px] tracking-[0.06em] transition-colors disabled:opacity-50 ${tab === k ? 'bg-[#2A3946] text-[#F2ECE0]' : 'text-[#8FA1AB] hover:text-[#E4DFD4]'}`}
               data-testid={`r-tab-${k}`}
             >
               {label}
@@ -479,7 +479,7 @@ function ScriptEditor({ task, narrow, hidden, scratch, setScratch }: { task: RTa
         <span className="ml-auto" />
         {tab === 'task' && !passed && <ModeSwitch narrow={narrow} />}
         {passed ? (
-          <button ref={runBtn} className="r-run !px-3 !py-1 !text-[12px] !tracking-[0.12em]" onClick={() => lab.confirmSolved()} data-testid="r-continue">
+          <button ref={runBtn} className="r-run shrink-0 whitespace-nowrap !px-3 !py-1 !text-[12px] !tracking-[0.12em]" onClick={() => lab.confirmSolved()} data-testid="r-continue">
             繼續 <span aria-hidden>▸</span>
           </button>
         ) : tab === 'try' ? (
@@ -487,14 +487,14 @@ function ScriptEditor({ task, narrow, hidden, scratch, setScratch }: { task: RTa
         ) : (
           <button
             ref={runBtn}
-            className="r-run !px-3 !py-1 !text-[12px] !tracking-[0.12em]"
+            className={`r-run shrink-0 whitespace-nowrap ${narrow ? '!px-2 !py-1 !text-[11.5px] !tracking-[0.04em]' : '!px-2.5 !py-1 !text-[12px] !tracking-[0.08em]'}`}
             onClick={(e) => {
               run()
               e.currentTarget.blur()
             }}
             data-testid="r-run"
           >
-            執行並送出 <span aria-hidden>▸</span>
+            {narrow ? '送出' : '執行並送出'} <span aria-hidden>▸</span>
           </button>
         )}
       </div>

@@ -8,8 +8,8 @@ import { useEngine } from '../engine'
 import { SPEAKER_ZH } from './Comms'
 import { ASSET, hasMedia } from './Media'
 
-const BUST_ID: Record<string, string> = { VERA: 'ada', RAINER: 'rainer', MILO: 'milo', OSCAR: 'oscar', TEODOR: 'teodor', FINK: 'fink' }
-const ROLE: Record<string, string> = { VERA: '分析師', RAINER: '處長', MILO: '技術官', OSCAR: '外勤', TEODOR: '前輩', FINK: '' }
+const BUST_ID: Record<string, string> = { VERA: 'ada', RAINER: 'rainer', MILO: 'milo', OSCAR: 'oscar', TEODOR: 'teodor', FINK: 'fink', VDB: 'vanderbilt', ROCHE: 'roche', NOOR: 'noor' }
+const ROLE: Record<string, string> = { VERA: '分析師', RAINER: '處長', MILO: '技術官', OSCAR: '外勤', TEODOR: '前輩', FINK: '', VDB: '承保人', ROCHE: '船東', NOOR: '發牌員' }
 /** 依各半身立繪取景裁切比例微調，讓三人對戲時臉部大小與視線高度自然一致 */
 const BUST_SCALE: Record<string, number> = { VERA: 1.09, RAINER: 1.04, MILO: 0.96 }
 const OSCAR_EXPR = new Set(['calm', 'listening', 'weary'])

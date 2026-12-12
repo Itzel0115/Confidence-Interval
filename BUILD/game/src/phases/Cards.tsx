@@ -10,6 +10,7 @@ import { useEngine, useSequence } from '../engine'
 import type { TimeMode } from '../data/types'
 import { useRLab } from '../rlab/RLab'
 import { useStartCh2 } from '../chapters/ch2/start'
+import { useStartCh3 } from '../chapters/ch3/start'
 import { MODE_LABEL, MODE_SUB } from '../rlab/tasks'
 import type { RMode } from '../rlab/tasks'
 
@@ -51,11 +52,11 @@ const CHAPTERS: ChapterMeta[] = [
     num: '參',
     roman: 'III',
     title: '潮線',
-    place: '海濱藍廳・七號賭桌',
-    status: 'wip',
-    stamp: '整理中',
-    rTopic: '二項檢定 pbinom ・ replicate 蒙地卡羅模擬 ・ 異常勝率偵測',
-    brief: '潛入海濱藍廳賭桌，從連續異常勝率中辨別究竟是手氣極佳，還是牌靴被人動過手腳。',
+    place: '子午線號・大賭廳與藍廳',
+    status: 'playable',
+    stamp: '已啟封',
+    rTopic: '條件機率與期望值 ・ 凱利風險控管 ・ binom.test / chisq.test 檢定 ・ lm() 迴歸與殘差異常偵測 ・ 累積概似比',
+    brief: '奧斯卡登上停泊在九號碼頭的子午線號。前半夜在大賭廳用算牌把五千翻成兩萬；後半夜進藍廳只想體面地輸給老夫人換取晚宴入場券，牌局卻怎麼喊都停不下連勝。',
   },
   {
     num: '肆',
@@ -119,6 +120,12 @@ export function StartScreen() {
     if (busy) return
     setBusy(true)
     if (!(await startCh2())) setBusy(false)
+  }
+  const startCh3 = useStartCh3()
+  const launchCh3 = async () => {
+    if (busy) return
+    setBusy(true)
+    if (!(await startCh3())) setBusy(false)
   }
 
   return (
@@ -187,7 +194,7 @@ export function StartScreen() {
       </div>
 
       {/* 實體泛黃牛皮紙 6 章節捲宗檔案室 */}
-      <AnimatePresence>{modal === 'archive' && <PhysicalArchive onClose={() => setModal('none')} onLaunch={(i) => void (i === 1 ? launchCh2() : launchCh1())} busy={busy} />}</AnimatePresence>
+      <AnimatePresence>{modal === 'archive' && <PhysicalArchive onClose={() => setModal('none')} onLaunch={(i) => void (i === 2 ? launchCh3() : i === 1 ? launchCh2() : launchCh1())} busy={busy} />}</AnimatePresence>
 
       {/* 極簡暗紙設定彈窗 */}
       <AnimatePresence>{modal === 'settings' && <MinimalTitleSettings onClose={() => setModal('none')} />}</AnimatePresence>
@@ -431,7 +438,7 @@ function PhysicalArchive({ onClose, onLaunch, busy }: { onClose: () => void; onL
                   <span className="transition-transform group-hover:translate-x-1">▸</span>
                 </button>
               ) : (
-                <div className="font-serif-tc text-[14px] italic tracking-[0.15em] text-[#5F594F]">檔案仍待總部解密，目前開放卷宗第壹號《換座》與第貳號《紅隼名單》。</div>
+                <div className="font-serif-tc text-[14px] italic tracking-[0.15em] text-[#5F594F]">檔案仍待總部解密，目前開放卷宗第壹號《換座》、第貳號《紅隼名單》與第參號《潮線》。</div>
               )}
               <div className="font-mono text-[11px] tracking-[0.2em] text-[#665C50]/70">NO. 2304-{ch.roman}</div>
             </div>

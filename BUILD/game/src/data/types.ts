@@ -2,7 +2,7 @@ export type Cand = 'A' | 'B' | 'C'
 export type Ev = 'E1' | 'E2' | 'E3' | 'E4'
 export type Expression = 'calm' | 'listening' | 'weary'
 export type AudioFx = 'radio' | 'pa' | 'phone' | 'room'
-export type Speaker = 'OSCAR' | 'VERA' | 'MILO' | 'RAINER' | 'PA' | 'TEODOR' | 'FINK'
+export type Speaker = 'OSCAR' | 'VERA' | 'MILO' | 'RAINER' | 'PA' | 'TEODOR' | 'FINK' | 'VDB' | 'ROCHE' | 'NOOR' | 'DEALER' | 'OLDMAN' | 'HOSTESS'
 export type TimeMode = 'standard' | 'relaxed' | 'untimed'
 export type ExitClass = 'N' | 'S' | 'R' | 'C'
 

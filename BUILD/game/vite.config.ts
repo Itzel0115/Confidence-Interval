@@ -12,11 +12,12 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       output: {
-        manualChunks: {
-          react: ['react', 'react-dom', 'react-dom/client'],
-          motion: ['framer-motion'],
-          // 純 TS 的 Base R 直譯器（零相依），CH1／CH2 共用
-          rmini: ['./src/rlab/rmini.ts'],
+        manualChunks(id) {
+          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) return 'react'
+          if (id.includes('node_modules/framer-motion')) return 'motion'
+          // 純 TS 的 Base R 直譯器（零相依），CH1–CH3 共用
+          if (id.includes('/src/rlab/rmini.ts') || id.includes('\\src\\rlab\\rmini.ts')) return 'rmini'
+          if (id.includes('/src/chapters/ch3/') || id.includes('\\src\\chapters\\ch3\\')) return 'ch3'
         },
       },
     },

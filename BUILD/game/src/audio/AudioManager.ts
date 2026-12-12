@@ -448,6 +448,34 @@ class AudioManagerImpl {
     this.noiseBurst(t, soft ? 0.09 : 0.05, soft ? 0.08 : 0.16, 'lowpass', soft ? 500 : 1400, 0.8)
   }
 
+  /** CH3 敲杯認牌：金屬戒指輕敲水晶香檳杯 times 下（間隔約 0.58s，帶一點人手的不均勻）；純合成，離線可播。 */
+  glassTap(times = 2) {
+    if (!this.ctx) return
+    const t0 = this.ctx.currentTime + 0.05
+    this.duckRain(-8, 900 + times * 620)
+    for (let i = 0; i < times; i++) {
+      const t = t0 + i * 0.58 + (i % 2 ? 0.035 : 0)
+      const f = 2860 + (i % 2) * 22
+      // 叩擊瞬態＋三個非整數倍泛音的長衰減（水晶杯的「叮」）
+      this.noiseBurst(t, 0.012, 0.22, 'highpass', 4200, 1.2)
+      this.tone(f, t, 1.25, 0.11, 'sine')
+      this.tone(f * 2.32, t, 0.7, 0.045, 'sine')
+      this.tone(f * 4.1, t, 0.32, 0.022, 'sine')
+      this.tone(f * 0.5, t, 0.18, 0.018, 'triangle')
+    }
+  }
+
+  /** CH3 籌碼落在綠絨上：兩三枚輕撞、悶一點的「喀」。 */
+  chipClink() {
+    if (!this.ctx) return
+    const t = this.ctx.currentTime + 0.02
+    this.noiseBurst(t, 0.03, 0.22, 'bandpass', 3600, 2.4)
+    this.tone(2300, t, 0.06, 0.07, 'triangle')
+    this.noiseBurst(t + 0.07, 0.025, 0.14, 'bandpass', 3200, 2.4)
+    this.tone(2050, t + 0.07, 0.05, 0.05, 'triangle')
+    this.noiseBurst(t + 0.12, 0.05, 0.08, 'lowpass', 900, 0.8)
+  }
+
   uiTick() {
     if (!this.ctx) return
     this.tone(1200, this.ctx.currentTime, 0.04, 0.04, 'sine')

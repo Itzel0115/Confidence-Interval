@@ -8,6 +8,8 @@ import type { Ch2State } from '../../engine'
 import { useRLab } from '../../rlab/RLab'
 import { buildSp2Script, sp2 } from './data'
 import { useStartCh2 } from './start'
+import { hasSp3 } from '../ch3/data'
+import { useStartCh3 } from '../ch3/start'
 
 export type Ch2Grade = 'A' | 'B' | 'C'
 /** 結算一句話一律由劇本播放（ch2_script.json：CH2_084A／B／C） */
@@ -71,6 +73,7 @@ export function Ch2Summary() {
   const { gs, reset, go, script: lines } = useEngine()
   const lab = useRLab()
   const startCh2 = useStartCh2()
+  const startCh3 = useStartCh3()
   const ch2 = gs.ch2
   const fails = Math.max(ch2.rFails, lab.fails)
   const result = useMemo(() => gradeCh2(ch2, fails), [ch2, fails])
@@ -252,7 +255,7 @@ export function Ch2Summary() {
         </div>
 
         <div className="mt-4 flex items-center justify-end gap-2">
-          <span className="mr-auto font-serif-tc text-[12.5px] tracking-[0.15em] text-[#8FA1AB]">卷宗第參號《潮線》整理中</span>
+          <span className="mr-auto" />
           <button
             className="choice !w-auto px-5"
             onClick={() => {
@@ -275,6 +278,19 @@ export function Ch2Summary() {
           >
             重玩本章（換一句話試試） ▸
           </button>
+          {hasSp3() && (
+            <button
+              className="choice choice-accent !w-auto px-5"
+              disabled={busy}
+              onClick={async () => {
+                setBusy(true)
+                if (!(await startCh3({ sp2Tie: ch2.tie ?? 'CRIMSON', partnerCard: ch2.partnerCard ?? { lying: 4, nervous: 1.5, gut: 1 } }))) setBusy(false)
+              }}
+              data-testid="ch2-next-ch3"
+            >
+              繼續下一章：參・潮線 ▸
+            </button>
+          )}
         </div>
       </motion.div>
     </div>

@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from 'react'
 import { audio } from './audio/AudioManager'
 import type { Cand, Ev, Expression, ScriptLine, ScriptFile, TimeMode, Truth } from './data/types'
+import type { BlueRound, MainHand } from './chapters/ch3/core'
 
 export type Phase =
   | 'START'
@@ -29,6 +30,13 @@ export type Phase =
   | 'CH2_HUB_NOTEBOOK'
   | 'CH2_WS_CALIB'
   | 'CH2_SUMMARY'
+  // CH3 潮線・SP3《潮線賭桌》
+  | 'CH3_OPENING'
+  | 'CH3_WS_MAIN'
+  | 'CH3_CORRIDOR'
+  | 'CH3_WS_BLUE'
+  | 'CH3_HUB_EPILOGUE'
+  | 'CH3_SUMMARY'
 
 export const WORKSTATION_PHASES: Phase[] = [
   'WORKSTATION_BOOT', 'FIRST_CONTACT', 'PLATFORM_ASSESS', 'LIFT_OK', 'LIFT_WRONG', 'REMEDY_RT',
@@ -36,6 +44,8 @@ export const WORKSTATION_PHASES: Phase[] = [
 ]
 /** CH2 工作站階段（全螢幕動態漫畫可在這兩段展開） */
 export const CH2_WS_PHASES: Phase[] = ['CH2_WS_KESTREL', 'CH2_WS_CALIB']
+/** CH3 工作站與過場階段（八上面的九、藍廳門口、立轉籌碼在這三段展開；甲板簡訊另在深夜 2304 室展開） */
+export const CH3_WS_PHASES: Phase[] = ['CH3_WS_MAIN', 'CH3_CORRIDOR', 'CH3_WS_BLUE']
 
 /** CH2 章節狀態：與 CH1 欄位分開，換章 reset() 時一併歸零。 */
 export interface Ch2State {
@@ -65,6 +75,41 @@ export interface Ch2State {
 export const initialCh2 = (): Ch2State => ({
   brief: null, follow: null, wall: false, mug: false, coffee: false,
   reply: null, trap: false, green: false, ask: null, five: null, tie: null, partnerCard: null, rFails: 0,
+})
+
+/** CH3 章節狀態：與 CH1／CH2 欄位分開，換章 reset() 時一併歸零。 */
+export interface Ch3State {
+  /** CH2 結算帶入：領帶（SELF 視同酒紅）與搭檔判讀卡 */
+  tie: 'CRIMSON' | 'NAVY' | 'SELF'
+  partner: { lying: number; nervous: number; gut: number }
+  table: 'A' | 'B' | 'C' | null
+  mainHands: MainHand[]
+  bank: number
+  reached: boolean
+  h8: 'A' | 'B' | 'C' | null
+  oldman: 'A' | 'B' | 'C' | null
+  tap: number | null
+  h20: 'A' | 'B' | 'C' | 'SKIP' | null
+  roche: 'A' | 'B' | 'C' | null
+  blueRounds: BlueRound[]
+  blueNet: number
+  susp: number
+  flagged: boolean
+  /** 標記當下的累計尾機率（評價只認 < 0.05 時的標記） */
+  flagTail: number | null
+  flagRound: number | null
+  lady: 'A' | 'B' | 'C' | null
+  askNoor: boolean
+  askVdb: boolean
+  /** 洗手間「我的七還是妳的七」 */
+  r2: 'A' | 'B' | 'C' | null
+  rFails: number
+  deckMsg: boolean
+}
+export const initialCh3 = (): Ch3State => ({
+  tie: 'CRIMSON', partner: { lying: 4, nervous: 1.5, gut: 1 }, table: null, mainHands: [], bank: 5000, reached: false,
+  h8: null, oldman: null, tap: null, h20: null, roche: null, blueRounds: [], blueNet: 0, susp: 0, flagged: false,
+  flagTail: null, flagRound: null, lady: null, askNoor: false, askVdb: false, r2: null, rFails: 0, deckMsg: false,
 })
 
 export interface GS {
@@ -102,6 +147,7 @@ export interface GS {
   remedyRemaining: number | null
   remedyTotal: number | null
   ch2: Ch2State
+  ch3: Ch3State
 }
 
 export const initialGS = (timeMode: TimeMode = 'standard'): GS => ({
@@ -137,6 +183,7 @@ export const initialGS = (timeMode: TimeMode = 'standard'): GS => ({
   remedyRemaining: null,
   remedyTotal: null,
   ch2: initialCh2(),
+  ch3: initialCh3(),
 })
 
 export interface ChoiceOption {
@@ -153,7 +200,7 @@ export interface Choice {
 }
 
 /** 全螢幕動態漫畫（§6.3）：由左監視器原位展開；點擊或 Esc 原路縮回。 */
-export type ComicSceneId = 'platform_lock' | 'chip_flash' | 'lift_ok' | 'lift_wrong' | 'route_escape' | 'harbor_tail' | 'cafe' | 'ch2_dice' | 'ch2_tie'
+export type ComicSceneId = 'platform_lock' | 'chip_flash' | 'lift_ok' | 'lift_wrong' | 'route_escape' | 'harbor_tail' | 'cafe' | 'ch2_dice' | 'ch2_tie' | 'ch3_eight_nine' | 'ch3_roche_door' | 'ch3_lady_chip' | 'ch3_deck_msg'
 export interface ComicState {
   id: ComicSceneId
   key: number

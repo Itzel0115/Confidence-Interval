@@ -10,8 +10,8 @@ export const hasMedia = (path: string) => available.has(path)
 
 export const ASSET = {
   portrait: (expr: string) => `assets/portraits/portrait_oscar_${expr}.png`,
-  /** CH2 起的配角頭像：rainer（A15）、milo（A16）、teodor_phone（A17 醫院聽筒意象） */
-  portraitById: (id: 'rainer' | 'milo' | 'teodor_phone' | string) => `assets/portraits/portrait_${id}.png`,
+  /** CH2 起的配角頭像：rainer（A15）、milo（A16）、teodor_phone（A17 醫院聽筒意象）；CH3：vanderbilt（A34）、roche（A35）、noor（A36） */
+  portraitById: (id: 'rainer' | 'milo' | 'teodor_phone' | 'vanderbilt' | 'roche' | 'noor' | string) => `assets/portraits/portrait_${id}.png`,
   illustration: (id: string) => `assets/illustrations/${id}.png`,
   /** 《逆轉裁判》風對話舞台的透明半身立繪：bust_{ada|rainer|milo|oscar|teodor}_{calm|stern|listening|weary|flustered}.png */
   bust: (id: string, expr: string) => `assets/portraits/bust_${id}_${expr}.png`,
@@ -34,6 +34,13 @@ export const PANEL_INFO: Record<string, { id: string; title: string; desc: strin
   il_sp2_03_drawer_dice: { id: 'A20', title: '提奧多的抽屜', desc: '黃銅鑰匙、迴紋針、深紅二十面骰' },
   il_sp2_04_tie_crimson: { id: 'A21', title: '白鴿洗衣店樓上・酒紅', desc: '鏡前繫上酒紅絲質領帶' },
   il_sp2_05_tie_navy: { id: 'A22', title: '白鴿洗衣店樓上・深藍', desc: '鏡前改繫深藍針織領帶' },
+  il_sp3_01_main_hall: { id: 'A37', title: '子午線號・大賭廳五號桌', desc: '綠絨潮線桌俯角、籌碼與見習發牌員的手' },
+  il_sp3_02_eight_nine: { id: 'A38', title: '八上面的九', desc: '綠絨上一張八，一隻手翻開九，桌邊一圈人影' },
+  il_sp3_03_roche_door_crimson: { id: 'A39', title: '藍廳門口的羅許・酒紅', desc: '羅許替奧斯卡拉開門，酒紅領帶' },
+  il_sp3_03_roche_door_navy: { id: 'A40', title: '藍廳門口的羅許・深藍', desc: '羅許替奧斯卡拉開門，深藍領帶' },
+  il_sp3_04_blue_room: { id: 'A41', title: '藍廳對潮', desc: '深藍牆面、單桌、努兒與范德堡夫人' },
+  il_sp3_05_lady_chip: { id: 'A42', title: '范德堡夫人立轉籌碼', desc: '戴戒指的手讓一枚籌碼在綠絨上旋轉' },
+  il_sp3_06_deck_night: { id: 'A43', title: '子午線號夜色甲板', desc: '奧斯卡傳來的甲板照片：欄杆、霧裡的碼頭燈' },
 }
 
 interface PHProps {

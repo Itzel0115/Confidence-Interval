@@ -222,6 +222,23 @@ function Chart({ p, tagsFor }: { p: PlotSpec; tagsFor?: (label: string) => strin
           return <line key={i} x1={M.l} x2={M.l + pw} y1={sy(l.h)} y2={sy(l.h)} stroke={l.color} strokeWidth="1.4" strokeDasharray={l.lty === 1 ? undefined : '6 4'} />
         if (l.k === 'vline')
           return <line key={i} y1={M.t} y2={M.t + ph} x1={sx(l.v)} x2={sx(l.v)} stroke={l.color} strokeWidth="1.4" strokeDasharray={l.lty === 1 ? undefined : '6 4'} />
+        if (l.k === 'abline') {
+          // 長條圖的 x 軸是組別位置，斜線沒有意義：安靜略過
+          if (p.kind === 'bar') return null
+          const pts = ablinePoints(l.a, l.b, p)
+          if (!pts) return null
+          return (
+            <polyline
+              key={i}
+              points={pts.map(([x, y]) => `${sx(x)},${sy(y)}`).join(' ')}
+              fill="none"
+              stroke={l.color}
+              strokeWidth={1.6 * (l.lwd ?? 1)}
+              strokeDasharray={l.lty === 1 ? undefined : '6 4'}
+              strokeLinejoin="round"
+            />
+          )
+        }
         if (l.k === 'seg')
           return (
             <g key={i}>
@@ -317,6 +334,48 @@ function Chart({ p, tagsFor }: { p: PlotSpec; tagsFor?: (label: string) => strin
       })}
     </g>
   )
+}
+
+/**
+ * abline(a, b)：把 y = a + b x 精確裁切到圖框 [xlim] x [ylim]，回傳資料座標的折線點。
+ * y 對 x 是線性的，所以「y 落在 ylim 內」的 x 範圍是一個區間，可直接解出端點後與 xlim 取交集；
+ * 一般座標兩個端點就是直線；x 為對數尺度時畫面上是曲線，於 log10(x) 等距取 60 點。
+ * 完全不經過圖框時回傳 null。
+ */
+function ablinePoints(a: number, b: number, p: PlotSpec): [number, number][] | null {
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return null
+  const xlo = Math.min(p.xlim[0], p.xlim[1])
+  const xhi = Math.max(p.xlim[0], p.xlim[1])
+  const ylo = Math.min(p.ylim[0], p.ylim[1])
+  const yhi = Math.max(p.ylim[0], p.ylim[1])
+  let lo = xlo
+  let hi = xhi
+  if (b === 0) {
+    if (a < ylo || a > yhi) return null
+  } else {
+    const xa = (ylo - a) / b
+    const xb = (yhi - a) / b
+    lo = Math.max(lo, Math.min(xa, xb))
+    hi = Math.min(hi, Math.max(xa, xb))
+  }
+  if (p.xlog) {
+    lo = Math.max(lo, xlo)
+    if (!(lo > 0) || !(hi > lo)) return null
+    const l0 = Math.log10(lo)
+    const l1 = Math.log10(hi)
+    const N = 60
+    return Array.from({ length: N + 1 }, (_, k) => {
+      const x = k === 0 ? lo : k === N ? hi : 10 ** (l0 + ((l1 - l0) * k) / N)
+      // 端點以 ylim 夾住，避免浮點誤差溢出圖框一像素
+      return [x, Math.min(yhi, Math.max(ylo, a + b * x))] as [number, number]
+    })
+  }
+  if (!(hi >= lo)) return null
+  const clampY = (x: number) => Math.min(yhi, Math.max(ylo, a + b * x))
+  return [
+    [lo, clampY(lo)],
+    [hi, clampY(hi)],
+  ]
 }
 
 function XAxis({ x0, x1, sx, y, log = false }: { x0: number; x1: number; sx: (x: number) => number; y: number; log?: boolean }) {

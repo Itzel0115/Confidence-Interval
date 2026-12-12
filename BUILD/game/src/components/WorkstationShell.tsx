@@ -15,6 +15,7 @@ import { RTerminal } from '../rlab/RTerminal'
 
 export const COLS_STORY = '44fr 34fr 22fr'
 export const COLS_WRITE = '30fr 48fr 22fr'
+export const COLS_WIDE = '76fr 24fr'
 
 export type WorkstationFocus = 'left' | 'center' | 'right' | null
 
@@ -155,6 +156,8 @@ export interface WorkstationShellProps {
   focus: WorkstationFocus
   /** 覆寫寫 R 欄寬權重（預設自動依 useRLab().task 判斷） */
   writingR?: boolean
+  /** 無 R 任務時收起中欄，讓左欄佔滿左＋中兩欄（76fr 24fr）；一有 R 任務自動切回三欄 */
+  hideCenter?: boolean
   /** 三欄無障礙與開機定位標籤 */
   leftLabel?: string
   centerLabel?: string
@@ -205,6 +208,7 @@ export function WorkstationShell({
   booting = false,
   focus,
   writingR,
+  hideCenter = false,
   leftLabel = '現場情報',
   centerLabel = 'R 分析終端',
   rightLabel = '無線電通訊',
@@ -231,7 +235,7 @@ export function WorkstationShell({
 }: WorkstationShellProps) {
   const lab = useRLab()
   const isWriting = writingR ?? !!lab.task
-  const cols = isWriting ? COLS_WRITE : COLS_STORY
+  const cols = hideCenter ? COLS_WIDE : isWriting ? COLS_WRITE : COLS_STORY
 
   return (
     <div className="desk-surface flex h-screen flex-col overflow-hidden" onClick={onDeskClick}>
@@ -248,17 +252,19 @@ export function WorkstationShell({
             {left}
           </WorkstationColumn>
 
-          {/* 中：老式墨黑終端與陳舊製圖紙 */}
-          <WorkstationColumn on={bootStage >= 2} focus={focus === 'center'} label={centerLabel} locate={booting && bootStage === 2}>
-            <div className="flex shrink-0 items-baseline gap-2 pb-0.5">
-              <div className="min-w-0 flex-1 truncate font-serif-tc text-[13.5px] tracking-[0.06em] text-[#E5DDD0]" data-testid="goal-bar" title={goal}>
-                {goal}
+          {/* 中：老式墨黑終端與陳舊製圖紙（hideCenter 時收起讓左舞台展開） */}
+          {!hideCenter && (
+            <WorkstationColumn on={bootStage >= 2} focus={focus === 'center'} label={centerLabel} locate={booting && bootStage === 2}>
+              <div className="flex shrink-0 items-baseline gap-2 pb-0.5">
+                <div className="min-w-0 flex-1 truncate font-serif-tc text-[13.5px] tracking-[0.06em] text-[#E5DDD0]" data-testid="goal-bar" title={goal}>
+                  {goal}
+                </div>
+                {goalAction}
               </div>
-              {goalAction}
-            </div>
-            {centerBeforeTerminal}
-            <RTerminal lit={focus === 'center'} tagsFor={tagsForLabel} gridData={gridData} />
-          </WorkstationColumn>
+              {centerBeforeTerminal}
+              <RTerminal lit={focus === 'center'} tagsFor={tagsForLabel} gridData={gridData} />
+            </WorkstationColumn>
+          )}
 
           {/* 右：頂部全寬時計 → 獨立全寬奧斯卡相紙肖像 → 前線行動與收發 */}
           <WorkstationColumn on={bootStage >= 3} focus={focus === 'right'} label={rightLabel} locate={booting && bootStage === 3}>

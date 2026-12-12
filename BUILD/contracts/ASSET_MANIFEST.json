@@ -1,8 +1,8 @@
 {
-  "manifest_version": "1.5",
+  "manifest_version": "1.6",
   "project": "信賴區間（行動代號：子午線） / Confidence Interval: Operation Meridian",
-  "scope": "Phase 1–2 (CH1《換座》＋CH2《紅隼名單》含 Wave 6 補完與 Wave 7 辦公室 NPC／逆轉裁判半身立繪)",
-  "total_assets": 33,
+  "scope": "Phase 1–3 (CH1《換座》＋CH2《紅隼名單》＋CH3《潮線》Wave 8 美術資產)",
+  "total_assets": 43,
   "style_bible": {
     "style_name": "Angular Painterly Espionage Noir",
     "authoritative_references": [
@@ -620,6 +620,185 @@
       "usage_in_game": "2304 室對話舞台右側賴納處長表情變體 #2（朝左・皺眉凝重）",
       "qa_checklist": [
         "與 A30 像素級對位、切換表情零跳動、100% 真透明 Alpha PNG"
+      ]
+    },
+    {
+      "id": "A34",
+      "wave": "wave8_ch3",
+      "category": "portrait",
+      "filename": "portrait_vanderbilt.png",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_vanderbilt.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/角色設計.png", "BUILD/game/public/assets/portraits/portrait_oscar_calm.png"],
+      "usage_in_game": "CH3 藍廳對潮：七十一歲范德堡夫人通訊與 X5 懷疑表頭像",
+      "prompt_template_zh": "用途：遊戲角色通訊頭像（半身特寫）｜比例：1:1｜主題：71 歲歐洲老牌保險業貴婦范德堡夫人（Countess Vanderbilt），氣度雍容、洞悉世事、精明帶一絲玩味笑意。梳理得體的銀白盤髮、硬邊幾何雕刻感的高顴骨與眼角細紋、敏銳微瞇的眼神像正在心裡算牌。身穿深午夜藍天鵝絨立領晚裝與低調單圈珍珠耳環，無浮誇珠寶、無眼鏡、無武器。背景嚴格比照 A01 採用灰青暗色厚塗肌理底（#303339 至 #3C464A），僅右側臉頰帶一道克制琥珀吊燈邊光（暖色面積 <= 1/10）。Angular Painterly Espionage Noir 畫風、可見方向性厚塗筆觸、硬邊幾何切面、非 3D、非攝影、圖上無文字。",
+      "prompt_template_en": "Square 1:1 (1024x1024) bust portrait strictly matching the Angular Painterly Espionage Noir brushwork, hard-edged geometric facial facets, dark slate-teal background, and camera crop of the attached Oscar portrait and Character Design Sheet. Subject: Countess Vanderbilt, a sharp-witted 71-year-old European aristocratic insurer. Impeccably swept silver-white chignon, crisp carved angular cheekbones and fine aristocratic lines, shrewd amused eyes slightly narrowed as if quietly counting cards, poised subtle smile. Wearing a dark midnight-blue velvet high-collar evening coat with modest small pearl studs, NO flashy jewelry, NO glasses, NO weapons. Muted dark slate-teal textured painterly background (#303339 to #3C464A) with a single restrained warm amber (#D79563) salon rim light along one cheekbone (warm area <= 1/10). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO anime, NO text.",
+      "qa_checklist": [
+        "與 A01 奧斯卡頭像五官切面、筆觸厚度與背景色階完全一致",
+        "展現 71 歲老練貴婦的克制玩味氣場，無浮誇配件、圖上無文字"
+      ]
+    },
+    {
+      "id": "A35",
+      "wave": "wave8_ch3",
+      "category": "portrait",
+      "filename": "portrait_roche.png",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_roche.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/角色設計.png", "BUILD/game/public/assets/portraits/portrait_rainer.png", "BUILD/game/public/assets/illustrations/il_sp2_06_roche_dossier.png"],
+      "usage_in_game": "CH3 藍廳門口過場：船東卡西米爾・羅許通訊／對話頭像",
+      "prompt_template_zh": "用途：遊戲角色通訊頭像（半身特寫）｜比例：1:1｜主題：58 歲歐洲老牌航運豪門卡西米爾・羅許（Casimir Roche），外型嚴格延續 A24 檔案照。銀灰後梳髮、瘦削冷峻的貴族輪廓、冰冷審視而略帶一絲思索的眼神（「我們見過嗎？」），嘴角幾乎沒有弧度。身穿深午夜藍羊絨大衣內搭暗酒紅絲巾（#5B312E）與灰白硬領襯衫，無眼鏡、無耳機、無武器。背景同 A01/A15 灰青暗色厚塗肌理底（#303339 至 #3C464A），僅左側下顎與鬢角有一絲克制琥珀走廊邊光（暖色 <= 1/10）。Angular Painterly Espionage Noir 畫風、硬邊厚塗、圖上無文字。",
+      "prompt_template_en": "Square 1:1 (1024x1024) bust portrait strictly matching the Angular Painterly Espionage Noir style, framing, and slate-teal painterly background of the attached Rainer portrait, and matching the character identity of Casimir Roche in A24. Subject: Casimir Roche, a 58-year-old wealthy European shipping magnate. Slicked silver-grey hair, lean aristocratic angular planes, cool assessing gaze with a flicker of unsettling recognition, calm unsmiling mouth. Wearing a tailored midnight-navy cashmere overcoat over a muted burgundy silk scarf (#5B312E) and crisp pale-grey collar, NO glasses, NO earpieces, NO weapons. Dark slate-teal impasto background (#303339 to #3C464A) with a razor-thin warm amber (#D79563) rim light along one jaw edge (warm area <= 1/10). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO anime, NO text.",
+      "qa_checklist": [
+        "與 A24 檔案照同人設定（銀灰後梳髮、午夜藍大衣、酒紅絲巾）",
+        "與 A15 賴納頭像取景框及背景完全對齊，圖上無文字"
+      ]
+    },
+    {
+      "id": "A36",
+      "wave": "wave8_ch3",
+      "category": "portrait",
+      "filename": "portrait_noor.png",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_noor.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/角色設計.png", "BUILD/game/public/assets/portraits/portrait_oscar_calm.png"],
+      "usage_in_game": "CH3 藍廳發牌員努兒頭像（冷靜寡言、專心得不像只是在發牌）",
+      "prompt_template_zh": "用途：遊戲角色通訊頭像（半身特寫）｜比例：1:1｜主題：32 歲女性賭場私人廳資深發牌員努兒（Noor），冷靜寡言、極度專注克制。深黑長髮整齊盤在腦後、清晰俐落的硬邊幾何眉骨與鼻樑、垂眼專注而毫無多餘情緒的目光。身穿剪裁俐落的深墨藍私人賭廳制服背心內搭素灰白襯衫與細黑領帶，無耳機、無武器。背景同 A01 灰青暗色厚塗肌理底，僅肩頭帶極淡琥珀檯燈邊光（暖色 <= 1/10）。Angular Painterly Espionage Noir 畫風、硬邊幾何切面、圖上無文字。",
+      "prompt_template_en": "Square 1:1 (1024x1024) bust portrait strictly matching the Angular Painterly Espionage Noir style, framing, and dark slate-teal impasto background of the attached Oscar portrait. Subject: Noor, a composed 32-year-old female VIP casino dealer in the Blue Room. Dark black hair tied tightly back, clean angular facial planes, quiet lowered-intensity eyes full of clinical concentration, expressionless calm mouth. Wearing a tailored dark ink-blue VIP dealer waistcoat over a crisp pale-grey collared shirt and narrow black tie, NO jewelry, NO earpieces, NO weapons. Muted dark slate-teal painterly background (#303339 to #3C464A) with faint restrained warm amber (#D79563) table-lamp rim light (warm area <= 1/10). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO anime, NO text.",
+      "qa_checklist": [
+        "冷靜專業、毫無邪惡誇張表情，保留懸疑感",
+        "與 A01 畫風與背景一致，圖上無文字"
+      ]
+    },
+    {
+      "id": "A37",
+      "wave": "wave8_ch3",
+      "category": "illustration",
+      "filename": "il_sp3_01_main_hall.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_01_main_hall.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.png"],
+      "usage_in_game": "CH3 序幕第 3 格與主賭廳五號桌左欄實景監看底圖（袖扣攝影機俯角綠絨潮線桌）",
+      "prompt_template_zh": "用途：16:9 前線敘事插畫（子午線號第五層大賭廳・潮線五號桌）｜比例：16:9｜主題：復古歐洲豪華郵輪第五層大賭廳夜間實景，以略微偏斜的袖扣隱蔽攝影機視角望向五號潮線賭桌：低飽和暗墨綠絨布桌面（#233936）印著細暗金幾何線格（嚴禁可讀文字或數字），桌上整齊疊著霧面深藍與酒紅復古籌碼、兩張翻開的簡約復古紙牌（僅抽象幾何海錨／海鷗色塊，嚴禁印文字或阿拉伯數字）。對面可見身穿深色背心的年輕發牌員剪影雙手停在木製牌盒旁，遠景背景為深墨藍拱形船艙柱廊與幾位穿晚禮服客人的小比例剪影。整體以墨藍 #1D252D 與灰青 #3C464A 暗影為主，僅低垂銅罩賭桌吊燈灑下一小圈節制琥珀暖光（暖色 <= 1/10）。Angular Painterly Espionage Noir 畫風、硬邊厚塗、無霓虹、無武器、圖上無文字。",
+      "prompt_template_en": "16:9 (1920x1080) nocturnal espionage narrative illustration strictly matching the Angular Painterly Espionage Noir brushwork and lighting restraint of the attached Poster. Scene: Deck Five Main Casino Hall aboard the vintage luxury liner The Meridian, seen from a discreet slightly angled seated table perspective looking across Tideline Table Five. Foreground: muted dark slate-green felt table (#233936) with thin dull-gold geometric table lines (strictly NO legible letters or numbers), neat matte stacks of navy and burgundy vintage chips, and two upturned minimalist playing cards showing abstract geometric anchor/gull motifs only (NO digits, NO text). Across the table, a young dealer's silhouetted hands rest near a dark wooden dealing shoe; in the dim background, vaulted ink-blue ship salon columns and small shadowed silhouettes of evening-wear guests. Deep ink-blue (#1D252D) and charcoal (#303339) shadows dominate, with a single low brass-shaded table lamp casting a restrained warm amber pool (#D79563, warm area <= 1/10). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO neon, NO weapons, NO text.",
+      "qa_checklist": [
+        "暗墨綠絨布＋木製牌盒＋籌碼疊＋遠景拱廊氛圍到位",
+        "桌面與牌面零可讀文字／數字，暖光 <= 1/10"
+      ]
+    },
+    {
+      "id": "A38",
+      "wave": "wave8_ch3",
+      "category": "illustration",
+      "filename": "il_sp3_02_eight_nine.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_02_eight_nine.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "BUILD/game/public/assets/illustrations/il_sp3_01_main_hall.png"],
+      "usage_in_game": "CH3 H20 全螢幕動態漫畫高潮（八上面押漲翻出鑰九，全桌屏息爆開）",
+      "prompt_template_zh": "用途：16:9 戲劇高潮動態漫畫插畫（五號桌・翻牌瞬間）｜比例：16:9｜主題：承接 A37 同一張暗墨綠絨賭桌，高張力俯角特寫：桌面中央攤著兩張緊鄰的復古紙牌（左側舊牌與右側發牌員指尖剛翻開的致勝高牌，牌面以精緻抽象深藍與酒紅鑰匙幾何徽記呈現，嚴禁可讀阿拉伯數字或英文），旁邊推著一疊高高的酒紅大額籌碼。畫面四周邊緣圍滿屏息前傾的賭客深冷剪影，右側一名戴領結老先生的剪影手舉小筆記本半抬在空中呈現震驚感。強烈的斜角吊燈聚光只打在兩張牌與籌碼堆上（暖色琥珀 <= 1/10），其餘壓在深墨藍暗影中。Angular Painterly Espionage Noir 畫風、硬邊幾何切面、無武器、無文字。",
+      "prompt_template_en": "16:9 (1920x1080) dramatic motion-comic climax illustration set at the same dark slate-green felt casino table as A37. High-angle dramatic close-up: at the center of the felt lie two vintage playing cards side by side, a dealer's slender gloved/bare fingertips just flipping the decisive right-hand card face up (abstract geometric key emblem in ink-blue and muted crimson ONLY—strictly NO legible numbers, NO digits, NO text), beside a tall pushed-forward stack of burgundy high-value chips. Surrounding the edges of the frame, tightly clustered dark silhouettes of onlookers lean forward in breathless silence, including an older bow-tied gentleman silhouette raising a small pocket notebook mid-air in stunned astonishment. A tight diagonal beam of restrained warm amber lamp light (#D79563, <= 1/10 of frame) isolates the two cards and chips against deep ink-blue (#1D252D) and charcoal (#303339) shadows. Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO weapons, NO text.",
+      "qa_checklist": [
+        "俯角雙牌翻開瞬間張力極強，圍觀剪影與舉著筆記本的老先生輪廓清晰",
+        "牌面零數字或亂碼文字、無武器、暖光集中且 <= 1/10"
+      ]
+    },
+    {
+      "id": "A39",
+      "wave": "wave8_ch3",
+      "category": "illustration",
+      "filename": "il_sp3_03_roche_door_crimson.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_03_roche_door_crimson.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "BUILD/game/public/assets/illustrations/il_sp2_06_roche_dossier.png"],
+      "usage_in_game": "CH3 SC3-04 過場動態漫畫（藍廳門口遇見羅許・奧斯卡酒紅領帶變體）",
+      "prompt_template_zh": "用途：16:9 諜報張力過場插畫（藍廳門口・羅許與酒紅領帶）｜比例：16:9｜主題：子午線號靜謐鋪著厚暗毯的走廊盡頭，一扇高大深藍漆木雙開門半敞開（門縫內透出深邃冷藍廳光）。逆光中景，銀灰後梳髮的貴族船東卡西米爾・羅許（與 A24 同人，午夜藍大衣、腋下夾著一支深木手杖）正單手替對方拉住門把，微偏頭冷峻端詳；身後兩步遠的冷影裡站著兩名沉默隨員剪影。畫面最前景右側僅入鏡奧斯卡的四分之三背側肩膀、灰白挺括襯衫領與一截清晰的深酒紅色絲質領帶（#7A2926，臉不入鏡）。極冷墨藍與灰青走廊暗影，僅壁燈透出極細琥珀暖邊光（<= 1/10）。Angular Painterly Espionage Noir 畫風、硬邊厚塗、無武器、圖上無文字。",
+      "prompt_template_en": "16:9 (1920x1080) tense espionage corridor keyframe matching the Angular Painterly Espionage Noir style of the attached Poster and A24. Scene: quiet thick-carpeted luxury liner corridor outside the tall dark-blue double doors of the Blue Room. In backlit midground, Casimir Roche (matching A24: slicked silver-grey hair, lean midnight-navy coat, a dark wooden walking cane tucked neatly under one arm) holds the heavy brass door handle open while pausing with a cold assessing half-turn; two silent dark-suited aides stand silhouetted two paces behind him. In the extreme right foreground (over-the-shoulder, face NEVER visible), only Oscar's tailored dark charcoal shoulder, crisp pale-grey collar, and a crisp vertical glimpse of his deep burgundy silk necktie (#7A2926) enter the frame. Dominated by cold ink-blue (#1D252D) and slate-teal (#3C464A) shadows with a thin warm amber (#D79563) corridor sconce rim light (<= 1/10). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO weapons, NO text.",
+      "qa_checklist": [
+        "羅許腋下夾手杖替對方拉門、身後兩隨員剪影、前景右側酒紅領帶一截清晰",
+        "無門牌文字、無武器、暖光 <= 1/10"
+      ]
+    },
+    {
+      "id": "A40",
+      "wave": "wave8_ch3",
+      "category": "illustration",
+      "filename": "il_sp3_03_roche_door_navy.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_03_roche_door_navy.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp3_03_roche_door_crimson.png"],
+      "usage_in_game": "CH3 SC3-04 過場動態漫畫（藍廳門口遇見羅許・奧斯卡深藍領帶變體，對應 ci_ch2_flags.sp2Tie = NAVY）",
+      "prompt_template_zh": "用途：16:9 過場插畫領帶變體（藍廳門口・羅許與深藍領帶）｜比例：16:9｜主題：嚴格以 A39 為像素級基準，完全維持同一條走廊、羅許拉門姿態、兩名隨員與光影構圖，僅將畫面最前景右側奧斯卡入鏡的那一截深酒紅領帶改為沉穩的深普魯士藍針織領帶（#1F354D，以一絲極細冷青邊光與暗西裝區分）。Angular Painterly Espionage Noir 畫風、硬邊厚塗、圖上無文字。",
+      "prompt_template_en": "Exact composition variant of A39 (il_sp3_03_roche_door_crimson.png), keeping the identical corridor, backlit Casimir Roche holding the Blue Room door with cane under arm, two silhouetted aides, lighting, and impasto brushwork. Change ONLY the small glimpse of necktie in the extreme right foreground shoulder: replace the burgundy silk tie with a muted deep Prussian-navy knit necktie (#1F354D), separated from the dark jacket by a crisp cool slate edge highlight. Hand-painted digital impasto gouache, hard-edged geometric facets, NOT 3D render, NOT photography, NO weapons, NO text.",
+      "qa_checklist": [
+        "與 A39 完全像素級對位，僅右下領帶改為深藍針織，零文字"
+      ]
+    },
+    {
+      "id": "A41",
+      "wave": "wave8_ch3",
+      "category": "illustration",
+      "filename": "il_sp3_04_blue_room.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_04_blue_room.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "BUILD/game/public/assets/illustrations/il_sp3_01_main_hall.png"],
+      "usage_in_game": "CH3 藍廳對潮左欄主舞台實景插畫（私人深藍廳、雙人對坐、努兒拇指壓牌頂）",
+      "prompt_template_zh": "用途：16:9 前線敘事插畫（子午線號・私人藍廳對潮）｜比例：16:9｜主題：安靜空曠的船上私人貴賓賭廳「藍廳」，深午夜藍木鑲板牆面（#16222E），後方高大圓拱舷窗外隱約可見遠方港口的點點冷光。室內只有一張精巧的雙人小賭桌：左側剪影坐著優雅盤髮的老貴婦（范德堡夫人，桌邊放著一只小瓷碟與檸檬片），右側剪影坐著挺拔穿晚禮服的奧斯卡；兩人正中央後方，面容藏在冷影裡的發牌員努兒雙手平放在牌盒上，一隻拇指自然輕壓在牌頂邊緣（不刻意發光或誇張標示）。極致冷靜克制的深藍厚塗氛圍，僅桌面一盞低矮銅罩燈投出小範圍暖琥珀光（暖色 <= 1/10）。Angular Painterly Espionage Noir 畫風、硬邊厚塗、無武器、圖上無文字。",
+      "prompt_template_en": "16:9 (1920x1080) quiet nocturnal espionage illustration strictly matching the Angular Painterly Espionage Noir brushwork of the attached Poster. Scene: the hushed private VIP salon 'The Blue Room' aboard The Meridian. Deep midnight-blue paneled walls (#16222E) and tall arched ship windows revealing faint distant harbor lights across dark water. Only one intimate two-player card table occupies the room: on the left sits the poised silhouetted profile of an elderly silver-haired aristocrat (Countess Vanderbilt, a tiny saucer with a lemon slice beside her), across on the right sits lean overcoated/tuxedoed Oscar in silhouette; centered behind the table, dealer Noor stands in cool shadow with her calm hands over the dealing shoe, one thumb subtly resting on the top edge of the deck (unhighlighted, natural). Restrained warm amber glow from a single low brass table lamp (#D79563, warm area <= 1/10) against deep ink-blue (#1D252D) and slate-teal (#3C464A) walls. Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO neon, NO weapons, NO text.",
+      "qa_checklist": [
+        "深藍鑲板牆、雙人靜謐小桌、碟中檸檬片、發牌員拇指自然壓牌頂四要素到位",
+        "暖光 <= 1/10，零可讀文字"
+      ]
+    },
+    {
+      "id": "A42",
+      "wave": "wave8_ch3",
+      "category": "illustration",
+      "filename": "il_sp3_05_lady_chip.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_05_lady_chip.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "BUILD/game/public/assets/illustrations/il_sp3_04_blue_room.png"],
+      "usage_in_game": "CH3 SC3-06 全螢幕動態漫畫（「你在讓我嗎，林德先生？」范德堡立轉籌碼特寫）",
+      "prompt_template_zh": "用途：16:9 戲劇特寫動態漫畫插畫（藍廳・范德堡夫人的手與旋轉籌碼）｜比例：16:9｜主題：承接 A41 藍廳小賭桌的極近距離電影特寫：暗墨藍綠絨布桌面上，一隻保養得宜、戴著一枚低調暗銀古董戒的七十歲優雅女性右手，指尖剛撥動一枚立在絨布上緩緩旋轉的霧面深藍大額籌碼（籌碼無任何文字數字）。畫面後方失焦暗影中隱約可見一只白瓷小碟與剛放下的淡黃檸檬片，以及幾疊對面未碰的籌碼。冷墨藍暗影包圍四周，僅桌面一束斜落琥珀檯燈光擦過戒面與旋轉籌碼緣（暖色 <= 1/10）。Angular Painterly Espionage Noir 畫風、硬邊厚塗、無文字。",
+      "prompt_template_en": "16:9 (1920x1080) intimate cinematic motion-comic close-up matching the Angular Painterly Espionage Noir brushwork of A41. Scene: close-up across the dark slate-blue felt of the Blue Room table. A poised 71-year-old aristocratic woman's hand wearing a single understated antique silver ring has just flicked a heavy matte deep-blue casino chip upright so it spins delicately on its edge on the felt (pure geometric rim, strictly NO text or numbers). In soft dark background shadow sit a small porcelain saucer holding a pale lemon slice and neat untouched chip stacks. Deep ink-blue (#1D252D) and charcoal (#303339) shadows surround a narrow slant of restrained warm amber lamp light (#D79563, warm area <= 1/10) grazing the spinning chip and hand. Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO weapons, NO text.",
+      "qa_checklist": [
+        "優雅長者之手＋立轉籌碼＋背景碟上檸檬片三要素精準到位",
+        "籌碼零文字／數字，暖光克制"
+      ]
+    },
+    {
+      "id": "A43",
+      "wave": "wave8_ch3",
+      "category": "illustration",
+      "filename": "il_sp3_06_deck_night.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_06_deck_night.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.png"],
+      "usage_in_game": "CH3 SC3-08 2304 室深夜收尾：奧斯卡從子午線號甲板傳來的手機夜景照片（「艾達，今晚服務不錯。」）",
+      "prompt_template_zh": "用途：16:9 結尾抒情電影定格插畫（子午線號・深夜甲板與遠港起重機）｜比例：16:9｜主題：凌晨零點四十分從子午線號上層露天甲板望向港口的深邃夜景（第一人稱拍照構圖，無人入鏡）：前景是微濕的深木甲板與深色鑄鐵欄杆，沿著欄杆每隔一段亮著一盞柔和的復古船用琥珀小壁燈（總暖色面積 <= 1/10）；遠方深墨藍海面彼岸，是港口碼頭成排高聳安靜的幾何鐵架起重機剪影與薄霧細雨。畫面左半留出深邃平靜的墨藍夜海負空間供結尾餘韻呼吸。硬邊厚塗色塊表現濕木反光（嚴禁鏡面反光）。Angular Painterly Espionage Noir 畫風、圖上無文字。",
+      "prompt_template_en": "16:9 (1920x1080) quiet closing nocturnal espionage illustration strictly matching the Angular Painterly Espionage Noir style of the attached Poster and A18. Scene: 00:40 first-person view looking out from the open upper deck of The Meridian toward the quiet harbor (NO people in frame). Foreground: damp dark timber deck boards (painted in opaque hard-edged strokes, NO mirror reflection) and a dark iron ship railing lined with a receding row of small warm vintage brass deck sconces (total warm amber #D79563 <= 1/10 of frame). Across the dark ink-blue harbor water (#1D252D), tall quiet silhouettes of geometric port cranes stand in cool slate-teal mist and fine nocturnal drizzle (#3C464A). Generous calm negative space on the left for breathing room. Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO neon, NO weapons, NO text.",
+      "qa_checklist": [
+        "甲板欄杆一排暖小燈＋遠方港口起重機剪影＋薄霧夜海意境優美",
+        "濕木無鏡面反光、無人入鏡、零文字"
       ]
     }
   ]

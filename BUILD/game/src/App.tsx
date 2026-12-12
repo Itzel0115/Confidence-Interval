@@ -4,9 +4,11 @@ import { audio } from './audio/AudioManager'
 import { setMediaManifest } from './components/Media'
 import { FullscreenComicStage } from './components/Comic'
 import { TheoNote } from './components/TheoNote'
-import { CH2_WS_PHASES, EngineProvider, WORKSTATION_PHASES, useEngine } from './engine'
+import { CH2_WS_PHASES, CH3_WS_PHASES, EngineProvider, WORKSTATION_PHASES, useEngine } from './engine'
 import { Ch2Office, Ch2Opening, Ch2Summary, Ch2Workstation, registerCh2Comics, setSp2Truth } from './chapters/ch2'
 import type { Sp2Truth } from './chapters/ch2'
+import { Ch3Office, Ch3Opening, Ch3Summary, Ch3Workstation, registerCh3Comics, setSp3Truth } from './chapters/ch3'
+import type { Sp3Truth } from './chapters/ch3'
 import type { ScriptFile, Truth } from './data/types'
 import { ColdOpen, StartScreen, TitleCard } from './phases/Cards'
 import { Office25D } from './phases/Office25D'
@@ -18,7 +20,8 @@ import { DialogueLog } from './components/Comms'
 type Loaded = { truth: Truth; script: ScriptFile }
 
 registerCh2Comics()
-const COMIC_PHASES = [...WORKSTATION_PHASES, ...CH2_WS_PHASES]
+registerCh3Comics()
+const COMIC_PHASES = [...WORKSTATION_PHASES, ...CH2_WS_PHASES, ...CH3_WS_PHASES, 'CH3_HUB_EPILOGUE']
 
 async function loadJson<T>(path: string): Promise<T> {
   const r = await fetch(path, { cache: 'no-cache' })
@@ -37,12 +40,16 @@ export default function App() {
       // CH2：缺檔時不影響 CH1（檔案室與結算卡的入口自動停用）
       loadJson<ScriptFile>('./data/ch2_script.json').catch(() => null),
       loadJson<Sp2Truth>('./data/sp2_truth.json').catch(() => null),
+      // CH3：同上，缺檔時入口停用
+      loadJson<ScriptFile>('./data/ch3_script.json').catch(() => null),
+      loadJson<Sp3Truth>('./data/sp3_truth.json').catch(() => null),
     ])
-      .then(([truth, script, media, ch2Script, sp2]) => {
+      .then(([truth, script, media, ch2Script, sp2, ch3Script, sp3]) => {
         setMediaManifest(media.files)
         audio.setManifest(media.files)
         setSp2Truth(ch2Script && sp2 ? sp2 : null)
-        const merged = ch2Script ? { ...script, lines: [...script.lines, ...ch2Script.lines] } : script
+        setSp3Truth(ch3Script && sp3 ? sp3 : null)
+        const merged = { ...script, lines: [...script.lines, ...(ch2Script?.lines ?? []), ...(ch3Script?.lines ?? [])] }
         setData({ truth, script: merged })
       })
       .catch((e: Error) => setErr(e.message))
@@ -86,6 +93,12 @@ function Router() {
   else if (p === 'CH2_HUB_NOTEBOOK') view = <Ch2Office mode="notebook" />
   else if (p === 'CH2_WS_CALIB') view = <Ch2Workstation act="calib" />
   else if (p === 'CH2_SUMMARY') view = <Ch2Summary />
+  else if (p === 'CH3_OPENING') view = <Ch3Opening />
+  else if (p === 'CH3_WS_MAIN') view = <Ch3Workstation act="main" />
+  else if (p === 'CH3_CORRIDOR') view = <Ch3Workstation act="corridor" />
+  else if (p === 'CH3_WS_BLUE') view = <Ch3Workstation act="blue" />
+  else if (p === 'CH3_HUB_EPILOGUE') view = <Ch3Office />
+  else if (p === 'CH3_SUMMARY') view = <Ch3Summary />
   else view = <Workstation />
   return (
     <AnimatePresence mode="wait">
