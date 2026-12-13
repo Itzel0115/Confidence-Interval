@@ -11,6 +11,7 @@ import type { TimeMode } from '../data/types'
 import { useRLab } from '../rlab/RLab'
 import { useStartCh2 } from '../chapters/ch2/start'
 import { useStartCh3 } from '../chapters/ch3/start'
+import { useChapterEntry } from '../chapters/entries'
 import { MODE_LABEL, MODE_SUB } from '../rlab/tasks'
 import type { RMode } from '../rlab/tasks'
 
@@ -62,31 +63,31 @@ const CHAPTERS: ChapterMeta[] = [
     num: '肆',
     roman: 'IV',
     title: '兩位阿爾托博士',
-    place: '港務局・報關底冊',
-    status: 'sealed',
-    stamp: '封存',
-    rTopic: 'lm() 線性迴歸 ・ 殘差診斷 ・ 離群值定位',
-    brief: '同一姓名簽在兩張不同航次的港口通行證上。建立航次與報關重量的線性模型，抓出無法自圓其說的異常殘差。',
+    place: '子午線號・七層圖書室與港區',
+    status: 'playable',
+    stamp: '已啟封',
+    rTopic: '三的法則與樣本數 ・ 夜車常態後驗預測 ・ 基率 PPV 與期望成本 ・ 斷訊貝氏診斷 ・ 對數常態開橋機率 ・ 驗證表斷崖檢視',
+    brief: '范德堡夫人雇來的專家被困在誤點夜車上，奧斯卡戴上耳機替他坐進《紅隼》技術說明會。艾達一邊替他寫台詞、算穿行銷數字，一邊盯著越跑越快的火車，準備在真博士踏上舷梯前帶他逃出郵輪與雨夜港區。',
   },
   {
     num: '伍',
     roman: 'V',
     title: '捷徑',
-    place: '舊城碼頭・雙線攔截',
-    status: 'sealed',
-    stamp: '封存',
-    rTopic: '假設檢定 ・ 型一與型二誤差權衡',
-    brief: '在誤抓無辜與放走主謀之間劃出界線，計算風險門檻，決定是否啟動全城封鎖。',
+    place: '2304 室・白鴿洗衣店',
+    status: 'playable',
+    stamp: '已啟封',
+    rTopic: '交叉表與消融重要度 ・ 港區真實基率 PPV ・ 藍廳精確尾機率與概似比 ・ 芬克貝氏天平與循環標籤 ・ 仿製模型反下毒',
+    brief: '週日凌晨一點半，艾達拆開 600 列驗證表的斷崖，揭開紅隼真正仰賴的捷徑與循環標籤；白鴿洗衣店樓下停著一輛不動的車，審查官芬克坐上簡報桌，天亮前必須算出反制方案。',
   },
   {
     num: '陸',
     roman: 'VI',
     title: '子午線',
-    place: '子午線號・起錨前一小時',
-    status: 'sealed',
-    stamp: '封存',
-    rTopic: '信賴區間估計 ・ 全案證據鏈綜合稽核',
-    brief: '子午線號起錨前的最後一小時，將五起案件的碎片收束成無可辯駁的最終區間推論。',
+    place: '九號碼頭・子午線號與終章',
+    status: 'playable',
+    stamp: '已啟封',
+    rTopic: '二項跨線與期望傷害 ・ 資訊意外度與清除競速 ・ Ochiai 硬碟時移對齊 ・ 拉普拉斯習慣與貝氏更新 ・ 極小化極大混合策略與二十面骰',
+    brief: '船長晚宴開席前最後幾小時，五筆反下毒紀錄、一場清除競速、六台硬碟的時移對齊，以及無線電裡另一把椅子的正面對局。子午線號越過防波堤後，留下一份燙平的報紙。',
   },
 ]
 
@@ -126,6 +127,24 @@ export function StartScreen() {
     if (busy) return
     setBusy(true)
     if (!(await startCh3())) setBusy(false)
+  }
+  const startCh4 = useChapterEntry<() => Promise<boolean>>(4).start
+  const launchCh4 = async () => {
+    if (busy) return
+    setBusy(true)
+    if (!(await startCh4())) setBusy(false)
+  }
+  const startCh5 = useChapterEntry<() => Promise<boolean>>(5).start
+  const launchCh5 = async () => {
+    if (busy) return
+    setBusy(true)
+    if (!(await startCh5())) setBusy(false)
+  }
+  const startCh6 = useChapterEntry<() => Promise<boolean>>(6).start
+  const launchCh6 = async () => {
+    if (busy) return
+    setBusy(true)
+    if (!(await startCh6())) setBusy(false)
   }
 
   return (
@@ -194,7 +213,7 @@ export function StartScreen() {
       </div>
 
       {/* 實體泛黃牛皮紙 6 章節捲宗檔案室 */}
-      <AnimatePresence>{modal === 'archive' && <PhysicalArchive onClose={() => setModal('none')} onLaunch={(i) => void (i === 2 ? launchCh3() : i === 1 ? launchCh2() : launchCh1())} busy={busy} />}</AnimatePresence>
+      <AnimatePresence>{modal === 'archive' && <PhysicalArchive onClose={() => setModal('none')} onLaunch={(i) => void (i === 5 ? launchCh6() : i === 4 ? launchCh5() : i === 3 ? launchCh4() : i === 2 ? launchCh3() : i === 1 ? launchCh2() : launchCh1())} busy={busy} />}</AnimatePresence>
 
       {/* 極簡暗紙設定彈窗 */}
       <AnimatePresence>{modal === 'settings' && <MinimalTitleSettings onClose={() => setModal('none')} />}</AnimatePresence>
@@ -438,7 +457,7 @@ function PhysicalArchive({ onClose, onLaunch, busy }: { onClose: () => void; onL
                   <span className="transition-transform group-hover:translate-x-1">▸</span>
                 </button>
               ) : (
-                <div className="font-serif-tc text-[14px] italic tracking-[0.15em] text-[#5F594F]">檔案仍待總部解密，目前開放卷宗第壹號《換座》、第貳號《紅隼名單》與第參號《潮線》。</div>
+                <div className="font-serif-tc text-[14px] italic tracking-[0.15em] text-[#5F594F]">檔案仍待總部解密，目前開放卷宗第壹號《換座》、第貳號《紅隼名單》、第參號《潮線》與第肆號《兩位阿爾托博士》。</div>
               )}
               <div className="font-mono text-[11px] tracking-[0.2em] text-[#665C50]/70">NO. 2304-{ch.roman}</div>
             </div>

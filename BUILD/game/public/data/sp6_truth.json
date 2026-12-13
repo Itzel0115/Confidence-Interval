@@ -1,0 +1,6616 @@
+{
+ "meta": {
+  "version": "1.0",
+  "seed": 20261122,
+  "model": "sp6_model.py",
+  "note": "6A–6E 精確值由 verify_sp6.R 交叉比對（max_abs_diff < 1e-12）；mc 欄位為 Python 蒙地卡羅（20 萬次）"
+ },
+ "guests": {
+  "O": {
+   "zh": "奧斯卡・林德",
+   "features": [
+    3,
+    8,
+    0.3,
+    1,
+    9
+   ],
+   "scores": [
+    0.9781187290638694,
+    0.9781187290638694,
+    0.9781187290638694,
+    0.9781187290638694
+   ],
+   "need80": 0,
+   "need50": 0,
+   "w": null,
+   "bits": 0.03209362970985334,
+   "code": null
+  },
+  "K": {
+   "zh": "巴斯蒂安・克羅爾",
+   "features": [
+    0,
+    3,
+    0.1,
+    0,
+    20
+   ],
+   "scores": [
+    0.005765965558924909,
+    0.32082130082460714,
+    0.6106392339492221,
+    0.8388910504234147
+   ],
+   "need80": 3,
+   "need50": 2,
+   "w": 5,
+   "bits": 7.380821783940931,
+   "code": 1
+  },
+  "D": {
+   "zh": "伊沃・達斯克",
+   "features": [
+    0,
+    12,
+    0.4,
+    1,
+    5
+   ],
+   "scores": [
+    0.09534946489910957,
+    0.8956687768809987,
+    0.9661048358408219,
+    0.9895432937680818
+   ],
+   "need80": 1,
+   "need50": 1,
+   "w": 3,
+   "bits": 3.395928676331139,
+   "code": 2
+  },
+  "P": {
+   "zh": "尼爾斯・佩爾",
+   "features": [
+    0,
+    24,
+    0.6,
+    1,
+    2
+   ],
+   "scores": [
+    0.3543436937742047,
+    0.9781187290638694,
+    0.9933071490757153,
+    0.9979746796109501
+   ],
+   "need80": 1,
+   "need50": 1,
+   "w": 2,
+   "bits": 1.4981787345790898,
+   "code": 3
+  },
+  "V": {
+   "zh": "伊爾莎・范德堡",
+   "features": [
+    0,
+    6,
+    0.1,
+    1,
+    30
+   ],
+   "scores": [
+    0.010456706231918071,
+    0.46257015465625057,
+    0.7407748991821541,
+    0.9046505351008906
+   ],
+   "need80": 3,
+   "need50": 2,
+   "w": 3,
+   "bits": 6.643856189774724,
+   "code": 4
+  },
+  "S": {
+   "zh": "奧雷爾・塞爾溫",
+   "features": [
+    0,
+    10,
+    0.2,
+    1,
+    10
+   ],
+   "scores": [
+    0.04742587317756678,
+    0.8021838885585818,
+    0.9308615796566533,
+    0.9781187290638694
+   ],
+   "need80": 1,
+   "need50": 1,
+   "w": null,
+   "bits": 4.411195432984449,
+   "code": null
+  },
+  "R": {
+   "zh": "卡西米爾・羅許",
+   "features": [
+    0,
+    15,
+    0.2,
+    1,
+    14
+   ],
+   "scores": [
+    0.06297335605699651,
+    0.8455347349164652,
+    0.9478464369215823,
+    0.9836975006285591
+   ],
+   "need80": 1,
+   "need50": 1,
+   "w": 1,
+   "bits": 3.9885043611621707,
+   "code": 5
+  },
+  "W": {
+   "zh": "安德烈（侍酒師）",
+   "features": [
+    0,
+    1,
+    0.0,
+    0,
+    40
+   ],
+   "scores": [
+    0.0015011822567369917,
+    0.10909682119561298,
+    0.2890504973749961,
+    0.574442516811659
+   ],
+   "need80": null,
+   "need50": 3,
+   "w": 3,
+   "bits": 8.965784284662087,
+   "code": 6
+  }
+ },
+ "plan_guests": [
+  "K",
+  "D",
+  "P",
+  "V",
+  "R",
+  "W"
+ ],
+ "scan_order": [
+  "O",
+  "K",
+  "D",
+  "P",
+  "V",
+  "S",
+  "R"
+ ],
+ "plans": {
+  "0,0,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 0,
+   "label": "空"
+  },
+  "0,0,0,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 1,
+   "label": "侍1"
+  },
+  "0,0,0,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 2,
+   "label": "侍2"
+  },
+  "0,0,0,0,0,3": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 3,
+   "label": "侍3"
+  },
+  "0,0,0,0,0,4": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 4,
+   "label": "侍4"
+  },
+  "0,0,0,0,0,5": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 5,
+   "label": "侍5"
+  },
+  "0,0,0,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 0,
+   "label": "羅1"
+  },
+  "0,0,0,0,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 1,
+   "label": "羅1+侍1"
+  },
+  "0,0,0,0,1,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "羅1+侍2"
+  },
+  "0,0,0,0,1,3": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "羅1+侍3"
+  },
+  "0,0,0,0,1,4": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 4,
+   "label": "羅1+侍4"
+  },
+  "0,0,0,0,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.99,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 0,
+   "label": "羅2"
+  },
+  "0,0,0,0,2,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.99,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "羅2+侍1"
+  },
+  "0,0,0,0,2,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.9900000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "羅2+侍2"
+  },
+  "0,0,0,0,2,3": {
+   "crash": 0.0,
+   "exp_dmg": 0.99,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "羅2+侍3"
+  },
+  "0,0,0,0,3,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9990000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 0,
+   "label": "羅3"
+  },
+  "0,0,0,0,3,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9990000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "羅3+侍1"
+  },
+  "0,0,0,0,3,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.9990000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "羅3+侍2"
+  },
+  "0,0,0,0,4,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9999,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 3.5999999999999996,
+   "front": false,
+   "wasted": 0,
+   "label": "羅4"
+  },
+  "0,0,0,0,4,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9999,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 3.6,
+   "front": false,
+   "wasted": 1,
+   "label": "羅4+侍1"
+  },
+  "0,0,0,0,5,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9999899999999999,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "羅5"
+  },
+  "0,0,0,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 1,
+   "label": "范1"
+  },
+  "0,0,0,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 2,
+   "label": "范1+侍1"
+  },
+  "0,0,0,1,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 3,
+   "label": "范1+侍2"
+  },
+  "0,0,0,1,0,3": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 4,
+   "label": "范1+侍3"
+  },
+  "0,0,0,1,0,4": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 5,
+   "label": "范1+侍4"
+  },
+  "0,0,0,1,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 1,
+   "label": "范1+羅1"
+  },
+  "0,0,0,1,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "范1+羅1+侍1"
+  },
+  "0,0,0,1,1,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "范1+羅1+侍2"
+  },
+  "0,0,0,1,1,3": {
+   "crash": 0.0,
+   "exp_dmg": 0.9,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "范1+羅1+侍3"
+  },
+  "0,0,0,1,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.99,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "范1+羅2"
+  },
+  "0,0,0,1,2,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9900000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "范1+羅2+侍1"
+  },
+  "0,0,0,1,2,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.9900000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "范1+羅2+侍2"
+  },
+  "0,0,0,1,3,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9990000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "范1+羅3"
+  },
+  "0,0,0,1,3,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9990000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "范1+羅3+侍1"
+  },
+  "0,0,0,1,4,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9999,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 3.6,
+   "front": false,
+   "wasted": 1,
+   "label": "范1+羅4"
+  },
+  "0,0,0,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 2,
+   "label": "范2"
+  },
+  "0,0,0,2,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 3,
+   "label": "范2+侍1"
+  },
+  "0,0,0,2,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 4,
+   "label": "范2+侍2"
+  },
+  "0,0,0,2,0,3": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 5,
+   "label": "范2+侍3"
+  },
+  "0,0,0,2,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "范2+羅1"
+  },
+  "0,0,0,2,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "范2+羅1+侍1"
+  },
+  "0,0,0,2,1,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.9,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "范2+羅1+侍2"
+  },
+  "0,0,0,2,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9900000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "范2+羅2"
+  },
+  "0,0,0,2,2,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9900000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "范2+羅2+侍1"
+  },
+  "0,0,0,2,3,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.999,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "范2+羅3"
+  },
+  "0,0,0,3,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.1870000000000003,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000001,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 0,
+   "label": "范3"
+  },
+  "0,0,0,3,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.1870000000000003,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000001,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 1,
+   "label": "范3+侍1"
+  },
+  "0,0,0,3,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.1870000000000003,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000001,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 2,
+   "label": "范3+侍2"
+  },
+  "0,0,0,3,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.0870000000000006,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 0,
+   "label": "范3+羅1"
+  },
+  "0,0,0,3,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.0870000000000006,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000002,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 1,
+   "label": "范3+羅1+侍1"
+  },
+  "0,0,0,3,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.1770000000000005,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000001,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 0,
+   "label": "范3+羅2"
+  },
+  "0,0,0,4,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.8431,
+   "rout": 0.0,
+   "near_miss": 0.9477,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 0,
+   "label": "范4"
+  },
+  "0,0,0,4,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.8431,
+   "rout": 0.0,
+   "near_miss": 0.9477,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 1,
+   "label": "范4+侍1"
+  },
+  "0,0,0,4,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.7431,
+   "rout": 0.0,
+   "near_miss": 0.9477,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 0,
+   "label": "范4+羅1"
+  },
+  "0,0,0,5,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.9743199999999996,
+   "rout": 0.0,
+   "near_miss": 0.9914399999999999,
+   "exp_clean": 0.0,
+   "front": true,
+   "wasted": 0,
+   "label": "范5"
+  },
+  "0,0,1,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.8,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 0,
+   "label": "佩1"
+  },
+  "0,0,1,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.8,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 1,
+   "label": "佩1+侍1"
+  },
+  "0,0,1,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "佩1+侍2"
+  },
+  "0,0,1,0,0,3": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "佩1+侍3"
+  },
+  "0,0,1,0,0,4": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 4,
+   "label": "佩1+侍4"
+  },
+  "0,0,1,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.81,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 0,
+   "label": "佩1+羅1"
+  },
+  "0,0,1,0,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.81,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "佩1+羅1+侍1"
+  },
+  "0,0,1,0,1,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.81,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "佩1+羅1+侍2"
+  },
+  "0,0,1,0,1,3": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.81,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "佩1+羅1+侍3"
+  },
+  "0,0,1,0,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.79,
+   "rout": 0.0,
+   "near_miss": 0.891,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 0,
+   "label": "佩1+羅2"
+  },
+  "0,0,1,0,2,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7900000000000005,
+   "rout": 0.0,
+   "near_miss": 0.8910000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "佩1+羅2+侍1"
+  },
+  "0,0,1,0,2,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.79,
+   "rout": 0.0,
+   "near_miss": 0.891,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "佩1+羅2+侍2"
+  },
+  "0,0,1,0,3,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7990000000000004,
+   "rout": 0.0,
+   "near_miss": 0.8991000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 0,
+   "label": "佩1+羅3"
+  },
+  "0,0,1,0,3,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7990000000000004,
+   "rout": 0.0,
+   "near_miss": 0.8991000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "佩1+羅3+侍1"
+  },
+  "0,0,1,0,4,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7999,
+   "rout": 0.0,
+   "near_miss": 0.89991,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "佩1+羅4"
+  },
+  "0,0,1,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.8,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 1,
+   "label": "佩1+范1"
+  },
+  "0,0,1,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "佩1+范1+侍1"
+  },
+  "0,0,1,1,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "佩1+范1+侍2"
+  },
+  "0,0,1,1,0,3": {
+   "crash": 0.0,
+   "exp_dmg": 1.8,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "佩1+范1+侍3"
+  },
+  "0,0,1,1,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.81,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "佩1+范1+羅1"
+  },
+  "0,0,1,1,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.81,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "佩1+范1+羅1+侍1"
+  },
+  "0,0,1,1,1,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.81,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "佩1+范1+羅1+侍2"
+  },
+  "0,0,1,1,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.79,
+   "rout": 0.0,
+   "near_miss": 0.8910000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "佩1+范1+羅2"
+  },
+  "0,0,1,1,2,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7900000000000005,
+   "rout": 0.0,
+   "near_miss": 0.8910000000000002,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "佩1+范1+羅2+侍1"
+  },
+  "0,0,1,1,3,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7990000000000004,
+   "rout": 0.0,
+   "near_miss": 0.8991,
+   "exp_clean": 3.6,
+   "front": false,
+   "wasted": 1,
+   "label": "佩1+范1+羅3"
+  },
+  "0,0,1,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "佩1+范2"
+  },
+  "0,0,1,2,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "佩1+范2+侍1"
+  },
+  "0,0,1,2,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 1.8,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "佩1+范2+侍2"
+  },
+  "0,0,1,2,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.81,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "佩1+范2+羅1"
+  },
+  "0,0,1,2,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7000000000000006,
+   "rout": 0.0,
+   "near_miss": 0.8100000000000002,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "佩1+范2+羅1+侍1"
+  },
+  "0,0,1,2,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7900000000000005,
+   "rout": 0.0,
+   "near_miss": 0.891,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "佩1+范2+羅2"
+  },
+  "0,0,1,3,0,0": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 3.987000000000001,
+   "rout": 0.0,
+   "near_miss": 0.07289999999999999,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 0,
+   "label": "佩1+范3"
+  },
+  "0,0,1,3,0,1": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 3.9870000000000005,
+   "rout": 0.0,
+   "near_miss": 0.07289999999999999,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 1,
+   "label": "佩1+范3+侍1"
+  },
+  "0,0,1,3,1,0": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 4.8870000000000005,
+   "rout": 0.0,
+   "near_miss": 0.29240999999999995,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 0,
+   "label": "佩1+范3+羅1"
+  },
+  "0,0,1,4,0,0": {
+   "crash": 0.8529300000000001,
+   "exp_dmg": 4.6431000000000004,
+   "rout": 0.0,
+   "near_miss": 0.09476999999999998,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 0,
+   "label": "佩1+范4"
+  },
+  "0,0,2,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.98,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 0,
+   "label": "佩2"
+  },
+  "0,0,2,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.98,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "佩2+侍1"
+  },
+  "0,0,2,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 1.9800000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "佩2+侍2"
+  },
+  "0,0,2,0,0,3": {
+   "crash": 0.0,
+   "exp_dmg": 1.98,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "佩2+侍3"
+  },
+  "0,0,2,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.88,
+   "rout": 0.0,
+   "near_miss": 0.891,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 0,
+   "label": "佩2+羅1"
+  },
+  "0,0,2,0,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.8800000000000003,
+   "rout": 0.0,
+   "near_miss": 0.8910000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "佩2+羅1+侍1"
+  },
+  "0,0,2,0,1,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.88,
+   "rout": 0.0,
+   "near_miss": 0.891,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "佩2+羅1+侍2"
+  },
+  "0,0,2,0,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.9801000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 0,
+   "label": "佩2+羅2"
+  },
+  "0,0,2,0,2,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.9700000000000006,
+   "rout": 0.0,
+   "near_miss": 0.9801000000000002,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "佩2+羅2+侍1"
+  },
+  "0,0,2,0,3,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.979,
+   "rout": 0.0,
+   "near_miss": 0.9890100000000001,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "佩2+羅3"
+  },
+  "0,0,2,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.98,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "佩2+范1"
+  },
+  "0,0,2,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.9800000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "佩2+范1+侍1"
+  },
+  "0,0,2,1,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 1.9800000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "佩2+范1+侍2"
+  },
+  "0,0,2,1,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.8800000000000003,
+   "rout": 0.0,
+   "near_miss": 0.8910000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "佩2+范1+羅1"
+  },
+  "0,0,2,1,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.8800000000000003,
+   "rout": 0.0,
+   "near_miss": 0.8910000000000001,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "佩2+范1+羅1+侍1"
+  },
+  "0,0,2,1,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.9801,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "佩2+范1+羅2"
+  },
+  "0,0,2,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.9800000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "佩2+范2"
+  },
+  "0,0,2,2,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.9800000000000004,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "佩2+范2+侍1"
+  },
+  "0,0,2,2,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.8800000000000003,
+   "rout": 0.0,
+   "near_miss": 0.8910000000000001,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "佩2+范2+羅1"
+  },
+  "0,0,2,3,0,0": {
+   "crash": 0.7217100000000001,
+   "exp_dmg": 4.167,
+   "rout": 0.0,
+   "near_miss": 0.007289999999999997,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 0,
+   "label": "佩2+范3"
+  },
+  "0,0,3,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.9980000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 0,
+   "label": "佩3"
+  },
+  "0,0,3,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.9980000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "佩3+侍1"
+  },
+  "0,0,3,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 1.9980000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "佩3+侍2"
+  },
+  "0,0,3,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.898,
+   "rout": 0.0,
+   "near_miss": 0.8991000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 0,
+   "label": "佩3+羅1"
+  },
+  "0,0,3,0,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.8980000000000006,
+   "rout": 0.0,
+   "near_miss": 0.8991000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "佩3+羅1+侍1"
+  },
+  "0,0,3,0,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.9880000000000004,
+   "rout": 0.0,
+   "near_miss": 0.9890100000000001,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "佩3+羅2"
+  },
+  "0,0,3,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.9980000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "佩3+范1"
+  },
+  "0,0,3,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.9980000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "佩3+范1+侍1"
+  },
+  "0,0,3,1,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.8980000000000006,
+   "rout": 0.0,
+   "near_miss": 0.8991000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "佩3+范1+羅1"
+  },
+  "0,0,3,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.9980000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "佩3+范2"
+  },
+  "0,0,4,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.9998,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 3.5999999999999996,
+   "front": false,
+   "wasted": 0,
+   "label": "佩4"
+  },
+  "0,0,4,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.9998,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 3.6,
+   "front": false,
+   "wasted": 1,
+   "label": "佩4+侍1"
+  },
+  "0,0,4,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.8998,
+   "rout": 0.0,
+   "near_miss": 0.89991,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "佩4+羅1"
+  },
+  "0,0,4,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.9998,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 3.6,
+   "front": false,
+   "wasted": 1,
+   "label": "佩4+范1"
+  },
+  "0,0,5,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.9999799999999999,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "佩5"
+  },
+  "0,1,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 0,
+   "label": "達1"
+  },
+  "0,1,0,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+侍1"
+  },
+  "0,1,0,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+侍2"
+  },
+  "0,1,0,0,0,3": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "達1+侍3"
+  },
+  "0,1,0,0,0,4": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 4,
+   "label": "達1+侍4"
+  },
+  "0,1,0,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+羅1"
+  },
+  "0,1,0,0,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.6000000000000005,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+羅1+侍1"
+  },
+  "0,1,0,0,1,2": {
+   "crash": 0.0,
+   "exp_dmg": 3.6000000000000005,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+羅1+侍2"
+  },
+  "0,1,0,0,1,3": {
+   "crash": 0.0,
+   "exp_dmg": 3.6,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "達1+羅1+侍3"
+  },
+  "0,1,0,0,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6900000000000004,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+羅2"
+  },
+  "0,1,0,0,2,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.6900000000000004,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+羅2+侍1"
+  },
+  "0,1,0,0,2,2": {
+   "crash": 0.0,
+   "exp_dmg": 3.6900000000000004,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+羅2+侍2"
+  },
+  "0,1,0,0,3,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6990000000000003,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+羅3"
+  },
+  "0,1,0,0,3,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.6990000000000007,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+羅3+侍1"
+  },
+  "0,1,0,0,4,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6999000000000004,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+羅4"
+  },
+  "0,1,0,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+范1"
+  },
+  "0,1,0,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+范1+侍1"
+  },
+  "0,1,0,1,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "達1+范1+侍2"
+  },
+  "0,1,0,1,0,3": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "達1+范1+侍3"
+  },
+  "0,1,0,1,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6000000000000005,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+范1+羅1"
+  },
+  "0,1,0,1,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.6000000000000005,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+范1+羅1+侍1"
+  },
+  "0,1,0,1,1,2": {
+   "crash": 0.0,
+   "exp_dmg": 3.6,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "達1+范1+羅1+侍2"
+  },
+  "0,1,0,1,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6900000000000004,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+范1+羅2"
+  },
+  "0,1,0,1,2,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.6900000000000004,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+范1+羅2+侍1"
+  },
+  "0,1,0,1,3,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.699,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 3.6,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+范1+羅3"
+  },
+  "0,1,0,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+范2"
+  },
+  "0,1,0,2,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "達1+范2+侍1"
+  },
+  "0,1,0,2,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "達1+范2+侍2"
+  },
+  "0,1,0,2,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6000000000000005,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+范2+羅1"
+  },
+  "0,1,0,2,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.6000000000000005,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "達1+范2+羅1+侍1"
+  },
+  "0,1,0,2,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6900000000000004,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+范2+羅2"
+  },
+  "0,1,0,3,0,0": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 4.8870000000000005,
+   "rout": 0.0,
+   "near_miss": 0.31679999999999997,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+范3"
+  },
+  "0,1,0,3,0,1": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 4.8870000000000005,
+   "rout": 0.0,
+   "near_miss": 0.31679999999999997,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+范3+侍1"
+  },
+  "0,1,0,3,1,0": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 5.787000000000001,
+   "rout": 0.0,
+   "near_miss": 0.31679999999999997,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+范3+羅1"
+  },
+  "0,1,0,4,0,0": {
+   "crash": 0.8529300000000001,
+   "exp_dmg": 5.543100000000001,
+   "rout": 0.0,
+   "near_miss": 0.14183999999999997,
+   "exp_clean": 0.9000000000000001,
+   "front": true,
+   "wasted": 0,
+   "label": "達1+范4"
+  },
+  "0,1,1,0,0,0": {
+   "crash": 0.81,
+   "exp_dmg": 4.500000000000001,
+   "rout": 0.0,
+   "near_miss": 0.08999999999999998,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+佩1"
+  },
+  "0,1,1,0,0,1": {
+   "crash": 0.81,
+   "exp_dmg": 4.5,
+   "rout": 0.0,
+   "near_miss": 0.08999999999999998,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+佩1+侍1"
+  },
+  "0,1,1,0,0,2": {
+   "crash": 0.81,
+   "exp_dmg": 4.500000000000001,
+   "rout": 0.0,
+   "near_miss": 0.08999999999999998,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+佩1+侍2"
+  },
+  "0,1,1,0,0,3": {
+   "crash": 0.81,
+   "exp_dmg": 4.5,
+   "rout": 0.0,
+   "near_miss": 0.09,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "達1+佩1+侍3"
+  },
+  "0,1,1,0,1,0": {
+   "crash": 0.81,
+   "exp_dmg": 5.4,
+   "rout": 0.0,
+   "near_miss": 0.17099999999999999,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+佩1+羅1"
+  },
+  "0,1,1,0,1,1": {
+   "crash": 0.81,
+   "exp_dmg": 5.4,
+   "rout": 0.0,
+   "near_miss": 0.17099999999999999,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+佩1+羅1+侍1"
+  },
+  "0,1,1,0,1,2": {
+   "crash": 0.81,
+   "exp_dmg": 5.4,
+   "rout": 0.0,
+   "near_miss": 0.17099999999999999,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+佩1+羅1+侍2"
+  },
+  "0,1,1,0,2,0": {
+   "crash": 0.81,
+   "exp_dmg": 5.49,
+   "rout": 0.0,
+   "near_miss": 0.17909999999999998,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+佩1+羅2"
+  },
+  "0,1,1,0,2,1": {
+   "crash": 0.8100000000000002,
+   "exp_dmg": 5.490000000000001,
+   "rout": 0.0,
+   "near_miss": 0.17909999999999998,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+佩1+羅2+侍1"
+  },
+  "0,1,1,0,3,0": {
+   "crash": 0.81,
+   "exp_dmg": 5.4990000000000006,
+   "rout": 0.0,
+   "near_miss": 0.17991,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+佩1+羅3"
+  },
+  "0,1,1,1,0,0": {
+   "crash": 0.81,
+   "exp_dmg": 4.5,
+   "rout": 0.0,
+   "near_miss": 0.08999999999999998,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+佩1+范1"
+  },
+  "0,1,1,1,0,1": {
+   "crash": 0.81,
+   "exp_dmg": 4.500000000000001,
+   "rout": 0.0,
+   "near_miss": 0.08999999999999998,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+佩1+范1+侍1"
+  },
+  "0,1,1,1,0,2": {
+   "crash": 0.81,
+   "exp_dmg": 4.5,
+   "rout": 0.0,
+   "near_miss": 0.09,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "達1+佩1+范1+侍2"
+  },
+  "0,1,1,1,1,0": {
+   "crash": 0.81,
+   "exp_dmg": 5.4,
+   "rout": 0.0,
+   "near_miss": 0.17099999999999999,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+佩1+范1+羅1"
+  },
+  "0,1,1,1,1,1": {
+   "crash": 0.8100000000000002,
+   "exp_dmg": 5.400000000000001,
+   "rout": 0.0,
+   "near_miss": 0.17099999999999999,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+佩1+范1+羅1+侍1"
+  },
+  "0,1,1,1,2,0": {
+   "crash": 0.81,
+   "exp_dmg": 5.49,
+   "rout": 0.0,
+   "near_miss": 0.17909999999999998,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+佩1+范1+羅2"
+  },
+  "0,1,1,2,0,0": {
+   "crash": 0.81,
+   "exp_dmg": 4.500000000000001,
+   "rout": 0.0,
+   "near_miss": 0.08999999999999998,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+佩1+范2"
+  },
+  "0,1,1,2,0,1": {
+   "crash": 0.8100000000000002,
+   "exp_dmg": 4.500000000000001,
+   "rout": 0.0,
+   "near_miss": 0.09,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "達1+佩1+范2+侍1"
+  },
+  "0,1,1,2,1,0": {
+   "crash": 0.8100000000000002,
+   "exp_dmg": 5.400000000000001,
+   "rout": 0.0,
+   "near_miss": 0.17099999999999999,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+佩1+范2+羅1"
+  },
+  "0,1,1,3,0,0": {
+   "crash": 0.9412200000000001,
+   "exp_dmg": 6.687,
+   "rout": 0.5904900000000001,
+   "near_miss": 0.031679999999999986,
+   "exp_clean": 1.8,
+   "front": true,
+   "wasted": 0,
+   "label": "達1+佩1+范3"
+  },
+  "0,1,2,0,0,0": {
+   "crash": 0.891,
+   "exp_dmg": 4.68,
+   "rout": 0.0,
+   "near_miss": 0.008999999999999996,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+佩2"
+  },
+  "0,1,2,0,0,1": {
+   "crash": 0.8910000000000001,
+   "exp_dmg": 4.680000000000001,
+   "rout": 0.0,
+   "near_miss": 0.008999999999999996,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+佩2+侍1"
+  },
+  "0,1,2,0,0,2": {
+   "crash": 0.891,
+   "exp_dmg": 4.68,
+   "rout": 0.0,
+   "near_miss": 0.008999999999999996,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+佩2+侍2"
+  },
+  "0,1,2,0,1,0": {
+   "crash": 0.8910000000000001,
+   "exp_dmg": 5.58,
+   "rout": 0.0,
+   "near_miss": 0.09809999999999998,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+佩2+羅1"
+  },
+  "0,1,2,0,1,1": {
+   "crash": 0.8910000000000002,
+   "exp_dmg": 5.580000000000001,
+   "rout": 0.0,
+   "near_miss": 0.09809999999999999,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+佩2+羅1+侍1"
+  },
+  "0,1,2,0,2,0": {
+   "crash": 0.891,
+   "exp_dmg": 5.670000000000001,
+   "rout": 0.0,
+   "near_miss": 0.10700999999999998,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+佩2+羅2"
+  },
+  "0,1,2,1,0,0": {
+   "crash": 0.8910000000000001,
+   "exp_dmg": 4.680000000000001,
+   "rout": 0.0,
+   "near_miss": 0.008999999999999996,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+佩2+范1"
+  },
+  "0,1,2,1,0,1": {
+   "crash": 0.8910000000000002,
+   "exp_dmg": 4.680000000000001,
+   "rout": 0.0,
+   "near_miss": 0.008999999999999996,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+佩2+范1+侍1"
+  },
+  "0,1,2,1,1,0": {
+   "crash": 0.8910000000000002,
+   "exp_dmg": 5.580000000000002,
+   "rout": 0.0,
+   "near_miss": 0.09809999999999999,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+佩2+范1+羅1"
+  },
+  "0,1,2,2,0,0": {
+   "crash": 0.891,
+   "exp_dmg": 4.68,
+   "rout": 0.0,
+   "near_miss": 0.008999999999999996,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "達1+佩2+范2"
+  },
+  "0,1,3,0,0,0": {
+   "crash": 0.8991000000000001,
+   "exp_dmg": 4.698,
+   "rout": 0.0,
+   "near_miss": 0.0008999999999999994,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+佩3"
+  },
+  "0,1,3,0,0,1": {
+   "crash": 0.8991000000000001,
+   "exp_dmg": 4.698,
+   "rout": 0.0,
+   "near_miss": 0.0008999999999999994,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+佩3+侍1"
+  },
+  "0,1,3,0,1,0": {
+   "crash": 0.8991000000000001,
+   "exp_dmg": 5.598000000000001,
+   "rout": 0.0,
+   "near_miss": 0.09081,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+佩3+羅1"
+  },
+  "0,1,3,1,0,0": {
+   "crash": 0.8991000000000001,
+   "exp_dmg": 4.698,
+   "rout": 0.0,
+   "near_miss": 0.0008999999999999994,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "達1+佩3+范1"
+  },
+  "0,1,4,0,0,0": {
+   "crash": 0.89991,
+   "exp_dmg": 4.6998,
+   "rout": 0.0,
+   "near_miss": 8.999999999999992e-05,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "達1+佩4"
+  },
+  "0,2,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.99,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 0,
+   "label": "達2"
+  },
+  "0,2,0,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.99,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "達2+侍1"
+  },
+  "0,2,0,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "達2+侍2"
+  },
+  "0,2,0,0,0,3": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.99,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "達2+侍3"
+  },
+  "0,2,0,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.87,
+   "rout": 0.0,
+   "near_miss": 0.99,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 0,
+   "label": "達2+羅1"
+  },
+  "0,2,0,0,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.87,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "達2+羅1+侍1"
+  },
+  "0,2,0,0,1,2": {
+   "crash": 0.0,
+   "exp_dmg": 3.87,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "達2+羅1+侍2"
+  },
+  "0,2,0,0,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.9600000000000004,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 0,
+   "label": "達2+羅2"
+  },
+  "0,2,0,0,2,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.960000000000001,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000002,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "達2+羅2+侍1"
+  },
+  "0,2,0,0,3,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.9690000000000003,
+   "rout": 0.0,
+   "near_miss": 0.99,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "達2+羅3"
+  },
+  "0,2,0,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.99,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "達2+范1"
+  },
+  "0,2,0,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "達2+范1+侍1"
+  },
+  "0,2,0,1,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "達2+范1+侍2"
+  },
+  "0,2,0,1,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.87,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "達2+范1+羅1"
+  },
+  "0,2,0,1,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.870000000000001,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000002,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "達2+范1+羅1+侍1"
+  },
+  "0,2,0,1,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.9600000000000004,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "達2+范1+羅2"
+  },
+  "0,2,0,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "達2+范2"
+  },
+  "0,2,0,2,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.9700000000000006,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000002,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "達2+范2+侍1"
+  },
+  "0,2,0,2,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.870000000000001,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000002,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "達2+范2+羅1"
+  },
+  "0,2,0,3,0,0": {
+   "crash": 0.7217100000000001,
+   "exp_dmg": 5.157000000000001,
+   "rout": 0.0,
+   "near_miss": 0.27557999999999994,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 0,
+   "label": "達2+范3"
+  },
+  "0,2,1,0,0,0": {
+   "crash": 0.891,
+   "exp_dmg": 4.7700000000000005,
+   "rout": 0.0,
+   "near_miss": 0.09899999999999998,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 0,
+   "label": "達2+佩1"
+  },
+  "0,2,1,0,0,1": {
+   "crash": 0.8910000000000001,
+   "exp_dmg": 4.7700000000000005,
+   "rout": 0.0,
+   "near_miss": 0.09899999999999998,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "達2+佩1+侍1"
+  },
+  "0,2,1,0,0,2": {
+   "crash": 0.891,
+   "exp_dmg": 4.77,
+   "rout": 0.0,
+   "near_miss": 0.09899999999999999,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "達2+佩1+侍2"
+  },
+  "0,2,1,0,1,0": {
+   "crash": 0.8910000000000001,
+   "exp_dmg": 5.670000000000001,
+   "rout": 0.0,
+   "near_miss": 0.10709999999999997,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 0,
+   "label": "達2+佩1+羅1"
+  },
+  "0,2,1,0,1,1": {
+   "crash": 0.8910000000000002,
+   "exp_dmg": 5.670000000000002,
+   "rout": 0.0,
+   "near_miss": 0.10709999999999997,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "達2+佩1+羅1+侍1"
+  },
+  "0,2,1,0,2,0": {
+   "crash": 0.891,
+   "exp_dmg": 5.760000000000001,
+   "rout": 0.0,
+   "near_miss": 0.10790999999999998,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "達2+佩1+羅2"
+  },
+  "0,2,1,1,0,0": {
+   "crash": 0.8910000000000001,
+   "exp_dmg": 4.7700000000000005,
+   "rout": 0.0,
+   "near_miss": 0.09899999999999998,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "達2+佩1+范1"
+  },
+  "0,2,1,1,0,1": {
+   "crash": 0.8910000000000002,
+   "exp_dmg": 4.7700000000000005,
+   "rout": 0.0,
+   "near_miss": 0.09899999999999999,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "達2+佩1+范1+侍1"
+  },
+  "0,2,1,1,1,0": {
+   "crash": 0.8910000000000002,
+   "exp_dmg": 5.670000000000002,
+   "rout": 0.0,
+   "near_miss": 0.10709999999999997,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "達2+佩1+范1+羅1"
+  },
+  "0,2,1,2,0,0": {
+   "crash": 0.891,
+   "exp_dmg": 4.77,
+   "rout": 0.0,
+   "near_miss": 0.09899999999999999,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "達2+佩1+范2"
+  },
+  "0,2,2,0,0,0": {
+   "crash": 0.9801000000000001,
+   "exp_dmg": 4.950000000000001,
+   "rout": 0.0,
+   "near_miss": 0.009899999999999996,
+   "exp_clean": 3.6000000000000005,
+   "front": true,
+   "wasted": 0,
+   "label": "達2+佩2"
+  },
+  "0,2,2,0,0,1": {
+   "crash": 0.9801000000000002,
+   "exp_dmg": 4.95,
+   "rout": 0.0,
+   "near_miss": 0.009899999999999996,
+   "exp_clean": 3.6000000000000005,
+   "front": true,
+   "wasted": 1,
+   "label": "達2+佩2+侍1"
+  },
+  "0,2,2,0,1,0": {
+   "crash": 0.9801000000000002,
+   "exp_dmg": 5.850000000000001,
+   "rout": 0.0,
+   "near_miss": 0.01880999999999999,
+   "exp_clean": 4.500000000000001,
+   "front": true,
+   "wasted": 0,
+   "label": "達2+佩2+羅1"
+  },
+  "0,2,2,1,0,0": {
+   "crash": 0.9801000000000002,
+   "exp_dmg": 4.95,
+   "rout": 0.0,
+   "near_miss": 0.009899999999999996,
+   "exp_clean": 3.6000000000000005,
+   "front": true,
+   "wasted": 1,
+   "label": "達2+佩2+范1"
+  },
+  "0,2,3,0,0,0": {
+   "crash": 0.9890100000000001,
+   "exp_dmg": 4.968,
+   "rout": 0.0,
+   "near_miss": 0.0009899999999999993,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "達2+佩3"
+  },
+  "0,3,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.997,
+   "rout": 0.0,
+   "near_miss": 0.9990000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 0,
+   "label": "達3"
+  },
+  "0,3,0,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.997,
+   "rout": 0.0,
+   "near_miss": 0.9990000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "達3+侍1"
+  },
+  "0,3,0,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.997,
+   "rout": 0.0,
+   "near_miss": 0.9990000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "達3+侍2"
+  },
+  "0,3,0,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.8970000000000002,
+   "rout": 0.0,
+   "near_miss": 0.9990000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 0,
+   "label": "達3+羅1"
+  },
+  "0,3,0,0,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.8970000000000007,
+   "rout": 0.0,
+   "near_miss": 0.9990000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "達3+羅1+侍1"
+  },
+  "0,3,0,0,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.987,
+   "rout": 0.0,
+   "near_miss": 0.9990000000000001,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "達3+羅2"
+  },
+  "0,3,0,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.997,
+   "rout": 0.0,
+   "near_miss": 0.9990000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "達3+范1"
+  },
+  "0,3,0,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.9970000000000003,
+   "rout": 0.0,
+   "near_miss": 0.9990000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "達3+范1+侍1"
+  },
+  "0,3,0,1,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.8970000000000007,
+   "rout": 0.0,
+   "near_miss": 0.9990000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "達3+范1+羅1"
+  },
+  "0,3,0,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.997,
+   "rout": 0.0,
+   "near_miss": 0.9990000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "達3+范2"
+  },
+  "0,3,1,0,0,0": {
+   "crash": 0.8991000000000001,
+   "exp_dmg": 4.797000000000001,
+   "rout": 0.0,
+   "near_miss": 0.09989999999999999,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 0,
+   "label": "達3+佩1"
+  },
+  "0,3,1,0,0,1": {
+   "crash": 0.8991000000000001,
+   "exp_dmg": 4.797000000000001,
+   "rout": 0.0,
+   "near_miss": 0.09989999999999999,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "達3+佩1+侍1"
+  },
+  "0,3,1,0,1,0": {
+   "crash": 0.8991000000000001,
+   "exp_dmg": 5.697000000000001,
+   "rout": 0.0,
+   "near_miss": 0.10071,
+   "exp_clean": 4.500000000000001,
+   "front": false,
+   "wasted": 0,
+   "label": "達3+佩1+羅1"
+  },
+  "0,3,1,1,0,0": {
+   "crash": 0.8991000000000001,
+   "exp_dmg": 4.797000000000001,
+   "rout": 0.0,
+   "near_miss": 0.09989999999999999,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "達3+佩1+范1"
+  },
+  "0,3,2,0,0,0": {
+   "crash": 0.9890100000000001,
+   "exp_dmg": 4.977,
+   "rout": 0.0,
+   "near_miss": 0.009989999999999995,
+   "exp_clean": 4.5,
+   "front": true,
+   "wasted": 0,
+   "label": "達3+佩2"
+  },
+  "0,4,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.9997,
+   "rout": 0.0,
+   "near_miss": 0.9999,
+   "exp_clean": 3.5999999999999996,
+   "front": false,
+   "wasted": 0,
+   "label": "達4"
+  },
+  "0,4,0,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.9997000000000003,
+   "rout": 0.0,
+   "near_miss": 0.9999,
+   "exp_clean": 3.6,
+   "front": false,
+   "wasted": 1,
+   "label": "達4+侍1"
+  },
+  "0,4,0,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.8997,
+   "rout": 0.0,
+   "near_miss": 0.9999,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "達4+羅1"
+  },
+  "0,4,0,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.9997000000000003,
+   "rout": 0.0,
+   "near_miss": 0.9999,
+   "exp_clean": 3.6,
+   "front": false,
+   "wasted": 1,
+   "label": "達4+范1"
+  },
+  "0,4,1,0,0,0": {
+   "crash": 0.89991,
+   "exp_dmg": 4.7997,
+   "rout": 0.0,
+   "near_miss": 0.09998999999999997,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "達4+佩1"
+  },
+  "0,5,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.99997,
+   "rout": 0.0,
+   "near_miss": 0.9999899999999999,
+   "exp_clean": 4.5,
+   "front": false,
+   "wasted": 0,
+   "label": "達5"
+  },
+  "1,0,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 1,
+   "label": "克1"
+  },
+  "1,0,0,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+侍1"
+  },
+  "1,0,0,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+侍2"
+  },
+  "1,0,0,0,0,3": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 4,
+   "label": "克1+侍3"
+  },
+  "1,0,0,0,0,4": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 5,
+   "label": "克1+侍4"
+  },
+  "1,0,0,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+羅1"
+  },
+  "1,0,0,0,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+羅1+侍1"
+  },
+  "1,0,0,0,1,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+羅1+侍2"
+  },
+  "1,0,0,0,1,3": {
+   "crash": 0.0,
+   "exp_dmg": 0.9,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "克1+羅1+侍3"
+  },
+  "1,0,0,0,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.99,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+羅2"
+  },
+  "1,0,0,0,2,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9900000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+羅2+侍1"
+  },
+  "1,0,0,0,2,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.9900000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+羅2+侍2"
+  },
+  "1,0,0,0,3,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9990000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+羅3"
+  },
+  "1,0,0,0,3,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9990000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+羅3+侍1"
+  },
+  "1,0,0,0,4,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9999,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 3.6,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+羅4"
+  },
+  "1,0,0,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+范1"
+  },
+  "1,0,0,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+范1+侍1"
+  },
+  "1,0,0,1,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 4,
+   "label": "克1+范1+侍2"
+  },
+  "1,0,0,1,0,3": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 5,
+   "label": "克1+范1+侍3"
+  },
+  "1,0,0,1,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+范1+羅1"
+  },
+  "1,0,0,1,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+范1+羅1+侍1"
+  },
+  "1,0,0,1,1,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.9,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "克1+范1+羅1+侍2"
+  },
+  "1,0,0,1,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9900000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+范1+羅2"
+  },
+  "1,0,0,1,2,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9900000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+范1+羅2+侍1"
+  },
+  "1,0,0,1,3,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.999,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+范1+羅3"
+  },
+  "1,0,0,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+范2"
+  },
+  "1,0,0,2,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 4,
+   "label": "克1+范2+侍1"
+  },
+  "1,0,0,2,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 5,
+   "label": "克1+范2+侍2"
+  },
+  "1,0,0,2,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+范2+羅1"
+  },
+  "1,0,0,2,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 4,
+   "label": "克1+范2+羅1+侍1"
+  },
+  "1,0,0,2,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.99,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+范2+羅2"
+  },
+  "1,0,0,3,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.1870000000000003,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000001,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+范3"
+  },
+  "1,0,0,3,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.1870000000000007,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000002,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+范3+侍1"
+  },
+  "1,0,0,3,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.0870000000000006,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000002,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+范3+羅1"
+  },
+  "1,0,0,4,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.8431,
+   "rout": 0.0,
+   "near_miss": 0.9477,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+范4"
+  },
+  "1,0,1,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.8,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+佩1"
+  },
+  "1,0,1,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+佩1+侍1"
+  },
+  "1,0,1,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+佩1+侍2"
+  },
+  "1,0,1,0,0,3": {
+   "crash": 0.0,
+   "exp_dmg": 1.8,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "克1+佩1+侍3"
+  },
+  "1,0,1,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.81,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+佩1+羅1"
+  },
+  "1,0,1,0,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.81,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+佩1+羅1+侍1"
+  },
+  "1,0,1,0,1,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.81,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+佩1+羅1+侍2"
+  },
+  "1,0,1,0,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.79,
+   "rout": 0.0,
+   "near_miss": 0.8910000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+佩1+羅2"
+  },
+  "1,0,1,0,2,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7900000000000005,
+   "rout": 0.0,
+   "near_miss": 0.8910000000000002,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+佩1+羅2+侍1"
+  },
+  "1,0,1,0,3,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7990000000000004,
+   "rout": 0.0,
+   "near_miss": 0.8991,
+   "exp_clean": 3.6,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+佩1+羅3"
+  },
+  "1,0,1,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+佩1+范1"
+  },
+  "1,0,1,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+佩1+范1+侍1"
+  },
+  "1,0,1,1,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 1.8,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "克1+佩1+范1+侍2"
+  },
+  "1,0,1,1,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.81,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+佩1+范1+羅1"
+  },
+  "1,0,1,1,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7000000000000006,
+   "rout": 0.0,
+   "near_miss": 0.8100000000000002,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+佩1+范1+羅1+侍1"
+  },
+  "1,0,1,1,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7900000000000005,
+   "rout": 0.0,
+   "near_miss": 0.891,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+佩1+范1+羅2"
+  },
+  "1,0,1,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+佩1+范2"
+  },
+  "1,0,1,2,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 4,
+   "label": "克1+佩1+范2+侍1"
+  },
+  "1,0,1,2,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7000000000000006,
+   "rout": 0.0,
+   "near_miss": 0.8100000000000002,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+佩1+范2+羅1"
+  },
+  "1,0,1,3,0,0": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 3.987,
+   "rout": 0.0,
+   "near_miss": 0.07289999999999999,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+佩1+范3"
+  },
+  "1,0,2,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.98,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+佩2"
+  },
+  "1,0,2,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.9800000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+佩2+侍1"
+  },
+  "1,0,2,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 1.9800000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+佩2+侍2"
+  },
+  "1,0,2,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.88,
+   "rout": 0.0,
+   "near_miss": 0.8910000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+佩2+羅1"
+  },
+  "1,0,2,0,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.880000000000001,
+   "rout": 0.0,
+   "near_miss": 0.8910000000000002,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+佩2+羅1+侍1"
+  },
+  "1,0,2,0,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.9801000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+佩2+羅2"
+  },
+  "1,0,2,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.9800000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+佩2+范1"
+  },
+  "1,0,2,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.9800000000000004,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+佩2+范1+侍1"
+  },
+  "1,0,2,1,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.880000000000001,
+   "rout": 0.0,
+   "near_miss": 0.8910000000000002,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+佩2+范1+羅1"
+  },
+  "1,0,2,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.9800000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+佩2+范2"
+  },
+  "1,0,3,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.9980000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+佩3"
+  },
+  "1,0,3,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.9980000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+佩3+侍1"
+  },
+  "1,0,3,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.8980000000000006,
+   "rout": 0.0,
+   "near_miss": 0.8991000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+佩3+羅1"
+  },
+  "1,0,3,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.9980000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+佩3+范1"
+  },
+  "1,0,4,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.9998,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 3.6,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+佩4"
+  },
+  "1,1,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達1"
+  },
+  "1,1,0,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達1+侍1"
+  },
+  "1,1,0,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+達1+侍2"
+  },
+  "1,1,0,0,0,3": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "克1+達1+侍3"
+  },
+  "1,1,0,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6000000000000005,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達1+羅1"
+  },
+  "1,1,0,0,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.6000000000000005,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達1+羅1+侍1"
+  },
+  "1,1,0,0,1,2": {
+   "crash": 0.0,
+   "exp_dmg": 3.6,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+達1+羅1+侍2"
+  },
+  "1,1,0,0,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6900000000000004,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達1+羅2"
+  },
+  "1,1,0,0,2,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.6900000000000004,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達1+羅2+侍1"
+  },
+  "1,1,0,0,3,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6990000000000003,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 3.6,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達1+羅3"
+  },
+  "1,1,0,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達1+范1"
+  },
+  "1,1,0,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+達1+范1+侍1"
+  },
+  "1,1,0,1,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "克1+達1+范1+侍2"
+  },
+  "1,1,0,1,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6000000000000005,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達1+范1+羅1"
+  },
+  "1,1,0,1,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.6000000000000005,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+達1+范1+羅1+侍1"
+  },
+  "1,1,0,1,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6900000000000004,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達1+范1+羅2"
+  },
+  "1,1,0,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+達1+范2"
+  },
+  "1,1,0,2,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7000000000000006,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 4,
+   "label": "克1+達1+范2+侍1"
+  },
+  "1,1,0,2,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6000000000000005,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+達1+范2+羅1"
+  },
+  "1,1,0,3,0,0": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 4.8870000000000005,
+   "rout": 0.0,
+   "near_miss": 0.31679999999999997,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達1+范3"
+  },
+  "1,1,1,0,0,0": {
+   "crash": 0.81,
+   "exp_dmg": 4.5,
+   "rout": 0.0,
+   "near_miss": 0.08999999999999998,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達1+佩1"
+  },
+  "1,1,1,0,0,1": {
+   "crash": 0.81,
+   "exp_dmg": 4.500000000000001,
+   "rout": 0.0,
+   "near_miss": 0.08999999999999998,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達1+佩1+侍1"
+  },
+  "1,1,1,0,0,2": {
+   "crash": 0.81,
+   "exp_dmg": 4.5,
+   "rout": 0.0,
+   "near_miss": 0.09,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+達1+佩1+侍2"
+  },
+  "1,1,1,0,1,0": {
+   "crash": 0.81,
+   "exp_dmg": 5.4,
+   "rout": 0.0,
+   "near_miss": 0.17099999999999999,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達1+佩1+羅1"
+  },
+  "1,1,1,0,1,1": {
+   "crash": 0.8100000000000002,
+   "exp_dmg": 5.400000000000001,
+   "rout": 0.0,
+   "near_miss": 0.17099999999999999,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達1+佩1+羅1+侍1"
+  },
+  "1,1,1,0,2,0": {
+   "crash": 0.81,
+   "exp_dmg": 5.49,
+   "rout": 0.0,
+   "near_miss": 0.17909999999999998,
+   "exp_clean": 3.6,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達1+佩1+羅2"
+  },
+  "1,1,1,1,0,0": {
+   "crash": 0.81,
+   "exp_dmg": 4.500000000000001,
+   "rout": 0.0,
+   "near_miss": 0.08999999999999998,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達1+佩1+范1"
+  },
+  "1,1,1,1,0,1": {
+   "crash": 0.8100000000000002,
+   "exp_dmg": 4.5,
+   "rout": 0.0,
+   "near_miss": 0.09,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+達1+佩1+范1+侍1"
+  },
+  "1,1,1,1,1,0": {
+   "crash": 0.8100000000000002,
+   "exp_dmg": 5.400000000000001,
+   "rout": 0.0,
+   "near_miss": 0.17099999999999999,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達1+佩1+范1+羅1"
+  },
+  "1,1,1,2,0,0": {
+   "crash": 0.81,
+   "exp_dmg": 4.5,
+   "rout": 0.0,
+   "near_miss": 0.09,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+達1+佩1+范2"
+  },
+  "1,1,2,0,0,0": {
+   "crash": 0.8910000000000001,
+   "exp_dmg": 4.680000000000001,
+   "rout": 0.0,
+   "near_miss": 0.008999999999999996,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達1+佩2"
+  },
+  "1,1,2,0,0,1": {
+   "crash": 0.8910000000000002,
+   "exp_dmg": 4.680000000000001,
+   "rout": 0.0,
+   "near_miss": 0.008999999999999996,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達1+佩2+侍1"
+  },
+  "1,1,2,0,1,0": {
+   "crash": 0.8910000000000002,
+   "exp_dmg": 5.580000000000001,
+   "rout": 0.0,
+   "near_miss": 0.09809999999999999,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達1+佩2+羅1"
+  },
+  "1,1,2,1,0,0": {
+   "crash": 0.8910000000000002,
+   "exp_dmg": 4.680000000000001,
+   "rout": 0.0,
+   "near_miss": 0.008999999999999996,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達1+佩2+范1"
+  },
+  "1,1,3,0,0,0": {
+   "crash": 0.8991,
+   "exp_dmg": 4.698,
+   "rout": 0.0,
+   "near_miss": 0.0008999999999999994,
+   "exp_clean": 3.6,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達1+佩3"
+  },
+  "1,2,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.99,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達2"
+  },
+  "1,2,0,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達2+侍1"
+  },
+  "1,2,0,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+達2+侍2"
+  },
+  "1,2,0,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.87,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達2+羅1"
+  },
+  "1,2,0,0,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.870000000000001,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000002,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達2+羅1+侍1"
+  },
+  "1,2,0,0,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.96,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達2+羅2"
+  },
+  "1,2,0,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達2+范1"
+  },
+  "1,2,0,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.9700000000000006,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000002,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+達2+范1+侍1"
+  },
+  "1,2,0,1,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.870000000000001,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000002,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達2+范1+羅1"
+  },
+  "1,2,0,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "克1+達2+范2"
+  },
+  "1,2,1,0,0,0": {
+   "crash": 0.8910000000000001,
+   "exp_dmg": 4.7700000000000005,
+   "rout": 0.0,
+   "near_miss": 0.09899999999999998,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達2+佩1"
+  },
+  "1,2,1,0,0,1": {
+   "crash": 0.8910000000000002,
+   "exp_dmg": 4.7700000000000005,
+   "rout": 0.0,
+   "near_miss": 0.09899999999999999,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達2+佩1+侍1"
+  },
+  "1,2,1,0,1,0": {
+   "crash": 0.8910000000000002,
+   "exp_dmg": 5.670000000000001,
+   "rout": 0.0,
+   "near_miss": 0.10709999999999999,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達2+佩1+羅1"
+  },
+  "1,2,1,1,0,0": {
+   "crash": 0.8910000000000002,
+   "exp_dmg": 4.7700000000000005,
+   "rout": 0.0,
+   "near_miss": 0.09899999999999999,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達2+佩1+范1"
+  },
+  "1,2,2,0,0,0": {
+   "crash": 0.9801000000000001,
+   "exp_dmg": 4.95,
+   "rout": 0.0,
+   "near_miss": 0.009899999999999996,
+   "exp_clean": 3.6000000000000005,
+   "front": true,
+   "wasted": 1,
+   "label": "克1+達2+佩2"
+  },
+  "1,3,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.997,
+   "rout": 0.0,
+   "near_miss": 0.9990000000000001,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達3"
+  },
+  "1,3,0,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.9970000000000003,
+   "rout": 0.0,
+   "near_miss": 0.9990000000000001,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達3+侍1"
+  },
+  "1,3,0,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.8970000000000002,
+   "rout": 0.0,
+   "near_miss": 0.9990000000000001,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達3+羅1"
+  },
+  "1,3,0,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.9970000000000003,
+   "rout": 0.0,
+   "near_miss": 0.9990000000000001,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克1+達3+范1"
+  },
+  "1,3,1,0,0,0": {
+   "crash": 0.8991000000000001,
+   "exp_dmg": 4.797000000000001,
+   "rout": 0.0,
+   "near_miss": 0.09989999999999999,
+   "exp_clean": 3.6000000000000005,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達3+佩1"
+  },
+  "1,4,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.9997000000000003,
+   "rout": 0.0,
+   "near_miss": 0.9999,
+   "exp_clean": 3.6,
+   "front": false,
+   "wasted": 1,
+   "label": "克1+達4"
+  },
+  "2,0,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 2,
+   "label": "克2"
+  },
+  "2,0,0,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+侍1"
+  },
+  "2,0,0,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 4,
+   "label": "克2+侍2"
+  },
+  "2,0,0,0,0,3": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 5,
+   "label": "克2+侍3"
+  },
+  "2,0,0,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+羅1"
+  },
+  "2,0,0,0,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+羅1+侍1"
+  },
+  "2,0,0,0,1,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.9,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "克2+羅1+侍2"
+  },
+  "2,0,0,0,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9900000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+羅2"
+  },
+  "2,0,0,0,2,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9900000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+羅2+侍1"
+  },
+  "2,0,0,0,3,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.999,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+羅3"
+  },
+  "2,0,0,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+范1"
+  },
+  "2,0,0,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 4,
+   "label": "克2+范1+侍1"
+  },
+  "2,0,0,1,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 5,
+   "label": "克2+范1+侍2"
+  },
+  "2,0,0,1,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+范1+羅1"
+  },
+  "2,0,0,1,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 4,
+   "label": "克2+范1+羅1+侍1"
+  },
+  "2,0,0,1,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.99,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+范1+羅2"
+  },
+  "2,0,0,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 4,
+   "label": "克2+范2"
+  },
+  "2,0,0,2,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 0.0,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 5,
+   "label": "克2+范2+侍1"
+  },
+  "2,0,0,2,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 0.9000000000000001,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 4,
+   "label": "克2+范2+羅1"
+  },
+  "2,0,0,3,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.1870000000000003,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000001,
+   "exp_clean": 0.0,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+范3"
+  },
+  "2,0,1,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+佩1"
+  },
+  "2,0,1,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+佩1+侍1"
+  },
+  "2,0,1,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 1.8,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "克2+佩1+侍2"
+  },
+  "2,0,1,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.81,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+佩1+羅1"
+  },
+  "2,0,1,0,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7000000000000006,
+   "rout": 0.0,
+   "near_miss": 0.8100000000000002,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+佩1+羅1+侍1"
+  },
+  "2,0,1,0,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7900000000000005,
+   "rout": 0.0,
+   "near_miss": 0.891,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+佩1+羅2"
+  },
+  "2,0,1,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+佩1+范1"
+  },
+  "2,0,1,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.8000000000000003,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 4,
+   "label": "克2+佩1+范1+侍1"
+  },
+  "2,0,1,1,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7000000000000006,
+   "rout": 0.0,
+   "near_miss": 0.8100000000000002,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+佩1+范1+羅1"
+  },
+  "2,0,1,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.8,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "克2+佩1+范2"
+  },
+  "2,0,2,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.9800000000000002,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+佩2"
+  },
+  "2,0,2,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 1.9800000000000004,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+佩2+侍1"
+  },
+  "2,0,2,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.880000000000001,
+   "rout": 0.0,
+   "near_miss": 0.8910000000000002,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+佩2+羅1"
+  },
+  "2,0,2,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.9800000000000004,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+佩2+范1"
+  },
+  "2,0,3,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 1.998,
+   "rout": 0.0,
+   "near_miss": 0.0,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+佩3"
+  },
+  "2,1,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+達1"
+  },
+  "2,1,0,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+達1+侍1"
+  },
+  "2,1,0,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "克2+達1+侍2"
+  },
+  "2,1,0,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6000000000000005,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+達1+羅1"
+  },
+  "2,1,0,0,1,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.6000000000000005,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+達1+羅1+侍1"
+  },
+  "2,1,0,0,2,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6900000000000004,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+達1+羅2"
+  },
+  "2,1,0,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+達1+范1"
+  },
+  "2,1,0,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.7000000000000006,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 0.9000000000000001,
+   "front": false,
+   "wasted": 4,
+   "label": "克2+達1+范1+侍1"
+  },
+  "2,1,0,1,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6000000000000005,
+   "rout": 0.0,
+   "near_miss": 0.9000000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+達1+范1+羅1"
+  },
+  "2,1,0,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.7,
+   "rout": 0.0,
+   "near_miss": 0.9,
+   "exp_clean": 0.9,
+   "front": false,
+   "wasted": 4,
+   "label": "克2+達1+范2"
+  },
+  "2,1,1,0,0,0": {
+   "crash": 0.81,
+   "exp_dmg": 4.5,
+   "rout": 0.0,
+   "near_miss": 0.08999999999999998,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+達1+佩1"
+  },
+  "2,1,1,0,0,1": {
+   "crash": 0.8100000000000002,
+   "exp_dmg": 4.500000000000001,
+   "rout": 0.0,
+   "near_miss": 0.09,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+達1+佩1+侍1"
+  },
+  "2,1,1,0,1,0": {
+   "crash": 0.8100000000000002,
+   "exp_dmg": 5.400000000000001,
+   "rout": 0.0,
+   "near_miss": 0.17099999999999999,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+達1+佩1+羅1"
+  },
+  "2,1,1,1,0,0": {
+   "crash": 0.8100000000000002,
+   "exp_dmg": 4.500000000000001,
+   "rout": 0.0,
+   "near_miss": 0.09,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+達1+佩1+范1"
+  },
+  "2,1,2,0,0,0": {
+   "crash": 0.891,
+   "exp_dmg": 4.68,
+   "rout": 0.0,
+   "near_miss": 0.008999999999999996,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+達1+佩2"
+  },
+  "2,2,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.97,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000001,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+達2"
+  },
+  "2,2,0,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 2.9700000000000006,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000002,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+達2+侍1"
+  },
+  "2,2,0,0,1,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.870000000000001,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000002,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+達2+羅1"
+  },
+  "2,2,0,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.9700000000000006,
+   "rout": 0.0,
+   "near_miss": 0.9900000000000002,
+   "exp_clean": 1.8000000000000003,
+   "front": false,
+   "wasted": 3,
+   "label": "克2+達2+范1"
+  },
+  "2,2,1,0,0,0": {
+   "crash": 0.8910000000000002,
+   "exp_dmg": 4.7700000000000005,
+   "rout": 0.0,
+   "near_miss": 0.09899999999999999,
+   "exp_clean": 2.7000000000000006,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+達2+佩1"
+  },
+  "2,3,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 2.997,
+   "rout": 0.0,
+   "near_miss": 0.999,
+   "exp_clean": 2.7,
+   "front": false,
+   "wasted": 2,
+   "label": "克2+達3"
+  },
+  "3,0,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6450000000000005,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000001,
+   "exp_clean": 2.1870000000000003,
+   "front": false,
+   "wasted": 0,
+   "label": "克3"
+  },
+  "3,0,0,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.645000000000001,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000001,
+   "exp_clean": 2.1870000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "克3+侍1"
+  },
+  "3,0,0,0,0,2": {
+   "crash": 0.0,
+   "exp_dmg": 3.6450000000000005,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000001,
+   "exp_clean": 2.1870000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克3+侍2"
+  },
+  "3,0,0,0,1,0": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 4.545000000000001,
+   "rout": 0.0,
+   "near_miss": 0.07289999999999999,
+   "exp_clean": 3.0870000000000006,
+   "front": false,
+   "wasted": 0,
+   "label": "克3+羅1"
+  },
+  "3,0,0,0,1,1": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 4.545000000000001,
+   "rout": 0.0,
+   "near_miss": 0.07289999999999999,
+   "exp_clean": 3.0870000000000006,
+   "front": false,
+   "wasted": 1,
+   "label": "克3+羅1+侍1"
+  },
+  "3,0,0,0,2,0": {
+   "crash": 0.7217100000000001,
+   "exp_dmg": 4.635000000000001,
+   "rout": 0.0,
+   "near_miss": 0.007289999999999997,
+   "exp_clean": 3.987,
+   "front": false,
+   "wasted": 0,
+   "label": "克3+羅2"
+  },
+  "3,0,0,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.645000000000001,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000001,
+   "exp_clean": 2.1870000000000003,
+   "front": false,
+   "wasted": 1,
+   "label": "克3+范1"
+  },
+  "3,0,0,1,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 3.6450000000000005,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000002,
+   "exp_clean": 2.1870000000000007,
+   "front": false,
+   "wasted": 2,
+   "label": "克3+范1+侍1"
+  },
+  "3,0,0,1,1,0": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 4.545000000000001,
+   "rout": 0.0,
+   "near_miss": 0.07289999999999999,
+   "exp_clean": 3.0870000000000006,
+   "front": false,
+   "wasted": 1,
+   "label": "克3+范1+羅1"
+  },
+  "3,0,0,2,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 3.6450000000000005,
+   "rout": 0.0,
+   "near_miss": 0.7290000000000001,
+   "exp_clean": 2.1870000000000003,
+   "front": false,
+   "wasted": 2,
+   "label": "克3+范2"
+  },
+  "3,0,1,0,0,0": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 5.445,
+   "rout": 0.0,
+   "near_miss": 0.07289999999999999,
+   "exp_clean": 3.0870000000000006,
+   "front": false,
+   "wasted": 0,
+   "label": "克3+佩1"
+  },
+  "3,0,1,0,0,1": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 5.445000000000001,
+   "rout": 0.0,
+   "near_miss": 0.07289999999999999,
+   "exp_clean": 3.0870000000000006,
+   "front": false,
+   "wasted": 1,
+   "label": "克3+佩1+侍1"
+  },
+  "3,0,1,0,1,0": {
+   "crash": 0.7217100000000002,
+   "exp_dmg": 6.3450000000000015,
+   "rout": 0.5904900000000002,
+   "near_miss": 0.22679999999999997,
+   "exp_clean": 3.9870000000000005,
+   "front": false,
+   "wasted": 0,
+   "label": "克3+佩1+羅1"
+  },
+  "3,0,1,1,0,0": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 5.445000000000001,
+   "rout": 0.0,
+   "near_miss": 0.07289999999999999,
+   "exp_clean": 3.0870000000000006,
+   "front": false,
+   "wasted": 1,
+   "label": "克3+佩1+范1"
+  },
+  "3,0,2,0,0,0": {
+   "crash": 0.7217100000000001,
+   "exp_dmg": 5.625,
+   "rout": 0.0,
+   "near_miss": 0.007289999999999997,
+   "exp_clean": 3.987,
+   "front": false,
+   "wasted": 0,
+   "label": "克3+佩2"
+  },
+  "3,1,0,0,0,0": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 6.345000000000001,
+   "rout": 0.6561000000000001,
+   "near_miss": 0.31679999999999997,
+   "exp_clean": 3.0870000000000006,
+   "front": false,
+   "wasted": 0,
+   "label": "克3+達1"
+  },
+  "3,1,0,0,0,1": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 6.3450000000000015,
+   "rout": 0.6561000000000001,
+   "near_miss": 0.31679999999999997,
+   "exp_clean": 3.0870000000000006,
+   "front": false,
+   "wasted": 1,
+   "label": "克3+達1+侍1"
+  },
+  "3,1,0,0,1,0": {
+   "crash": 0.7217100000000002,
+   "exp_dmg": 7.245000000000001,
+   "rout": 0.6561000000000001,
+   "near_miss": 0.25118999999999997,
+   "exp_clean": 3.9870000000000005,
+   "front": false,
+   "wasted": 0,
+   "label": "克3+達1+羅1"
+  },
+  "3,1,0,1,0,0": {
+   "crash": 0.6561000000000001,
+   "exp_dmg": 6.3450000000000015,
+   "rout": 0.6561000000000001,
+   "near_miss": 0.31679999999999997,
+   "exp_clean": 3.0870000000000006,
+   "front": false,
+   "wasted": 1,
+   "label": "克3+達1+范1"
+  },
+  "3,1,1,0,0,0": {
+   "crash": 0.9412200000000002,
+   "exp_dmg": 8.145000000000001,
+   "rout": 0.6561000000000001,
+   "near_miss": 0.031679999999999986,
+   "exp_clean": 3.9870000000000005,
+   "front": true,
+   "wasted": 0,
+   "label": "克3+達1+佩1"
+  },
+  "3,2,0,0,0,0": {
+   "crash": 0.7217100000000001,
+   "exp_dmg": 6.615,
+   "rout": 0.7217100000000001,
+   "near_miss": 0.27558,
+   "exp_clean": 3.987,
+   "front": false,
+   "wasted": 0,
+   "label": "克3+達2"
+  },
+  "4,0,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 4.7385,
+   "rout": 0.0,
+   "near_miss": 0.9477,
+   "exp_clean": 3.4992,
+   "front": false,
+   "wasted": 0,
+   "label": "克4"
+  },
+  "4,0,0,0,0,1": {
+   "crash": 0.0,
+   "exp_dmg": 4.7385,
+   "rout": 0.0,
+   "near_miss": 0.9477,
+   "exp_clean": 3.4992,
+   "front": false,
+   "wasted": 1,
+   "label": "克4+侍1"
+  },
+  "4,0,0,0,1,0": {
+   "crash": 0.8529300000000001,
+   "exp_dmg": 5.6385000000000005,
+   "rout": 0.0,
+   "near_miss": 0.09476999999999998,
+   "exp_clean": 4.3992,
+   "front": false,
+   "wasted": 0,
+   "label": "克4+羅1"
+  },
+  "4,0,0,1,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 4.7385,
+   "rout": 0.0,
+   "near_miss": 0.9477,
+   "exp_clean": 3.4992,
+   "front": false,
+   "wasted": 1,
+   "label": "克4+范1"
+  },
+  "4,0,1,0,0,0": {
+   "crash": 0.8529300000000001,
+   "exp_dmg": 6.538500000000001,
+   "rout": 0.0,
+   "near_miss": 0.09476999999999998,
+   "exp_clean": 4.3992,
+   "front": false,
+   "wasted": 0,
+   "label": "克4+佩1"
+  },
+  "4,1,0,0,0,0": {
+   "crash": 0.8529300000000001,
+   "exp_dmg": 7.4385,
+   "rout": 0.8529300000000001,
+   "near_miss": 0.14183999999999997,
+   "exp_clean": 4.3992,
+   "front": false,
+   "wasted": 0,
+   "label": "克4+達1"
+  },
+  "5,0,0,0,0,0": {
+   "crash": 0.0,
+   "exp_dmg": 4.9572,
+   "rout": 0.0,
+   "near_miss": 0.9914399999999999,
+   "exp_clean": 4.48335,
+   "front": false,
+   "wasted": 0,
+   "label": "克5"
+  }
+ },
+ "front": [
+  "0,0,0,5,0,0",
+  "0,1,0,4,0,0",
+  "0,1,1,3,0,0",
+  "0,2,2,0,0,0",
+  "0,2,2,0,0,1",
+  "0,2,2,0,1,0",
+  "0,2,2,1,0,0",
+  "0,3,2,0,0,0",
+  "1,2,2,0,0,0",
+  "3,1,1,0,0,0"
+ ],
+ "remedy": {
+  "3,1,1,0,0,0": {
+   "none": 0.9412200000000002,
+   "I2": 0.9993119202000001,
+   "I3": 0.9849600000000002
+  },
+  "0,1,1,3,0,0": {
+   "none": 0.9412200000000001,
+   "I2": 0.9993119202,
+   "I3": 0.9849600000000001
+  },
+  "0,2,2,0,0,0": {
+   "none": 0.9801000000000001,
+   "I2": 0.9998000100000001,
+   "I3": 0.9801000000000001
+  },
+  "0,3,2,0,0,0": {
+   "none": 0.9890100000000001,
+   "I2": 0.9998990001,
+   "I3": 0.9890100000000001
+  },
+  "0,1,1,0,0,0": {
+   "none": 0.81,
+   "I2": 0.9801,
+   "I3": 0.81
+  },
+  "4,1,0,0,0,0": {
+   "none": 0.8529300000000001,
+   "I2": 0.9894138903,
+   "I3": 0.8966700000000001
+  },
+  "3,2,0,0,0,0": {
+   "none": 0.7217100000000001,
+   "I2": 0.9702019701,
+   "I3": 0.96228
+  },
+  "3,0,2,0,0,0": {
+   "none": 0.7217100000000001,
+   "I2": 0.9702019701,
+   "I3": 0.96228
+  },
+  "3,1,0,0,1,0": {
+   "none": 0.9412200000000002,
+   "I2": 0.9993119202000001,
+   "I3": 0.9849600000000002
+  },
+  "0,2,2,0,1,0": {
+   "none": 0.9890100000000002,
+   "I2": 0.9998990001000001,
+   "I3": 0.9890100000000002
+  },
+  "0,1,1,0,1,0": {
+   "none": 0.891,
+   "I2": 0.989901,
+   "I3": 0.891
+  },
+  "0,2,0,3,0,0": {
+   "none": 0.7217100000000001,
+   "I2": 0.9702019701,
+   "I3": 0.96228
+  },
+  "0,1,1,0,0,3": {
+   "none": 0.81,
+   "I2": 0.9801000000000001,
+   "I3": 0.9412200000000001
+  },
+  "2,2,1,0,0,0": {
+   "none": 0.8910000000000002,
+   "I2": 0.9899010000000001,
+   "I3": 0.9784800000000002
+  },
+  "5,0,0,0,0,0": {
+   "none": 0.0,
+   "I2": 0.0,
+   "I3": 0.0
+  },
+  "3,0,0,2,0,0": {
+   "none": 0.0,
+   "I2": 0.0,
+   "I3": 0.78732
+  }
+ },
+ "fixed_6a": {
+  "u": {
+   "K": [
+    0.5448210991587247,
+    0.736814854637855,
+    0.16526119675899442,
+    0.24441328681531072,
+    0.3712738163106276
+   ],
+   "D": [
+    0.5241008304243591,
+    0.6924992653715735,
+    0.15100471087958012,
+    0.2916657231233464,
+    0.5449567536212196
+   ],
+   "P": [
+    0.09649780777351746,
+    0.5837536283904707,
+    0.37523432423204783,
+    0.3033345115238928,
+    0.48194655902847927
+   ],
+   "V": [
+    0.5409277245716078,
+    0.9059825142109024,
+    0.2600302688549151,
+    0.11155832214808414,
+    0.6738459989631065
+   ],
+   "R": [
+    0.755759416615069,
+    0.9777086847771587,
+    0.9832950198851262,
+    0.1971207010769619,
+    0.9878881295242214
+   ],
+   "W": [
+    0.20854797340807318,
+    0.33376863715718097,
+    0.012501244936195977,
+    0.23827536595370036,
+    0.23090231806173833
+   ]
+  },
+  "u_retry": {
+   "K": [
+    0.6054408284039487,
+    0.2621219725028714,
+    0.8905489746314941,
+    0.09963037043235301,
+    0.4067368162255749
+   ],
+   "D": [
+    0.9946399263623376,
+    0.8699743375796788,
+    0.019692466721570767,
+    0.8574952931117362,
+    0.7450070773785429
+   ],
+   "P": [
+    0.8528484709542785,
+    0.6584623063362827,
+    0.6058821642736848,
+    0.32776965509594236,
+    0.4653987945163065
+   ],
+   "V": [
+    0.29343510307919984,
+    0.05127279524189554,
+    0.022853012333353684,
+    0.12964938274336513,
+    0.12055363884224368
+   ],
+   "R": [
+    0.1653014564719808,
+    0.717111231490325,
+    0.3219833958654408,
+    0.4755752525568889,
+    0.11610378006452016
+   ],
+   "W": [
+    0.38030283796187436,
+    0.1399289059117783,
+    0.4591865626223114,
+    0.6228452890848464,
+    0.32779354470448063
+   ]
+  },
+  "ref_slots": [
+   "D",
+   "P",
+   "K",
+   "K",
+   "K"
+  ],
+  "ref_lines": [
+   {
+    "g": "D",
+    "n": 1,
+    "u": 0.5241008304243591,
+    "ok": true
+   },
+   {
+    "g": "P",
+    "n": 1,
+    "u": 0.09649780777351746,
+    "ok": false
+   },
+   {
+    "g": "K",
+    "n": 1,
+    "u": 0.5448210991587247,
+    "ok": true
+   },
+   {
+    "g": "K",
+    "n": 2,
+    "u": 0.736814854637855,
+    "ok": true
+   },
+   {
+    "g": "K",
+    "n": 3,
+    "u": 0.16526119675899442,
+    "ok": true
+   }
+  ],
+  "ref_k": [
+   3,
+   1,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "ref_6b": {
+  "D": 9,
+  "m": 2,
+  "D_base": 8,
+  "tier": "ROUT",
+  "flagged": [
+   "K",
+   "D"
+  ],
+  "scan": [
+   {
+    "g": "O",
+    "score": 0.9781187290638694,
+    "flag": true
+   },
+   {
+    "g": "K",
+    "score": 0.8388910504234147,
+    "flag": true
+   },
+   {
+    "g": "D",
+    "score": 0.8956687768809987,
+    "flag": true
+   },
+   {
+    "g": "P",
+    "score": 0.3543436937742047,
+    "flag": false
+   },
+   {
+    "g": "V",
+    "score": 0.010456706231918071,
+    "flag": false
+   },
+   {
+    "g": "S",
+    "score": 0.04742587317756678,
+    "flag": false
+   },
+   {
+    "g": "R",
+    "score": 0.06297335605699651,
+    "flag": false
+   }
+  ]
+ },
+ "over_6b": {
+  "D": 11,
+  "m": 3,
+  "tier": "ROUT",
+  "flagged": [
+   "K",
+   "D",
+   "P"
+  ],
+  "retried": [
+   {
+    "g": "P",
+    "n": 1,
+    "u": 0.8528484709542785,
+    "ok": true
+   }
+  ],
+  "k": [
+   3,
+   1,
+   1,
+   0,
+   0,
+   0
+  ]
+ },
+ "fixed_6c": {
+  "X": [
+   71.2,
+   53.2,
+   58.0,
+   63.9,
+   45.2
+  ],
+  "S": [
+   35.5,
+   31.9
+  ],
+  "A120": [
+   144.4,
+   98.3,
+   117.1,
+   89.6,
+   103.5,
+   167.8
+  ]
+ },
+ "ref_6c": {
+  "d0": 180.0,
+  "order": [
+   "K",
+   "D"
+  ],
+  "queue_her": [
+   "K1",
+   "K2",
+   "K3",
+   "D1"
+  ],
+  "queue_score": [
+   "D1",
+   "K1",
+   "K2",
+   "K3"
+  ],
+  "A": [
+   144.4,
+   98.3,
+   117.1,
+   89.6,
+   103.5,
+   167.8
+  ],
+  "done": {
+   "K1": 81.2,
+   "K2": 164.4,
+   "K3": 222.4,
+   "D1": 286.3
+  },
+  "opens": [
+   {
+    "g": "K",
+    "t": 247.4,
+    "disc": false
+   },
+   {
+    "g": "D",
+    "t": 391.8,
+    "disc": false
+   }
+  ],
+  "discovered": false,
+  "one_card_open": 215.5,
+  "by_score_done_K3": 286.3
+ },
+ "norm_6c": {
+  "mean_T": 220,
+  "var_T": 675.0,
+  "mean_O": 250,
+  "var_O": 66.66666666666667,
+  "p_safe_k": 0.8646783053751486
+ },
+ "mc_6c": {
+  "two_cards": 0.8541300000000001,
+  "one_card": 0.43096999999999996,
+  "no_card": 0.04957,
+  "by_score": 0.16620500000000005,
+  "over_remedy": 0.12766
+ },
+ "drives": {
+  "B": {
+   "win": "22:08:00",
+   "raw": [
+    1.8,
+    7.4,
+    9.9,
+    16.2,
+    22.7,
+    28.1
+   ],
+   "cache": [
+    4.0,
+    18.8
+   ],
+   "call": [
+    2.6,
+    5.9,
+    6.4,
+    11.8,
+    13.0,
+    15.4,
+    20.7,
+    21.5,
+    25.9,
+    27.7
+   ],
+   "scan": {
+    "raw": {
+     "curve": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "M": 2,
+     "n_call": 10,
+     "n_q": 6,
+     "ochiai": 0.2581988897471611,
+     "tau_lo": 2.9,
+     "tau_hi": 3.4
+    },
+    "all": {
+     "curve": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "M": 3,
+     "n_call": 10,
+     "n_q": 8,
+     "ochiai": 0.33541019662496846,
+     "tau_lo": 1.6,
+     "tau_hi": 3.0
+    }
+   }
+  },
+  "C": {
+   "win": "22:08:40",
+   "raw": [
+    2.4,
+    6.9,
+    11.3,
+    15.8,
+    21.0,
+    26.2
+   ],
+   "cache": [
+    4.5,
+    13.6,
+    19.1
+   ],
+   "call": [
+    1.1,
+    4.6,
+    9.1,
+    13.6,
+    17.9,
+    23.3,
+    28.3
+   ],
+   "scan": {
+    "raw": {
+     "curve": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      4,
+      4,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "M": 6,
+     "n_call": 7,
+     "n_q": 6,
+     "ochiai": 0.9258200997725514,
+     "tau_lo": 2.0,
+     "tau_hi": 2.4
+    },
+    "all": {
+     "curve": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      4,
+      4,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      4,
+      4,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2
+     ],
+     "M": 6,
+     "n_call": 7,
+     "n_q": 9,
+     "ochiai": 0.7559289460184544,
+     "tau_lo": 2.0,
+     "tau_hi": 2.4
+    }
+   }
+  },
+  "E": {
+   "win": "22:09:20",
+   "raw": [
+    3.1,
+    8.0,
+    12.2,
+    17.5,
+    24.4
+   ],
+   "cache": [
+    6.0,
+    10.3,
+    20.9,
+    27.0
+   ],
+   "call": [
+    5.1,
+    8.0,
+    10.1,
+    12.2,
+    14.3,
+    19.4,
+    23.0,
+    26.5,
+    29.0
+   ],
+   "scan": {
+    "raw": {
+     "curve": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4,
+      3,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "M": 5,
+     "n_call": 9,
+     "n_q": 5,
+     "ochiai": 0.7453559924999299,
+     "tau_lo": 1.8,
+     "tau_hi": 2.2
+    },
+    "all": {
+     "curve": [
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      5,
+      5,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      7,
+      7,
+      4,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      3
+     ],
+     "M": 9,
+     "n_call": 9,
+     "n_q": 9,
+     "ochiai": 1.0,
+     "tau_lo": 1.8,
+     "tau_hi": 2.2
+    }
+   }
+  },
+  "F": {
+   "win": "22:10:00",
+   "raw": [
+    0.9,
+    5.5,
+    12.8,
+    14.0,
+    19.6,
+    25.3
+   ],
+   "cache": [
+    8.2,
+    23.1
+   ],
+   "call": [
+    3.9,
+    10.6,
+    17.2,
+    22.0,
+    28.8
+   ],
+   "scan": {
+    "raw": {
+     "curve": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "M": 3,
+     "n_call": 5,
+     "n_q": 6,
+     "ochiai": 0.5477225575051661,
+     "tau_lo": 3.2,
+     "tau_hi": 3.3
+    },
+    "all": {
+     "curve": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "M": 3,
+     "n_call": 5,
+     "n_q": 8,
+     "ochiai": 0.4743416490252569,
+     "tau_lo": 2.7,
+     "tau_hi": 3.3
+    }
+   }
+  }
+ },
+ "d_flash": [
+  1.4,
+  11.4,
+  21.4
+ ],
+ "perm_6d": {
+  "F_raw": 0.16366666666666665,
+  "C_raw": 0.0
+ },
+ "habit_map": [
+  {
+   "name": "ref",
+   "habit": [
+    [
+     5,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "theta": [
+    0.75,
+    0.7142857142857143,
+    0.6666666666666666
+   ],
+   "rank": {
+    "1": [
+     [
+      "1A",
+      0.3571428571428571
+     ],
+     [
+      "1B",
+      0.07142857142857144
+     ],
+     [
+      "1C",
+      0.02380952380952381
+     ]
+    ],
+    "2": [
+     [
+      "2A",
+      0.3571428571428571
+     ],
+     [
+      "2B",
+      0.059523809523809534
+     ],
+     [
+      "2C",
+      0.02380952380952381
+     ]
+    ],
+    "3": [
+     [
+      "3B",
+      0.3571428571428571
+     ],
+     [
+      "3C",
+      0.17857142857142858
+     ],
+     [
+      "3A",
+      0.02380952380952381
+     ]
+    ]
+   }
+  },
+  {
+   "name": "inland",
+   "habit": [
+    [
+     1,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "theta": [
+    0.25,
+    0.7142857142857143,
+    0.6666666666666666
+   ],
+   "rank": {
+    "1": [
+     [
+      "1A",
+      0.11904761904761904
+     ],
+     [
+      "1C",
+      0.07142857142857144
+     ],
+     [
+      "1B",
+      0.02380952380952381
+     ]
+    ],
+    "2": [
+     [
+      "2B",
+      0.17857142857142858
+     ],
+     [
+      "2A",
+      0.11904761904761904
+     ],
+     [
+      "2C",
+      0.07142857142857144
+     ]
+    ],
+    "3": [
+     [
+      "3B",
+      0.11904761904761904
+     ],
+     [
+      "3A",
+      0.07142857142857144
+     ],
+     [
+      "3C",
+      0.059523809523809534
+     ]
+    ]
+   }
+  },
+  {
+   "name": "public",
+   "habit": [
+    [
+     5,
+     6
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "theta": [
+    0.75,
+    0.2857142857142857,
+    0.6666666666666666
+   ],
+   "rank": {
+    "1": [
+     [
+      "1B",
+      0.17857142857142858
+     ],
+     [
+      "1A",
+      0.14285714285714285
+     ],
+     [
+      "1C",
+      0.059523809523809534
+     ]
+    ],
+    "2": [
+     [
+      "2A",
+      0.14285714285714285
+     ],
+     [
+      "2C",
+      0.059523809523809534
+     ],
+     [
+      "2B",
+      0.02380952380952381
+     ]
+    ],
+    "3": [
+     [
+      "3B",
+      0.14285714285714285
+     ],
+     [
+      "3C",
+      0.07142857142857144
+     ],
+     [
+      "3A",
+      0.059523809523809534
+     ]
+    ]
+   }
+  },
+  {
+   "name": "upward",
+   "habit": [
+    [
+     5,
+     6
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "theta": [
+    0.75,
+    0.7142857142857143,
+    0.16666666666666666
+   ],
+   "rank": {
+    "1": [
+     [
+      "1B",
+      0.17857142857142858
+     ],
+     [
+      "1A",
+      0.08928571428571427
+     ],
+     [
+      "1C",
+      0.05952380952380952
+     ]
+    ],
+    "2": [
+     [
+      "2B",
+      0.1488095238095238
+     ],
+     [
+      "2A",
+      0.08928571428571427
+     ],
+     [
+      "2C",
+      0.05952380952380952
+     ]
+    ],
+    "3": [
+     [
+      "3C",
+      0.44642857142857145
+     ],
+     [
+      "3B",
+      0.08928571428571427
+     ],
+     [
+      "3A",
+      0.05952380952380952
+     ]
+    ]
+   }
+  },
+  {
+   "name": "noise",
+   "habit": [
+    [
+     3,
+     6
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "theta": [
+    0.5,
+    0.42857142857142855,
+    0.5
+   ],
+   "rank": {
+    "1": [
+     [
+      "1B",
+      0.14285714285714285
+     ],
+     [
+      "1C",
+      0.14285714285714285
+     ],
+     [
+      "1A",
+      0.10714285714285714
+     ]
+    ],
+    "2": [
+     [
+      "2C",
+      0.14285714285714285
+     ],
+     [
+      "2A",
+      0.10714285714285714
+     ],
+     [
+      "2B",
+      0.10714285714285714
+     ]
+    ],
+    "3": [
+     [
+      "3A",
+      0.14285714285714285
+     ],
+     [
+      "3B",
+      0.10714285714285714
+     ],
+     [
+      "3C",
+      0.10714285714285714
+     ]
+    ]
+   }
+  },
+  {
+   "name": "anti",
+   "habit": [
+    [
+     0,
+     6
+    ],
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "theta": [
+    0.125,
+    0.14285714285714285,
+    0.16666666666666666
+   ],
+   "rank": {
+    "1": [
+     [
+      "1C",
+      0.625
+     ],
+     [
+      "1B",
+      0.0892857142857143
+     ],
+     [
+      "1A",
+      0.002976190476190476
+     ]
+    ],
+    "2": [
+     [
+      "2C",
+      0.625
+     ],
+     [
+      "2B",
+      0.10416666666666667
+     ],
+     [
+      "2A",
+      0.002976190476190476
+     ]
+    ],
+    "3": [
+     [
+      "3A",
+      0.625
+     ],
+     [
+      "3C",
+      0.01488095238095238
+     ],
+     [
+      "3B",
+      0.002976190476190476
+     ]
+    ]
+   }
+  }
+ ],
+ "r1": {
+  "prior": {
+   "1A": 0.7999999999999999,
+   "1B": 0.10000000000000002,
+   "1C": 0.10000000000000002
+  },
+  "post_B": {
+   "1A": 0.888888888888889,
+   "1B": 0.0,
+   "1C": 0.11111111111111115
+  },
+  "zone": {
+   "1A": "B",
+   "1B": "D",
+   "1C": "B"
+  }
+ },
+ "round_attr": {
+  "1": {
+   "1A": [
+    1,
+    1,
+    1
+   ],
+   "1B": [
+    1,
+    0,
+    0
+   ],
+   "1C": [
+    0,
+    0,
+    0
+   ]
+  },
+  "2": {
+   "2A": [
+    1,
+    1,
+    1
+   ],
+   "2B": [
+    0,
+    1,
+    0
+   ],
+   "2C": [
+    0,
+    0,
+    0
+   ]
+  },
+  "3": {
+   "3A": [
+    0,
+    0,
+    0
+   ],
+   "3B": [
+    1,
+    1,
+    1
+   ],
+   "3C": [
+    1,
+    1,
+    0
+   ]
+  }
+ },
+ "minimax": {
+  "noR4": {
+   "a": [
+    0.7000000000000001,
+    0.75,
+    0.65
+   ],
+   "p_star": [
+    0.3321976149914821,
+    0.3100511073253833,
+    0.3577512776831346
+   ],
+   "v_star": 0.33492333901192506,
+   "q_star": [
+    0.33560477001703576,
+    0.3798977853492334,
+    0.28449744463373083
+   ]
+  },
+  "R4": {
+   "a": [
+    0.75,
+    0.75,
+    0.65
+   ],
+   "p_star": [
+    0.3170731707317074,
+    0.3170731707317074,
+    0.3658536585365854
+   ],
+   "v_star": 0.3243902439024391,
+   "q_star": [
+    0.36585365853658547,
+    0.36585365853658547,
+    0.2682926829268294
+   ]
+  },
+  "r": [
+   0.1,
+   0.05,
+   0.15
+  ],
+  "r_R4": [
+   0.05,
+   0.05,
+   0.15
+  ]
+ },
+ "best_die": {
+  "noR4": {
+   "w": [
+    7,
+    6,
+    7
+   ],
+   "g": 0.3475
+  },
+  "R4": {
+   "w": [
+    7,
+    7,
+    6
+   ],
+   "g": 0.3424999999999999
+  }
+ },
+ "fixed_6e": {
+  "u1": 0.9366331527728733,
+  "u2": 0.18814520177892746,
+  "die": 4,
+  "u3": 0.5126994290118096,
+  "die_reroll": 4,
+  "u3_reroll": 0.5126994290118096,
+  "v3": 0.9644488022499239
+ },
+ "ref_6e": {
+  "theta": [
+   0.75,
+   0.7142857142857143,
+   0.6666666666666666
+  ],
+  "block1": "1A",
+  "contact1": false,
+  "block2": "2B",
+  "contact2": true,
+  "block3": "3C",
+  "die": 4,
+  "exit3": "3A",
+  "fail3": false,
+  "route": "FRONT_DOOR",
+  "launch_side": "SUPPLY_DOOR",
+  "intel": "B",
+  "p_fail_vs_block": 0.32999999999999996,
+  "p_fail_vs_q": 0.334923339011925,
+  "guarantee": 0.3475
+ }
+}

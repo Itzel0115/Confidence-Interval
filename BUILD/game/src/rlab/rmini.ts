@@ -1088,6 +1088,15 @@ export function qtFn(p: number, df: number): number {
   }
   return upper ? t : -t
 }
+const M_LN_SQRT_2PI_N = 0.918938533204672741780329736406
+/** 常態密度（與 R dnorm 相同定義；log = TRUE 時回傳對數密度）。 */
+export function dnormFn(x: number, mu: number, sd: number, lg = false): number {
+  if (Number.isNaN(x) || Number.isNaN(mu) || Number.isNaN(sd) || sd < 0) return NaN
+  if (sd === 0) return x === mu ? Infinity : lg ? -Infinity : 0
+  const z = (x - mu) / sd
+  const d = -(M_LN_SQRT_2PI_N + 0.5 * z * z + Math.log(sd))
+  return lg ? d : Math.exp(d)
+}
 export function pnormStd(x: number): number {
   // 互補誤差函數（W. J. Cody 有理逼近的簡化：以 t 分配大自由度不夠精確，故採 erfc 連分式）
   if (!Number.isFinite(x)) return x > 0 ? 1 : 0
@@ -2152,7 +2161,72 @@ const BUILTINS: Record<string, Builtin> = {
     const s = argOf(args, 'sd', 2)
     const mu = m ? scalarNum(m, 'mean') : 0
     const sd = s ? scalarNum(s, 'sd') : 1
-    return num(q.map((x) => pnormStd((x - mu) / sd)))
+    const lower = args.find((a) => a.name === 'lower.tail')
+    const lt = lower ? asLgl(lower.val)[0] : true
+    return num(q.map((x) => pnormStd(lt ? (x - mu) / sd : (mu - x) / sd)))
+  },
+  dnorm: (args) => {
+    const m = matchArgs(args, ['x', 'mean', 'sd', 'log'], showEval)
+    if (!m.x) throw new RError('argument "x" is missing, with no default')
+    const lg = m.log ? asLgl(m.log.val)[0] : false
+    const r = recycleN([asNum(m.x.val), m.mean ? asNum(m.mean.val) : [0], m.sd ? asNum(m.sd.val) : [1]])
+    return num(Array.from({ length: r.n }, (_, i) => dnormFn(r.at(0, i), r.at(1, i), r.at(2, i), lg)))
+  },
+  dlnorm: (args) => {
+    const m = matchArgs(args, ['x', 'meanlog', 'sdlog', 'log'], showEval)
+    if (!m.x) throw new RError('argument "x" is missing, with no default')
+    const lg = m.log ? asLgl(m.log.val)[0] : false
+    const r = recycleN([asNum(m.x.val), m.meanlog ? asNum(m.meanlog.val) : [0], m.sdlog ? asNum(m.sdlog.val) : [1]])
+    return num(Array.from({ length: r.n }, (_, i) => {
+      const x = r.at(0, i)
+      if (Number.isNaN(x)) return NaN
+      if (x <= 0) return lg ? -Infinity : 0
+      const d = dnormFn(Math.log(x), r.at(1, i), r.at(2, i), true) - Math.log(x)
+      return lg ? d : Math.exp(d)
+    }))
+  },
+  plnorm: (args) => {
+    const m = matchArgs(args, ['q', 'meanlog', 'sdlog', 'lower.tail', 'log.p'], showEval)
+    if (!m.q) throw new RError('argument "q" is missing, with no default')
+    const lt = m['lower.tail'] ? asLgl(m['lower.tail'].val)[0] : true
+    const lp = m['log.p'] ? asLgl(m['log.p'].val)[0] : false
+    const r = recycleN([asNum(m.q.val), m.meanlog ? asNum(m.meanlog.val) : [0], m.sdlog ? asNum(m.sdlog.val) : [1]])
+    return num(Array.from({ length: r.n }, (_, i) => {
+      const q = r.at(0, i)
+      let p: number
+      if (Number.isNaN(q)) p = NaN
+      else if (q <= 0) p = lt ? 0 : 1
+      else {
+        const z = (Math.log(q) - r.at(1, i)) / r.at(2, i)
+        p = pnormStd(lt ? z : -z)
+      }
+      return lp ? Math.log(p) : p
+    }))
+  },
+  qlnorm: (args) => {
+    const m = matchArgs(args, ['p', 'meanlog', 'sdlog', 'lower.tail', 'log.p'], showEval)
+    if (!m.p) throw new RError('argument "p" is missing, with no default')
+    const lt = m['lower.tail'] ? asLgl(m['lower.tail'].val)[0] : true
+    const r = recycleN([asNum(m.p.val), m.meanlog ? asNum(m.meanlog.val) : [0], m.sdlog ? asNum(m.sdlog.val) : [1]])
+    return num(Array.from({ length: r.n }, (_, i) => {
+      const p = r.at(0, i)
+      if (Number.isNaN(p) || p < 0 || p > 1) return NaN
+      return Math.exp(r.at(1, i) + r.at(2, i) * qnormStd(lt ? p : 1 - p))
+    }))
+  },
+  diff: (args) => {
+    const m = matchArgs(args, ['x', 'lag', 'differences'], showEval)
+    if (!m.x) throw new RError('argument "x" is missing, with no default')
+    const x = asNum(m.x.val)
+    const lag = m.lag ? Math.round(scalarNum(m.lag.val, 'lag')) : 1
+    const dif = m.differences ? Math.round(scalarNum(m.differences.val, 'differences')) : 1
+    if (lag < 1 || dif < 1) throw new RError("'lag' and 'differences' must be integers >= 1")
+    let v = x
+    for (let k = 0; k < dif; k++) {
+      if (v.length <= lag) return num([])
+      v = v.slice(lag).map((a, i) => a - v[i])
+    }
+    return num(v)
   },
   qt: (args) => {
     const p = asNum(argOf(args, 'p', 0) ?? NULLV)
@@ -2475,6 +2549,43 @@ const BUILTINS: Record<string, Builtin> = {
       layers: [{ k: 'bars', heights, groupLabels, seriesLabels, colors, legend: !!legendArg && (legendArg.val.t !== 'lgl' || legendArg.val.v[0]) }],
     })
     return { invisible: num(heights.map((_, i) => i + 0.5)) }
+  },
+  hist: (args, it) => {
+    const m = matchArgs(args, ['x', 'breaks', 'main', 'xlab', 'ylab', 'col', 'border', 'ylim', 'xlim', 'right', 'las'], showEval)
+    if (!m.x) throw new RError('argument "x" is missing, with no default')
+    const x = asNum(m.x.val).filter((v) => Number.isFinite(v))
+    if (!x.length) throw new RError("invalid number of 'breaks'")
+    let br: number[]
+    const bv = m.breaks ? asNum(m.breaks.val) : [10]
+    if (bv.length > 1) br = [...bv].sort((a, b) => a - b)
+    else {
+      const k = Math.max(1, Math.round(bv[0]))
+      const lo = Math.min(...x)
+      const hi = Math.max(...x)
+      const w = (hi - lo || 1) / k
+      br = Array.from({ length: k + 1 }, (_, i) => lo + i * w)
+    }
+    if (x.some((v) => v < br[0] - 1e-12 || v > br[br.length - 1] + 1e-12)) throw new RError("some 'x' not counted; maybe 'breaks' do not span range of 'x'")
+    const right = m.right ? asLgl(m.right.val)[0] : true
+    const counts = br.slice(1).map((b, i) => {
+      const a = br[i]
+      return x.filter((v) => (right ? (v > a || (i === 0 && v === a)) && v <= b : v >= a && (v < b || (i === br.length - 2 && v === b)))).length
+    })
+    const fmt = (v: number) => String(Number(v.toPrecision(6)))
+    const xlabV = m.xlab ? asStr(m.xlab.val)[0] : `${deparse(m.x.node)}`
+    const mainV = m.main ? asStr(m.main.val)[0] : `Histogram of ${deparse(m.x.node)}`
+    const colV = colorsArg(args, counts.length, PAPER.grey)
+    it.newPlot({
+      kind: 'bar',
+      xlim: [0, counts.length],
+      ylim: limArg(args, 'ylim') ?? [0, Math.max(1, ...counts)],
+      main: mainV,
+      xlab: xlabV,
+      ylab: m.ylab ? asStr(m.ylab.val)[0] : 'Frequency',
+      layers: [{ k: 'bars', heights: counts.map((c) => [c]), groupLabels: br.slice(0, -1).map(fmt), seriesLabels: [],
+        colors: colV, legend: false }],
+    })
+    return { invisible: num(counts) }
   },
   plot: (args, it) => {
     const a = argOf(args, 'x', 0)

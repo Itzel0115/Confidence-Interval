@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { audio } from './audio/AudioManager'
 import type { Cand, Ev, Expression, ScriptLine, ScriptFile, TimeMode, Truth } from './data/types'
 import type { BlueRound, MainHand } from './chapters/ch3/core'
+import type { HarborResult, Sp4aPlan, Sp4aResult } from './chapters/ch4/core'
 
 export type Phase =
   | 'START'
@@ -37,6 +38,18 @@ export type Phase =
   | 'CH3_WS_BLUE'
   | 'CH3_HUB_EPILOGUE'
   | 'CH3_SUMMARY'
+  // CH4 兩位阿爾托博士・SP4A《假博士與夜車》＋SP4B《船內脫逃與港區追逐》
+  | 'CH4_OPENING'
+  | 'CH4_HUB_BRIEF'
+  | 'CH4_WS_BRIEFING'
+  | 'CH4_WS_SHIP'
+  | 'CH4_WS_HARBOR'
+  | 'CH4_HUB_EPILOGUE'
+  | 'CH4_SUMMARY'
+  // CH5 捷徑・SP5（自包含根元件）
+  | 'CH5'
+  // CH6 子午線・SP6（含終章《燙平的報紙》，自包含根元件）
+  | 'CH6'
 
 export const WORKSTATION_PHASES: Phase[] = [
   'WORKSTATION_BOOT', 'FIRST_CONTACT', 'PLATFORM_ASSESS', 'LIFT_OK', 'LIFT_WRONG', 'REMEDY_RT',
@@ -46,6 +59,8 @@ export const WORKSTATION_PHASES: Phase[] = [
 export const CH2_WS_PHASES: Phase[] = ['CH2_WS_KESTREL', 'CH2_WS_CALIB']
 /** CH3 工作站與過場階段（八上面的九、藍廳門口、立轉籌碼在這三段展開；甲板簡訊另在深夜 2304 室展開） */
 export const CH3_WS_PHASES: Phase[] = ['CH3_WS_MAIN', 'CH3_CORRIDOR', 'CH3_WS_BLUE']
+/** CH4 工作站階段（夜車、兩位阿爾托、開合橋、末班纜車在這三段展開） */
+export const CH4_WS_PHASES: Phase[] = ['CH4_WS_BRIEFING', 'CH4_WS_SHIP', 'CH4_WS_HARBOR']
 
 /** CH2 章節狀態：與 CH1 欄位分開，換章 reset() 時一併歸零。 */
 export interface Ch2State {
@@ -112,6 +127,69 @@ export const initialCh3 = (): Ch3State => ({
   flagTail: null, flagRound: null, lady: null, askNoor: false, askVdb: false, r2: null, rFails: 0, deckMsg: false,
 })
 
+/** CH4 章節狀態：與 CH1–CH3 欄位分開，換章 reset() 時一併歸零。 */
+export interface Ch4State {
+  /** CH2／CH3 結算帶入 */
+  tie: 'CRIMSON' | 'NAVY' | 'SELF'
+  vdbSusp: 0 | 1 | 2 | 3
+  rapportIn: number
+  reached20k: boolean
+  blueNet: number
+  /** 2304 室：問過米洛哪幾題、看過 DOC-15 */
+  miloAsked: string[]
+  doc15: boolean
+  /** SP4A：玩家一路的選擇（sp4aRun 的 plan）與結算 */
+  plan: Sp4aPlan
+  b0: 'good' | 'ok' | null
+  trend: boolean
+  /** 收尾線（21:00 起算分鐘） */
+  wrapLine: number
+  trendTold: boolean
+  footnote: boolean
+  sp4a: Sp4aResult | null
+  /** SP4B 第一部：船內 */
+  r3: boolean
+  p1: 'alley' | 'second' | 'side' | null
+  p2: 'down' | 'up' | null
+  dropExtra: ('noise' | 'batt' | 'wifi')[]
+  diag: 'bulkhead' | 'wait' | 'other' | null
+  p3: 'casino' | 'alley' | null
+  callout: boolean | null
+  p4: 'supply' | 'gangway' | 'pilot' | null
+  shipCams: string[]
+  combines: number
+  kSpot: number
+  dDelay: number
+  /** SP4B 第二部：港區 */
+  d1: 'quay' | 'customs' | null
+  d2: 'hide' | 'go' | null
+  d3: 'cross' | 'detour' | null
+  d4: 'staff' | 'public' | null
+  d5: 'harbor' | 'bell' | null
+  d6: 'canal' | 'uphill' | null
+  /** 第一次切到雨天模式的節拍（D2／B10／D3 之後／從沒切） */
+  rainAt: 'D2' | 'B10' | 'late' | null
+  preWaits: number
+  harborCams: number
+  mcRuns: number
+  rainSecondAdjust: boolean
+  harbor: HarborResult | null
+  order: 'drink' | 'shoes' | 'dryer' | null
+  rFails: number
+  /** 十一個判斷點是否合理（P1–P4、斷訊診斷、D1–D6） */
+  judg: Record<string, boolean>
+  /** SP4A 判斷三項 */
+  sp4aJ: { askedEarlyOk: boolean; trendWrap: boolean; b9Right: boolean; tableBeforeVdb: boolean } | null
+  casinoCam: boolean
+}
+export const initialCh4 = (): Ch4State => ({
+  tie: 'CRIMSON', vdbSusp: 2, rapportIn: 2, reached20k: false, blueNet: 0, miloAsked: [], doc15: false,
+  plan: {}, b0: null, trend: false, wrapLine: 65, trendTold: false, footnote: false, sp4a: null,
+  r3: false, p1: null, p2: null, dropExtra: [], diag: null, p3: null, callout: null, p4: null, shipCams: [], combines: 0, kSpot: 0, dDelay: 0,
+  d1: null, d2: null, d3: null, d4: null, d5: null, d6: null, rainAt: null, preWaits: 0, harborCams: 0, mcRuns: 0, rainSecondAdjust: false, harbor: null,
+  order: null, rFails: 0, judg: {}, sp4aJ: null, casinoCam: false,
+})
+
 export interface GS {
   phase: Phase
   timeMode: TimeMode
@@ -148,6 +226,7 @@ export interface GS {
   remedyTotal: number | null
   ch2: Ch2State
   ch3: Ch3State
+  ch4: Ch4State
 }
 
 export const initialGS = (timeMode: TimeMode = 'standard'): GS => ({
@@ -184,6 +263,7 @@ export const initialGS = (timeMode: TimeMode = 'standard'): GS => ({
   remedyTotal: null,
   ch2: initialCh2(),
   ch3: initialCh3(),
+  ch4: initialCh4(),
 })
 
 export interface ChoiceOption {
@@ -200,7 +280,7 @@ export interface Choice {
 }
 
 /** 全螢幕動態漫畫（§6.3）：由左監視器原位展開；點擊或 Esc 原路縮回。 */
-export type ComicSceneId = 'platform_lock' | 'chip_flash' | 'lift_ok' | 'lift_wrong' | 'route_escape' | 'harbor_tail' | 'cafe' | 'ch2_dice' | 'ch2_tie' | 'ch3_eight_nine' | 'ch3_roche_door' | 'ch3_lady_chip' | 'ch3_deck_msg'
+export type ComicSceneId = 'platform_lock' | 'chip_flash' | 'lift_ok' | 'lift_wrong' | 'route_escape' | 'harbor_tail' | 'cafe' | 'ch2_dice' | 'ch2_tie' | 'ch3_eight_nine' | 'ch3_roche_door' | 'ch3_lady_chip' | 'ch3_deck_msg' | 'ch4_night_train' | 'ch4_aalto_gangway' | 'ch4_drawbridge' | 'ch4_funicular'
 export interface ComicState {
   id: ComicSceneId
   key: number

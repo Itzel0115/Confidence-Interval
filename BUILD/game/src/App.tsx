@@ -4,11 +4,18 @@ import { audio } from './audio/AudioManager'
 import { setMediaManifest } from './components/Media'
 import { FullscreenComicStage } from './components/Comic'
 import { TheoNote } from './components/TheoNote'
-import { CH2_WS_PHASES, CH3_WS_PHASES, EngineProvider, WORKSTATION_PHASES, useEngine } from './engine'
+import { CH2_WS_PHASES, CH3_WS_PHASES, CH4_WS_PHASES, EngineProvider, WORKSTATION_PHASES, useEngine } from './engine'
 import { Ch2Office, Ch2Opening, Ch2Summary, Ch2Workstation, registerCh2Comics, setSp2Truth } from './chapters/ch2'
 import type { Sp2Truth } from './chapters/ch2'
 import { Ch3Office, Ch3Opening, Ch3Summary, Ch3Workstation, registerCh3Comics, setSp3Truth } from './chapters/ch3'
 import type { Sp3Truth } from './chapters/ch3'
+import { Ch4Epilogue, Ch4Office, Ch4Opening, Ch4Summary, Ch4Workstation, registerCh4Comics, setSp4Truth } from './chapters/ch4'
+import type { Sp4Truth } from './chapters/ch4'
+import { Ch5Chapter } from './chapters/ch5'
+import type { Ch5Stage } from './chapters/ch5'
+import { Ch6Chapter } from './chapters/ch6'
+import type { Ch6Stage } from './chapters/ch6'
+import { registerChapterEntry } from './chapters/entries'
 import type { ScriptFile, Truth } from './data/types'
 import { ColdOpen, StartScreen, TitleCard } from './phases/Cards'
 import { Office25D } from './phases/Office25D'
@@ -21,7 +28,32 @@ type Loaded = { truth: Truth; script: ScriptFile }
 
 registerCh2Comics()
 registerCh3Comics()
-const COMIC_PHASES = [...WORKSTATION_PHASES, ...CH2_WS_PHASES, ...CH3_WS_PHASES, 'CH3_HUB_EPILOGUE']
+registerCh4Comics()
+registerChapterEntry(5, {
+  useStart: () => {
+    const { reset, go } = useEngine()
+    return async () => {
+      await audio.unlock()
+      reset()
+      go('CH5')
+      return true
+    }
+  },
+  ready: () => true,
+})
+registerChapterEntry(6, {
+  useStart: () => {
+    const { reset, go } = useEngine()
+    return async () => {
+      await audio.unlock()
+      reset()
+      go('CH6')
+      return true
+    }
+  },
+  ready: () => true,
+})
+const COMIC_PHASES = [...WORKSTATION_PHASES, ...CH2_WS_PHASES, ...CH3_WS_PHASES, 'CH3_HUB_EPILOGUE', ...CH4_WS_PHASES, 'CH4_HUB_EPILOGUE']
 
 async function loadJson<T>(path: string): Promise<T> {
   const r = await fetch(path, { cache: 'no-cache' })
@@ -43,13 +75,17 @@ export default function App() {
       // CH3：同上，缺檔時入口停用
       loadJson<ScriptFile>('./data/ch3_script.json').catch(() => null),
       loadJson<Sp3Truth>('./data/sp3_truth.json').catch(() => null),
+      // CH4：同上，缺檔時入口停用
+      loadJson<ScriptFile>('./data/ch4_script.json').catch(() => null),
+      loadJson<Sp4Truth>('./data/sp4_truth.json').catch(() => null),
     ])
-      .then(([truth, script, media, ch2Script, sp2, ch3Script, sp3]) => {
+      .then(([truth, script, media, ch2Script, sp2, ch3Script, sp3, ch4Script, sp4t]) => {
         setMediaManifest(media.files)
         audio.setManifest(media.files)
         setSp2Truth(ch2Script && sp2 ? sp2 : null)
         setSp3Truth(ch3Script && sp3 ? sp3 : null)
-        const merged = { ...script, lines: [...script.lines, ...(ch2Script?.lines ?? []), ...(ch3Script?.lines ?? [])] }
+        setSp4Truth(ch4Script && sp4t ? sp4t : null)
+        const merged = { ...script, lines: [...script.lines, ...(ch2Script?.lines ?? []), ...(ch3Script?.lines ?? []), ...(ch4Script?.lines ?? [])] }
         setData({ truth, script: merged })
       })
       .catch((e: Error) => setErr(e.message))
@@ -77,8 +113,9 @@ export default function App() {
 }
 
 function Router() {
-  const { gs } = useEngine()
+  const { gs, reset, go, qa } = useEngine()
   const p = gs.phase
+  const qaStage = qa ? new URLSearchParams(window.location.search).get('stage') : null
   const key = WORKSTATION_PHASES.includes(p) ? 'workstation' : p === 'HUB_ARRIVE' || p === 'HUB_EPILOGUE' ? p : p
   let view
   if (p === 'START') view = <StartScreen />
@@ -99,6 +136,37 @@ function Router() {
   else if (p === 'CH3_WS_BLUE') view = <Ch3Workstation act="blue" />
   else if (p === 'CH3_HUB_EPILOGUE') view = <Ch3Office />
   else if (p === 'CH3_SUMMARY') view = <Ch3Summary />
+  else if (p === 'CH4_OPENING') view = <Ch4Opening />
+  else if (p === 'CH4_HUB_BRIEF') view = <Ch4Office mode="brief" />
+  else if (p === 'CH4_WS_BRIEFING') view = <Ch4Workstation act="briefing" />
+  else if (p === 'CH4_WS_SHIP') view = <Ch4Workstation act="ship" />
+  else if (p === 'CH4_WS_HARBOR') view = <Ch4Workstation act="harbor" />
+  else if (p === 'CH4_HUB_EPILOGUE') view = <Ch4Epilogue />
+  else if (p === 'CH4_SUMMARY') view = <Ch4Summary />
+  else if (p === 'CH5')
+    view = (
+      <Ch5Chapter
+        startAt={(qaStage as Ch5Stage | null) ?? undefined}
+        onExitArchive={() => {
+          reset()
+          go('START')
+        }}
+        onContinueCh6={() => {
+          reset()
+          go('CH6')
+        }}
+      />
+    )
+  else if (p === 'CH6')
+    view = (
+      <Ch6Chapter
+        startAt={(qaStage as Ch6Stage | null) ?? undefined}
+        onExitArchive={() => {
+          reset()
+          go('START')
+        }}
+      />
+    )
   else view = <Workstation />
   return (
     <AnimatePresence mode="wait">

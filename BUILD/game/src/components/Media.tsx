@@ -11,7 +11,7 @@ export const hasMedia = (path: string) => available.has(path)
 export const ASSET = {
   portrait: (expr: string) => `assets/portraits/portrait_oscar_${expr}.png`,
   /** CH2 起的配角頭像：rainer（A15）、milo（A16）、teodor_phone（A17 醫院聽筒意象）；CH3：vanderbilt（A34）、roche（A35）、noor（A36） */
-  portraitById: (id: 'rainer' | 'milo' | 'teodor_phone' | 'vanderbilt' | 'roche' | 'noor' | string) => `assets/portraits/portrait_${id}.png`,
+  portraitById: (id: 'rainer' | 'milo' | 'teodor_phone' | 'vanderbilt' | 'roche' | 'noor' | 'sabine' | 'dask' | 'pell' | string) => `assets/portraits/portrait_${id}.png`,
   illustration: (id: string) => `assets/illustrations/${id}.png`,
   /** 《逆轉裁判》風對話舞台的透明半身立繪：bust_{ada|rainer|milo|oscar|teodor}_{calm|stern|listening|weary|flustered}.png */
   bust: (id: string, expr: string) => `assets/portraits/bust_${id}_${expr}.png`,
@@ -41,6 +41,13 @@ export const PANEL_INFO: Record<string, { id: string; title: string; desc: strin
   il_sp3_04_blue_room: { id: 'A41', title: '藍廳對潮', desc: '深藍牆面、單桌、努兒與范德堡夫人' },
   il_sp3_05_lady_chip: { id: 'A42', title: '范德堡夫人立轉籌碼', desc: '戴戒指的手讓一枚籌碼在綠絨上旋轉' },
   il_sp3_06_deck_night: { id: 'A43', title: '子午線號夜色甲板', desc: '奧斯卡傳來的甲板照片：欄杆、霧裡的碼頭燈' },
+  il_sp4_01_library: { id: 'A47', title: '子午線號七層圖書室', desc: '投影光柱裡的薩賓娜、皮椅與書牆' },
+  il_sp4_02_night_train: { id: 'A48', title: '雨夜 N37 過倫德鐵橋', desc: '暴雨裡衝過鐵橋的夜車車窗燈' },
+  il_sp4_03_aalto_gangway: { id: 'A49', title: '兩位阿爾托博士', desc: '雨中舷梯上扶眼鏡的真博士' },
+  il_sp4_04_service_corridor: { id: 'A50', title: '第二條走廊', desc: '船員巷子、不鏽鋼檯面與防火門' },
+  il_sp4_05_gangway_guards: { id: 'A51', title: '舷梯口不動的人', desc: '雨中舷梯口靜止的剪影' },
+  il_sp4_06_drawbridge: { id: 'A52', title: '鹽倉開合橋', desc: '柵欄橫桿擦過老轎車後車廂' },
+  il_sp4_07_funicular_doors: { id: 'A53', title: '末班纜車', desc: '車門合上，玻璃外的手' },
 }
 
 interface PHProps {

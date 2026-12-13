@@ -15,9 +15,12 @@ export default defineConfig({
         manualChunks(id) {
           if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) return 'react'
           if (id.includes('node_modules/framer-motion')) return 'motion'
-          // 純 TS 的 Base R 直譯器（零相依），CH1–CH3 共用
+          // 純 TS 的 Base R 直譯器（零相依），CH1–CH6 共用
           if (id.includes('/src/rlab/rmini.ts') || id.includes('\\src\\rlab\\rmini.ts')) return 'rmini'
           if (id.includes('/src/chapters/ch3/') || id.includes('\\src\\chapters\\ch3\\')) return 'ch3'
+          if (id.includes('/src/chapters/ch4/') || id.includes('\\src\\chapters\\ch4\\')) return 'ch4'
+          if (id.includes('/src/chapters/ch5/') || id.includes('\\src\\chapters\\ch5\\')) return 'ch5'
+          if (id.includes('/src/chapters/ch6/') || id.includes('\\src\\chapters\\ch6\\')) return 'ch6'
         },
       },
     },

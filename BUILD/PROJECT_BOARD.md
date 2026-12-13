@@ -28,7 +28,7 @@
 2. **CH1《換座》／SP1**（✅ 已定稿收口）：向量篩選 `sum/mean/summary`＋相依貝氏向量更新＋出站風險折線＋千次網格＋收尾辦公室深化。
 3. **CH2《紅隼名單》／SP2《樣本與校準》**（✅ 已定稿收口）：`dim/range/str` 探索、偽陽性率與 3,500 點即時試算、`sd/qt/t.test` 95% 信賴區間（扣題片名）、奧斯卡 40 筆校準紀錄與 2×2 對數勝算信賴區間森林圖。
 4. **CH3《潮線》／SP3《潮線賭桌》**（✅ 已定稿收口）：主賭廳 24 手條件機率＋凱利資金管理、藍廳 12 回合 `binom.test`／`chisq.test`＋精確尾機率、`lm()` 迴歸殘差異常與努兒模型概似比 `24.80`；Wave 8 全 10 張＋A24 銀鬚羅許連戲升級（43/43 實圖全亮）；極簡高質感雙欄電影寬屏＋懸停點亮牌格。
-5. **CH4 → CH5 → CH6（下一階段依序推進）**：對齊 `V2/` 原始設計與既有角色／旗標，依序完成合約定錨、Python/R 雙驗、前端實作、美術產製與獨立 QA。
+5. **CH4《兩位阿爾托博士》→ CH5《捷徑》→ CH6《子午線》（含終章《燙平的報紙》）**（✅ 全六章可玩版已完成並通過獨立 QA）：全六章對齊 `V2/` 原始設計與跨章旗標，**69/69 張實圖全亮**、**229 項 Python pytest 全過**、**CH1–CH6 Base R 4.3.1 雙驗 `< 1e-12`**、全部章節匯出 `.R` 腳本實跑 Base R 4.3.1 `options(warn = 2)` 零警告。
 6. **統一批次英文配音（移至最後，全六章定稿後）**：待 CH1–CH6 全部劇本與演出定稿後，一次執行 `tts_batch.py`（Gemini TTS）產齊全六章英文 VO＋驗收 Web Audio 無線電濾鏡與 CC0 雨聲，徹底零返工。
 7. **課程最終交付封包**：Python／R 全章節重現驗算、`Gxx/` 交付包（`index.htm`、`SKILL.md`、AI 揭露與除錯紀錄、報告／PPT／影片）與 `final-v1.0` Release。
 
@@ -120,8 +120,17 @@
 | `T-13b` | **CH3《潮線》Python/R 雙重驗證（`sp3_model.py`、`verify_sp3.R`、`sp3_truth.json`）＋前端實作（`chapters/ch3/`＋`rmini.ts` `lm/binom.test/chisq.test`）** | Claude Code Max | ✅ Done | 108/109 pytest（1 項 numpy 條件跳過）、`verify_sp3.R` 404 列 `max_abs_diff = 1.066e-14`、6 階 Base R＋雙固定牌盒＋深夜 2304 室收尾全通 |
 | `T-13c` | **CH3 Wave 8 美術資產產製（A34–A43 共 10 張＋A24 羅許連戲升級）** | ChatGPT Plus＋Antigravity QA | ✅ Done | **Wave 8 全數 10/10 滿分 QA 通過並入庫（同步升級 A24 檔案照連戲）！** 3 肖像（范德堡／羅許銀鬚貴族船東／努兒，全體統一 30° 朝左 3/4 姿勢與右後側琥珀光）＋7 插畫（五號桌見習生／八上九錨鑰／羅許藍廳門紅藍雙領帶去手杖／藍廳對潮／立轉籌碼／夜甲板）；`media_manifest.json` 全 43 檔全數就緒 |
 | `T-13d` | **【QA Gate CH3】獨立 12 條預檢紅線全檢與實機驗收＋電影感寬屏 UX 大改造** | Antigravity | ✅ Done | 雙線實機跑通 0 console error 0 404、兩份實機 `sp3_session.R` 過 R 4.3.1 `warn=2` 零警告；`ch3_script.json v1.2`（去硬編碼數字＋奧斯卡口語講清潮線規則）；**無 R 任務時中欄收起（`76fr 24fr`）展開 16:9 完整實景＋剩餘牌格雙欄電影舞台**、R1–R6 自動滑出三欄 RStudio；補齊主賭廳三秒桌卡、H1–H2 慢速示範牌、左退右漲分區、`贏 X 倍` 零歧義賠付、每押 100 期望值、開牌翻譯帶與藍廳作戰備忘卡；`vite.config.ts` 拆出 `ch3` chunk 零警告建置過關 |
-| `T-14` | **CH4 製作（合約定錨→Python/R 雙驗→前端實作→Wave 9 美術→獨立 QA）** | 全員協作 | ⏳ Next | 接續 `ci_ch3_flags` 與船長晚宴／子午線號主線，對齊 `V2/` 原始設計 |
-| `T-15` | **CH5 製作（合約定錨→Python/R 雙驗→前端實作→Wave 10 美術→獨立 QA）** | 全員協作 | ⏳ Pending | 接續 CH4 旗標推進 |
-| `T-16` | **CH6 製作（合約定錨→Python/R 雙驗→前端實作→Wave 11 美術→獨立 QA）** | 全員協作 | ⏳ Pending | 終章收束全線旗標與全案統計結論 |
+| `T-14a` | **CH4《兩位阿爾托博士》合約定錨（`SP4_BUILD_SPEC.md`、`ch4_script.json v1.0`、`ASSET_MANIFEST v1.7` Wave 9 A44–A53）** | Antigravity | ✅ Done | 對齊 V2 SP4A＋SP4B Phase H 規則與 `ci_ch3_flags`，零破折號零禁用詞全分支劇本、6 階漸進式 Base R（三的法則／夜車後驗預測／基率 PPV 與期望成本／斷訊貝氏／對數常態開橋／600 列斷崖初探）＋寬屏雙欄／RStudio 三欄自動切換規格 |
+| `T-14b` | **CH4《兩位阿爾托博士》Python/R 雙重驗證（`sp4_model.py`、`verify_sp4.R`、`sp4_truth.json`）＋前端實作（`chapters/ch4/`＋`rmini.ts` 5 函式）** | Claude Code Max | ✅ Done | 152 pytest 全過、`verify_sp4.R` 565 列 `max_abs_diff = 2.487e-14 < 1e-12`（Base R 4.3.1 零警告）、`entries.ts` 解循環分包、`ch4` chunk 獨立打包零警告 |
+| `T-14c` | **CH4 Wave 9 美術資產產製（A44–A53 共 10 張：3 肖像＋7 插畫）** | ChatGPT Plus＋Antigravity QA | ✅ Done | **Wave 9 全數 10/10 滿分 QA 通過並入庫！** 3 肖像（薩賓娜／達斯克／佩爾）與 Wave 8 像素級統一；A47（v2）、A49／A52／A53（新開基準對話框最終版）全數達標「零黑線霧面厚塗＋高張力廣角構圖」黃金中間值，A49 連戲 A18 三煙囪、A53 圓鐘精準 22:40；全站 **53/53 實圖全亮就緒** |
+| `T-14d` | **【QA Gate CH4】獨立 12 條預檢紅線全檢與實機驗收＋前端 1280×720 精修** | Antigravity | ✅ Done | 獨立重跑 152 pytest＋Base R 4.3.1 `verify_sp4.R`＋實機匯出 `sp4_session.R`（`options(warn=2)` exit 0 產出 6 張 PNG）；1280×720 實機跑通七階段 0 console error 0 404、`habit` 零洩露、0 AI 視覺紅線／0 禁用詞；順手精修右欄拼句窗緊湊化（雙對手橫排收高）、B4 遙測條改 flex 零遮擋剖面圖、並讓佩爾與范德堡肖像於說明會即時亮起 |
+| `T-15a` | **CH5《捷徑》合約定錨（`SP5_BUILD_SPEC.md`、`ch5_script.json v1.0`、`ASSET_MANIFEST v1.9` Wave 10 A54–A59）** | Antigravity | ✅ Done | 對齊 V2 SP5 Phase H 與 `ci_ch4_flags`（奧斯卡 54 歲 `LIND\|OSCAR\|1972-06-02` → `cd9d78c4`，零 `habit` 洩露、零破折號零禁用詞）、6 階漸進 Base R 全數相容既有 `rmini.ts`、自包含 `<Ch5Chapter />` 零衝突架構 |
+| `T-15b` | **CH5《捷徑》Python/R 雙重驗證（`sp5_model.py`、`verify_sp5.R`、`sp5_truth.json`）＋自包含前端實作（`chapters/ch5/`）** | Claude Code Max (Window 1) | ✅ Done | 自包含零衝突交付；`verify_sp5.R` 414 列 `max_abs_diff = 1.412e-13 < 1e-12`（Base R 4.3.1 `warn=2` 零警告）、`tsc` 0 錯誤 |
+| `T-15c` | **CH5 Wave 10 美術資產產製（A54–A59 共 6 張 16:9 插畫，0 新肖像）** | ChatGPT Plus (Window 3)＋Antigravity QA | ✅ Done | **Wave 10 全數 6/6 滿分 QA 通過並入庫！** A54 零車輛、A59 連戲 A18 三煙囪、零黑線零文字零過霧 |
+| `T-15d` | **【QA Gate CH5】接線整合＋獨立 12 條預檢紅線全檢與實機驗收** | Antigravity | ✅ Done | 7 檔精簡外殼接線＋`ch5` 獨立 chunk＋字幕阿拉伯數字統一；1280×720 全幕（B02–B14、R1–R6、Summary、CH5→CH6 銜接）實機跑通 0 404／0 破圖／0 `habit` 洩露／0 紅線；實機匯出 `sp5_session.R`（7 段）跑 Base R 4.3.1 `warn=2` exit 0 產 6 張 PNG |
+| `T-16a` | **CH6《子午線》合約定錨（`SP6_BUILD_SPEC.md`、`ch6_script.json v1.0`、`ASSET_MANIFEST v1.9` Wave 11 A60–A69）** | Antigravity | ✅ Done | 涵蓋 6A–6E 五大高潮＋融合 V2 CH7 終章《燙平的報紙》、全六章旗標收束、6 階漸進 Base R 全數相容既有 `rmini.ts`、自包含 `<Ch6Chapter />` 零衝突架構 |
+| `T-16b` | **CH6《子午線》Python/R 雙重驗證（`sp6_model.py`、`verify_sp6.R`、`sp6_truth.json`）＋自包含前端實作（`chapters/ch6/`）** | Claude Code Max (Window 2) | ✅ Done | 自包含零衝突交付；`verify_sp6.R` 3,776 列 `max_abs_diff = 1.776e-15 < 1e-12`（Base R 4.3.1 `warn=2` 零警告）、全套 229 pytest 全過 |
+| `T-16c` | **CH6 Wave 11 美術資產產製（A60–A69 共 10 張：2 新肖像塞爾溫／克羅爾＋8 插畫）** | ChatGPT Plus (Window 4)＋Antigravity QA | ✅ Done | **Wave 11 全數 10/10 滿分 QA 通過並入庫！** 塞爾溫／克羅爾像素級對齊 30° 朝左基準、A62/A68 三煙囪連戲、A66 低調工業六槽零霓虹、A69 燙平報紙與二十面骰零字碼；全站 **69/69 實圖全亮就緒** |
+| `T-16d` | **【QA Gate CH6】接線整合＋全六章回歸驗收與封版** | Antigravity | ✅ Done | `SELWYN/KROLL`＋`ch6` 獨立 chunk＋`CH6_015_VDB` 三方對齊 `0.905` 與阿拉伯數字字幕同步；`npm run build` 0 TS 錯誤／0 chunk 警告／69 media files 全亮；1280×720 全幕（6A–6E、R1–R6、終章、總結算 7 分頁）＋CH1–CH4 冒煙回歸全通；實機匯出 `sp6_session.R`（6 段）跑 Base R 4.3.1 `warn=2` exit 0 產 6 張 PNG |
 | `T-17` | **統一批次英文配音（CH1–CH6 全量 Gemini TTS）＋無線電濾鏡＆雨聲驗收** | 製作人 + 主協作 | ⏳ Deferred (after CH6) | 已移至六章全數定稿後一次產齊，零返工 |
 | `T-18` | **課程最終交付封包（`Gxx/` 報告／PPT／影片／`SKILL.md`／`repro/`／`final-v1.0`）** | 製作人 + 主協作 | ⏳ Pending | 目標 **2026-12-18 23:59**（忽略中間里程碑） |

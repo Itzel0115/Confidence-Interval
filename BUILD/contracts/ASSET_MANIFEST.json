@@ -1,8 +1,8 @@
 {
-  "manifest_version": "1.6",
+  "manifest_version": "1.9",
   "project": "信賴區間（行動代號：子午線） / Confidence Interval: Operation Meridian",
-  "scope": "Phase 1–3 (CH1《換座》＋CH2《紅隼名單》＋CH3《潮線》Wave 8 美術資產)",
-  "total_assets": 43,
+  "scope": "Phase 1–6 全六章完整資產 (CH1《換座》＋CH2《紅隼名單》＋CH3《潮線》Wave 8＋CH4《兩位阿爾托博士》Wave 9＋CH5《捷徑》Wave 10＋CH6《子午線》Wave 11)",
+  "total_assets": 69,
   "style_bible": {
     "style_name": "Angular Painterly Espionage Noir",
     "authoritative_references": [
@@ -44,7 +44,8 @@
       "prop": "酒紅深棕皮革資料夾（#5B312E / #5F463B）"
     },
     "mandatory_style_tokens_en": "Angular Painterly Espionage Noir style, hand-painted digital impasto gouache, visible directional brushstrokes following architectural and facial planes, hard-edged geometric facets, muted ink-blue (#1D252D) and slate-teal (#3C464A) cold nocturnal palette with restrained warm amber (#D79563) and burgundy (#5B312E) accents, high contrast, low-to-medium saturation, slight canvas grain, NOT 3D rendering, NOT photorealistic photography, NO anime or chibi, NO smooth airbrushed gradients, NO mirror-reflective wet floors, NO weapons, NO neon, NO sci-fi HUD or holograms, NO readable text or watermarks anywhere on the image.",
-    "mandatory_style_tokens_zh": "Angular Painterly Espionage Noir 畫風、手繪數位厚塗、可見的方向性筆觸、硬邊幾何切面、非 3D 渲染、非攝影；墨藍 #1D252D 與灰青 #3C464A 冷色暗部基底＋節制琥珀暖光 #D79563 與酒紅 #5B312E 點綴；無武器、無霓虹、無科幻 HUD、無鏡面反光地板、無動漫感、圖上嚴禁任何文字或水印。"
+    "mandatory_style_tokens_zh": "Angular Painterly Espionage Noir 畫風、手繪數位厚塗、可見的方向性筆觸、硬邊幾何切面、非 3D 渲染、非攝影；墨藍 #1D252D 與灰青 #3C464A 冷色暗部基底＋節制琥珀暖光 #D79563 與酒紅 #5B312E 點綴；無武器、無霓虹、無科幻 HUD、無鏡面反光地板、無動漫感、圖上嚴禁任何文字或水印。",
+    "portrait_consistency_lock": "All 1:1 character portraits (Wave 8+ onward) MUST strictly use: 30-degree left-facing 3/4 bust pose (head and shoulders turned slightly left toward the scene, BOTH eyes clearly visible), restrained warm amber rim light (#D79563, <= 1/10 of frame) from the back-right edge, and diagonal directional slate-teal impasto background (#303339 to #3C464A). Casimir Roche (58yo) is locked with a neatly trimmed aristocratic silver-grey short beard and slightly longer wavy silver-grey hair."
   },
   "assets": [
     {
@@ -799,6 +800,474 @@
       "qa_checklist": [
         "甲板欄杆一排暖小燈＋遠方港口起重機剪影＋薄霧夜海意境優美",
         "濕木無鏡面反光、無人入鏡、零文字"
+      ]
+    },
+    {
+      "id": "A44",
+      "wave": "wave9_ch4",
+      "category": "portrait",
+      "filename": "portrait_sabine.png",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_sabine.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/角色設計.png", "BUILD/game/public/assets/portraits/portrait_vanderbilt.png", "BUILD/game/public/assets/portraits/portrait_noor.png"],
+      "usage_in_game": "CH4 七層圖書室主講人＆CH6「另一把椅子」：羅許首席分析師薩賓娜・海爾（Sabine Hale，39 歲）通訊／對手狀態條頭像",
+      "prompt_template_zh": "用途：遊戲角色通訊頭像（半身特寫）｜比例：1:1｜構圖鎖定：嚴格統一「30° 朝左四分之三側面、雙眼清晰可見、右後側一道克制琥珀邊光（<= 1/10）、斜筆方向性厚塗灰青暗底（#303339 至 #3C464A）」。｜主題：39 歲歐洲女性首席分析師、前精算師薩賓娜・海爾（Sabine Hale），聰明冷冽、精準帶一絲識貨的專業玩味。深褐直短髮利落貼耳收於頸後（與艾達的不對稱側分明顯區隔）、硬邊幾何雕刻感高鼻樑與銳利眉眼、眼神冷靜帶淡淡審視笑意、薄唇微收。身穿剪裁極俐落的炭灰霧面西裝外套內搭深冷灰高領針織衫，無眼鏡、無耳機、無浮誇飾品、無武器。Angular Painterly Espionage Noir 畫風、可見方向性厚塗筆觸、硬邊幾何切面、非 3D、非攝影、圖上無文字。",
+      "prompt_template_en": "Square 1:1 (1024x1024) bust portrait strictly matching the Angular Painterly Espionage Noir brushwork and unified portrait framing of the attached portraits. MANDATORY POSE & LIGHTING LOCK: 30-degree left-facing three-quarter bust view (head and shoulders angled slightly left, BOTH eyes clearly visible), restrained warm amber rim light (#D79563, <= 1/10 of frame) from the back-right edge, diagonal directional impasto slate-teal background (#303339 to #3C464A). Subject: Sabine Hale, 39-year-old European chief analyst and former actuary (the rival mind). Sleek dark chestnut-brown hair tucked cleanly behind her ears into a low nape style (distinct from Ada's asymmetric bob), crisp carved geometric cheekbones and bridge of nose, sharp assessing eyes with a cool flicker of amused intelligence, composed unhurried mouth. Wearing a razor-tailored matte charcoal-grey blazer over a dark slate high-neck knit top, NO glasses, NO earpieces, NO flashy jewelry, NO weapons. Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO anime, NO text.",
+      "qa_checklist": [
+        "嚴格符合 30° 朝左 3/4、雙眼可見、右後側琥珀邊光、斜筆灰青底",
+        "髮型與艾達明顯區分，展現 39 歲前精算師冷靜銳利的對手氣場，圖上無文字"
+      ]
+    },
+    {
+      "id": "A45",
+      "wave": "wave9_ch4",
+      "category": "portrait",
+      "filename": "portrait_dask.png",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_dask.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/角色設計.png", "BUILD/game/public/assets/portraits/portrait_rainer.png", "BUILD/game/public/assets/portraits/portrait_roche.png"],
+      "usage_in_game": "CH4 七層圖書室評估官＆CH6 船長晚宴買家：伊沃・達斯克少校（Major Ivo Dask，38 歲）通訊／對手狀態條頭像",
+      "prompt_template_zh": "用途：遊戲角色通訊頭像（半身特寫）｜比例：1:1｜構圖鎖定：嚴格統一「30° 朝左四分之三側面、雙眼清晰可見、右後側一道克制琥珀邊光（<= 1/10）、斜筆方向性厚塗灰青暗底（#303339 至 #3C464A）」。｜主題：38 歲歐洲軍方情報技術評估官伊沃・達斯克少校（Major Ivo Dask），剛硬自負、講究秩序、眉頭略鎖帶不耐煩的專業防備感。修剪極短整齊的深棕軍式短髮、方正硬邊幾何下顎與緊繃眉骨、鬍渣刮得極乾淨。身穿深墨綠灰雙排扣便服毛呢大衣（非軍裝、無勳章）內搭漿燙硬領白灰襯衫與深色窄領帶，無眼鏡、無耳機、無武器。Angular Painterly Espionage Noir 畫風、可見方向性厚塗筆觸、硬邊幾何切面、非 3D、非攝影、圖上無文字。",
+      "prompt_template_en": "Square 1:1 (1024x1024) bust portrait strictly matching the Angular Painterly Espionage Noir brushwork and unified portrait framing of the attached portraits. MANDATORY POSE & LIGHTING LOCK: 30-degree left-facing three-quarter bust view (head and shoulders angled slightly left, BOTH eyes clearly visible), restrained warm amber rim light (#D79563, <= 1/10 of frame) from the back-right edge, diagonal directional impasto slate-teal background (#303339 to #3C464A). Subject: Major Ivo Dask, 38-year-old European military intelligence technical evaluator in civilian evening attire. Close-cropped neat dark-brown military haircut, square hard-edged geometric jaw and tense brow, clean-shaven, proud slightly impatient evaluative stare, tight lips. Wearing a structured dark olive-charcoal tailored civilian overcoat over a stiff pale-grey collared shirt and narrow dark tie (NO military insignia, NO medals, NO glasses, NO earpieces, NO weapons). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO anime, NO text.",
+      "qa_checklist": [
+        "嚴格符合 30° 朝左 3/4、雙眼可見、右後側琥珀邊光、斜筆灰青底",
+        "展現 38 歲軍官便服的硬派自負氣質，無勳章、無武器、圖上無文字"
+      ]
+    },
+    {
+      "id": "A46",
+      "wave": "wave9_ch4",
+      "category": "portrait",
+      "filename": "portrait_pell.png",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_pell.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/角色設計.png", "BUILD/game/public/assets/portraits/portrait_milo.png", "BUILD/game/public/assets/portraits/portrait_roche.png"],
+      "usage_in_game": "CH4 七層圖書室＆CH6 船長晚宴喜劇買家：尼爾斯・佩爾（Nils Pell，33 歲）通訊頭像",
+      "prompt_template_zh": "用途：遊戲角色通訊頭像（半身特寫）｜比例：1:1｜構圖鎖定：嚴格統一「30° 朝左四分之三側面、雙眼清晰可見、右後側一道克制琥珀邊光（<= 1/10）、斜筆方向性厚塗灰青暗底（#303339 至 #3C464A）」。｜主題：33 歲歐洲民間新創情報公司執行長尼爾斯・佩爾（Nils Pell），衣服太新、過分熱衷推銷「生態系與旅程」的喜劇型買家。刻意梳得整齊偏亮澤的淺棕側分髮、年輕帶一絲圓滑自信的半微笑、眼神發亮像在構思簡報投影片。身穿剪裁過於嶄新的深海藍細格西裝外套、敞開第一顆扣子的淺灰白襯衫與一小角暗酒紅口袋巾，無眼鏡、無耳機、無武器。Angular Painterly Espionage Noir 畫風、硬邊幾何切面、非動漫、圖上無文字。",
+      "prompt_template_en": "Square 1:1 (1024x1024) bust portrait strictly matching the Angular Painterly Espionage Noir brushwork and unified portrait framing of the attached portraits. MANDATORY POSE & LIGHTING LOCK: 30-degree left-facing three-quarter bust view (head and shoulders angled slightly left, BOTH eyes clearly visible), restrained warm amber rim light (#D79563, <= 1/10 of frame) from the back-right edge, diagonal directional impasto slate-teal background (#303339 to #3C464A). Subject: Nils Pell, a slick 33-year-old European private-intelligence startup CEO. Over-styled neatly swept light-brown side-parted hair, angular youthful features with an overly eager self-satisfied half-smile like a pitch-deck presenter. Wearing a brand-new crisp deep-navy tailored jacket, open-collar pale-grey dress shirt without tie, and a muted burgundy pocket square edge, NO glasses, NO earpieces, NO weapons. Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO anime, NO text.",
+      "qa_checklist": [
+        "嚴格符合 30° 朝左 3/4、雙眼可見、右後側琥珀邊光、斜筆灰青底",
+        "與 27 歲樸實米洛、58 歲貴族羅許氣質截然不同，展現年輕圓滑新創感，圖上無文字"
+      ]
+    },
+    {
+      "id": "A47",
+      "wave": "wave9_ch4",
+      "category": "illustration",
+      "filename": "il_sp4_01_library.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_01_library.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "BUILD/game/public/assets/illustrations/il_sp3_04_blue_room.png"],
+      "usage_in_game": "CH4 序幕第 4 格與 SP4A 七層圖書室技術說明會主實景（書牆、斜雨舷窗、投影光柱裡薩賓娜剪影、前排四張皮椅背影）",
+      "prompt_template_zh": "用途：16:9 前線敘事插畫（子午線號・七層圖書室說明會）｜比例：16:9｜主題：復古豪華郵輪七層靜謐圖書室的雨夜全景：四周是高聳深色胡桃木書牆與成排暗色精裝書脊，左側高大圓拱舷窗上斜流著墨藍夜雨。前景偏下可見四張深色皮椅的背影與坐姿剪影（一位銀白盤髮貴婦、一位精瘦紳士、兩位男性賓客，桌角擱著小雪莉酒杯）。長桌盡頭一具靜音投影機射出一道冷灰青光柱打在素暗布幕上（布幕僅抽象幾何曲線色塊，嚴禁可讀文字或數字），講台側邊站著一名身穿深炭灰套裝的修長女性剪影（薩賓娜），手持遙控器。冷墨藍 #1D252D 與灰青 #3C464A 暗部為主，僅壁燈與投影緣透出極克制琥珀暖光（暖色 <= 1/10）。Angular Painterly Espionage Noir 畫風、硬邊厚塗、無武器、圖上無文字。",
+      "prompt_template_en": "16:9 (1920x1080) nocturnal espionage narrative illustration strictly matching the Angular Painterly Espionage Noir brushwork of the attached Poster and Blue Room illustration. Scene: the hushed Deck Seven wood-paneled library aboard the vintage luxury liner The Meridian during a private rainy-night technical briefing. Tall dark mahogany bookshelves line the room; rain streaks diagonally down arched ship windows on the left. In the lower foreground, seen from behind in four dark leather armchairs, sit four poised silhouettes (a silver-haired aristocratic woman, a lean gentleman, and two male guests, small sherry glasses on side coasters). A tabletop projector casts a pale cool slate light beam onto a screen displaying only abstract geometric curve strokes (strictly NO readable text, NO letters, NO numbers). Standing beside the podium in the edge of the beam is the crisp silhouette of a slender woman in a charcoal suit (Sabine) holding a small clicker. Dominated by deep ink-blue (#1D252D) and slate-teal (#3C464A) shadows with restrained warm amber sconce accents (#D79563, warm area <= 1/10). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO neon, NO weapons, NO text.",
+      "qa_checklist": [
+        "深木書牆、斜雨舷窗、前排四張皮椅背影、投影光柱與薩賓娜剪影完整呈現",
+        "投影幕與書脊零可讀文字或亂碼，暖光 <= 1/10"
+      ]
+    },
+    {
+      "id": "A48",
+      "wave": "wave9_ch4",
+      "category": "illustration",
+      "filename": "il_sp4_02_night_train.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_02_night_train.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.png"],
+      "usage_in_game": "CH4 序幕第 3 格、B3 倫德站追時間與 B9 中央站動態漫畫插畫（雨夜 N37 列車衝過倫德鐵橋）",
+      "prompt_template_zh": "用途：16:9 戲劇敘事插畫（雨夜 N37 列車過倫德鐵橋）｜比例：16:9｜主題：厚重暴雨夜的歐洲港灣內陸高架桁架鐵橋遠景，一列深墨藍復古歐洲夜班快車正高速駛過鋼骨鐵橋，成排細小車窗連成一條俐落斜切的溫暖琥珀亮線（#D79563，總暖色 <= 1/10），車頭冷白偏暖光束劈開前方斜飛的墨藍雨幕。橋下是深冷灰青色翻湧河面與暗林剪影（硬邊厚塗色塊，嚴禁鏡面反光）。強烈的斜向推進動線，傳達「火車正在追回時間」的壓迫感。Angular Painterly Espionage Noir 畫風、硬邊幾何切面、無霓虹、圖上無文字或車號。",
+      "prompt_template_en": "16:9 (1920x1080) atmospheric nocturnal espionage illustration strictly matching the Angular Painterly Espionage Noir brushwork of the attached Poster. Scene: a vintage dark ink-blue European night express train speeding across a tall steel-truss railway bridge through driving rain at Lund Station. The train's receding row of small lit carriage windows slices diagonally across the cold dark frame as a crisp warm amber ribbon (#D79563, total warm area <= 1/10), while the locomotive headlight cuts through diagonal slate-blue rain streaks. Below the geometric bridge trusses lie dark slate-teal river water and distant pine silhouettes painted in opaque hard-edged impasto blocks (NO mirror reflections). Strong dynamic diagonal composition evoking relentless urgency. Deep ink-blue (#1D252D) and charcoal (#303339) nocturnal atmosphere. Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO neon, NO text or train numbers.",
+      "qa_checklist": [
+        "鋼架鐵橋＋高速夜車斜切琥珀車窗亮線＋暴雨氣勢到位",
+        "車身與橋面零文字／編號，河面無鏡面反光，暖色 <= 1/10"
+      ]
+    },
+    {
+      "id": "A49",
+      "wave": "wave9_ch4",
+      "category": "illustration",
+      "filename": "il_sp4_03_aalto_gangway.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_03_aalto_gangway.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.png"],
+      "usage_in_game": "CH4 SC4-05 21:58 全螢幕動態漫畫高潮定格（「請問，已經有人是我了嗎？」真正的阿爾托博士抵達雨中舷梯）",
+      "prompt_template_zh": "用途：16:9 全章高潮動態漫畫插畫（21:58 雨中舷梯・真阿爾托博士登場）｜比例：16:9｜主題：深夜雨中的九號碼頭與子午線號主舷梯口遠中景：高大深色船身與帶雨棚的木質舷梯斜向延伸至船艙入口，入口小接待桌後站著一名身穿制服的門房剪影正低頭核對名單。走上舷梯來到接待桌前的，是一位 52 歲微淋濕、瘦長溫和的中年學者（真正的彼得・阿爾托博士）：穿深棕灰厚呢長大衣、戴著細框眼鏡，一手提著一只老舊深皮行李箱、另一手正輕扶沾著雨滴的眼鏡，神情略帶困惑禮貌地望向接待員。冷墨藍雨夜與濕石碼頭（硬邊厚塗色塊、零鏡面反光），僅舷梯頂燈投下一小圈節制琥珀暖光（暖色 <= 1/10）。Angular Painterly Espionage Noir 畫風、無武器、圖上無文字。",
+      "prompt_template_en": "16:9 (1920x1080) pivotal climax motion-comic keyframe strictly matching the Angular Painterly Espionage Noir style of the attached Poster and Meridian ship illustration. Scene: 21:58 at the rain-swept covered wooden gangway of the moored luxury liner The Meridian at Pier Nine. Stepping up to the small reception lectern beneath the canopy is a rain-dampened, slender 52-year-old European academic (the real Dr. Pieter Aalto) in a heavy muted tweed overcoat and spectacles: one hand grips an old dark leather suitcase while the other gently adjusts his rain-flecked glasses, looking toward the uniformed steward silhouette behind the check-in desk with polite bewilderment. Behind him stretch the dark ink-blue hull, diagonal rain streaks, and wet stone pier rendered in opaque hard-edged blocks (NO mirror reflections). A single overhead gangway lantern casts a tight restrained pool of warm amber light (#D79563, <= 1/10 of frame) against deep ink-blue (#1D252D) and slate-teal (#3C464A) shadows. Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO weapons, NO text or signage.",
+      "qa_checklist": [
+        "淋雨瘦長眼鏡學者＋皮箱＋扶眼鏡姿勢＋接待台門房＋舷梯雨棚完整到位",
+        "船身、接待牌與行李箱上完全無可讀文字，無鏡面反光"
+      ]
+    },
+    {
+      "id": "A50",
+      "wave": "wave9_ch4",
+      "category": "illustration",
+      "filename": "il_sp4_04_service_corridor.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_04_service_corridor.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "BUILD/game/public/assets/illustrations/il_sp1_03_arcade_escape.png"],
+      "usage_in_game": "CH4 SP4B 第一部船內脫逃主插畫（子午線號船員通道「第二條走廊」）",
+      "prompt_template_zh": "用途：16:9 諜報潛行敘事插畫（子午線號・船員第二條走廊「巷子」）｜比例：16:9｜主題：復古郵輪內部鮮為客人所知的狹長船員專用工作走廊，強烈單點縱深透視：灰青與冷白漆面的厚重鋼板艙壁、裸露整齊的天花板深色管線與鉚釘結構、每隔一段垂掛一盞帶鐵網罩的微暗冷白／極淡琥珀工作燈（暖色 <= 1/10），走廊兩側設有一扇扇厚重密閉的金屬水密門與不鏽鋼餐車停靠凹位。走廊深處遠景可見一名身穿深炭灰長大衣的精瘦紳士背影剪影（奧斯卡，高度不超過畫面 1/5）正從容快步拐過轉角。極冷墨藍 #1D252D 與灰青 #3C464A 幾何切面陰影，地板為乾爽防滑霧面厚塗（嚴禁鏡面反光）。Angular Painterly Espionage Noir 畫風、無武器、圖上無文字。",
+      "prompt_template_en": "16:9 (1920x1080) atmospheric stealth espionage illustration strictly matching the Angular Painterly Espionage Noir brushwork and deep perspective of the attached Poster and Arcade illustration. Scene: 'The Second Corridor', a long narrow crew-only service passageway deep inside the vintage luxury liner The Meridian. Strong one-point perspective down painted slate-teal steel bulkhead walls, neatly bundled overhead ship pipes, heavy riveted watertight doors, and a parked stainless-steel service trolley tucked in an alcove. Sparse caged marine utility bulkhead lamps cast tiny restrained pools of pale amber light (#D79563, total warm area <= 1/10) across deep ink-blue (#1D252D) and charcoal (#303339) shadows. Far down the corridor (small figure <= 1/5 frame height), the lean silhouette of a gentleman in a dark charcoal overcoat (Oscar) turns smoothly around a corner without running. Matte non-slip painted deck floor (NO mirror reflections). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO weapons, NO text or deck numbers.",
+      "qa_checklist": [
+        "強單點縱深、天花板管線、金屬水密門與遠處大衣背影剪影氣氛極佳",
+        "地板無鏡面反光、牆上無文字編號、無武器"
+      ]
+    },
+    {
+      "id": "A51",
+      "wave": "wave9_ch4",
+      "category": "illustration",
+      "filename": "il_sp4_05_gangway_guards.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_05_gangway_guards.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "BUILD/game/public/assets/illustrations/il_sp4_03_aalto_gangway.png"],
+      "usage_in_game": "CH4 SP4B P4 三個出口與「羅許保全一直沒動」伏筆視覺鏡頭（從繫泊甲板仰望雨中舷梯口不動的剪影）",
+      "prompt_template_zh": "用途：16:9 諜報張力敘事插畫（雨中舷梯口・不動的羅許保全）｜比例：16:9｜主題：從三層繫泊甲板（前景可見整齊盤捲的濕潤粗麻纜繩與暗色鐵繫纜樁）往上方斜望四層主舷梯出口的仰角遠景。大雨如斜線傾瀉，上方燈光微亮的舷梯平台邊緣，站著三四道深色大衣剪影：其中兩道剪影姿態異常安靜筆直、紋絲不動，特別是右側一名極高大寬肩的男人在身前雙手交握冷靜站崗（羅許的保全，不畫清晰五官、不畫手部武器與腰際）。冷墨藍 #1D252D 與灰青 #3C464A 雨霧壓暗全場，僅舷梯入口一盞老船燈泛出克制琥珀光暈（暖色 <= 1/10）。Angular Painterly Espionage Noir 畫風、硬邊厚塗、無鏡面反光、圖上無文字。",
+      "prompt_template_en": "16:9 (1920x1080) moody nocturnal espionage illustration strictly matching the Angular Painterly Espionage Noir brushwork of the attached Poster and A49. Scene: low-angle view looking upward from the rain-soaked Deck Three mooring deck (foreground shows neatly coiled thick mooring ropes and dark iron bollards) toward the elevated Deck Four main gangway landing. Through slanted nocturnal rain, three to four dark overcoated silhouettes stand along the upper gangway rail: two stand strikingly still and unhurried in rigid guard posture, one notably broad-shouldered and tall with hands folded calmly in front of him (Roche's motionless security, silhouetted with no detailed faces and strictly NO weapons or waist holsters). Deep ink-blue (#1D252D) and slate-teal (#3C464A) rain mist dominates, with a single restrained warm amber gangway lamp (#D79563, <= 1/10 of frame). Opaque hard-edged painted wet steel (NO mirror reflections). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO text.",
+      "qa_checklist": [
+        "前景整齊纜繩＋仰望上方雨中舷梯口不動的高大寬肩剪影，氛圍懸疑克制",
+        "絕無武器或手部細節暴露、無鏡面反光、圖上無文字"
+      ]
+    },
+    {
+      "id": "A52",
+      "wave": "wave9_ch4",
+      "category": "illustration",
+      "filename": "il_sp4_06_drawbridge.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_06_drawbridge.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.png"],
+      "usage_in_game": "CH4 SP4B D3 22:29:48 全螢幕動態漫畫高潮（鹽倉開合橋柵欄橫桿輕擦 1968 年老轎車後車廂，拖船在水道旁等候）",
+      "prompt_template_zh": "用途：16:9 追逐高潮動態漫畫插畫（22:29 鹽倉開合橋・柵欄擦過老轎車）｜比例：16:9｜主題：暴雨夜歐洲舊港區的低角度斜向電影構圖：一座深灰鐵骨復古開合橋正響起紅燈準備升起，一輛深墨綠／炭藍色的 1968 年復古歐洲四門老轎車（車尾無文字車牌）正飛快衝過橋頭，正在下降的條紋木質平交道柵欄橫桿剛好輕輕敲擦在老轎車後車廂蓋上激起一小片雨花；橋旁黑藍港內水道裡，一艘老舊拖船剪影亮著兩點微小琥珀船燈靜靜等待開橋；遠處橋頭雨幕裡隱約可見另一對追車車燈正被迫急停。大面積深墨藍 #1D252D 與灰青 #3C464A 雨霧，僅車尾暗酒紅剎車燈、橋頭警示紅光與琥珀車燈點綴（暖紅面積 <= 1/10）。濕石板路面以硬邊厚塗色塊表現，嚴禁鏡面反光。Angular Painterly Espionage Noir 畫風、無武器、圖上無文字。",
+      "prompt_template_en": "16:9 (1920x1080) high-tension chase climax motion-comic illustration strictly matching the Angular Painterly Espionage Noir brushwork of the attached Poster. Scene: 22:29 in pouring nocturnal rain at the Salt Wharf vintage steel bascule drawbridge in an old European harbor. Low dramatic angle: a classic 1968 dark charcoal-slate European four-door sedan (blank unlettered rear plate) shoots past the bridgehead just as a descending striped wooden barrier arm taps lightly across the rear trunk lid in a spray of rain. Alongside the bridge in dark ink-blue canal water, the silhouette of an old harbor tugboat waits with two tiny warm amber deck lights; far behind in the rain mist on the far side of the barrier, a pursuing black sedan's headlights halt at the bridgehead. Deep ink-blue (#1D252D) and slate-teal (#3C464A) heavy rain dominates, with restrained muted burgundy tail-light glints (#7A2926), bridge warning lamp, and warm amber headlamp accents (total warm area <= 1/10). Wet cobblestones painted in opaque hard-edged impasto blocks (NO mirror reflections). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO neon, NO weapons, NO text or license letters.",
+      "qa_checklist": [
+        "1968 老轎車衝過正在放下的柵欄＋橫桿輕擦後車廂＋水道等待拖船＋後方被擋追車燈四要素齊全",
+        "無車牌文字、無橋牌字樣、濕路面無鏡面反光、暖色 <= 1/10"
+      ]
+    },
+    {
+      "id": "A53",
+      "wave": "wave9_ch4",
+      "category": "illustration",
+      "filename": "il_sp4_07_funicular_doors.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_07_funicular_doors.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["references/海報.png", "BUILD/game/public/assets/illustrations/il_sp1_02_tram_lift.png"],
+      "usage_in_game": "CH4 SP4B B15 22:41 全螢幕動態漫畫壓軸定格（末班上城纜車車門合上，追兵在六秒後拍打雨夜玻璃）",
+      "prompt_template_zh": "用途：16:9 壓軸收束動態漫畫插畫（22:41 末班上城纜車・車門合上六秒）｜比例：16:9｜主題：從歐洲古典木質與深色金屬上城纜車車廂內部往雨夜月台望出去的緊張瞬間：厚重帶復古弧形玻璃窗的雙開滑門正緩緩合上只剩最後一道細縫；透過沾滿雨珠的車門玻璃，可以看到冷清濕暗的石造老月台、高掛的一座復古圓形月台大鐘（無可讀數字）以及昏黃站燈（暖色 <= 1/10），月台盡頭兩道深色大衣奔跑剪影正衝向車廂卻已差了幾步來不及上車（不畫五官、不畫武器）。車廂前景一側僅露出深色木長椅扶手與一點微濕羊絨大衣衣角。深冷墨藍 #1D252D 與灰青 #3C464A 幾何切面厚塗，月台濕地零鏡面反光。Angular Painterly Espionage Noir 畫風、圖上無文字。",
+      "prompt_template_en": "16:9 (1920x1080) finale motion-comic keyframe strictly matching the Angular Painterly Espionage Noir brushwork of the attached Poster and Tram illustration. Scene: 22:41 inside the vintage timber-and-iron uphill funicular railcar looking outward toward the rain-drenched lower station platform. Heavy sliding glass-paned carriage doors are sliding shut with only a narrow sliver left between them. Through rain-streaked glass, the dim stone platform stretches under a vintage circular station clock (minimalist hands only, strictly NO digits or text) and a single restrained warm amber platform lamp (#D79563, total warm area <= 1/10). Two dark overcoated silhouettes sprint down the wet platform just steps too late to reach the closing doors (pure silhouettes, no detailed faces, NO weapons). In the foreground interior edge, only a dark wooden bench rail and the damp corner of a charcoal cashmere coat appear. Deep ink-blue (#1D252D) and slate-teal (#3C464A) atmosphere, opaque hard-edged wet stone strokes (NO mirror reflections). Hand-painted digital impasto gouache, visible directional brushstrokes, hard-edged geometric facets, NOT 3D render, NOT photography, NO neon, NO text.",
+      "qa_checklist": [
+        "車廂內望出＋即將合上的雙開滑門＋月台圓鐘（無數字）＋兩道趕不上的奔跑追兵剪影",
+        "無武器、無鏡面反光、零文字與數字，暖色 <= 1/10"
+      ]
+    },
+    {
+      "id": "A54",
+      "wave": "wave10_ch5",
+      "category": "illustration",
+      "filename": "il_sp5_01_laundry_quiet.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_01_laundry_quiet.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp3_04_blue_room.png", "BUILD/game/public/assets/illustrations/il_sp3_06_deck_night.png"],
+      "usage_in_game": "CH5 序幕第 1 格與 B01/B02 開場實景（白鴿洗衣店雨夜街景，對街路邊空無一車）",
+      "prompt_template_zh": "用途：16:9 前線敘事插畫（凌晨一點半・白鴿洗衣店雨夜街景）｜比例：16:9｜主題：從雨夜狹窄歐洲港區石板街對面望向一棟老舊兩層樓磚造角樓：一樓是投幣洗衣店，霧氣玻璃窗透出微冷淡青色光與幾台圓窗滾筒剪影；二樓僅有一扇窗亮著節制溫暖琥珀燈（#D79563，總暖色 <= 1/10），窗內可見一名精瘦男子坐在椅上的小比例側身剪影。關鍵敘事細節：店前與對街石板路邊完全空無一車、空無一人，只有斜飛細雨與暗藍濕潤石板路（霧面厚塗筆觸，嚴禁鏡面反光）。嚴格比照附圖霧面厚塗水粉筆觸，無黑線描邊、無過亮白光、無灰霧糊掉對比、無武器、圖上零文字或招牌字。",
+      "prompt_template_en": "16:9 (1920x1080) nocturnal espionage narrative illustration matching the exact matte painterly digital gouache brushwork, calm palette, and sculpted planes of the attached Blue Room and Night Deck references. Scene: 01:30 AM wide street view across a rain-washed old European harbor cobblestone street looking at a weathered two-story brick corner building housing a ground-floor coin laundromat. The steamy ground-floor windows emit a dim cool pale-slate glow showing circular dryer silhouettes; upstairs, a single second-floor window glows with restrained warm amber light (#D79563, total warm area <= 1/10) framing a small seated male silhouette. Crucial story detail: the street curb in front and across the road is COMPLETELY EMPTY with NO parked cars and NO pedestrians, only steady diagonal rain over dark matte cobblestone strokes (NO mirror-reflective wet floors). Deep ink-blue (#1D252D) and slate-teal (#3C464A) palette, matte opaque painterly edges, NO black ink outlines, NO dark comic-book lineart, NO harsh white glare, NO heavy grey fog, NO neon, NO weapons, NO readable signs or text.",
+      "qa_checklist": [
+        "一樓投幣洗衣店冷光＋二樓單一暖窗剪影＋對街完全空無一車（對照 A56 有車）",
+        "零黑線描邊、霧面厚塗、無看板文字、無鏡面反光地板"
+      ]
+    },
+    {
+      "id": "A55",
+      "wave": "wave10_ch5",
+      "category": "illustration",
+      "filename": "il_sp5_02_blue_thumb.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_02_blue_thumb.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp3_04_blue_room.png", "BUILD/game/public/assets/illustrations/il_sp3_05_chip_spin.png"],
+      "usage_in_game": "CH5 序幕第 3 格與 B07 藍廳記憶回溯（暖色桌燈下荷官拇指壓牌頂特寫剪影）",
+      "prompt_template_zh": "用途：16:9 記憶回憶特寫插畫（藍廳牌桌・壓牌拇指）｜比例：16:9｜主題：承接附圖藍廳的幽暗藍綠厚呢賭桌氛圍，低角度中近景特寫（不畫人臉）：上方一盞低垂老式罩燈投下一小圈節制暖琥珀光（#D79563，<= 1/10），前景暗影中一隻纖細優雅的手（荷官努兒的手剪影）正從深木牌靴抽出紙牌，大拇指微妙輕壓在最上方那張牌的邊角上，下方第二張牌緣微露一絲縫隙（純空白／抽象幾何牌背，絕無數字或花色文字）。背景失焦處隱約可見另一隻露出乾淨白襯衫袖口與炭灰西裝袖的紳士手（奧斯卡）平放在深色籌碼旁。深冷墨藍 #1D252D 與深青綠 #283A3B 霧面厚塗，無黑線描邊、無武器、零文字數字。",
+      "prompt_template_en": "16:9 (1920x1080) atmospheric memory close-up illustration matching the exact matte painterly digital gouache brushwork and moody nocturnal feel of the attached Blue Room and Chip Spin references (NO faces visible). Scene: low intimate angle across the dark blue-green baize card table inside the private Blue Room. Under a tight restrained pool of warm amber overhead lamp light (#D79563, <= 1/10 of frame), a slender dealer's hand in crisp shadow holds a dark wood dealing shoe, her thumb subtly pressing down on the edge of the top card so the faint corner of the second card beneath slips slightly forward (abstract matte card backs only, strictly NO numbers, NO suit letters, NO text). Softly receding across the dark baize lies a second pair of composed hands with crisp white shirt cuffs and charcoal wool sleeves resting calmly beside stacked dark casino chips. Deep ink-blue (#1D252D) and muted slate-teal (#3C464A) matte painterly brushwork, NO black ink outlines, NO dark comic-book lineart, NO bright glare, NO weapons, NO text.",
+      "qa_checklist": [
+        "低調張力特寫：拇指輕壓牌頂露第二張牌緣＋對面奧斯卡袖口剪影，不露臉",
+        "零文字數字、零黑線描邊、與 CH3 藍廳畫風連戲"
+      ]
+    },
+    {
+      "id": "A56",
+      "wave": "wave10_ch5",
+      "category": "illustration",
+      "filename": "il_sp5_03_car_outside.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_03_car_outside.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp3_06_deck_night.png", "BUILD/game/public/assets/illustrations/il_sp4_06_drawbridge.png"],
+      "usage_in_game": "CH5 序幕第 4 格與 B15《樓下的車》實戰主實景（從二樓窗內俯瞰對街雨中深色怠速轎車）",
+      "prompt_template_zh": "用途：16:9 諜報懸疑俯角插畫（B15 樓下的車）｜比例：16:9｜主題：從昏暗二樓公寓的深木窗框邊緣往樓下雨夜街道俯瞰（前景上緣與一側帶微暗木窗框與半拉窗簾剪影，營造偷看視角）：樓下對街濕石板路邊停著一台 1970 年代深炭藍歐洲四門轎車，車頭正對著洗衣店前門，排氣管冒出一縷極淡冷色怠速白氣、雨刷靜止未開，透過沾著細雨的擋風玻璃隱約可見駕駛座一道一動不動的男性剪影（不畫清晰五官）。車旁老式街燈投下極克制琥珀光點（暖色 <= 1/10），其餘全是深墨藍 #1D252D 與灰青 #3C464A 雨幕。濕路面用霧面厚塗筆觸，絕無鏡面反光、無黑線描邊、無車牌文字、無武器。",
+      "prompt_template_en": "16:9 (1920x1080) high-tension nocturnal espionage illustration matching the exact matte painterly digital gouache brushwork and moody harbor rain of the attached Night Deck and Drawbridge references. Scene: high-angle vantage looking down from inside a darkened second-floor apartment window (dark timber window muntins and pulled-back curtain edge framing the upper corner) onto the rainy European cobblestone street below. Parked motionless at the opposite curb, nose aimed toward the laundromat doorway, sits a dark charcoal-navy 1970s European four-door sedan (blank unlettered plate): faint pale exhaust rises from the idling tailpipe, windshield wipers remain completely still, and behind the rain-speckled glass sits one utterly motionless driver silhouette (no facial details). A single distant streetlamp casts a restrained warm amber accent (#D79563, <= 1/10 of frame) across deep ink-blue (#1D252D) and slate-teal (#3C464A) diagonal rain. Opaque matte wet stone strokes (NO mirror reflections), NO black ink outlines, NO dark comic-book lineart, NO bright white glare, NO heavy grey fog, NO weapons, NO text or digits.",
+      "qa_checklist": [
+        "二樓窗框俯看視角＋對街深色轎車雨刷未開＋駕駛座不動剪影＋微弱怠速排氣",
+        "無車牌文字、無黑線、無鏡面反光地板、暖色 <= 1/10"
+      ]
+    },
+    {
+      "id": "A57",
+      "wave": "wave10_ch5",
+      "category": "illustration",
+      "filename": "il_sp5_04_canal_umbrella.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_04_canal_umbrella.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp3_06_deck_night.png", "BUILD/game/public/assets/illustrations/il_sp1_03_arcade_escape.png"],
+      "usage_in_game": "CH5 B15 R-WATER 運河後門補救實景（雨夜運河步道，前方快步剪影與二十公尺後一把打開的深色雨傘）",
+      "prompt_template_zh": "用途：16:9 諜報遠景插畫（雨夜運河步道・二十公尺後的黑傘）｜比例：16:9｜主題：深夜傾盆細雨中的歐洲舊港區石造運河步道大遠景，強縱深透視：左側是深墨藍色微漾的運河水面與石砌河岸護欄，右側是緊閉漆黑的老磚倉庫牆面與稀疏懸掛的老式鐵燈（極節制琥珀光點 <= 1/10）。構圖焦點是兩個保持固定距離的小比例剪影：中景偏前一名精瘦穿長大衣未撐傘的男子快步沿河岸前行；後方二十公尺遠處，另一道撐著一把打開的深黑雨傘的高大剪影不疾不徐地跟著同一條路線（絕不奔跑、絕無武器）。深墨藍 #1D252D 與灰青 #3C464A 霧面厚塗，水面與石道絕無鏡面反光、無黑線描邊、無灰霧洗淡、圖上零文字。",
+      "prompt_template_en": "16:9 (1920x1080) wide atmospheric nocturnal espionage illustration matching the exact matte painterly digital gouache brushwork and deep perspective of the attached Night Deck and Arcade references. Scene: rain-drenched old European harbor stone canal embankment at night with strong receding perspective. To the left lies dark ink-blue canal water along a low stone parapet; to the right rise shuttered dark brick warehouse walls lined with sparse iron wall lanterns casting tiny restrained warm amber glows (#D79563, total warm area <= 1/10). Composition centers on the calm, measured distance between two small-scale silhouettes: in the midground ahead, a lean overcoated man without an umbrella walks briskly along the water's edge; twenty meters further back down the embankment, a second broad-shouldered silhouette under an open dark umbrella follows at the exact same unhurried pace (NOT running, NO weapons). Deep ink-blue (#1D252D) and slate-teal (#3C464A) matte painterly brushwork, opaque wet pavement and water strokes (NO mirror reflections), NO black ink outlines, NO comic lineart, NO heavy grey fog, NO text.",
+      "qa_checklist": [
+        "強縱深運河步道＋前方沒撐傘快步剪影與後方二十公尺不疾不徐的黑傘剪影",
+        "無武器、無鏡面反光、零黑線、零文字"
+      ]
+    },
+    {
+      "id": "A58",
+      "wave": "wave10_ch5",
+      "category": "illustration",
+      "filename": "il_sp5_05_night_shift.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_05_night_shift.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp3_04_blue_room.png", "BUILD/game/public/assets/illustrations/il_sp3_06_deck_night.png"],
+      "usage_in_game": "CH5 B15 投幣洗衣店樓下對坐實景（兩道剪影各坐一台烘乾機前、中間隔一台、地上掉落的小火柴盒）",
+      "prompt_template_zh": "用途：16:9 靜謐諜報張力插畫（凌晨三點・投幣洗衣店夜班對坐）｜比例：16:9｜主題：深夜安靜無人的歐洲老式投幣洗衣店內部側面中景：沿牆排列著一整排老式圓窗工業烘乾機，圓形玻璃窗裡旋轉的衣物透出克制微溫的淡琥珀內光（總暖色 <= 1/10）。面對機器的長凳上坐著兩名沉默的男性側面／四分之三背影剪影，兩人之間刻意隔著一台空機器保持禮貌距離：偏左是一名姿態端正挺直、身穿深炭灰大衣的精瘦男子（奧斯卡），偏右是一名寬肩穿深色夾克的沉穩看門人剪影；兩人中間磨損磁磚地上靜靜躺著一只小小的舊式木盒火柴。店外落地玻璃窗外是墨藍雨夜街道。深墨藍 #1D252D 與灰青 #3C464A 霧面厚塗，無黑線描邊、無武器、零文字數字。",
+      "prompt_template_en": "16:9 (1920x1080) quiet high-tension nocturnal espionage illustration matching the exact matte painterly digital gouache brushwork and restrained lighting of the attached Blue Room and Night Deck references. Scene: side medium-wide view inside a silent empty old European coin laundromat at 03:00 AM. A row of vintage industrial round-window tumble dryers lines the tiled wall, their spinning interiors emitting restrained pale warm amber light (#D79563, total warm area <= 1/10). Seated along the wooden bench facing the machines are two silent male silhouettes in side/three-quarter profile, deliberately separated by one empty dryer between them: on the left, a lean upright gentleman in a tailored charcoal overcoat (Oscar); further right, a broad-shouldered calm guard in a dark jacket. Resting on the matte worn floor tiles between their feet lies a tiny dropped wooden matchbox. Rain streaks down the dark street window behind them. Deep ink-blue (#1D252D) and slate-teal (#3C464A) matte gouache planes, NO mirror floors, NO black ink outlines, NO dark comic-book lineart, NO weapons, NO text or machine numbers.",
+      "qa_checklist": [
+        "一排圓窗烘乾機＋兩道剪影刻意隔一台並坐＋地上小火柴盒四要素到位",
+        "氣氛冷靜幽默帶張力、零文字數字、零黑線描邊"
+      ]
+    },
+    {
+      "id": "A59",
+      "wave": "wave10_ch5",
+      "category": "illustration",
+      "filename": "il_sp5_06_laundry_window.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_06_laundry_window.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp3_06_deck_night.png", "BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.png"],
+      "usage_in_game": "CH5 B14 04:25 最安靜的一通電話高潮實景（安全屋二樓窗內剪影望向港口三煙囪郵輪與樓下仍在的深色車）",
+      "prompt_template_zh": "用途：16:9 情感高潮靜謐插畫（04:25 安全屋窗邊・最安靜的一通電話）｜比例：16:9｜主題：從昏暗簡樸的白鴿洗衣店二樓臥室內部望向窗外的寬幅中遠景：深色木窗框將畫面俐落分割，前景偏左站著一名精瘦男子（奧斯卡）安靜望向窗外的背影剪影，一手微抬舉著電話聽筒或整理袖口。窗外是即將黎明前的深藍暴雨港灣：下方近處濕暗石板街邊，對街那台深色轎車依然安靜停在原地、雨刷未開；越過屋頂與港面，遠方九號碼頭靜靜停泊著附圖同款三支紅黑條紋煙囪的古典豪華郵輪子午線號剪影，船艙亮著幾點遙遠克制的琥珀星火（總暖色 <= 1/10）。深墨藍 #1D252D 與灰青 #3C464A 霧面厚塗，極致安靜深情，無黑線描邊、無灰霧、零文字。",
+      "prompt_template_en": "16:9 (1920x1080) quiet emotional climax illustration matching the exact matte painterly digital gouache brushwork of the attached Night Deck and Meridian Ship references. Scene: 04:25 AM inside the dim modest upstairs room above White Dove Laundry looking outward through tall dark timber window frames. Standing on the left in calm silhouetted profile/rear three-quarter view is a lean gentleman (Oscar) gazing out toward the harbor, quietly on a late-night phone call. Through the rain-streaked panes: down on the opposite wet stone curb, the same dark sedan still waits motionless with wipers off; beyond the rooftops across the dark ink-blue harbor water, the silhouette of the vintage three-funnel luxury liner The Meridian (matching the attached ship's three dark funnels with muted red bands) lies moored at Pier Nine with tiny distant amber cabin lights (total warm area <= 1/10). Deep ink-blue (#1D252D) and slate-teal (#3C464A) matte painterly brushwork, NO mirror water, NO black ink outlines, NO dark comic-book lineart, NO heavy grey fog, NO weapons, NO text.",
+      "qa_checklist": [
+        "室內窗框構圖＋左前靜立奧斯卡剪影＋樓下仍在的深色車＋遠方三煙囪子午線號連戲",
+        "極致安靜深沉氛圍、零黑線、零文字、暖色 <= 1/10"
+      ]
+    },
+    {
+      "id": "A60",
+      "wave": "wave11_ch6",
+      "category": "portrait",
+      "filename": "portrait_selwyn.png",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_selwyn.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/portraits/portrait_vanderbilt.png", "BUILD/game/public/assets/portraits/portrait_roche.png"],
+      "usage_in_game": "CH6 船長晚宴壓軸買家：塞爾溫上校（Colonel Aurel Selwyn，56 歲）通訊／晚宴頭像",
+      "prompt_template_zh": "用途：遊戲角色通訊頭像（半身特寫）｜比例：1:1｜構圖鎖定：嚴格對齊附圖范德堡夫人與羅許肖像，統一「30° 朝左四分之三側面、雙眼清晰可見、右後側一道克制琥珀邊光（<= 1/10）、斜筆方向性霧面厚塗灰青暗底（#303339 至 #3C464A）」。｜主題：56 歲寡言冷峻的歐洲高階軍情系買家塞爾溫上校（Colonel Aurel Selwyn）。極短俐落灰白鬢角軍人平分髮、削瘦如刀刻的冷靜臉龐與深沉無波的灰藍雙眼、嘴唇平直不帶笑意，氣場極度克制有威壓感（明顯與 58 歲貴族蓄鬚船東羅許、62 歲賴納區隔）。身穿剪裁硬挺的深炭灰雙排扣毛呢大衣與高領深色針織衣／暗色正裝，無勳章、無眼鏡、無耳機、無武器。霧面數位厚塗水粉，無黑線描邊、無動漫感、圖上零文字。",
+      "prompt_template_en": "Square 1:1 (1024x1024) bust portrait strictly matching the matte painterly digital gouache brushwork and unified framing of the attached Vanderbilt and Roche portraits. MANDATORY POSE & LIGHTING LOCK: 30-degree left-facing three-quarter bust view (head and shoulders angled slightly left, BOTH eyes clearly visible), restrained warm amber rim light (#D79563, <= 1/10 of frame) from the back-right edge, diagonal directional matte impasto slate-teal background (#303339 to #3C464A). Subject: Colonel Aurel Selwyn, an enigmatic 56-year-old European senior military-intelligence buyer. Close-cropped steel-grey hair, lean razor-sculpted clean-shaven face (clearly distinct from bearded Roche and older Rainer), still penetrating grey-blue eyes, flat unsmiling composed mouth radiating quiet finality. Wearing a crisp dark charcoal double-breasted wool coat over a dark high-collar formal shirt/turtleneck, NO medals, NO glasses, NO earpieces, NO weapons. Matte opaque painterly planes, NO black ink outlines, NO comic-book lineart, NOT 3D render, NOT photography, NO text.",
+      "qa_checklist": [
+        "嚴格符合 30° 朝左 3/4、雙眼可見、右後側琥珀光、斜筆灰青底",
+        "冷峻無鬚軍情高官氣質，與羅許／賴納／達斯克清楚區隔，零黑線、零文字"
+      ]
+    },
+    {
+      "id": "A61",
+      "wave": "wave11_ch6",
+      "category": "portrait",
+      "filename": "portrait_kroll.png",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_kroll.png",
+      "dimensions": { "width": 1024, "height": 1024 },
+      "aspect_ratio": "1:1",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/portraits/portrait_vanderbilt.png", "BUILD/game/public/assets/portraits/portrait_roche.png"],
+      "usage_in_game": "CH6 船長晚宴陰性對照與船員餐廳關鍵人物：子午線號保全主管巴斯蒂安・克羅爾（Bastian Kroll，50 歲，前安布拉大飯店夜班守衛）頭像",
+      "prompt_template_zh": "用途：遊戲角色通訊頭像（半身特寫）｜比例：1:1｜構圖鎖定：嚴格對齊附圖范德堡夫人與羅許肖像，統一「30° 朝左四分之三側面、雙眼清晰可見、右後側一道克制琥珀邊光（<= 1/10）、斜筆方向性霧面厚塗灰青暗底（#303339 至 #3C464A）」。｜主題：50 歲歐洲男性巴斯蒂安・克羅爾（Bastian Kroll），子午線號保全主管、前高級飯店夜班保安，體格寬肩敦實如花崗岩、短短的深灰棕平頭、方正剛毅的下顎線與微微粗獷的法令紋、眼神沉穩固執帶一絲被老熟人擺了一道的無聲錯愕。身穿深墨黑厚料保全西裝外套、白襯衫與深灰窄領帶，無耳機、無武器、無胸牌文字。霧面數位厚塗水粉，無黑線描邊、無動漫感、圖上零文字。",
+      "prompt_template_en": "Square 1:1 (1024x1024) bust portrait strictly matching the matte painterly digital gouache brushwork and unified framing of the attached Vanderbilt and Roche portraits. MANDATORY POSE & LIGHTING LOCK: 30-degree left-facing three-quarter bust view (head and shoulders angled slightly left, BOTH eyes clearly visible), restrained warm amber rim light (#D79563, <= 1/10 of frame) from the back-right edge, diagonal directional matte impasto slate-teal background (#303339 to #3C464A). Subject: Bastian Kroll, a broad-shouldered 50-year-old European head of ship security and former grand-hotel night guard. Short cropped dark salt-and-pepper buzz-cut hair, heavy square granite jawline, weathered brow and steady stoic eyes with a subtle flash of quiet recognition. Wearing a heavy dark charcoal security suit jacket, crisp white shirt, and plain narrow dark-grey tie, NO earpieces, NO weapons, NO badge text. Matte opaque painterly planes, NO black ink outlines, NO comic-book lineart, NOT 3D render, NOT photography, NO text.",
+      "qa_checklist": [
+        "嚴格符合 30° 朝左 3/4、雙眼可見、右後側琥珀光、斜筆灰青底",
+        "寬肩剛毅平頭保全主管體格，與奧斯卡／達斯克清楚區隔，零黑線、零文字"
+      ]
+    },
+    {
+      "id": "A62",
+      "wave": "wave11_ch6",
+      "category": "illustration",
+      "filename": "il_sp6_01_pier_boarding.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_01_pier_boarding.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.png", "BUILD/game/public/assets/illustrations/il_sp3_06_deck_night.png"],
+      "usage_in_game": "CH6 序幕第 1 格與 6A 登船實景（九號碼頭雨夜，奧斯卡從容走上燈火通明的主舷梯）",
+      "prompt_template_zh": "用途：16:9 電影敘事插畫（九號碼頭・走上主舷梯）｜比例：16:9｜主題：週日夜晚細雨中的九號碼頭，從碼頭低角度仰望停泊的古典豪華郵輪子午線號高聳深色船身與三支紅黑條紋煙囪（與附圖連戲）。一道斜向升上船艙的木質與黃銅護欄主舷梯亮著克制暖琥珀廊燈（暖色 <= 1/10），一名身穿剪裁筆挺深炭灰長大衣、內襯乾淨白襯衫領口的精瘦紳士背影剪影（奧斯卡）正雙手自然下垂、從容步上舷梯走向船艙入口。深墨藍 #1D252D 與灰青 #3C464A 霧面厚塗雨夜，石砌碼頭無鏡面反光、無黑線描邊、無武器、圖上零文字。",
+      "prompt_template_en": "16:9 (1920x1080) nocturnal espionage illustration matching the exact matte painterly digital gouache brushwork of the attached Meridian Ship and Night Deck references. Scene: low dramatic angle from rain-soaked Pier Nine looking upward at the towering dark hull and three red-banded funnels of the moored vintage luxury liner The Meridian. A covered wooden-and-brass main gangway climbs diagonally into the ship under restrained warm amber boarding lamps (#D79563, total warm area <= 1/10). Walking calmly up the gangway in rear three-quarter silhouette is a lean gentleman in a tailored charcoal overcoat with a crisp hint of white shirt collar (Oscar), poised and unhurried. Deep ink-blue (#1D252D) and slate-teal (#3C464A) nocturnal rain, opaque matte stone pier strokes (NO mirror reflections), NO black ink outlines, NO comic lineart, NO heavy grey fog, NO weapons, NO text.",
+      "qa_checklist": [
+        "與 A18 三煙囪子午線號連戲＋低角度斜向舷梯與從容登船剪影",
+        "零黑線描邊、無鏡面反光、零文字"
+      ]
+    },
+    {
+      "id": "A63",
+      "wave": "wave11_ch6",
+      "category": "illustration",
+      "filename": "il_sp6_02_captains_table.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_02_captains_table.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp3_04_blue_room.png", "BUILD/game/public/assets/illustrations/il_sp4_01_library.png"],
+      "usage_in_game": "CH6 序幕第 2 格與 6B 船長晚宴開場主實景（復古船長餐廳長桌、水晶燈與港口夜景、全員入座剪影）",
+      "prompt_template_zh": "用途：16:9 晚宴主場景插畫（子午線號・船長晚宴長桌）｜比例：16:9｜主題：復古豪華郵輪頂層船長私人餐廳的雨夜全景：深色胡桃木鑲板牆與高大拱形觀景窗外可見墨藍港灣遠燈。餐廳正中是一張鋪著素淨冷白亞麻桌布的長餐桌，桌上擺著水晶杯、銀餐具與低矮燭台，上方懸掛一盞典雅低亮度的復古水晶吊燈投出節制琥珀暖光（暖色 <= 1/10）。長桌主位坐著修長銀鬚船東剪影（羅許），兩側對坐著六道衣著考究的貴賓剪影（包括銀白盤髮貴婦、精瘦紳士與軍裝／西裝買家），長桌盡頭牆面掛著一塊深暗色展示幕（僅抽象線條色塊，嚴禁文字數字）。深墨藍 #1D252D 與灰青 #3C464A 霧面厚塗，無黑線描邊、無武器、圖上零文字。",
+      "prompt_template_en": "16:9 (1920x1080) grand nocturnal espionage illustration matching the exact matte painterly digital gouache brushwork and moody elegance of the attached Blue Room and Library references. Scene: wide interior of the private Captain's Dining Room aboard the vintage luxury liner The Meridian at night. Dark walnut wood paneling and tall arched harbor windows frame diagonal rain and distant port lights. Down the center stretches a long formal table draped in muted pale linen set with crystal glassware and silverware beneath a dimmed vintage chandelier casting restrained warm amber light (#D79563, total warm area <= 1/10). At the head of the table sits the poised silver-bearded shipowner silhouette (Roche), flanked by six formally dressed guest silhouettes (including an aristocratic silver-haired woman and suited gentlemen). At the far end stands a dim slate presentation screen showing only abstract painterly light shapes (strictly NO readable text, NO numbers). Deep ink-blue (#1D252D) and slate-teal (#3C464A) matte gouache, NO black ink outlines, NO dark comic-book lineart, NO bright glare, NO weapons, NO text.",
+      "qa_checklist": [
+        "長餐桌、低亮水晶燈、雨夜港景拱窗與七位貴賓剪影氣勢到位",
+        "展示幕零文字數字、暖色 <= 1/10、零黑線"
+      ]
+    },
+    {
+      "id": "A64",
+      "wave": "wave11_ch6",
+      "category": "illustration",
+      "filename": "il_sp6_03_kroll_doorway.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_03_kroll_doorway.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp3_04_blue_room.png", "BUILD/game/public/assets/illustrations/il_sp4_01_library.png"],
+      "usage_in_game": "CH6 6B 克羅爾被標瞬間戲劇定格（「……林德。」餐廳門邊寬肩克羅爾緩緩轉頭望向長桌）",
+      "prompt_template_zh": "用途：16:9 戲劇定格插畫（門邊克羅爾轉頭・「林德。」）｜比例：16:9｜主題：承接船長餐廳的深木與冷暗光影，中景偏左是一扇厚重深木雙開門邊，一名寬肩敦實、短平頭穿深黑西裝的五十歲保全主管（克羅爾）原本面朝門口站崗，此刻剛緩緩把頭與肩膀轉向右側長桌方向，臉部大半藏在冷青暗影裡，僅鼻樑與肩緣勾出一絲克制琥珀吊燈邊光（<= 1/10）。前景右側遠景失焦處隱約可見長桌一角與眾人僵住不動的剪影。極度凝結的十秒靜默張力。深墨藍 #1D252D 與灰青 #3C464A 霧面厚塗，無黑線描邊、無武器、圖上零文字。",
+      "prompt_template_en": "16:9 (1920x1080) dramatic stillness keyframe illustration matching the exact matte painterly digital gouache brushwork of the attached Blue Room and Library references. Scene: inside the hushed wood-paneled Captain's Dining Room. Standing beside the heavy dark timber double doors on the left stands the broad-shouldered, short-cropped head of security (Bastian Kroll, 50) in a dark suit; he has just turned his head slowly toward the formal dining table on the right, his angular profile mostly in cool slate shadow with only a thin restrained warm amber chandelier rim highlight (#D79563, <= 1/10 of frame). Across the right midground, blurred silhouettes of seated dinner guests sit frozen in stunned silence. Thick palpable stillness. Deep ink-blue (#1D252D) and slate-teal (#3C464A) matte painterly brushwork, NO black ink outlines, NO dark comic-book lineart, NO weapons, NO text.",
+      "qa_checklist": [
+        "門邊寬肩克羅爾緩慢轉頭看向長桌的十秒靜默張力",
+        "無武器、零黑線描邊、暖色 <= 1/10"
+      ]
+    },
+    {
+      "id": "A65",
+      "wave": "wave11_ch6",
+      "category": "illustration",
+      "filename": "il_sp6_04_dinner_collapse.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_04_dinner_collapse.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp3_04_blue_room.png", "BUILD/game/public/assets/illustrations/il_sp4_01_library.png"],
+      "usage_in_game": "CH6 6B 拍賣潰散瞬間（兩位買家起身推開椅子離席，唯獨主位銀鬚羅許從容摺起餐巾）",
+      "prompt_template_zh": "用途：16:9 戲劇高潮插畫（6B 晚宴拍賣潰散）｜比例：16:9｜主題：同一座船長餐廳長桌的對角寬景：餐桌兩側已有兩名西裝買家剪影怒氣沖沖站起身、木椅被推開斜在一旁準備離席，桌上酒杯與文件散亂；唯獨長桌盡頭主位上，銀鬚船東（羅許）依然端坐不動，低頭雙手從容將白色亞麻餐巾平整對摺放在盤邊，一旁銀髮貴婦剪影冷眼舉杯未動。深墨藍 #1D252D 與灰青 #3C464A 霧面厚塗，低亮琥珀吊燈光 <= 1/10，無黑線描邊、無武器、圖上零文字。",
+      "prompt_template_en": "16:9 (1920x1080) dramatic climax illustration matching the exact matte painterly digital gouache brushwork of the attached Blue Room and Library references. Scene: angled wide view down the Captain's Dining Room table as the auction collapses. Along the sides, two suited male buyer silhouettes have abruptly risen to walk out, wooden chairs pushed askew beside abandoned glasses and folders. In stark calm contrast at the head of the table, the silver-bearded shipowner silhouette (Roche) remains seated, serenely folding his pale linen napkin beside his plate, while a silver-haired aristocratic woman calmly holds her glass. Deep ink-blue (#1D252D) and slate-teal (#3C464A) matte painterly brushwork, restrained warm amber chandelier glow (#D79563, <= 1/10), NO black ink outlines, NO dark comic-book lineart, NO weapons, NO text.",
+      "qa_checklist": [
+        "買家推椅起身離席 vs 主位羅許冷靜摺餐巾的強烈戲劇對比",
+        "零文字、零黑線、暖色 <= 1/10"
+      ]
+    },
+    {
+      "id": "A66",
+      "wave": "wave11_ch6",
+      "category": "illustration",
+      "filename": "il_sp6_05_server_rack.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_05_server_rack.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp4_04_service_corridor.png", "BUILD/game/public/assets/illustrations/il_sp3_04_blue_room.png"],
+      "usage_in_game": "CH6 序幕第 3 格與 6D 事務長辦公室機架 R-2 主實景（六格硬碟抽取盒微弱綠點＋蹲著觀察的剪影）",
+      "prompt_template_zh": "用途：16:9 潛行敘事插畫（6D 事務長辦公室・機架 R-2 六台硬碟）｜比例：16:9｜主題：復古郵輪事務長室極為昏暗的角落，無開啟主燈，僅門縫漏進極細一條克制暖琥珀走廊光（<= 1/10）。靠牆立著一台復古厚重深灰烤漆工業金屬伺服器機架，打開的鐵門內整齊橫排／縱排著六個相同的黑色硬碟抽取盒（嚴禁畫成科幻發光全息牆或霓虹燈，只畫極微小低飽和的冷青綠指示小點，其中兩三個微亮）。前景蹲在機架前的是一名穿深炭灰西裝大衣的精瘦剪影（奧斯卡），手懸在半空全神貫注盯著微弱指示燈。深墨藍 #1D252D 與炭灰 #303339 霧面厚塗，無黑線描邊、無武器、零文字或編號。",
+      "prompt_template_en": "16:9 (1920x1080) quiet stealth espionage illustration matching the exact matte painterly digital gouache brushwork of the attached Service Corridor and Blue Room references. Scene: darkened corner inside the vintage ship purser's office with main lights off; only a razor-thin warm amber slit (#D79563, <= 1/10) leaks under the closed doorway. Against the steel bulkhead stands an industrial dark-slate metal equipment rack with its mesh door swung open, revealing six identical matte-black removable hard-drive bays with tiny understated muted sage-green indicator pinpoint LEDs (authentic utilitarian hardware, strictly NO glowing sci-fi holograms, NO neon strips). Crouched in the foreground shadow before the rack is the lean silhouette of a gentleman in a dark suit coat (Oscar), one hand poised motionless near the latches as he watches the blinking pinpoints. Deep ink-blue (#1D252D) and charcoal (#303339) matte painterly brushwork, NO black ink outlines, NO dark comic-book lineart, NO weapons, NO readable labels or digits.",
+      "qa_checklist": [
+        "寫實低調工業機架＋六個相同抽取盒與微小綠點＋蹲姿剪影（絕無科幻霓虹感）",
+        "無文字編號、零黑線描邊、暖色 <= 1/10"
+      ]
+    },
+    {
+      "id": "A67",
+      "wave": "wave11_ch6",
+      "category": "illustration",
+      "filename": "il_sp6_06_sabine_radio.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_06_sabine_radio.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp3_04_blue_room.png", "BUILD/game/public/assets/illustrations/il_sp3_06_deck_night.png"],
+      "usage_in_game": "CH6 序幕第 4 格與 6E 薩賓娜無線電室對局主實景（九層無線電室舷窗內，三聯冷光螢幕與手按耳機剪影）",
+      "prompt_template_zh": "用途：16:9 巔峰對局插畫（6E 九層無線電室・另一把椅子）｜比例：16:9｜主題：從雨夜九層甲板外部微斜望進子午線號無線電室的厚重鋼框觀景窗（亦可微偏室內背影視角）：幽暗狹長的控制室內擺著三台發散微冷灰青光的類比螢幕（僅抽象海圖線條與波紋，零文字數字），螢幕前深色轉椅上坐著一名身穿俐落炭灰西裝的修長女性剪影（薩賓娜，短髮耳下輪廓），一隻手冷靜輕按在左耳耳機上，宛如艾達 2304 室的冷色鏡像。玻璃上掛著斜飛夜雨，下方遠處港灣與兩艘拖船剪影在暗海面隱約浮現（暖色船燈 <= 1/10）。深墨藍 #1D252D 與灰青 #3C464A 霧面厚塗，無黑線描邊、無霓虹、無武器、圖上零文字。",
+      "prompt_template_en": "16:9 (1920x1080) climactic duel espionage illustration matching the exact matte painterly digital gouache brushwork of the attached Blue Room and Night Deck references. Scene: moody view into the Deck Nine ship radio room aboard The Meridian through a rain-streaked steel-framed marine window (dark ink-blue harbor and distant tugboat shapes faintly visible beyond). Inside the quiet dark cabin, three muted cool-slate analog monitors glow softly with abstract line strokes (strictly NO readable text, NO digits, NO sci-fi HUD). Seated in a swivel chair before the monitors is the crisp silhouette of a slender woman in a tailored charcoal jacket (Sabine, neat chin-length hair), one hand resting calmly against her headset, mirroring Ada's Room 2304 posture across the water. Deep ink-blue (#1D252D) and slate-teal (#3C464A) palette with minimal distant warm amber port lights (#D79563, <= 1/10). Matte painterly brushwork, NO black ink outlines, NO dark comic-book lineart, NO neon, NO weapons, NO text.",
+      "qa_checklist": [
+        "三聯冷光螢幕＋坐椅手按耳機的修長女性剪影＋雨夜舷窗，與艾達工作站形成強烈鏡像對比",
+        "無科幻 HUD、零文字數字、零黑線"
+      ]
+    },
+    {
+      "id": "A68",
+      "wave": "wave11_ch6",
+      "category": "illustration",
+      "filename": "il_sp6_07_gangway_exit.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_07_gangway_exit.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.png", "BUILD/game/public/assets/illustrations/il_sp3_06_deck_night.png"],
+      "usage_in_game": "CH6 6E 23:18 撤離高潮與 23:48 防波堤收尾（收起中的主舷梯離碼頭半公尺，大衣剪影踏上雨夜九號碼頭，遠方拖船拖離子午線號）",
+      "prompt_template_zh": "用途：16:9 壓軸撤離高潮插畫（23:18 九號碼頭・最後半公尺）｜比例：16:9｜主題：暴雨夜九號碼頭寬銀幕低角構圖：右側高大深色的子午線號已經解纜微微離岸，兩艘老舊港灣拖船正亮著克制暖琥珀航行燈拉緊拖纜；收吊中的厚重木質主舷梯最底端剛剛離濕潤石頭碼頭抬高半公尺，一名身穿長炭灰大衣的精瘦紳士剪影（奧斯卡）正俐落踏落碼頭石面，大衣下擺被海風雨勢微微吹揚，前方一盞老碼頭鐵柱街燈投下一小圈孤獨的暖琥珀光暈（總暖色 <= 1/10）。深墨藍 #1D252D 與灰青 #3C464A 霧面厚塗，石板碼頭與海面零鏡面反光、無黑線描邊、無武器、圖上零文字。",
+      "prompt_template_en": "16:9 (1920x1080) finale escape climax illustration matching the exact matte painterly digital gouache brushwork of the attached Meridian Ship and Night Deck references. Scene: wide low-angle view of rain-swept Pier Nine at 23:18. On the right, the massive dark hull of the vintage liner The Meridian is already easing away from the stone quay while two harbor tugboats pull taut towlines with tiny warm amber navigation lights. The ship's heavy wooden main gangway is winching upward, its bottom step half a meter above the pier; a lean gentleman in a wind-swept dark charcoal overcoat (Oscar, silhouetted) has just stepped cleanly onto the wet stone quay beneath a lone iron pier lamp casting a restrained warm amber pool (#D79563, total warm area <= 1/10). Deep ink-blue (#1D252D) and slate-teal (#3C464A) diagonal rain, opaque matte stone and harbor water strokes (NO mirror reflections), NO black ink outlines, NO dark comic-book lineart, NO heavy grey fog, NO weapons, NO text.",
+      "qa_checklist": [
+        "微微離岸的子午線號＋拖船＋離地半公尺收起中的舷梯＋踏上九號碼頭的大衣剪影",
+        "電影史詩收束感、零黑線、無鏡面反光、零文字"
+      ]
+    },
+    {
+      "id": "A69",
+      "wave": "wave11_ch6",
+      "category": "illustration",
+      "filename": "il_sp6_08_ironed_paper.png",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_08_ironed_paper.png",
+      "dimensions": { "width": 1920, "height": 1080 },
+      "aspect_ratio": "16:9",
+      "transparent_required": false,
+      "reference_images_to_attach": ["BUILD/game/public/assets/illustrations/il_prologue_empty_chair.png", "BUILD/game/public/assets/illustrations/il_sp3_04_blue_room.png"],
+      "usage_in_game": "CH6 終章尾聲《燙平的報紙》全劇最終畫面（七天後 2304 室雨夜：工作站旁多出一把椅子、桌上平展一份燙平的報紙與一顆二十面骰）",
+      "prompt_template_zh": "用途：16:9 全劇最終定格插畫（終章尾聲・燙平的報紙與兩把椅子）｜比例：16:9｜主題：與開頭 A11《空轉椅》遙相呼應的溫柔閉環！深夜細雨的 2304 室分析工作站中近景：深木桌面被右側黃銅檯燈照出克制溫潤的琥珀暖光（暖色 <= 1/10），三聯冷光螢幕處於平靜待命狀態；原本只有一張空椅的位置，現在旁邊安靜地多出了一把深色皮質椅子。深木桌面上平平整整地放著一份被燙得毫無摺痕的折疊報紙（純報紙版面色塊筆觸，嚴禁任何可讀文字或標題）、一只溫熱的馬克杯、以及靜靜停在桌角的一顆暗青灰霧面二十面骰子（嚴禁骰面寫出清晰數字）。背後高大石造拱窗外是平靜的深墨藍雨夜城市。深墨藍 #1D252D 與灰青 #3C464A 霧面厚塗，安靜餘韻極強，無黑線描邊、無武器、圖上零文字。",
+      "prompt_template_en": "16:9 (1920x1080) quiet full-circle series finale illustration echoing the Room 2304 mood of the attached Empty Chair and Blue Room references. Scene: medium close-up of the north analyst workstation in Room 2304 on a quiet rainy night seven days later. Beside the dark leather analyst chair now sits a second matching chair pulled up calmly beside the desk. On the dark wooden desk beneath a small brass lamp casting a restrained warm amber pool (#D79563, <= 1/10 of frame) lies a crisp folded newspaper pressed completely flat without a single crease (abstract grey column strokes only, strictly NO readable text or headlines), a warm ceramic mug, and a small matte dark-slate twenty-sided polyhedral die resting quietly near the edge (no legible numerals). Three calm cool-slate monitors glow softly behind; tall arched stone windows frame gentle nocturnal rain over an ink-blue city (#1D252D, #3C464A). Matte painterly digital gouache brushwork, NO black ink outlines, NO dark comic-book lineart, NO weapons, NO text.",
+      "qa_checklist": [
+        "與 A11 空椅序幕形成完美視覺閉環：兩把椅子＋平展無皺的燙平報紙＋暗青二十面骰＋拱窗細雨",
+        "報紙與骰面零可讀文字／數字、零黑線、暖色 <= 1/10"
       ]
     }
   ]

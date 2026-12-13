@@ -22,6 +22,13 @@ export const SPEAKER_ZH: Record<Speaker, string> = {
   DEALER: '見習發牌員',
   OLDMAN: '韋斯特霍姆',
   HOSTESS: '藍廳接待',
+  SABINE: '薩賓娜',
+  DASK: '達斯克少校',
+  PELL: '佩爾',
+  AALTO: '阿爾托博士',
+  BENNO: '班諾',
+  SELWYN: '塞爾溫上校',
+  KROLL: '克羅爾',
 }
 
 // ---------------------------------------------------------------- 現場時鐘（C2 無框全寬類比桌面時計）

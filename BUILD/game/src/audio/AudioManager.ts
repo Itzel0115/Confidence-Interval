@@ -476,6 +476,50 @@ class AudioManagerImpl {
     this.noiseBurst(t + 0.12, 0.05, 0.08, 'lowpass', 900, 0.8)
   }
 
+  /** CH4 遠方夜車汽笛：低沉雙音（略帶走音的電氣列車號角），用於倫德站與中央站更新。 */
+  trainWhistle() {
+    if (!this.ctx) return
+    const t = this.ctx.currentTime + 0.05
+    this.duckRain(-4, 2600)
+    for (const [f, d, g] of [[233.1, 0, 0.07], [277.2, 0, 0.055], [233.1, 1.15, 0.06], [293.7, 1.15, 0.05]] as [number, number, number][]) {
+      this.tone(f, t + d, 0.95, g, 'sawtooth')
+      this.tone(f * 0.5, t + d, 0.95, g * 0.6, 'triangle')
+    }
+    this.noiseBurst(t, 2.2, 0.04, 'lowpass', 420, 0.7)
+  }
+
+  /** CH4 二十秒斷訊：短促靜電嘶聲，戛然而止。 */
+  radioDrop() {
+    if (!this.ctx) return
+    const t = this.ctx.currentTime + 0.02
+    this.noiseBurst(t, 0.42, 0.28, 'bandpass', 2600, 0.8)
+    this.noiseBurst(t + 0.05, 0.3, 0.12, 'highpass', 5200, 0.7)
+    this.tone(1150, t + 0.38, 0.05, 0.05, 'square')
+  }
+
+  /** CH4 鹽倉開合橋警鈴：金屬三連叮叮。 */
+  gateBell() {
+    if (!this.ctx) return
+    const t0 = this.ctx.currentTime + 0.03
+    this.duckRain(-6, 2200)
+    for (let i = 0; i < 3; i++) {
+      const t = t0 + i * 0.42
+      this.noiseBurst(t, 0.015, 0.2, 'highpass', 3800, 1)
+      this.tone(1760, t, 0.5, 0.09, 'triangle')
+      this.tone(1760 * 2.76, t, 0.25, 0.03, 'sine')
+      this.tone(1975.5, t + 0.12, 0.42, 0.06, 'triangle')
+    }
+  }
+
+  /** CH4 投影鏡像快門：低沉微弱的機械喀嚓。 */
+  shutterClick() {
+    if (!this.ctx) return
+    const t = this.ctx.currentTime + 0.02
+    this.noiseBurst(t, 0.03, 0.3, 'bandpass', 1400, 1.4)
+    this.tone(320, t, 0.06, 0.08, 'square')
+    this.noiseBurst(t + 0.07, 0.025, 0.18, 'bandpass', 900, 1.4)
+  }
+
   uiTick() {
     if (!this.ctx) return
     this.tone(1200, this.ctx.currentTime, 0.04, 0.04, 'sine')

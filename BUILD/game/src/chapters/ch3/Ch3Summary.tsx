@@ -10,6 +10,7 @@ import { SUSP_FACE, fmtMoney, gradeCh3, referenceBlue, referenceMain, suspFlag }
 import type { Grade } from './core'
 import { blueDeck, buildSp3Script, mainDeck, sp3 } from './data'
 import { saveCh3Flags, useStartCh3 } from './start'
+import { useChapterEntry } from '../entries'
 
 const LINE_FOR: Record<Grade, string> = { A: 'CH3_095A', B: 'CH3_095B', C: 'CH3_095C' }
 const STAMP_INK: Record<Grade, string> = { A: '#9fc3a9', B: '#C89A5B', C: '#D0837B' }
@@ -36,6 +37,7 @@ export function Ch3Summary() {
   const { gs, reset, go, script: lines } = useEngine()
   const lab = useRLab()
   const startCh3 = useStartCh3()
+  const ch4Entry = useChapterEntry<(f: { reached20k: boolean; vdbSuspicion: number; rapport: number; blueNet: number }, tie: 'CRIMSON' | 'NAVY' | 'SELF') => Promise<boolean>>(4)
   const ch3 = gs.ch3
   const [expanded, setExpanded] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -228,7 +230,7 @@ export function Ch3Summary() {
         </div>
 
         <div className="mt-4 flex items-center justify-end gap-2">
-          <span className="mr-auto font-serif-tc text-[12.5px] tracking-[0.15em] text-[#8FA1AB]">星期日晚上九點，船長晚宴。卷宗第肆號整理中</span>
+          <span className="mr-auto font-serif-tc text-[12.5px] tracking-[0.15em] text-[#8FA1AB]">星期日晚上九點，船長晚宴。</span>
           <button
             className="choice !w-auto px-5"
             onClick={() => {
@@ -249,8 +251,23 @@ export function Ch3Summary() {
             }}
             data-testid="ch3-replay"
           >
-            重玩本章 ▸
+            重玩本章
           </button>
+          {ch4Entry.ready && (
+            <button
+              className="choice choice-accent !w-auto px-5"
+              disabled={busy}
+              onClick={async () => {
+                setBusy(true)
+                const f = { reached20k: reached, vdbSuspicion: suspFlag(susp), rapport: 2, blueNet }
+                saveCh3Flags({ ...f, flaggedLuck: ch3.flagged })
+                if (!(await ch4Entry.start(f, ch3.tie))) setBusy(false)
+              }}
+              data-testid="ch3-next-ch4"
+            >
+              繼續下一章：肆・兩位阿爾托博士 ▸
+            </button>
+          )}
         </div>
       </motion.div>
     </div>
