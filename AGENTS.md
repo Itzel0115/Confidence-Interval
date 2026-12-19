@@ -6,6 +6,20 @@
 
 ## 目前交接
 
+<a id="local-main-r2-ch1-ch5-20261219"></a>
+### 本機 `main` 整併（第二輪 CH1～CH5 全合流）＋CH4 開橋風險牌統計修正回報（2026-12-19）
+
+**Antigravity · 依製作人指示：① 在整合分支 `round2/kestrel-slides-sync` 修正 CH4 港區 D3 地圖風險牌之統計措辭並改讀 R5 真值來源；② 將完整第二輪 CH1～CH5 進度（含 CH4 UI 精修、CH5 Fix 2、CH4×CH5 紅隼簡報同步與本次 D3 修正）零衝突整併至本機 `main` 分支（獨立乾淨 worktree `D:\Projects\Statsoft_final_wt\main`）。遊戲程式碼僅留本機未推 GitHub（遠端 `origin/main` 依指示僅推送本頁 `AGENTS.md`），原主資料夾 `D:\Projects\Statsoft_final` 與各第二輪 worktree 皆未動。**
+
+- **提交紀錄（均留本機，未推遊戲程式碼）**：
+  1. `03ca743`（`round2/kestrel-slides-sync`）`fix(ch4): clarify 22:30 bridge label wording and read R5 p_rain truth`
+     - [HarbourStage.tsx](BUILD/game/src/chapters/ch4/HarbourStage.tsx)：為 `TagLabel` 新增可選 `sub` 雙行支援；`D3` `cross` 風險牌由原本寫死且統計語意有誤的「`22:30 開橋機率 31.1%`」，改為雙行「**`22:30 開橋`**／**`雨天估計有 31.1% 的機會趕不上`**」，數值改於函式內直接讀取 `sp4().harbor.r5.p_rain` 並共用 `BridgeStrip.tsx` 匯出的 `pct()` 格式化（與 R5 判題及開橋紙帶 100% 同源，不影響模組頂層純函式載入）。
+     - [ch4-harbour.ts](BUILD/game/src/checks/ch4-harbour.ts)：補加回歸斷言，確認 `HarbourStage.tsx` 不再含「`開橋機率`」且改讀 `sp4().harbor.r5.p_rain` 與 `pct(`。
+     - 實拍 `BUILD/qa/round2_kestrel_sync/{1280x720,1920x1080}/ch4_D3_hover_cross.jpg` 目視驗收確認雙行標籤清晰置中、無遮車、無壓橋頭、零 console error。
+  2. `2a0d39e`（本機 `main`，worktree `D:\Projects\Statsoft_final_wt\main`）`merge: integrate Round 2 CH1-CH5 (incl. CH4/CH5 Kestrel slide sync & D3 fix) into local main`
+     - 先將本機 `main` 快轉對齊 `origin/main`（`d83ab48`），再零衝突合併 `round2/kestrel-slides-sync`（`03ca743`）；核對全機 5 條第二輪分支（`round2/batch1-tideline-replay`、`ch4-briefing`、`ch4-library`、`ch4-ship`、`ch5-all`）未合入提交數皆為 **0**。
+- **本機 `main` 驗證結果**：於 `D:\Projects\Statsoft_final_wt\main\BUILD\game` 跑完 `npx tsc -b`（0 錯誤）、`npm run check`（**147 / 147 項全部通過**）、`npm run build`（成功，掃描 148 個媒體檔）。本機開玩最新 CH1～CH5 可直接於 `D:\Projects\Statsoft_final_wt\main\BUILD\game` 執行 `npm run dev`。
+
 <a id="kestrel-slides-sync-20261219"></a>
 ### CH4 × CH5 紅隼（KESTREL）簡報視覺升級與跨章同步回報（2026-12-19）
 
