@@ -6,6 +6,30 @@
 
 ## 目前交接
 
+<a id="ch4-ui-polish-20261219"></a>
+### CH4 視覺質感與 UI 介面精修回報（2026-12-19）
+
+**Antigravity · 依 `CH4_UI_POLISH_SPEC.md`（視覺基準 `CH4_review/ch4_ui_redesign_preview.html`），於主資料夾 `D:\Projects\Statsoft_final`、本地分支 `round2/batch1-tideline-replay`（從 `2d537f4` 起）完成全部 10 項冷暗復古諜戰視覺質感精修、全章自動化檢查、雙解析度與減少動態實打截圖、其他五章回歸及兩份 `sp4_session.R` 實跑驗收。全部提交留在本地分支（未推遊戲分支、未提交未追蹤附件、未碰 `round2/ch5-all`、未刪 worktree／分支）。**
+
+- **提交（本地 `round2/batch1-tideline-replay`，最新 HEAD `33caf6d`，未推遠端）**：
+  1. `7bd8b19` `feat(ch4): enlarge boarding cutaway, align inner-hull deck labels, add intel strip`（項目 1）
+  2. `df36cdd` `feat(ch4): player-paced library intro with brass dossier callouts and roster bar`（項目 2）
+  3. `a62c60b` `feat(ch4): redesign N37 train timeline into risk dashboard with cutoff slider`（項目 3）
+  4. `7adfba8` `feat(ch4): replace 39-cell grid with unified tactical ship cutaway`（項目 4）
+  5. `30deb7d` `feat(ch4): harbor interactive route preview, rain-night headlights/brakes, unified HUD`（項目 5）
+  6. `96c6a7a` `feat(ch4): cinematic wooden brass funicular door animation and glass choice cards`（項目 6）
+  7. `795bdad` `feat(ch4): compact prompter portrait, wide R-lab layout, mirror HUD, topbar dossier, 2-col summary`（項目 7～10）
+  8. `4f8eb20` `fix(ch4): prevent N37 chart SVG text stretch and summary column header wrap`（目視驗收微調：夜車圖表改 HTML 疊字防窄欄變形與標籤避讓、結算卡左欄標題防換行）
+  9. `33caf6d` `qa(ch4): UI polish screenshots (1280x720, 1920x1080, reduced motion) and regression check`（僅 `BUILD/qa/round2_ch4_ui_polish/`）
+
+| 項目 | 目前狀態 |
+| --- | --- |
+| 10 項精修逐項勾核 | ✅ **1. 登船船剖面（21:05）**：移除右下 `CuffCam` 小圖與 `cuffH` 預留高度，船身吃滿左欄；7F～4F 樓層牌改用 `shipGeo.ts` `deckLabelPos()` 精準對齊 `DECK_BAND` 中線與 `DECK_X[d][0] + 18px` 內緣（絕不凸出船身）；船下新增 52px 五格情資圖例條（低飽和油畫色 `P_COLOR`，隨奧斯卡行進逐格點亮）。<br>✅ **2. 進圖書室人員介紹（21:06）**：移除 2.5 秒 `CARD_MS` 自動掃過，改由玩家點「下一位 ▸」（或點畫面／空白鍵）推進，右上保留「略過介紹」；去圓圈改 1.25px 舊黃銅折線引導線＋5px 菱形錨點與無邊界放射壓暗，4 張卡零遮頭（佩爾置左上 `12%`）；新增低飽和陣營標籤與立場一句白話、頂部常駐 1/4→4/4 可回看名牌列，工作站右欄點頭像可開迷你身分卡回查全 4 人。<br>✅ **3. N37 夜車風險儀表**：改為頂部五站橫向加速進度條（站間封蠟紅追回徽章、21:31 中央車站標「還沒回報」）、中部雙 KPI 可點擊模型對比卡（`30%` 冷霧灰 vs `60% 風險翻倍` 封蠟暗紅）、依 `sp4().train.forecasts` 真實 `lib` 與 `sd_lib` 繪製的半透明常態鐘形機率山丘（HTML 疊字零變形、零重疊）及底部 45–70 分互動滑桿＋預設快捷鍵＋即時白話後果。<br>✅ **4. 船內逃脫（21:59）**：保留 `ShipEscapeMap.tsx` 匯出介面並徹底移除下方 39 格矩陣 SVG，以《子午線號》側剖面為唯一主圖；8F～2F 樓牌內縮貼齊船殼、低飽和機率光霧與機率小牌（`戴戒指`／`灰手套`／`戴圍巾`／`平頭`）疊於艙室、羅許保全維持冷鐵灰菱形；懸停選項於船內畫出風險著色虛線並點亮沿途追兵封蠟紅脈衝框；底部單條 56px 戰術資訊列。<br>✅ **5. 港區飛車（22:25）**：`HarborPanel` 綁定 hover／focus 傳入 `hoverOption`，地圖即時繪出雙層發光流動軌跡並壓暗未選岔路、浮出冷暗白話風險牌（如 `22:30 開橋機率 31.1%`、`繞過開合橋・多花約 1.8 分`）；`Car` 移除車底漂浮暖光墊，重寫雙錐羽化 `mix-blend-mode: screen` 前大燈與雙點煞車尾燈＋濕地微紅散射反光；整合左下行程卡與狀態為地圖底部毛玻璃 HUD 橫條。<br>✅ **6. 纜車關門動畫（22:41）**：刪除兩個 `bg-[#0B1116]/70` 半透明黑矩形，改為左右對開深胡桃木框＋舊黃銅手把＋微霧雨玻雙扇車門（`0.82s` 滑合，減少動態直接合攏）、鎖合 `0.24s` 微震動與中線黃銅門縫細閃；下方選項改為安全區輕盈毛玻璃橫排三卡。<br>✅ **7. 1280×720 提詞器免捲動**：`Prompter` 啟用時右欄奧斯卡肖像自動收折為 48px 精簡橫向名片條（`ch4-oscar-compact`），實測 1280×720 三排詞塊、「硬・穩・軟」刻度與送出鈕免捲動一屏全顯（`noScroll: true`）。<br>✅ **8. 寫 R 拓寬左欄**：`WorkstationShell.tsx` 新增可選 prop `compactRightWhenLab`（預設 `false`，僅 CH4 傳入 `true`）與 `compactRightRail`，CH4 開 R1～R6 時右欄收窄為 `68px` 直條側欄（`42fr 50fr 68px`），拓寬左欄參考區與編輯器。<br>✅ **9. 原始驗證表 90 秒擷取儀表化**：`RawMirror` 左側改為冷暗即時擷取儀表（進度 %、已抓列數 `/ 600`、90 秒剩餘連線、頁次），右側採緊湊斑馬紋等寬表並於 279→280 列標註 `◀ 分數斷崖`／`◀ 中間無人`。<br>✅ **10. 卷宗進頂欄＋結算卡雙欄化**：`TopBar.tsx`／`WorkstationShell.tsx` 新增可選 `rightExtra`／`topRightExtra` 插槽，移除左緣直書標籤改置頂欄「提奧多的便條 `[Tab]`」旁為 `阿爾托的卷宗 [F]`（支援 `F` 快捷鍵且輸入框／R 編輯器聚焦不誤觸）；`Ch4Summary.tsx` 展開改左右雙欄機密檔案報告（左：假博士 3 評等＋模型欄；右：會浮的飯店 3 評等＋運氣欄）。 |
+| 已驗 | **自動化檢查與建置全過**：`npx tsc -b`（0 錯誤）、`npm run check`（**137 項全部通過**）、`npm run build`（成功）、`BUILD/stats_py` `pytest`（**246 項全過**）、`BUILD/stats_r` `Rscript verify_sp4.R`（**ALL SP4 CHECKS PASSED**，578 列，最大差 `2.487e-14`）、`CH4_apply_patch.py --check`（0 改動，281 筆皆定稿且兩份劇本檔一致）。<br>**既有檢查同步更新（依第 0.3 節明列）**：<br>① `src/checks/ch3-layout.ts`：保留原 `SHELL_A83`（`596c0200`）位元組級雜湊檢查，僅於比對前同步剝離本次新增的 CH4 專屬可選 props（`topRightExtra`、`compactRightWhenLab`、`compactRightRail`），並**加嚴斷言** CH1／CH2／CH3／CH5／CH6 皆未傳入上述 props。<br>② `src/checks/ch4-briefing.ts`、`ch4-ship.ts`、`ch4-harbour.ts`：保留所有既有檢查不放寬，並新增 4 條新版規格驗證（登船無 `CuffCam` 與內緣樓牌／情資條、進圖書室無 `CARD_MS` 自動跳轉與折線／名牌列／回查卡、N37 進度條／鐘形曲線／滑桿、船內無 39 格示意圖與 56px 戰術列、港區懸停預覽／v2 車燈／HUD、纜車無黑方塊雙扇木門、項目 7～10 空間升級）。<br>**無頭 Edge 完整實打與截圖（`BUILD/qa/round2_ch4_ui_polish/`）**：<br>① **1280×720**（Run 1，序幕→結算，340 列，解完 6 題 R）與 **1920×1080**（Run 2，序幕→結算，600 列，解完 6 題 R）主控台皆 **0 錯誤、0 React 警告**；實測驗證進圖書室停留 3.1 秒不自動跳走、`F` 鍵可開合卷宗、1280×720 提詞器免捲動（`compactH: 48`, `noScroll: true`）、寫 R 左欄拓寬（`42fr 50fr 68px`）、逐張目視驗收通過。<br>② **減少動態模式（`prefers-reduced-motion: reduce`，1280×720）**：完整走完登船、進圖書室、船內、港區、纜車關門至結算卡，0 錯誤、0 警告。<br>③ **其他五章開場回歸（CH1、CH2、CH3、CH5、CH6，1280×720）**：各截圖存於 `other_chapters/`，全部 0 錯誤、0 React 警告、零 CH4 元件滲漏，確認 `WorkstationShell`／`TopBar` 可選 props 對他章 0 變動。<br>④ **匯出 R 腳本實跑**：Run 1（340 列）與 Run 2（600 列）之 `sp4_session.R` 以 `Rscript --vanilla`（R 4.3.1）皆 exit 0 並印出 `sp4_session.R 執行完畢`（紀錄見 `run1_rscript.out`、`run2_rscript.out`）。 |
+| 未驗或已知 | `BUILD/qa/round2_ch4_all/1920x1080/r1_20_ship_P1.jpg` 於本次開工前即存在工作區微幅未暫存變動（36 bytes），未動也未提交；根目錄未追蹤附件（`CH4_UI_POLISH_SPEC.md`、`CH4_review/` 等）均未提交。`4f8eb20` 補修結算卡左欄標題「假博士」防換行（`shrink-0 whitespace-nowrap`），邏輯與 137 項檢查＋正式建置皆已通過。 |
+| 待審 | 無（10 項皆嚴格依定案規格與 V2 冷暗諜戰色票實作完成）。 |
+| 下一棒 | 請製作人檢視 `BUILD/qa/round2_ch4_ui_polish/` 截圖或在本地分支 `round2/batch1-tideline-replay`（HEAD `33caf6d`）試玩 CH4 精修質感，確認無需再調後再依指示處理合併與推送。 |
+
 <a id="ch5-fix2-antigravity"></a>
 ### CH5 修改 2｜UI/UX 改造回報（2026-12-19）
 
