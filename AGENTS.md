@@ -6,6 +6,22 @@
 
 ## 目前交接
 
+<a id="ch4-ui-followup-20261220"></a>
+### CH4 試玩後 3 項 UI 補修與本機 `main` 同步回報（2026-12-20）
+
+**Antigravity · 依製作人實玩 CH4 回報之 3 項版面問題完成精修，並零衝突 cherry-pick 至本機 `main`（worktree `D:\Projects\Statsoft_final_wt\main`，保留新版 CH4×CH5 紅隼簡報 S0–S7、D3 開橋雙行標籤與 CH5 Fix 2）。遊戲程式碼與截圖均僅留本機未推 GitHub；原各分支與 CH5 Fix 3 待派工單皆未更動。**
+
+- **本機提交（未推遠端）**：
+  - `round2/batch1-tideline-replay`：`01beaa0` `fix(ch4): enlarge 66:34 prompter, full-bleed RawMirror, restore R-lab Oscar, same-deck ship chips`
+  - 本機 `main`（`D:\Projects\Statsoft_final_wt\main`）：
+    1. `ffdb2ed`（cherry-pick `01beaa0`，零衝突自動合併於 `2a0d39e` 之上）
+    2. `9c9c624` `qa(ch4): re-verify CH4 UI follow-up fixes on local main (with Kestrel slides S0-S7)`
+- **3 項修正摘要**：
+  1. **簡報問答提詞器放大與展寬**（`WorkstationShell.tsx`、`Ch4Workstation.tsx`、`Prompter.tsx`）：改以 CH4 專用可選 `ch4Cols`（預設不設、`ch3-layout.ts` `SHELL_A83` 雜湊與他章零影響）於簡報問答將欄寬由 `76fr 24fr` 擴為 `66fr 34fr`；詞塊選項放大至 `13px`（1280×720 免捲動含送出鍵與下排按鈕）／`15px`（1920×1080）並提高對比，同步放大 `MicroPanel`、`quick` 與精簡對手條。
+  2. **`RawMirror` 滿寬滿高＋還原寫 R 奧斯卡大肖像**（`BriefingStage.tsx`、`WorkstationShell.tsx`、`Ch4Workstation.tsx`）：移除寫 R 時過窄的 `68px` 右側直條，改為平衡三欄 `35fr 45fr 20fr` 保留完整 `OscarPortrait`（1280px 寬 238px、1920px 寬 366px）；`RawMirror` 移除固定 `em` 與 `max-w-[36em]`，改全寬比例 `fr` 欄＋60 列可捲動表格＋`前段／中段／尾段` 切換（完成擷取後預設呈現 265–324 含 279→280 斷崖標記），窄欄（R6）將擷取狀態與區段鈕並排於 `lib-mini` 右側、寬欄（23:10／B8）左側補齊欄位對照，消除右側與底部黑空（橫向佔比 97–98%）。
+  3. **船內側剖面追兵與奧斯卡標籤改同層貼身零壓人**（`ShipEscapeMap.tsx`）：將四名手下機率小牌與「奧斯卡」標籤改放於各自樓層內（不再浮到上一層甲板壓住橘色「戴戒指」剪影），動態選左／右側緊貼剪影並加側邊色條，自動避開同層其他人物、樓層牌與船殼邊界。
+- **本機 `main`（`9c9c624`）驗收證據**：`npx tsc -b` 0 錯誤、`npm run check` **147 / 147 項全過**（含 `SHELL_A83` 與 CH1–CH5）、`npm run build` 通過（148 媒體檔）、`CH4_apply_patch.py --check` 0 變動；無頭 Edge 實拍 1280×720、1920×1080、減少動態皆零 error／warning、船剖面標籤與剪影重疊數 `chipFigOverlaps = []`（0 處）、CH1/CH2/CH3/CH5/CH6 開場回歸皆 `zeroCh4Leak: true`。最新可試玩入口：`D:\Projects\Statsoft_final_wt\main\BUILD\game`（HEAD `9c9c624`）；下一棒 CH5 Fix 3 請直接從本機 `main`（`9c9c624`）切出 worktree。
+
 <a id="producer-1220-ch5-fix3"></a>
 ### 製作人決定｜2026-12-20　CH5 修改 3：視覺總監全章精修與 R2 防呆修正（待派工）
 
