@@ -6,6 +6,28 @@
 
 ## 目前交接
 
+<a id="producer-1220-ch5-fix3"></a>
+### 製作人決定｜2026-12-20　CH5 修改 3：視覺總監全章精修與 R2 防呆修正（待派工）
+
+**Antigravity · 依製作人實玩 CH5 回報之 6 項問題，並以視覺總監角度逐場覆檢補齊其餘 6 項質感落差，已於專案根目錄寫妥完整未追蹤施工單 `CH5_FIX3_UI.md`（只讀不提交）。遊戲程式碼尚未動工（避開另一對話正在進行之 CH4 修改），待派工給下一個 AI 依單執行。**
+
+- **基準與硬性紅線**：從本機已整併最新 CH1～CH5 的 `main`（HEAD `2a0d39e`，若 CH4 有新合流則取最新 `main`）另開獨立 worktree（如 `D:\Projects\Statsoft_final_wt\ch5-fix3`、分支 `round2/ch5-fix3`）施工；**不動主資料夾 `D:\Projects\Statsoft_final`**；不動 `WorkstationShell.tsx`／`KestrelBriefingSlides.tsx`／他章／兩份 `ch5_script.json`／`lines.ts`／判定／計分／存檔格式／既有測試掛鉤與 `19XX` 生日規則；不出現 CH5 停用字；只留本地提交、不推遊戲分支，收工僅推 `AGENTS.md`。
+- **12 項施工重點（詳見 `CH5_FIX3_UI.md`）**：
+  - **P0 製作人點名必改 6 項**：
+    1. **重做並統一 `DOC-13` 船長晚宴請柬（`Desk.tsx` `InviteCard`）**：淘汰素白矩形與場六誤用的打孔證據卡 `A125b`，重做為象牙厚卡紙＋雙層啞光金框＋壓紋海事船錨徽記＋暗酒紅 `DOC-13` 章，場五／場六統一使用。
+    2. **修 R2 誤選 `table`/`sum` 報錯 UX Bug＋補 R2 結果卡（`tasks.ts`）**：`taskR2.explainError` 原正則 `/table|sum|data/` 攔不到 `object 'kestrel_score' not found` 導致誤導玩家以為遊戲壞掉，改比對 `/kestrel_score|table|sum|data/` 給出 `subset()` 白話提示（併檢 R1–R6 `explainError`），並為 R2 補齊 `GV-7 vs 一年出差次數` 白話 `resultCard`。
+    3. **二十面骰抽屜換回 CH2 現成油畫（`Panels.tsx` `DrawerNote`）**：徹底刪除 5 個幾何多邊形的醜 SVG，唯讀重用既有 CH2 油畫 `il_sp2_03_drawer_dice.png`（寫完便條切換 `il_sp2_07_drawer_open.png` 並將 `A87` 手寫便條優雅落位抽屜右空位）。
+    4. **刪除場六空白常駐「內部審查・芬克」白紙欄（`Desk.tsx` `FolderPanel`、`Ch5Workstation.tsx`）**：場六全程未寫入任何一行字卻搶走 25% 寬度、寫 R 時壓扁破版；移除該欄將 100% 寬度還給證據夾與卡片。
+    5. **重構場五藍廳版面與放大「累積勝場走勢」圖表（`Desk.tsx` `BlueDeskPanel`）**：左右比例改 `0.9fr : 1.1fr`，收緊左側十二手紀錄單並將「訓練用」印章移入抬頭列消除壓字；無錄影（`noLog`）時將 16:9 死黑框收折為 46px 檔案狀態條，釋出高度將 `MarginLines` 放大為 ≥180–220px 高之完整統計圖表（含格線、差距陰影、起伏帶與終點標註）。
+    6. **場六寫 R5／R5 續窄欄自適應（`FolderPanel` `compact={showR}`）**：寫 R 時左欄證據卡改精簡橫條，消除 `EV- / 2` 折行擁擠。
+  - **P1 視覺總監全面提質 6 項**：
+    - **A. 場四樓下的車（`CarScenePanel`）**：雙圖對照卡去刺眼白框改冷暗毛玻璃框、三圓圈改細舊黃銅折線＋菱形錨點、底部判斷牌去亮黃改冷暗檔案標籤卡。
+    - **B. 場五藍廳「圈起來的手」與芬克進門（`BlueDeskPanel`）**：去切字壓扁 CSS 橢圓改復古紅筆底線／左側勾記；移除辦公室地面的粗糙 CSS 雨衣／水漬幾何塊。
+    - **C. 場二附錄 B／C 對齊紅隼 Keynote 母片（`LabPanel`）**：加上深海軍藍抬頭帶＋`A104` 迷你封章，暗酒紅強調 `GV-7 2.95 / 0.00` 反差。
+    - **D. 場四 `DOC-25 人事卡影本` 實物化（`HashPanel`）**：嵌入既有黑白化奧斯卡職員照 `ch2_oscar_staff_photo_A95.png` 與雙線檔案卡排版（嚴守 `19XX`）。
+    - **E. 場七克羅爾補登完成不留黑洞（`KrollPanel`）**：蓋完 3 張存根後於左下保留 3 張已蓋 `GV-7 已補登` 紅章的縮圖存根。
+    - **F. 場五筆記本僅有字或書寫中時展開**：避免空白紙壓縮右欄圖表高度。
+
 <a id="local-main-r2-ch1-ch5-20261219"></a>
 ### 本機 `main` 整併（第二輪 CH1～CH5 全合流）＋CH4 開橋風險牌統計修正回報（2026-12-19）
 
