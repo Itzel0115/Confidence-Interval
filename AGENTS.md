@@ -6,6 +6,29 @@
 
 ## 目前交接
 
+<a id="kestrel-slides-sync-20261219"></a>
+### CH4 × CH5 紅隼（KESTREL）簡報視覺升級與跨章同步回報（2026-12-19）
+
+**Antigravity · 依製作人指示與核定之互動式視覺定案預覽，新開整合 worktree `D:\Projects\Statsoft_final_wt\kestrel-sync`（分支 `round2/kestrel-slides-sync`），整合最新 CH4（`round2/batch1-tideline-replay` HEAD `33caf6d`）與最新 CH5（`round2/ch5-all` HEAD `b2de7e3`），建立共用簡報元件 `KestrelBriefingSlides.tsx`（S0–S7）並完成雙章接線、全專案 147 項邏輯檢查、建置與雙解析度無頭實拍目視驗收。原主資料夾 `D:\Projects\Statsoft_final` 與 `D:\Projects\Statsoft_final_wt\ch5` 全程未碰；遊戲分支留在本地未推送。**
+
+- **提交（本地 `round2/kestrel-slides-sync`，未推遠端）**：
+  1. `d8b6d2f` `merge: integrate CH4 (33caf6d) and CH5 (b2de7e3) for Kestrel slide sync`（合併 CH4 與 CH5，僅解 `src/checks/index.ts` 與 `BUILD/contracts/ASSET_MANIFEST.json` 兩處登錄清單衝突，保留全部 143 筆資產與 CH1–CH6 檢查）
+  2. `884e4c9` `feat(ch4,ch5): unify Kestrel briefing slides (S0-S7) with luxury keynote layout`（新增共用簡報元件、雙章接線、更新 `ch4-library.ts` 掃描對象、重整 `media_manifest.json` 與 `BUILD/qa/round2_kestrel_sync/` 40 張雙解析度驗收截圖）
+- **核心設計與實作摘要**：
+  - **共用母片元件（`BUILD/game/src/components/KestrelBriefingSlides.tsx`）**：延續 CH2 紅隼品牌色票（深海軍藍 `#1B2833` × 暖舊紙 `#EDE4D2` × 暗酒紅 `#732B26` × 啞光黃銅 `#C8A679` × 松綠 `#2F5C45`）與唯讀重用既有 CH2 手繪 PNG（`A100`–`A104`），採 16:9 私人高端歐洲諜戰技術發布會（Keynote）版式，實作 S0–S7 全套簡報：
+    - **S0 封面（CH4 專用）**：滿版低飽和 `A100` 機場商務旅客油畫＋左側深暗漸層遮罩＋「紅隼 KESTREL」與「旅客行為辨識 AI」副標，精準呼應海爾開場台詞（`CH4_036`–`036D`）。
+    - **S1 效能預覽**：三張 CH2 圓環量表卡片（敏感度 `0.93`、誤報率 `≤ 0.2%`、AUC `0.973`）＋深海藍驗證樣本銘牌（`驗證樣本 300 正例 / 300 商務旅客`）＋底緣頁腳（`作業門檻 0.80（敏感度 0.903） ・ 誤報 0 / 300`）。
+    - **S2 ROC 曲線**：左 64% 精準 SVG ROC 圖（含 AUC 淡酒紅陰影面積、格線、對角基準線與 7 個可懸停互動節點），右 36% `AUC 0.973` 深藍 KPI 卡＋即時節點讀數＋`A101` 資料流視覺條。
+    - **S3 混淆矩陣**：左右雙精算卡（`門檻 0.5` vs `門檻 0.8`），附情報員命中進度條（`279/300` vs `271/300`）並以暗酒紅框高亮兩個 `0` 誤報賣點。
+    - **S4 校準圖**：左 64% 校準圖（標註 `0.2 – 0.6 無樣本落入` 空白帶與松綠圓點），右 36% `Brier 0.035` 卡＋真實 10 區間 U 型分數直方圖（`312` 與 `251` 擠在兩端，印證「紅隼很少猶豫」）＋`A103` 港區條。
+    - **S5 個案研究**：頂部嵌入 `A102` 行為輪廓橫幅（`七個特徵，一個判斷`），下方三張標的卡（`K-248` `0.995`、`K-055` `0.992`、`N-336` `0.016`）附 `0.5 / 0.8` 門檻刻度條與五項行為指標對齊表。
+    - **S6 外部驗證**：深藍大字主推 `樣本外 AUC 0.968` 與「比內部只低千分之五」＋內部／外部對比條＋五折驗證條＋`A104` 淡浮水印；底部 `data-testid="s6-footnote"` 嚴格對齊 `libraryView.footLine()`，CH4 維持模糊→放大變清晰紅字動畫，CH5 原始檔模式直接清晰顯示。
+    - **S7 總結（CH5 隱藏最終頁）**：完全承襲 S1–S6 同一 16:9 母片，4 條編號重點＋`A104` 紅蠟封章（`mix-blend-multiply` 無白暈）＋頁腳可點擊 `data-testid="ch5-demo-line"`（「現場示範：以真實個案展示」→ 釘上情報牆）。
+  - **CH4 接線（`BriefingStage.tsx`、`ch4-library.ts`）**：替換原簡報 JSX 為 `<KestrelBriefingSlides surface="projector" ... />`，保留 `LibraryCam`、`ScreenLight`、遠／近／放大註腳鏡頭切換、寫 R 窄欄保底字級 ≥12px 與 `RawMirror`；`ch4-library.ts` 同步納入 `KestrelBriefingSlides.tsx` 檢查，原有 35 段文字與全部掛鉤零放寬。
+  - **CH5 接線（`ch5/data.ts`、`ch5/Desk.tsx`）**：`loadSp5()` 唯讀併載 `public/data/sp4_truth.json` 的真實 `kestrel`／`kestrel_roc` 數據（不改 `sp4_truth.json` 與 `sp5_truth.json`）；`DeckPanel` 以精準 16:9 `SlideCanvas16x9` 容器呈現 S1–S7，與 CH4 銀幕 100% 視覺與數據同步，保留所有既有 `data-testid`／`data-*` 掛鉤且未引入任何 CH5 停用字。
+- **自動化檢查與建置**：`npx tsc -b`（0 錯誤）、`npm run check`（**147 項全部通過**，涵蓋 CH1–CH6 完整合流檢查）、`npm run build`（成功，掃描 148 個媒體檔）。
+- **1280×720 與 1920×1080 雙解析度目視驗收（`BUILD/qa/round2_kestrel_sync/`）**：於 5185 埠以無頭 Edge 實拍 CH4（S0 遠／近、S1 遠／近／寫 R1 窄欄、S2–S5 近景、S5 寫 R3 窄欄、S6 模糊／放大註腳）與 CH5（S1–S7 與 S7 釘選）雙解析度共 40 張截圖；首輪目視修正 3 處細節（S2／S4 座標軸標題與 `0.5` 刻度留白、S1 寫 R 窄欄圓環內數字比例、`SlideFrame` 去隔離堆疊層消除 A104 紅蠟封章白暈）後重拍複驗：CH4 與 CH5 100% 視覺一致、S6 放大註腳精準對中、無裁切無重疊、零 console error、零 404。
+
 <a id="ch4-ui-polish-20261219"></a>
 ### CH4 視覺質感與 UI 介面精修回報（2026-12-19）
 
