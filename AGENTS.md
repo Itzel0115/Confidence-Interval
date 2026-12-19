@@ -6,6 +6,31 @@
 
 ## 目前交接
 
+<a id="ch5-fix3-antigravity-20261220"></a>
+### CH5 修改 3｜視覺總監精修回報（2026-12-20）
+
+**Antigravity · 依 `CH5_FIX3_UI.md` 於獨立 worktree `D:\Projects\Statsoft_final_wt\ch5-fix3`、分支 `round2/ch5-fix3`（基於本機最新 `main` HEAD `9c9c624`，已含第二輪 CH1–CH5、CH4×CH5 紅隼簡報 S0–S7 與 CH4 UI 補修）完成全部 12 項改造（P0-1～P0-6 ＋ P1-A～P1-F）與 1280×720／1920×1080 雙解析度無頭 Chrome 實拍目視驗收。主資料夾 `D:\Projects\Statsoft_final` 全程未動；遊戲分支僅留本地兩筆提交，未合併、未推遠端；未提交未追蹤附件。**
+
+- **本機提交（`round2/ch5-fix3`，未推遠端）**：
+  1. `7b57463` `fix(ch5): clarify R2 subset error hint and add result card`（僅 `BUILD/game/src/chapters/ch5/tasks.ts`）
+  2. `6dcba35` `feat(ch5): visual director polish across scenes 2-7`（`Desk.tsx`、`Panels.tsx`、`Ch5Workstation.tsx` 與 `BUILD/qa/round2_ch5_fix3/` 雙解析度 30 張截圖＋`qa_report.json`）
+- **12 項改造摘要（P0 6 項 ＋ P1 6 項）**：
+  - **P0-1 `DOC-13` 船長晚宴邀請卡統一重做（`Desk.tsx` `InviteCard`）**：以象牙厚卡紙漸層＋紙紋噪點＋雙層啞光舊黃銅細框與四角折線＋降飽和 `ch3_card_anchor.png` 海事船錨壓紋＋暗酒紅 `DOC-13` 檔號章重做，場五（`small`）與場六過場（標準大尺寸）統一共用，淘汰場六誤用的打孔證據卡 `A125b`。
+  - **P0-2 R2 誤選 `table`/`sum` 報錯提示＋結果卡＋R1–R6 巡檢（`tasks.ts`）**：`taskR2.explainError` 改比對 `/kestrel_score|table|sum|data/` 與程式碼字樣，精準回傳白話 `subset()` 提示；補齊 `taskR2.resultCard`（動態顯示 `GV-7 解釋比例 94.8%` vs `一年出差次數解釋比例 3.3%` 與白話結論）；全組合實測 R1–R6 所有積木組合均無誤導性「檢查拼字」訊息，且不動解答與檢核值。
+  - **P0-3 二十面骰抽屜去醜 SVG 換回 CH2 油畫（`Panels.tsx` `DrawerNote`）**：徹底刪除 5 個幾何 `<rect>/<polygon>` SVG，改以 16:9 座標鎖定唯讀重用 `il_sp2_03_drawer_dice.png`（寫完便條平滑過渡至 `il_sp2_07_drawer_open.png`），並將 `ch2_concierge_note_A87.png` 撕邊便條以真實投影落位抽屜右空位，完全不遮擋黃銅鑰匙。
+  - **P0-4 場六移除常駐空白「內部審查・芬克」白紙欄（`Desk.tsx` `FolderPanel`、`Ch5Workstation.tsx`）**：改為全寬單欄，100% 寬度還給證據夾與卡片；`CH5_045` 收筆改為無佔位浮動暗角提示。
+  - **P0-5 場五藍廳版面重構、去印章壓字與放大圖表（`Desk.tsx` `BlueDeskPanel`、`MarginLines`）**：左右欄調為 `0.9fr : 1.1fr`，十二手對帳表緊湊對齊並將 `訓練用` 印章移入抬頭列右側（0 壓字）；無錄影時將 16:9 死黑框收折為 46px 深暗檔案狀態條，釋出空間將 `累積勝場走勢` 放大至 508px（720p）／868px（1080p）（有錄影時亦維持 265px／625px），補齊水平虛線格線、±1 起伏淡帶、紅灰差距陰影、第 1／4／8／12 手刻度與終點數值氣泡；`2xl:` 斷點確保 720p 與 1080p 皆無裁切與多餘白紙。
+  - **P0-6 場六寫 R5／R5 續窄欄自適應（`Desk.tsx` `FolderPanel`、`LabelSrcCard`、`Ch5Workstation.tsx`）**：傳入 `compact={showR}`，寫 R 窄欄時上方證據夾適度收緊、下方盤中證據卡改單欄精簡橫條列表，徹底消除 `EV- / 2` 斷行，並同步緊湊化 `LabelSrcCard`。
+  - **P1-A 場四樓下的車（`Desk.tsx` `CarScenePanel`）**：右下雙圖對照卡去白框改冷暗深海鐵藍半透毛玻璃情報卡；三處車旁標註去亮黃發光圓圈改 1.25px 啞光舊黃銅折線＋菱形錨點＋深底標籤（並避讓左上 `CAM-3` 三標全露）；底部判斷牌去亮黃 `#D5BE84` 改六點握把冷暗檔案標籤卡。
+  - **P1-B 場五手繪標記與芬克進門（`Desk.tsx` `BlueDeskPanel`）**：圈起來的手淘汰切字橢圓，改為暗酒紅左邊條＋底線＋微紅墨底（保留 `sheet-circle`）；移除辦公室地面粗糙 CSS 雨衣／水漬幾何塊，改為門側冷雨霧暗角過場。
+  - **P1-C 場二附錄 B／C 對齊紅隼 Keynote 母片（`Desk.tsx` `LabPanel`）**：加上深海軍藍 `#1B2833` 品牌識別帶＋紙面 `ch2_kestrel_seal_A104.png`（`mix-blend-multiply`）＋暗酒紅細底線，以暗酒紅 `極端落差` 徽章突出 `GV-7 訂票筆數 2.95 / 0.00`；附錄 C 放大 AUC 刻度對比儀表（含原始基準與 0.80 警戒刻度）。
+  - **P1-D 場四 `DOC-25` 人事卡檔案化（`Panels.tsx` `HashPanel`）**：改為雙細線公文抬頭＋暗酒紅 `DOC-25` 章＋左側黑白檔案風格奧斯卡職員照 `ch2_oscar_staff_photo_A95.png`＋右側工整欄位（嚴守 `出生：19XX 年 6 月 2 日`）＋下方深底編號格式規範條。
+  - **P1-E 場七克羅爾三張存根完成不留黑洞（`Desk.tsx` `KrollPanel`）**：補登滿 3 筆後於左下橫排保留 3 張降飽和打孔縮圖存根（`ch5_gv7_stub_A120.png`）＋暗酒紅 `GV-7 已補登` 斜章與摘要句。
+  - **P1-F 場五筆記本條件展開（`Desk.tsx` `BlueDeskPanel`）**：僅於 `notebook.length > 0 || writing || turning` 時以緊湊橫條展開，避免空白紙壓縮圖表。
+- **驗證與雙解析度目視驗收**：
+  - `npx tsc -b`：0 錯誤；`npm run check`：**147 / 147 項全部通過**（含 `ch5 評價`、`ch5 全章 1–8`、240 局指紋 `f68cf9db`、停用字檢查、19XX 生日檢查與全專案回歸）；`npm run build`：通過（148 媒體檔，9.78s）。
+  - 無頭 Chrome 實拍 `BUILD/qa/round2_ch5_fix3/{1280x720,1920x1080}/` 全 9 組（各 15 張、共 30 張）逐張目視檢查皆通過，零 console error、零 page exception、零 404（見 `qa_report.json`）。所有共用外殼、他章、兩份 `ch5_script.json`、`lines.ts`、判定／計分／存檔欄位與既有 `data-testid`／`data-*` 掛鉤均零更動。
+
 <a id="ch4-ui-followup-20261220"></a>
 ### CH4 試玩後 3 項 UI 補修與本機 `main` 同步回報（2026-12-20）
 
