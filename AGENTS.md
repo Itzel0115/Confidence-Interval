@@ -6,6 +6,25 @@
 
 ## 目前交接
 
+<a id="ch5-fix2-antigravity"></a>
+### CH5 修改 2｜UI/UX 改造回報（2026-12-19）
+
+**Antigravity · 依 `CH5_FIX2_UI.md`，在 worktree `D:\Projects\Statsoft_final_wt\ch5`、分支 `round2/ch5-all`（從 `51e6311` 續做）完成全部 9 項冷暗實物桌面 UI/UX 改造與雙解析度實拍驗收；主資料夾未碰，未合併、未推遊戲分支，未提交未追蹤附件。** 兩筆提交：`c52307f`（`fix(rlab): clamp chip popover inside terminal bounds`，僅 `BUILD/game/src/rlab/RTerminal.tsx`）、`b2de7e3`（`feat(ch5): tactile noir desk UI/UX polish using existing art`，CH5 改造 4 檔與 `BUILD/qa/round2_ch5_all/` 雙解析度重拍截圖）。`WorkstationShell` 外框比例、其他章節、兩份 `ch5_script.json`、`lines.ts`、判定／計分／統計數值／存檔欄位與所有 `data-testid`／`data-*` 掛鉤及 `Panels.tsx` 19XX 生日規則皆維持不變。
+
+- **9 項改造與重用既有手繪 PNG 摘要**：
+  1. **全域木桌與防迷路提示（`Ch5Workstation.tsx`、`Desk.tsx`、`Panels.tsx`）**：桌面資料場景（`deck`／`lab`／`doc20`／`region`／`hash`／`fink`／`mimic`）底層鋪冷暗化 `ch2_briefing_desk_clean_A84.png`＋冷暗角 vignette；各互動面板標題列右側改置單行啞光黃銅行動提示（`ActionCue`）與微脈動小點，不加厚重橫幅。
+  2. **場一海爾簡報 S1–S7（`Desk.tsx` `DeckPanel`）**：縮圖改降飽和舊紙色（S7 暗酒紅細頂線標記「總結」）；主頁鋪 `ch2_kestrel_inner_stack_A85b.png`，S1–S6 嵌入 `ch2_kestrel_p1_arrivals_A100.png`～`ch2_kestrel_p4_harbour_A103.png` 與大數字／原 `foot`；S7 右上疊 `ch2_kestrel_seal_A104.png` 紅蠟封章（`mix-blend-multiply`），底部 `ch5-demo-line` 加暗酒紅底線與「點此釘上情報牆 ▸」。
+  3. **場二附錄 B／C 與寫 R 窄欄（`Desk.tsx` `LabPanel`）**：附錄 B 七列舒展並加暗酒紅 `#6B2F2C` vs 霧灰 `#5C6973` 雙條比例微條（凸顯 `GV-7 訂票筆數 2.95 / 0.00`）；附錄 C 放大 AUC 讀數與移除欄位變化量、加寬開關間距與「納入／已移除」狀態，並兼顧寫 R1／R2 窄欄不壓字。
+  4. **場三灰鷗清單、預算室公文與擴音電話（`Desk.tsx` `GreyGullPanel`、`Speakerphone`）**：點擊 `BUD-04X` 前左側第 14 列加啞光黃銅左邊條、右側顯示灰鷗企業帳戶檢索狀態卡；點開後左側附件二鋪於 `ch2_concierge_note_A87.png` 撕邊紙上（第九條「舊紀錄匯入」暗酒紅強調、底部順接 `GV-7` 便條無重疊），右側公文桌角擺上 `ch5_registry_inkpad_A122b.png` 復古紅印泥盒；`Speakerphone` 在 `lit && !dialing` 加上克制啞光黃銅呼吸微光。
+  5. **場三港區 119 人與三疊紙（`Desk.tsx` `RegionCard`）**：改為滿版上下黃金比例（上約 42% 單一暗底戰情框：左 17×7 冷暗圓點矩陣、右四行數字與百分比對照；下約 58% 三疊手繪紙疊按鈕 `ch5_budget_memo_A121.png`／`ch2_kestrel_cover_A85a.png`／`ch2_kestrel_inner_stack_A85b.png`，懸停優雅上浮 `-10px`），徹底消除 1920×1080 底部黑洞。
+  6. **場四示範名單與樓下的車（`Panels.tsx` `HashPanel`、`Desk.tsx` `CarScenePanel`）**：示範名單撐開版面、三插槽上方補 `① 姓`／`② 名`／`③ 生日`、左側次要「格式：」膠囊切換與右側啞光黃銅主按鈕「轉成編號」拉開層級；樓下的車判斷便條移至右上窗格 `left-[74%] top-[18%]` 避開三個圓圈標註，下方三張線索卡加未查啞光黃銅左框與已歸檔態。
+  7. **場五藍廳與場六芬克審查（`Desk.tsx` `BlueDeskPanel`、`FolderPanel`、`LabelSrcCard`）**：藍廳累積勝率 `MarginLines` 移至袖扣鏡頭正下方為橫向小統計卡；場六 `CH5_039–040A`（`!open`）改於木桌上顯示 DOC-13 船長晚宴邀請卡（`ch5_evidence_card_A125b.png`）與深灰筆錄檔案袋（`ch5_evidence_pouch_A125c.png`），不再提早顯示空白夾與「兩張已經放定。」；展開後比例調為 `1.5fr 0.5fr` 並使夾子自適應高度防 1280×720 疊字；`LabelSrcCard` 置中緊湊化（`max-w-[540px]`）與清楚可點方格按鈕。
+  8. **場七克羅爾補登＋寫 R6 窄欄＋`RTerminal.tsx` 彈窗防溢出（`Ch5Workstation.tsx`、`Desk.tsx`、`RTerminal.tsx`）**：`ImportTool` 濃縮為單行補登規則條；寬版採 `1.25fr 0.85fr` 雙欄——左上 `ch4_aalto_file_A107.png` 卷宗精準嵌入 `portrait_kroll.png`、右頁印數值／漸顯 `GV-7` 紅章／`0.80` 分數條，左下擺三張打孔存根 `ch5_gv7_stub_A120.png`，右欄為帶座標軸、`0.8` 門檻虛線與「最大誤差 0.0003」銘牌的散布圖；寫 R6 傳入 `compact={showR}` 自動轉垂直上下堆疊（精簡肖像卡＋全寬散布圖）。共用檔 `RTerminal.tsx` `ChipPopover`（`c52307f`）改以 `anchor.closest('[data-testid="r-terminal"]')` 夾住左右邊界。
+  9. **尾聲 2304 室襯衫融合（`Desk.tsx` `ShirtRack`、`Ch5Office.tsx`）**：衣架與襯衫加局部暗角與 `brightness(0.84) contrast(1.04) sepia(0.12) drop-shadow(...)` 融合清晨 04:40 光影，尾聲 `GV-7` 便條降飽和至舊黃銅紙調。
+- **自動化檢查與建置**：`npx tsc -b` 通過；`npm run check` **126 項全部通過**（含 `ch5 全章` 10 項、`ch5 評價` 與全專案其他章檢查）；`npm run build` 通過（掃描 147 個媒體檔）。
+- **1280×720 與 1920×1080 截圖目視檢查**：於 5185 埠以無頭 Edge 實拍完整流程（雙解析度各 34 張覆寫／新增至 `BUILD/qa/round2_ch5_all/{1280x720,1920x1080}/`，含 `run1_18c_fink_039.jpg`、`run1_21b_r6_popover.jpg`、`run1_22a_kroll_wide_stubs.jpg`），首輪目視找出並精修 6 處細節（場一紙疊去底框與迴紋針避讓、S7 蠟章去白底、場三撕邊紙內距、1280 三疊紙防換行、1280 場六夾子高度自適應防疊字、1280 A107 右頁防裁切）後重拍複驗：雙解析度皆無大片死黑空洞、無文字裁切、無貼紙遮字、色調冷暗克制；R6 積木彈窗量測與目視皆嚴格在終端內側不蓋住米洛（1280×720：`popRight 968 ≤ termRight 976`；1920×1080：`popRight 1216 ≤ termRight 1475`）；零 console error、零 404。
+- **未做項目**：無，9 項改造與所有驗收要求皆已完成。
+
 <a id="producer-1219-ch4-ui-polish"></a>
 ### 製作人決定｜2026-12-19　CH4 視覺質感與 UI 介面精修
 
