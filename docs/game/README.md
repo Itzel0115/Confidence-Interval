@@ -2,7 +2,7 @@
 
 # 遊玩指南
 
-[線上遊玩](https://itzel0115.github.io/Operation-Meridian/)　·　[25 秒無聲預覽，MP4](preview.mp4)
+[線上遊玩](https://itzel0115.github.io/Confidence-Interval/)　·　[25 秒無聲預覽，MP4](preview.mp4)
 
 第一次遊玩請選「開始值班」。建議使用桌面瀏覽器和至少 1280 × 720 的視窗。在遊戲設定中可以調整環境底音。預覽由開發期間的實機截圖與遊戲場景剪輯而成。
 

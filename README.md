@@ -1,4 +1,4 @@
-[![信賴區間｜點選遊戲主畫面開始遊玩](docs/images/title.png)](https://itzel0115.github.io/Operation-Meridian/)
+[![信賴區間｜點選遊戲主畫面開始遊玩](docs/images/title.png)](https://itzel0115.github.io/Confidence-Interval/)
 
 <div align="center">
 
@@ -6,7 +6,7 @@
 
 **Operation Meridian**　·　單人諜報推理遊戲
 
-[**▶ 線上遊玩**](https://itzel0115.github.io/Operation-Meridian/)　 · 　[25 秒實機畫面預覽](docs/game/preview.mp4)　 · 　[開發文件](docs/development/AI_WORKFLOW.md)　 · 　[版本紀錄](CHANGELOG.md)
+[**▶ 線上遊玩**](https://itzel0115.github.io/Confidence-Interval/)　 · 　[25 秒實機畫面預覽](docs/game/preview.mp4)　 · 　[開發文件](docs/development/AI_WORKFLOW.md)　 · 　[版本紀錄](CHANGELOG.md)
 
 ![v1.0.0](https://img.shields.io/badge/version-1.0.0-8b3531?style=flat-square) ![Web](https://img.shields.io/badge/Web-繁體中文-263c4b?style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-React-315d73?style=flat-square) ![Statistics](https://img.shields.io/badge/Python-Base_R-386557?style=flat-square)
 
@@ -204,4 +204,4 @@ npm run preview
 
 **蕭意臻**　獨立企劃與製作，與生成式 AI 協作完成。
 
-[版本紀錄](CHANGELOG.md)　·　[授權與第三方素材](LICENSE)　·　[回到遊戲](https://itzel0115.github.io/Operation-Meridian/)
+[版本紀錄](CHANGELOG.md)　·　[授權與第三方素材](LICENSE)　·　[回到遊戲](https://itzel0115.github.io/Confidence-Interval/)
