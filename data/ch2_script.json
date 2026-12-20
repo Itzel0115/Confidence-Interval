@@ -1,0 +1,3249 @@
+{
+  "script_version": "3.2",
+  "chapter": "CH2_KESTREL_LIST",
+  "chapter_title_zh": "紅隼名單",
+  "chapter_title_en": "KESTREL LIST",
+  "set_piece": "SP2_SAMPLE_AND_CALIBRATION",
+  "voice_cast": {
+    "OSCAR": { "name": "Oscar Lind (奧斯卡・林德)", "direction": "54yo European ex-chief concierge turned field agent, calm wry warmth over speakerphone with faint steam iron hiss; calls Ada '柯倫小姐' throughout CH2; 選完領帶（CH2_081）之後才叫艾達; never slangy" },
+    "VERA": { "name": "Ada Coren (艾達・柯倫)", "direction": "34yo intelligence data analyst, crisp, composed, understated dry wit, quiet empathy" },
+    "MILO": { "name": "Milo Sand (米洛・尚德)", "direction": "27yo earnest late-night technician, warm, straightforward, slightly rushed" },
+    "RAINER": { "name": "Otto Rainer (奧托・賴納)", "direction": "62yo veteran division chief, silver-haired former analyst, gravelly, concise, respectful of expertise under time pressure" },
+    "TEODOR": { "name": "Teodor Brask (提奧多・布拉斯克)", "direction": "45yo senior analyst still genuinely groggy and rambling from post-op appendix anesthesia, warm, comical, then snapping into sharp veteran advice" },
+    "PA": { "name": "Hospital / Office", "direction": "Ambient cue" }
+  },
+  "lines": [
+    {
+      "id": "CH2_001", "scene": "SC2-00_OPENING", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp1_04_plaque_reveal",
+      "zh": "昨晚，奧斯卡在打烊的咖啡館撬開了那枚籌碼牌。夾層裡藏著一張微型記憶卡，背蓋刻著一艘郵輪的徽記。",
+      "en_draft": "At 22:14 last night, Oscar pried open that casino plaque in a closed café. Inside was a micro memory card, and on the backplate, an ocean liner's crest.",
+      "en_final": "At 22:14 last night, Oscar pried open that casino plaque in a closed café. Inside was a tiny memory card, and on the backplate, an ocean liner's crest.",
+      "voice_direction": "Quiet reflective narration over soft rain, matching Ada's composed CH1 voice"
+    },
+    {
+      "id": "CH2_001b", "scene": "SC2-00_OPENING", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp2_01_meridian_ship",
+      "zh": "那艘郵輪叫「子午線號」，目前正停在 9 號碼頭。昨晚賴納處長看過記憶卡後，連夜打電話要我們今晚 7 點在 2304 室開緊急簡報。",
+      "en_draft": "The ship is called The Meridian, currently moored at Pier 9. After checking the memory card last night, Director Rainer called and set an emergency briefing for 7 this evening in Room 2304.",
+      "en_final": "The liner is called The Meridian, moored right now at Pier Nine. After checking the card last night, Director Rainer called an emergency briefing for seven tonight in Room 2304.",
+      "voice_direction": "Steady, clear plot hook carrying directly from CH1's epilogue call"
+    },
+    {
+      "id": "CH2_002", "scene": "SC2-00_OPENING", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp2_02_briefing_desk",
+      "zh": "艾達，記憶卡裡的東西我都印出來攤在桌上了。處長 6 點 50 就到了，剛剛一直在桌前來回踱步，看來事情不小。",
+      "en_draft": "Ada, I printed everything from the card and laid it out on the table. The Director got here at 6:50 and has been pacing by the desk ever since. Looks serious.",
+      "en_final": "Ada, I printed everything from the card and spread it on the table. Rainer got here at 6:50 and hasn't stopped pacing. Looks serious.",
+      "voice_direction": "Earnest, slightly hurried update matching CH1 Milo"
+    },
+    {
+      "id": "CH2_002b", "scene": "SC2-01_ARRIVE", "branch": "arrive_greet", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "艾達，處長 10 分鐘前就來了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_002c", "scene": "SC2-01_ARRIVE", "branch": "arrive_greet", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "事情很嚴重嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_002d", "scene": "SC2-01_ARRIVE", "branch": "arrive_greet", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "不知道耶，他連我的三明治都沒叫我收起來。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B001", "scene": "SC2-01_DESK", "branch": "desk_open", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "昨晚帶回來的東西，妳看過了嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B002", "scene": "SC2-01_DESK", "branch": "desk_open", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "還沒，昨晚您叫我先回去睡覺。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B003", "scene": "SC2-01_DESK", "branch": "desk_open", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "嗯，我自己倒是沒睡。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B004", "scene": "SC2-01_DESK", "branch": "desk_open", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "翻到第五頁。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B005", "scene": "SC2-01_DESK", "branch": "desk_open_call", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "奧斯卡在線上了，要接進來嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B006a", "scene": "SC2-01_DESK", "branch": "desk_price_push", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "還有這張價目表，妳看看他們打算賣多少錢。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B006b", "scene": "SC2-01_DESK", "branch": "desk_price", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這張價目表上沒有印價錢。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B006c", "scene": "SC2-01_DESK", "branch": "desk_price", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "對啊，我還以為是印表機壞掉，重印了三次。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B006d", "scene": "SC2-01_DESK", "branch": "desk_price", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這上面寫只賣一份？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B006e", "scene": "SC2-01_DESK", "branch": "desk_price", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "對，只賣給一個買家。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B006f", "scene": "SC2-01_DESK", "branch": "desk_price", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "那他們是在等人出價。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B006", "scene": "SC2-01_DESK", "branch": "desk_aside_price", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "寫著價目表，一個價錢也沒印。只賣一份，價錢讓買家自己開。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E: disabled (not played); kept for reference"
+    },
+    {
+      "id": "CH2_B007", "scene": "SC2-01_DESK", "branch": "call_ship_funnel", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "說個題外話，照片上那艘船的第三支煙囪是裝飾用的，羅許先生覺得兩支不夠氣派。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B008", "scene": "SC2-01_DESK", "branch": "call_greet", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "處長晚安，柯倫小姐也晚安。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B009", "scene": "SC2-01_DESK", "branch": "call_ship", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "奧斯卡，昨晚那個船徽你認得嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B009a", "scene": "SC2-01_DESK", "branch": "call_ship", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "認得，那是子午線號，羅許家的船。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B009b", "scene": "SC2-01_DESK", "branch": "call_roche", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這位是卡西米爾・羅許，你認識他嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B010", "scene": "SC2-02_CALL", "branch": "call_roche", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "認識，我以前在安布拉大飯店當禮賓，每天早上都要送報紙到他房間，送了 11 年。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B010a", "scene": "SC2-02_CALL", "branch": "call_roche_owner", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "昨晚那個船徽我也認得，子午線號就是他的船。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B011", "scene": "SC2-02_CALL", "branch": "call_paper_touch", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "他現在還要人送早報嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B012", "scene": "SC2-02_CALL", "branch": "call_paper_touch", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "現在我不清楚，不過以前送上樓之前還得先幫他把報紙燙平。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B012a", "scene": "SC2-02_CALL", "branch": "call_paper_plain", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "他看早報有個規矩，報紙要先燙平，不能有摺痕。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B015a", "scene": "SC2-02_CALL", "branch": "call_background_fast", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我以前在安布拉飯店當禮賓，替羅許先生送了 11 年的早報。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B013", "scene": "SC2-02_CALL", "branch": "desk_call", "speaker": "LINE",
+      "radio": false, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "〔蒸氣嘶了一聲。〕",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B014", "scene": "SC2-02_CALL", "branch": "desk_call", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "等一下，你現在還在替他燙報紙？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B015", "scene": "SC2-02_CALL", "branch": "desk_call", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "哈……我是在燙我的襯衫",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B016", "scene": "SC2-02_CALL", "branch": "call_sunday", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "奧斯卡，羅許星期天晚上要在船上招待誰？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B017", "scene": "SC2-02_CALL", "branch": "desk_call", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "船上的客人名單我拿不到，不過我今天下午打電話問了幾個以前在飯店的同事。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B018", "scene": "SC2-02_CALL", "branch": "call_regular", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "安布拉飯店有一位老客人，他 15 年來每次都搭星期天下午的飛機過來。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B019", "scene": "SC2-02_CALL", "branch": "desk_call", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "車子會先送他回飯店，他洗個澡，晚上六點半一定坐在餐廳裡吃晚餐。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B020", "scene": "SC2-02_CALL", "branch": "desk_note", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這是那位客人這個星期天的接送單，我照奧斯卡說的抄下來了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B021", "scene": "SC2-02_CALL", "branch": "desk_note", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "星期天派人去安布拉，等得到他嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B022", "scene": "SC2-02_CALL", "branch": "desk_note_time", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "星期天五點半，他每次都搭這班飛機。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B023", "scene": "SC2-02_CALL", "branch": "desk_note_port", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "還是在機場接，跟以前一樣。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B024", "scene": "SC2-02_CALL", "branch": "note_room", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "房號這一欄是空的。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B024a", "scene": "SC2-02_CALL", "branch": "note_room", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "他這次連房間都沒訂。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B024b", "scene": "SC2-02_CALL", "branch": "note_room", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "車子從機場直接開去九號碼頭。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B025", "scene": "SC2-02_CALL", "branch": "desk_note_dest", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "目的地是九號碼頭，他這次不回飯店了？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B026", "scene": "SC2-02_CALL", "branch": "desk_note_dest", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "對，他連房間都沒訂。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B027", "scene": "SC2-02_CALL", "branch": "desk_note_dest", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "那他是要去搭船嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B028", "scene": "SC2-02_CALL", "branch": "desk_note_dest", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "應該不是，子午線號要到下星期三才開船。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B029", "scene": "SC2-02_CALL", "branch": "desk_note_dest", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "另外兩家飯店也各有一張。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B030", "scene": "SC2-03_NOTES", "branch": "notes_three", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這三位客人都是羅許的朋友嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B030a", "scene": "SC2-03_NOTES", "branch": "notes_three", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "據我所知他們互相不認識，不過這三位客人都不賭博。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B030b", "scene": "SC2-03_NOTES", "branch": "notes_three", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "什麼？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B031", "scene": "SC2-03_NOTES", "branch": "notes_three", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "北岸酒店那一位，連慈善賓果都不肯玩。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B032", "scene": "SC2-04_WALL", "branch": "wall_linked", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這三個人都在同一個星期天，從機場直接去九號碼頭。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D placeholder by Claude Code, pending creative director review; EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B033", "scene": "SC2-03_NOTES", "branch": "notes_carry", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "把這三張帶到情報牆上，我們看看星期天碼頭上有什麼。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B035", "scene": "SC2-04_WALL", "branch": "wall_linked", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "船要星期三才開，這三個人又不賭博，他們星期天上船要做什麼？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D placeholder adapted by Claude Code from the creative director's 3.0 storyboard / earlier approved CH2 lines; pending review; EN blank"
+    },
+    {
+      "id": "CH2_B036", "scene": "SC2-04_WALL", "branch": "wall_supper", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "星期天晚上九點有船長晚宴，要有邀請卡才能進去。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E.1 continuity fix from AGENTS.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B037", "scene": "SC2-04_WALL", "branch": "wall_ask_payer", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "飯店不肯說，我以前當禮賓的時候也不會說。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D placeholder adapted by Claude Code from the creative director's 3.0 storyboard / earlier approved CH2 lines; pending review; EN blank"
+    },
+    {
+      "id": "CH2_B038", "scene": "SC2-04_WALL", "branch": "wall_ask_know", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我那些老同事只知道自己飯店的客人，別家的事他們不會去問。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D placeholder by Claude Code, pending creative director review; EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B039", "scene": "SC2-04_WALL", "branch": "wall_invite", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "「本週日於私人場合說明。」",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B039a", "scene": "SC2-04_WALL", "branch": "wall_invite", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "你能弄到邀請卡嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B039b", "scene": "SC2-04_WALL", "branch": "wall_invite", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "應該可以。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B039c", "scene": "SC2-04_WALL", "branch": "wall_invite", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "要花多少錢？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B039d", "scene": "SC2-04_WALL", "branch": "wall_invite", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "這就要看我今晚的手氣。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B039e", "scene": "SC2-04_WALL", "branch": "wall_invite", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我得先贏到藍廳去，跟能帶我進晚宴的人坐同一桌。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E.1 continuity fix from AGENTS.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_B040", "scene": "SC2-04_WALL", "branch": "wall_end", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我今晚 9 點 10 分登船。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D placeholder adapted by Claude Code from the creative director's 3.0 storyboard / earlier approved CH2 lines; pending review; EN blank"
+    },
+    {
+      "id": "CH2_B041", "scene": "SC2-04_WALL", "branch": "wall_end", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這三張留在牆上。艾達，回座位。二十分鐘，告訴我紅隼值不值得他們跑這一趟。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D placeholder adapted by Claude Code from the creative director's 3.0 storyboard / earlier approved CH2 lines; pending review; EN blank"
+    },
+    {
+      "id": "CH2_B042", "scene": "SC2-04_WALL", "branch": "wall_wrong_airport", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "那是機場，他們是在那裡上車的。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D placeholder by Claude Code, pending creative director review; EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B043", "scene": "SC2-04_WALL", "branch": "wall_wrong_town", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "那是舊城，安布拉飯店在那裡，可是那位客人這次不回飯店。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-D placeholder by Claude Code, pending creative director review; EN blank, not recorded yet"
+    },
+    {
+      "id": "CH2_B044", "scene": "SC2-04_WALL", "branch": "wall_hint", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "船的照片下面我有寫它停在哪個碼頭。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
+    },
+    {
+      "id": "CH2_003", "scene": "SC2-01_BRIEF", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "艾達，來看看這個。昨晚帶回來的記憶卡裡，有人在兜售一套叫《紅隼》的系統，宣稱靠商務差旅紀錄就能辨識出 93% 的情報員。這東西靠得住嗎？",
+      "en_draft": "Ada, take a look at this. On the card brought in last night, someone is selling a system called Kestrel that claims it identifies 93% of intelligence officers from business travel records. Does this hold up?",
+      "en_final": "Ada, take a look at this. On the card brought in last night, someone's selling a system called Kestrel. Claims it identifies 93% of intelligence officers from business travel logs. Does it hold up?",
+      "voice_direction": "Calm, focused 62yo veteran chief addressing a trusted analyst"
+    },
+    {
+      "id": "CH2_004A", "scene": "SC2-01_BRIEF", "branch": "ask_A", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "講得實在。那妳大概多久能判斷出來？",
+      "en_draft": "Fair enough. Roughly how long until you can tell?",
+      "en_final": "Fair enough. How soon can you tell?",
+      "voice_direction": "Dry, grounded respect"
+    },
+    {
+      "id": "CH2_004B", "scene": "SC2-01_BRIEF", "branch": "ask_B", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "分得很清楚。那它印在紙上的這組數字，究竟有多少可信度？",
+      "en_draft": "A clean distinction. Then how much weight do the numbers printed on this page actually carry?",
+      "en_final": "Clean distinction. Then how much weight do the numbers on this page actually carry?",
+      "voice_direction": "Pressing straight to the core with calm focus"
+    },
+    {
+      "id": "CH2_004C", "scene": "SC2-01_BRIEF", "branch": "ask_C", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "這兩件事我們都得弄清楚，但上面等不了。先幫我判斷它到底危不危險。",
+      "en_draft": "We need to answer both, though leadership won't wait. First help me judge how dangerous it is.",
+      "en_final": "We need answers to both, but leadership won't wait. First tell me how dangerous it is.",
+      "voice_direction": "Measured urgency with quiet trust"
+    },
+    {
+      "id": "CH2_005", "scene": "SC2-01_BRIEF", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "給我 20 分鐘，處長。我先把桌上這兩份資料看一遍。",
+      "en_draft": "Give me 20 minutes, Director. Let me read through both documents on the table first.",
+      "en_final": "Give me twenty minutes, Director. Let me read through both sheets on the table first.",
+      "voice_direction": "Composed, steady"
+    },
+    {
+      "id": "CH2_006", "scene": "SC2-01_BRIEF", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "左邊是《紅隼》簡報，右邊那張是價目表。但是整張卡連最基本的密碼都沒設，害得我白開了解密程式，真失望。",
+      "en_draft": "Kestrel deck on the left, price sheet on the right. Not even a basic password on the whole card, so I warmed up my decryption tools for nothing. Pretty disappointing.",
+      "en_final": "Kestrel deck on the left, price sheet on the right. There wasn't even a basic password on the card, so I warmed up the decryption tools for nothing. Pretty disappointing.",
+      "voice_direction": "Talking lightly around a bite of sandwich"
+    },
+    {
+      "id": "CH2_007", "scene": "SC2-01_BRIEF", "branch": "price_sheet", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "妳注意到了嗎？寫著價目表，上頭卻半個價錢都沒印。",
+      "en_draft": "Notice that? Says price sheet, and there isn't a single price printed on it.",
+      "en_final": "Notice that? Calls itself a price sheet, yet there isn't a single price printed on it.",
+      "voice_direction": "Tapping the blank price line thoughtfully"
+    },
+    {
+      "id": "CH2_008", "scene": "SC2-01_BRIEF", "branch": "price_sheet", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "最底下只寫了一行：「完整授權僅售一份，本週日於私人場合說明。」",
+      "en_draft": "Just one line at the bottom: \"Exclusive single licence, presented privately this Sunday.\"",
+      "en_final": "Just one line at the bottom: \"Exclusive single licence. Private presentation this Sunday.\"",
+      "voice_direction": "Flat, precise"
+    },
+    {
+      "id": "CH2_009", "scene": "SC2-01_BRIEF", "branch": "price_sheet", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_02_briefing_desk",
+      "zh": "只賣一份，又不標價，這就是拍賣。米洛，切擴音，奧斯卡在線上。",
+      "en_draft": "One copy, no price. That's an auction. Milo, put it on speaker. Oscar is on the line.",
+      "en_final": "One copy, no price. That's an auction. Milo, put it on speaker. Oscar is on the line.",
+      "voice_direction": "Quiet gravity"
+    },
+    {
+      "id": "CH2_010", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "奧斯卡，聽得到嗎？這艘「子午線號」的船主卡西米爾・羅許，你查到什麼了？",
+      "en_draft": "Oscar, can you hear me? What did you find on Casimir Roche, the owner of The Meridian?",
+      "en_final": "Oscar, can you hear me? What do you have on Casimir Roche, the owner of The Meridian?",
+      "voice_direction": "Direct, professional"
+    },
+    {
+      "id": "CH2_011", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "處長晚安，柯倫小姐晚安。線路上聽得很清楚，關於羅許，我還真有點熟。",
+      "en_draft": "Good evening, Director; good evening, Miss Coren. Coming through clearly. As for Roche, I happen to know him quite well.",
+      "en_final": "Good evening, Director. Evening, Miss Coren. Loud and clear. As for Roche, I happen to know him quite well.",
+      "voice_direction": "Impeccable ex-concierge poise over a faint hiss of a steam iron"
+    },
+    {
+      "id": "CH2_012", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "說來聽聽。",
+      "en_draft": "Let's hear it.",
+      "en_final": "Let's hear it.",
+      "voice_direction": "Economical, attentive"
+    },
+    {
+      "id": "CH2_013", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "卡西米爾・羅許，老牌船運家族。停在 9 號碼頭的「子午線號」就是他的，船上有三支大煙囪，最右邊那支其實是裝飾用的。他在安布拉大飯店 412 號房住了十一年，每天早上都要一份燙平的早報。",
+      "en_draft": "Casimir Roche, old shipping money. The Meridian at Pier 9 is his, with three grand funnels where the rightmost is purely decorative. He kept Room 412 at the Ambra Hotel for eleven years and wanted his morning paper pressed flat.",
+      "en_final": "Casimir Roche, old shipping money. The Meridian at Pier Nine is his. Three tall funnels, the rightmost purely decorative. Eleven years in Room 412 at the Ambra Hotel; took his morning paper pressed flat.",
+      "voice_direction": "Unruffled concierge memory; faint hiss of steam iron right after"
+    },
+    {
+      "id": "CH2_014", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "等等，奧斯卡，你電話那頭滋滋作響的是什麼？你在燙報紙嗎？",
+      "en_draft": "Hang on, Oscar, what's that hissing on your line? Are you ironing a newspaper?",
+      "en_final": "Wait, Oscar, what's that hissing? Are you ironing a newspaper over there?",
+      "voice_direction": "Curious, grinning"
+    },
+    {
+      "id": "CH2_015", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "襯衫，米洛。我今晚 21:10 要登船，總不能穿得像剛從行李箱裡翻出來。說回正事，這週城裡三家大飯店的禮賓都接到同一種預約：週日傍晚從機場直達 9 號碼頭，而且那三位客人平常都不碰牌桌。",
+      "en_draft": "A shirt, Milo. I board at 21:10 and refuse to look unpacked from a suitcase. Back to business: three grand hotel concierges took the exact same order this week, Sunday dusk from the airport straight to Pier 9, for three guests who never touch cards.",
+      "en_final": "A shirt, Milo. I board at 21:10 and refuse to look unpacked from a suitcase. Back to business: three hotel concierges took identical orders this week, Sunday dusk from the airport straight to Pier Nine, for three guests who never play cards.",
+      "voice_direction": "Smooth, wry polish pivoting to intelligence"
+    },
+    {
+      "id": "CH2_016", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp2_01_meridian_ship",
+      "zh": "不玩牌的人，週日傍晚跑上賭場郵輪做什麼？",
+      "en_draft": "People who don't gamble, boarding a casino ship on Sunday evening. For what?",
+      "en_final": "Non-gamblers heading onto a casino ship on Sunday evening. For what?",
+      "voice_direction": "Low, focused"
+    },
+    {
+      "id": "CH2_017", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "吃晚餐，處長。子午線號每週日都辦船長晚宴，只收邀請卡，而邀請卡只發給藍廳賭桌上的贏家。",
+      "en_draft": "Dinner, Director. The Meridian hosts a Captain's Table every Sunday, invitation only, and those invitations go strictly to winners in the Blue Room.",
+      "en_final": "Dinner, Director. The Meridian hosts a Captain's Table every Sunday, invitation only, and those go strictly to winners in the Blue Room.",
+      "voice_direction": "Crisp reveal, landing the plot hook for CH3"
+    },
+    {
+      "id": "CH2_018A", "scene": "SC2-02_ROCHE", "branch": "roche_A", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "放心，客人從來不會記得飯店禮賓的臉，那正代表當年我做得夠稱職。",
+      "en_draft": "Rest assured, guests never remember a hotel concierge's face. That only proves I did my job properly.",
+      "en_final": "Rest assured, guests never remember a hotel concierge's face. That's how you know I did my job properly.",
+      "voice_direction": "Dry, faintly poignant poise"
+    },
+    {
+      "id": "CH2_018B", "scene": "SC2-02_ROCHE", "branch": "roche_B", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "船舷門口的接待以前在安布拉大飯店跟我共事過，要混上船不會太費事。",
+      "en_draft": "The steward at the gangway used to work with me at the Ambra Hotel. Getting aboard shouldn't be hard.",
+      "en_final": "The steward at the gangway used to work with me at the Ambra Hotel. Getting aboard shouldn't be difficult.",
+      "voice_direction": "Slight amused confidence"
+    },
+    {
+      "id": "CH2_018C", "scene": "SC2-02_ROCHE", "branch": "roche_C", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "樂意之至。那我先回去把這件襯衫的領口燙平，等妳的分析結果，柯倫小姐。",
+      "en_draft": "With pleasure. Back to pressing this collar, then. I'll wait for your analysis, Miss Coren.",
+      "en_final": "With pleasure. Back to this collar, then. I'll await your analysis, Miss Coren.",
+      "voice_direction": "Courteous warmth"
+    },
+    {
+      "id": "CH2_019", "scene": "SC2-02_ROCHE", "branch": "mug_opt", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "欸，妳看到那個白杯子啦？是我拿麥克筆寫的。右邊會歪掉不是我手抖，是因為杯子本身是圓的。",
+      "en_draft": "Spotted the mug? I wrote your name with a marker. The crooked side isn't my hand shaking, it's because mugs are round.",
+      "en_final": "Spotted the mug? I wrote that with a marker. The crooked bit isn't my handwriting; it's because mugs are round.",
+      "voice_direction": "Earnestly blaming geometry"
+    },
+    {
+      "id": "CH2_020", "scene": "SC2-02_ROCHE", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "週日拍賣的線索先釘在牆上。艾達，回工作站吧，這 20 分鐘就交給妳，幫我算清楚《紅隼》到底有多危險。",
+      "en_draft": "Keep Sunday's auction on the wall. Ada, head back to your workstation. These 20 minutes are yours; show me how dangerous Kestrel really is.",
+      "en_final": "Keep Sunday's auction on the wall. Ada, take your seat at the workstation. Twenty minutes are yours; show me how dangerous Kestrel really is.",
+      "voice_direction": "Clear, supportive transition to the workstation"
+    },
+    {
+      "id": "CH2_021", "scene": "SC2-03_R1", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "簡報第 5 頁寫著「辨識準確率 93%，誤報率 0.2%」。照這兩個數字看，我們派出去的人，十個裡它就能抓到九個？",
+      "en_draft": "Page 5 claims 93% detection accuracy and a 0.2% false-alarm rate. By those numbers, it catches nine out of ten of our people?",
+      "en_final": "Page five claims 93% detection accuracy and 0.2% false alarms. By those numbers, it catches nine out of ten of our people?",
+      "voice_direction": "Standing behind Ada's chair, reading over her shoulder"
+    },
+    {
+      "id": "CH2_022", "scene": "SC2-03_R1", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "抓得到我們的人，這只是問題的一半。真正決定它有多危險的，是它還會順手誤抓多少普通旅客。我先把這座港口過去 12 週的商務旅客人數跑出來。",
+      "en_draft": "Catching ours is only half the question. What decides how dangerous it is, is how many ordinary travellers it drags onto the same list. Let me check the port's last 12 weeks of business travellers first.",
+      "en_final": "Catching ours is only half the question. What matters is how many ordinary travellers it drags onto the same list. Let me pull the port's last twelve weeks of business arrivals first.",
+      "voice_direction": "Clear, calm setup for R1"
+    },
+    {
+      "id": "CH2_023", "scene": "SC2-03_R1_DONE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "數字出來了：這座港口每週平均剛好 3,500 名外國商務客，標準差不到 100，客流很穩。",
+      "en_draft": "Numbers are in: the port averages right on 3,500 foreign business travellers a week, standard deviation under 100. Steady flow.",
+      "en_final": "Got it: the port averages right on 3,500 foreign business travellers a week, standard deviation under 100. Very steady.",
+      "voice_direction": "Reading cleanly from his monitor"
+    },
+    {
+      "id": "CH2_024", "scene": "SC2-03_R2", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "每週旅客人數有了。處長，現在我需要一個只有您知道的數字：這週我們在這座港口，有幾個人在出差？",
+      "en_draft": "We have the weekly traveller count. Director, now I need a number only you know: how many of our people are in the port city this week?",
+      "en_final": "We have the weekly traveller count. Director, now I need a number only you know: how many of our people are in the city this week?",
+      "voice_direction": "Direct, calm"
+    },
+    {
+      "id": "CH2_025", "scene": "SC2-03_R2", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "7 個。艾達，這個數字別存進檔案裡。",
+      "en_draft": "Seven. Ada, don't let that number stay in any file.",
+      "en_final": "Seven. Ada, don't keep that number in any file.",
+      "voice_direction": "Low, strict security habit"
+    },
+    {
+      "id": "CH2_026", "scene": "SC2-03_R2", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "放心，這台終端不會留紀錄。",
+      "en_draft": "Don't worry, this terminal doesn't save logs.",
+      "en_final": "Don't worry, this terminal doesn't save logs.",
+      "voice_direction": "Deadpan"
+    },
+    {
+      "id": "CH2_027", "scene": "SC2-03_R2", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "呃，它其實會自動存檔。好，處長別看我，我等一下手動清乾淨。對了艾達，這半個三明治給妳，提奧多的，他今天在醫院不能吃固體食物。",
+      "en_draft": "Uh, actually it auto-saves. All right, don't look at me like that, sir, I'll wipe it right after. Here, Ada, half a sandwich. Teodor's; he isn't allowed solids today.",
+      "en_final": "Uh, actually it auto-saves. Right, don't glare, sir, I'll wipe it straight after. Here, Ada, half a sandwich. Teodor's; he isn't allowed solids today.",
+      "voice_direction": "Caught mid-sentence, quickly offering the sandwich"
+    },
+    {
+      "id": "CH2_028", "scene": "SC2-03_R2", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這是晚餐還是證物？先放著吧。7 個我們的人，混在 3,493 名普通旅客裡，我來把《紅隼》真正交出的名單算出來。",
+      "en_draft": "Is this dinner or evidence? Leave it there. 7 of ours among 3,493 ordinary travellers. Let's see what list Kestrel actually produces.",
+      "en_final": "Is this dinner or evidence? Leave it there. 7 of ours among 3,493 ordinary travellers. Let's see what list Kestrel actually spits out.",
+      "voice_direction": "Dry Ada humour pivoting cleanly into R2"
+    },
+    {
+      "id": "CH2_029", "scene": "SC2-03_R2_TRAP", "branch": "trap_swapped", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "3,248 個？！艾達，妳把 93% 套到普通旅客身上了！那不是情報名單，那是整座城市的電話簿！",
+      "en_draft": "3,248?! Ada, you applied 93% to the ordinary travellers! That's not a watch list, that's the city phonebook!",
+      "en_final": "3,248?! Ada, you put 93% on the civilians! That's not a watch list, that's the city phonebook!",
+      "voice_direction": "Startled laugh from the tech desk"
+    },
+    {
+      "id": "CH2_030A", "scene": "SC2-03_REPLY", "branch": "reply_A", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "一半？聽起來好像只有五成準？",
+      "en_draft": "Half? That sounds like barely a coin flip?",
+      "en_final": "Half? So it's only right half the time?",
+      "voice_direction": "Testing her framing"
+    },
+    {
+      "id": "CH2_031A", "scene": "SC2-03_REPLY", "branch": "reply_A", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "一半是無辜旅客，但另一半幾乎就是我們在整座城裡的全部外勤，而且整份名單只有 14 個名字。",
+      "en_draft": "Half are civilians, but the other half are nearly every officer we have in the city, on a list of just 14 names.",
+      "en_final": "Half are civilians, and the other half are almost every officer we have in town, on a list of just fourteen names.",
+      "voice_direction": "Quiet, sobering clarity"
+    },
+    {
+      "id": "CH2_030C", "scene": "SC2-03_REPLY", "branch": "reply_C", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "14 個名字裡一半是我們的人。那妳剛才加的前提呢，它到底有沒有吹牛？",
+      "en_draft": "Half of 14 names are ours. And that caveat you added: are they bluffing or not?",
+      "en_final": "Half of fourteen names are ours. And your caveat: are they bluffing or not?",
+      "voice_direction": "Sharpened respect"
+    },
+    {
+      "id": "CH2_031C", "scene": "SC2-03_REPLY", "branch": "reply_C", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "還不確定。但在證實它吹牛之前，這代表每週我們那 7 個人都會被濃縮進一份 14 人名單裡。",
+      "en_draft": "Not certain yet. Until we prove they're bluffing, it means our 7 officers get narrowed down to a 14-name list every week.",
+      "en_final": "Not yet. Until we prove they're bluffing, it means our seven officers get narrowed down to a fourteen-name list every week.",
+      "voice_direction": "Steady precision"
+    },
+    {
+      "id": "CH2_030B", "scene": "SC2-03_REPLY", "branch": "reply_B", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "weary", "panel": null,
+      "zh": "十個裡抓九個？那還談什麼，我今晚就得把本市那 7 個人全部撤回來。",
+      "en_draft": "Nine out of ten? Then there's nothing to discuss; I'm pulling all 7 out of the city tonight.",
+      "en_final": "Nine out of ten? Then we're done talking; I'm pulling all seven out of the city tonight.",
+      "voice_direction": "Setting his pen down hard"
+    },
+    {
+      "id": "CH2_032AC", "scene": "SC2-03_OSCAR", "branch": "reply_AC", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "擴音裡我可聽得一清二楚。那我也算在「我們這一半」裡頭嗎？真叫人倍感榮幸。",
+      "en_draft": "Heard every word on speaker. Am I counted in our half? How very flattering.",
+      "en_final": "I heard every word on speaker. Am I counted in our half? Most flattering.",
+      "voice_direction": "Iron stops; dry CH1 concierge wit"
+    },
+    {
+      "id": "CH2_032B", "scene": "SC2-03_OSCAR", "branch": "reply_B", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "處長，容我提醒一句，我也是那 7 個人之一。如果您真打算連夜召我回去，至少先讓我把這件襯衫燙完吧。",
+      "en_draft": "Director, a gentle reminder that I am one of the 7. If you're recalling me tonight, at least let me finish pressing this shirt.",
+      "en_final": "Director, a gentle reminder that I am one of the seven. If you're recalling me tonight, do let me finish pressing this shirt.",
+      "voice_direction": "Unflappable gentlemanly humour"
+    },
+    {
+      "id": "CH2_033AC", "scene": "SC2-04_FINK", "branch": "reply_AC", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "對買家來說，拿到一份 14 人的名單，比從 3,500 名旅客裡大海撈針好鎖定太多了。",
+      "en_draft": "To a buyer, getting a list of 14 names makes targeting vastly easier than sifting through 3,500 travellers.",
+      "en_final": "To a buyer, a list of fourteen names beats sifting through 3,500 travellers by a mile.",
+      "voice_direction": "Calm, incisive framing"
+    },
+    {
+      "id": "CH2_033B", "scene": "SC2-04_FINK", "branch": "reply_B", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "處長，先別急著撤人。它雖然抓到九成自己人，但也誤抓了一樣多的路人。真正危險的是，14 人名單比 3,500 人好鎖定太多了。",
+      "en_draft": "Hold the recall, Director. It catches nine-tenths of ours, plus roughly as many strangers. The real danger is that 14 names still beats sifting 3,500.",
+      "en_final": "Hold the recall, Director. It catches nine-tenths of ours plus just as many strangers. The real danger is that fourteen names still beats sifting 3,500.",
+      "voice_direction": "Clear, steady correction"
+    },
+    {
+      "id": "CH2_034AC", "scene": "SC2-04_FINK", "branch": "reply_AC", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "沒錯，時間也剛好 20 分鐘。「每週 14 人、一半自己人」可以往上報了。但這 12 週的平均靠得住嗎？派到 20 人或誤報 1% 會怎樣？",
+      "en_draft": "Right, and right on 20 minutes. \"14 names a week, half ours\" can go to leadership. Still, how solid is that 12-week average? What if we send 20, or false alarms hit 1%?",
+      "en_final": "Right, and right on twenty minutes. \"Fourteen names a week, half ours\" goes to leadership. Still, how solid is that twelve-week average? What if we send twenty, or false alarms hit 1%?",
+      "voice_direction": "Seasoned analyst instincts pushing deeper into R3"
+    },
+    {
+      "id": "CH2_034B", "scene": "SC2-04_FINK", "branch": "reply_B", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "原來是 14 人名單、一半自己人。下次先講名單大小，光聽九成太嚇人了。再幫我算完：12 週的平均靠得住嗎？派 20 人或誤報 1% 會怎樣？",
+      "en_draft": "So 14 names, half ours. Lead with the list next time; nine out of ten sounds alarming on its own. Finish the rest for me: how solid is that 12-week average, and what if we send 20 or hit 1% false alarms?",
+      "en_final": "So fourteen names, half ours. Lead with the list next time; nine out of ten on its own is alarming. Finish the math for me: how solid is that twelve-week average, and what if we send twenty or hit 1% false alarms?",
+      "voice_direction": "Composed, constructive veteran mentor"
+    },
+    {
+      "id": "CH2_035", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "算出來了。名單長期平均的 95% 信賴區間落在 12.2 到 14.8 人，跟它宣稱的 13.5 吻合，但單週實際照樣會晃到 10 或 17。",
+      "en_draft": "Done. The 95% confidence interval for the long-run weekly average sits at 12.2 to 14.8 names, consistent with their claimed 13.5, though single weeks still swing from 10 to 17.",
+      "en_final": "Done. The 95% confidence interval for the long-run weekly average sits at 12.2 to 14.8 names, consistent with their claimed 13.5, though single weeks still swing between 10 and 17.",
+      "voice_direction": "Crisp, clear distinction between mean CI and single-week spread"
+    },
+    {
+      "id": "CH2_035b", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "如果加派人手到 20 人，名單裡超過七成是自己人，風險大增。但只要誤報率漲到 1%，名單就會塞滿普通旅客，自己人只剩不到兩成。",
+      "en_draft": "If we raise our team to 20, over 70% of the list is ours, a huge risk. Yet if false alarms rise to just 1%, the list floods with ordinary travellers and our share drops below 20%.",
+      "en_final": "Send twenty of ours and over 70% of the list is our people, a huge risk. Yet if false alarms creep up to 1%, the list floods with civilians and our share drops under 20%.",
+      "voice_direction": "Plain, crystal-clear strategic takeaway"
+    },
+    {
+      "id": "CH2_036", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "那我們乾脆少派幾個人在外面出差不就好了？",
+      "en_draft": "So why don't we just send fewer people out in the city?",
+      "en_final": "So can't we just keep fewer people out in the city?",
+      "voice_direction": "Hopeful, practical"
+    },
+    {
+      "id": "CH2_037", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "或者想辦法讓它多誤抓無辜旅客。就算它抓人能力掉到 80%，名單也沒差多少。它真正嚇人的，是號稱一千個路人只會誤抓兩個。",
+      "en_draft": "Or find a way to make it flag more innocent travellers. Even if its detection rate drops to 80%, the list barely changes. What really makes it scary is claiming only two false alarms in a thousand.",
+      "en_final": "Or make it flag more innocent travellers. Even if its catch rate drops to 80%, the list barely moves. What makes it scary is claiming only two false alarms in a thousand.",
+      "voice_direction": "Quiet chill of insight, completely plain language"
+    },
+    {
+      "id": "CH2_037b", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "米洛，簡報裡有寫這 0.2% 是在哪一群人身上測的嗎？",
+      "en_draft": "Milo, does the deck say who they measured that 0.2% on?",
+      "en_final": "Milo, does the deck say who they tested that 0.2% on?",
+      "voice_direction": "Pointed, calm question"
+    },
+    {
+      "id": "CH2_038", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我整份簡報都翻過了，上面只寫了五個字：「經嚴格驗證」。",
+      "en_draft": "Checked the whole deck. All it says is \"rigorously validated.\"",
+      "en_final": "Checked the whole deck. All it says is \"rigorously validated.\"",
+      "voice_direction": "Reading straight off the sheet"
+    },
+    {
+      "id": "CH2_039", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "那就是沒寫。",
+      "en_draft": "Which means it doesn't say.",
+      "en_final": "Which means they didn't say.",
+      "voice_direction": "Dry, surgical"
+    },
+    {
+      "id": "CH2_040", "scene": "SC2-04_R3_DONE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "看來只能上船摸清他們到底有沒有吹牛了。我今晚 21:10 登船進藍廳贏邀請卡，得靠直覺避開買家眼線。提奧多住院了，今晚靠妳幫我把關，艾達。",
+      "en_draft": "Looks like we have to board the ship to find out if they're bluffing. I go aboard at 21:10 to win an invitation in the Blue Room and read the buyers. With Teodor in hospital, I'm counting on you tonight, Ada.",
+      "en_final": "Looks like I'll have to go aboard to see if they're bluffing. At 21:10 I enter the Blue Room to win an invitation and read the buyers. With Teodor in hospital, I'm counting on you tonight, Ada.",
+      "voice_direction": "Smooth bridge into tonight's mission and why Ada needs to calibrate Oscar's judgment"
+    },
+    {
+      "id": "CH2_041", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "艾達？是艾達嗎？喂，病房天花板的燈怎麼一直在轉圈……剛剛護士端來一盤亮綠色的果凍，我問她這是什麼口味，她說是「醫院口味」，這根本不合法吧……",
+      "en_draft": "Ada? Is that Ada? Hey, why is the ceiling light spinning in circles... The nurse just brought me bright green jelly. I asked what flavour it is, and she said \"hospital flavour.\" That can't be legal...",
+      "en_final": "Ada? Is that Ada? Hey, why is the ceiling light spinning... The nurse just brought me bright green jelly. I asked what flavour it is; she said \"hospital flavour.\" That has to be illegal...",
+      "voice_direction": "Genuinely groggy, rambling post-anesthesia comedy"
+    },
+    {
+      "id": "CH2_042", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "艾達別介意，提奧多昨晚剛開完盲腸炎手術，麻藥還沒全退，一醒來就在胡言亂語。提奧多，老兄，你先清醒一點。",
+      "en_draft": "Don't mind him, Ada. Teodor just had his appendix out last night and the anesthetic hasn't worn off yet, so he's rambling. Teodor, old friend, focus for a second.",
+      "en_final": "Don't mind him, Ada. Teodor had appendix surgery last night and the anesthetic still hasn't worn off, so he's talking nonsense. Teodor, old friend, try to focus.",
+      "voice_direction": "Warm explanation to Ada, fond chuckle toward Teodor matching CH1 '老兄'"
+    },
+    {
+      "id": "CH2_043", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "奧斯卡！你在燙襯衫對不對，我連蒸氣味都聞得到了！我跟你說，醫生把我切下來的盲腸裝在罐子裡給我看，我說想帶回家當紀念，他們不肯，說那是醫療廢棄物……那明明長在我肚子裡四十五年耶！",
+      "en_draft": "Oscar! You're ironing a shirt, I can practically smell the steam! Listen, the doctors showed me my removed appendix in a jar. I asked to keep it as a souvenir, and they said no, medical waste... It lived in my stomach for forty-five years!",
+      "en_final": "Oscar! You're ironing a shirt, I can practically smell the steam! The doctors showed me my appendix in a jar. I asked to take it home as a souvenir and they said no, medical waste... It lived inside me for forty-five years!",
+      "voice_direction": "Hilariously indignant, sleepy post-anesthesia rambling"
+    },
+    {
+      "id": "CH2_044", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "對了艾達，奧斯卡現在都叫妳什麼？直接叫「艾達」還是「分析師」？他以前硬是叫我「布拉斯克」叫了整整半年，超見外的！",
+      "en_draft": "Wait, Ada, what does Oscar call you now? \"Ada\" or \"Analyst\"? He insisted on calling me \"Brask\" for six whole months, so formal!",
+      "en_final": "Wait, Ada, what does Oscar call you now? \"Ada\" or \"Analyst\"? He insisted on calling me \"Brask\" for six whole months!",
+      "voice_direction": "Sleepy jealousy, mock outrage"
+    },
+    {
+      "id": "CH2_045", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "因為你的姓比較好念。",
+      "en_draft": "Because your surname is easier to pronounce.",
+      "en_final": "Because your surname rolls off the tongue.",
+      "voice_direction": "Completely deadpan"
+    },
+    {
+      "id": "CH2_046", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "少騙我！哎呀，護士走過來瞪我了。說正經的，艾達，奧斯卡今晚要上船看人讀牌，妳得先學習怎麼看人，拿我過去的觀察紀錄算算他的直覺準不準。藍色筆記本鎖在檔案籠第 3 格，綠色那本別翻，那是我的報稅單。鑰匙在我抽屜裡，抽屜會卡住，記得先往上抬再拉。",
+      "en_draft": "Stop teasing me! Uh-oh, the nurse is glaring. Seriously though, Ada, Oscar has to read people aboard tonight, so you'll need to learn how to read his calls using my past observations. Blue notebook is in cage 3; don't open the green one, that's my tax return. Key's in my drawer; it sticks, so lift up first, then pull.",
+      "en_final": "Oh, stop it! Uh-oh, the nurse is glaring. Seriously, Ada, Oscar has to read people aboard tonight, so learn how to judge his calls from my past records first. Blue notebook in cage three; leave the green one alone, that's my taxes. Key's in my drawer; it sticks, so lift up first, then pull.",
+      "voice_direction": "Snapping briefly into sharp veteran handover through the haze"
+    },
+    {
+      "id": "CH2_047", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "對了，還有一條沒寫在本子裡的規矩：只要奧斯卡說他的皮鞋很舒服，他百分之百在說謊。其他時候，可以相信他。",
+      "en_draft": "Oh, one rule not in the book: whenever Oscar says his shoes are comfortable, he's 100% lying. Every other time, you can trust him.",
+      "en_final": "One rule not in the ledger: whenever Oscar claims his shoes are comfortable, he's lying. Every other time, trust him.",
+      "voice_direction": "Warm, solemn through the anesthesia haze"
+    },
+    {
+      "id": "CH2_048", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我的皮鞋非常舒服。",
+      "en_draft": "My shoes are exceedingly comfortable.",
+      "en_final": "My shoes are exceedingly comfortable.",
+      "voice_direction": "Instant reflexive dignity"
+    },
+    {
+      "id": "CH2_049", "scene": "SC2-05_TEODOR", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "妳看吧，又來了。差點忘了，出門前別讓他自己挑領帶，他每次都會抓酒紅那條。喔不，護士要來沒收電話了，她白球鞋走路都沒聲音，好像在飄喔……",
+      "en_draft": "See? There he goes. Almost forgot: don't let him pick his own tie, he always grabs the burgundy one. Oh no, the nurse is coming to confiscate the phone. Her sneakers make zero sound, she's practically floating...",
+      "en_final": "See? There he goes. Almost forgot: don't let him pick his own tie, he always grabs the burgundy one. Uh-oh, the nurse is coming for the phone. Her sneakers don't make a sound, she's floating...",
+      "voice_direction": "Drifting off as receiver is set down on the bedside cabinet without hanging up"
+    },
+    {
+      "id": "CH2_050", "scene": "SC2-05_HUB", "branch": "green_tax", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "喂喂喂，艾達！綠色那本是提奧多的綜合所得稅申報草稿，他幾分鐘前麻藥還沒退都還記得交代妳別翻的！",
+      "en_draft": "Whoa, Ada! The green one is Teodor's income tax draft. Even half-sedated a minute ago he remembered to beg you not to open that!",
+      "en_final": "Whoa, Ada! The green one is Teodor's tax draft. Even half-sedated he remembered to beg you not to look at that!",
+      "voice_direction": "Earnestly flustered, matching CH1 Milo"
+    },
+    {
+      "id": "CH2_051", "scene": "SC2-05_HUB", "branch": "blue_got", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "……艾達，我每一次都記了兩邊。他說出口的，還有他明明在場、可以說、卻沒開口的……",
+      "en_draft": "...Ada, I recorded both sides every time. What he said aloud, and every time he was right there and didn't say a word...",
+      "en_final": "...Ada, I recorded both sides every time. What he said, and every time he was right there and didn't say a word...",
+      "voice_direction": "Distant from the hospital nightstand, planting the page-3 clue"
+    },
+    {
+      "id": "CH2_052", "scene": "SC2-05_HUB", "branch": "blue_got", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "別意外，他平常講話就是這樣，麻藥還沒退也沒差多少。藍色筆記本裡這 40 筆我都幫妳掃進終端了，回座位吧。",
+      "en_draft": "Don't mind him, he always talks like that, anesthesia or not. I scanned all 40 entries from the blue notebook into your terminal. Head back to the chair.",
+      "en_final": "He always talks like that, anesthesia or not. I scanned all forty entries from the blue notebook into your terminal. Head back to your seat.",
+      "voice_direction": "Chewing gum, fond amusement"
+    },
+    {
+      "id": "CH2_053", "scene": "SC2-06_CALIB", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "listening", "panel": null,
+      "zh": "柯倫小姐，提奧多那本筆記本我從來沒看過，妳現在是要幫我打分數嗎？",
+      "en_draft": "Analyst, truth be told, I've never looked at Teodor's four-year ledger. Are you about to grade me over the phone?",
+      "en_final": "Analyst, truth be told, I've never peeked at Teodor's blue ledger. Are you about to grade me over the phone?",
+      "voice_direction": "Curious, gently guarded behind gentlemanly charm"
+    },
+    {
+      "id": "CH2_054", "scene": "SC2-06_CALIB", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "你說你的朋友在說謊，我得先知道這句話從你嘴裡說出來有多準確，才能決定要不要請你打回去。",
+      "en_draft": "Not grading, calibrating. A grade doesn't change my next move; calibration does. Tonight in the Blue Room, when you speak up, I need to know how far to move the odds.",
+      "en_final": "Not grading, calibrating. A grade wouldn't change my next move; calibration does. Tonight in the Blue Room, I need to know how far each of your calls should move the odds.",
+      "voice_direction": "Iconic, calm sincerity"
+    },
+    {
+      "id": "CH2_055A", "scene": "SC2-06_CALIB", "branch": "cal_A", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "好，我等妳，禮賓最擅長的就是等了，不過等成績單我實在不太行。",
+      "en_draft": "Right, I'll wait. Concierges excel at waiting. All right, that's a lie; I hate waiting for report cards.",
+      "en_final": "Right, I'll wait. Concierges excel at waiting. All right, that's a lie; I hate waiting for results.",
+      "voice_direction": "Dry self-mockery"
+    },
+    {
+      "id": "CH2_055B", "scene": "SC2-06_CALIB", "branch": "cal_B", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "原來在妳眼裡，我是一個負責推機率條的人？「推得最遠的那個」，好吧，這句誇獎我收下了。",
+      "en_draft": "So to you I'm a man who moves probability bars? \"The one who moves them farthest.\" Now that's a compliment I'll keep.",
+      "en_final": "So I'm a man who moves probability bars? \"The one who moves them farthest.\" Now that's a compliment I'll gladly keep.",
+      "voice_direction": "Softly pleased"
+    },
+    {
+      "id": "CH2_055C", "scene": "SC2-06_CALIB", "branch": "cal_C", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我猜至少有九次吧。",
+      "en_draft": "Nine. At least nine.",
+      "en_final": "Nine. At least nine.",
+      "voice_direction": "Answered far too fast, quiet pride"
+    },
+    {
+      "id": "CH2_056B_PRE", "scene": "SC2-06_R4_DONE", "branch": "r4_base_rate", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "listening", "panel": null,
+      "zh": "我也覺得不能直接用。",
+      "en_draft": "Precisely, Analyst. I was thinking the very same thing.",
+      "en_final": "Precisely, Analyst. I was thinking the very same thing.",
+      "voice_direction": "Warm approval before pressing the thought experiment"
+    },
+    {
+      "id": "CH2_056", "scene": "SC2-06_R4_DONE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "listening", "panel": null,
+      "zh": "我想請教一個問題，如果我走進一間全是老實人的房間，指著一個人說他在說謊，我還能對這麼多次嗎？",
+      "en_draft": "An 83% hit rate, 5 to 1? Forgive a layman's question, Analyst: if I walked into a room full of honest people and called one a liar, would that still be 5 to 1?",
+      "en_final": "An 83% hit rate, five to one? Forgive a layman's question, Analyst: if I walked into a room full of honest men and called one a liar, would that still be five to one?",
+      "voice_direction": "Polite veneer hiding sharp street intuition"
+    },
+    {
+      "id": "CH2_057", "scene": "SC2-06_R4_DONE", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "listening", "panel": null,
+      "zh": "那幾年我們每天都跟走私犯同桌吃飯，整桌的人都在說謊。",
+      "en_draft": "...That year we had dinner with smugglers every night. The whole table was lying.",
+      "en_final": "...That year we ate dinner with smugglers every night. The whole table was lying.",
+      "voice_direction": "Floating unexpectedly out of the hospital speaker"
+    },
+    {
+      "id": "CH2_058", "scene": "SC2-06_R4_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "奧斯卡問得對，我要翻開提奧多摺起來的第 3 頁，看看沒說謊的人你說錯過幾次。",
+      "en_draft": "He hit the nail on the head. Hit rate mixes in how many liars were already at the table. Open Teodor's folded page 3; I need to see how often you misfired on honest people.",
+      "en_final": "He's right. Hit rate mixes in how many liars were already at the table. Open Teodor's folded page three; I need how often you misfired on honest people.",
+      "voice_direction": "Clicking into clarity, transitioning into R5"
+    },
+    {
+      "id": "CH2_059", "scene": "SC2-06_R5_DONE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我替自己說句話，我只有在情況真的很難判斷的時候才會說「我就是知道」。",
+      "en_draft": "4x on \"he's lying\", 1.5x on \"he's nervous\", and 1x on gut instinct? If I may speak in my own defence, I only say that last one when the call is genuinely difficult.",
+      "en_final": "Four times on lying, one-point-five on nervous, and dead even on gut instinct? If I may speak in my own defence, I only say that last one when the call is truly tough.",
+      "voice_direction": "Dignified, wryly wounded concierge tone, zero slang"
+    },
+    {
+      "id": "CH2_060", "scene": "SC2-06_R5_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我沒有說你看錯人，以後你說「我就是知道」的時候，我會請你再多看一眼。",
+      "en_draft": "I'm not saying you're wrong, only that \"nervous\" is worth 1.5x. And when it's a tough call, I'll simply ask you to take a second look.",
+      "en_final": "I'm not saying you're wrong, only that \"nervous\" is worth one-point-five. And when it's hard, I'll simply ask you to look again.",
+      "voice_direction": "Even, reassuring"
+    },
+    {
+      "id": "CH2_061", "scene": "SC2-06_R5_DONE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "等一下，昨晚在鐘樓站月台，「他很緊張」我們不是用 2 倍在算嗎？",
+      "en_draft": "Wait, last night on the Clocktower platform, we scored \"nervous\" at 2.0, didn't we?",
+      "en_final": "Hold on, last night on the Clocktower platform, didn't we score \"nervous\" at 2.0?",
+      "voice_direction": "Pointing back at CH1's record"
+    },
+    {
+      "id": "CH2_062", "scene": "SC2-06_R5_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "昨晚那個 2 倍是我看著月台上那個穿灰風衣的人當場估的，現在這個 1.5 倍是提奧多四年的紀錄算出來的。",
+      "en_draft": "Yesterday was an on-the-spot estimate over the radio for one trench coat on the platform. This is four years of records.",
+      "en_final": "Yesterday was an on-the-spot radio estimate for one trench coat. This is four years of records.",
+      "voice_direction": "Matter-of-fact"
+    },
+    {
+      "id": "CH2_063", "scene": "SC2-06_R5_DONE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "所以我才過了一個晚上，身價就貶值了？",
+      "en_draft": "So I've depreciated overnight?",
+      "en_final": "So I've depreciated overnight?",
+      "voice_direction": "Dry wit"
+    },
+    {
+      "id": "CH2_064", "scene": "SC2-06_R5_DONE", "branch": "main", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "……我都有幫你記下來，連在救護車上我也在記。",
+      "en_draft": "...I kept track for you. Even in the ambulance.",
+      "en_final": "...I kept track for you. Even in the ambulance.",
+      "voice_direction": "Very faint from the hospital bedside"
+    },
+    {
+      "id": "CH2_065", "scene": "SC2-06_R5_DONE", "branch": "ch1_wrong_first", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "不過說句公道話，昨晚那個穿灰風衣的人口袋裡真的有藏東西，他藏的是小費。",
+      "en_draft": "In my defence, that grey trench coat yesterday really did have something in his pocket: tips. Guarded them with his life.",
+      "en_final": "In fairness, that grey trench coat yesterday really did have something in his pocket. Tips. Guarded them with his life.",
+      "voice_direction": "Gentle tease referencing CH1"
+    },
+    {
+      "id": "CH2_066", "scene": "SC2-06_R6", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "還差最後一步，四年才 40 筆紀錄，我要把 95% 信賴區間畫出來，看這幾個倍數可能差多少。",
+      "en_draft": "One last step. Four years is still only 40 calls; how solid are 4x and 1.5x? Once I plot their 95% confidence intervals, I'll know which call can actually hold up at tonight's table.",
+      "en_final": "One last step. Four years is still only forty calls; how steady are four times and one-point-five? Once I plot their 95% confidence intervals, I'll know which call can actually carry tonight's table.",
+      "voice_direction": "Focused, delivering the thematic centerpiece"
+    },
+    {
+      "id": "CH2_067", "scene": "SC2-06_R6_DONE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "畫出來了，只有「他在說謊」那一條整條都在紅線右邊耶。",
+      "en_draft": "That chart makes it crystal clear! Only \"he's lying\" sits cleanly to the right of 1, while both \"nervous\" and \"gut\" cross the red line.",
+      "en_final": "The chart makes it crystal clear. Only \"he's lying\" stays cleanly to the right of one, while both \"nervous\" and \"gut\" cross the red line.",
+      "voice_direction": "Genuine excitement admiring the warm paper forest plot"
+    },
+    {
+      "id": "CH2_068", "scene": "SC2-06_R6_DONE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "三種說法裡面，你說「他在說謊」的時候最準。",
+      "en_draft": "Tonight in the Blue Room, if I start at 30% and you call a lie, we jump to 63%, and 37% even at the conservative lower bound. Card locked.",
+      "en_final": "Tonight in the Blue Room, if I start at 30% and you call a lie, we jump to 63%, and 37% even at the lower bound. Card locked.",
+      "voice_direction": "Quiet pride; hospital line clicks off softly"
+    },
+    {
+      "id": "CH2_069", "scene": "SC2-06_R6_DONE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "提奧多那邊好像掛斷了，護士總算把他的聽筒掛回去了。",
+      "en_draft": "Four times. Noted. Oh, it seems the other line just clicked off; the nurse finally put Teodor's receiver back.",
+      "en_final": "Four times. Noted. Oh, it seems the other line just clicked off. Sounds like the nurse finally put Teodor's handset back.",
+      "voice_direction": "Composed warmth, coat hanger clinking as he puts on his jacket"
+    },
+    {
+      "id": "CH2_C001", "scene": "SC2-06_CALLBACK", "branch": "cb_shared", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "四倍耶，那奧斯卡的朋友就是在說謊囉？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C002a", "scene": "SC2-06_CALLBACK", "branch": "cb_shared", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這要看我原本有多懷疑他朋友。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C002b", "scene": "SC2-06_CALLBACK", "branch": "cb_shared", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "筆記本裡記的大多是走私犯，他朋友跟他認識 22 年了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C003_10", "scene": "SC2-06_CALLBACK", "branch": "cb_prior_10", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我原本覺得他有 10% 的機會在說謊，聽完奧斯卡說的，現在是 31%。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C003_20", "scene": "SC2-06_CALLBACK", "branch": "cb_prior_20", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我原本覺得他有 20% 的機會在說謊，聽完奧斯卡說的，現在是 50%。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C003_30", "scene": "SC2-06_CALLBACK", "branch": "cb_prior_30", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我原本覺得他有 30% 的機會在說謊，聽完奧斯卡說的，現在是 63%。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C003_50", "scene": "SC2-06_CALLBACK", "branch": "cb_prior_50", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我原本覺得他有 50% 的機會在說謊，聽完奧斯卡說的，現在是 80%。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C005", "scene": "SC2-06_CALLBACK", "branch": "cb_shared", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "柯倫小姐，我還沒出門，要我現在打回去給他嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C006", "scene": "SC2-06_CALLBACK", "branch": "cb_call", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "打給他吧，我想知道去機場接那位客人的車子星期天到底去不去。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C007", "scene": "SC2-06_CALLBACK", "branch": "cb_call", "speaker": "LINE",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "〔電話響了很久才有人接。〕",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C008", "scene": "SC2-06_CALLBACK", "branch": "cb_call", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "是我，剛才忘了問你，星期天那輛車子你跟車行取消了嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C009", "scene": "SC2-06_CALLBACK", "branch": "cb_call", "speaker": "CONCIERGE",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "早就取消了，是客人自己說不要的。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C010", "scene": "SC2-06_CALLBACK", "branch": "cb_call", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我今晚剛好會經過車行，取消的單子我順便幫你簽一簽吧。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C011", "scene": "SC2-06_CALLBACK", "branch": "cb_call", "speaker": "CONCIERGE",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "不用啦，真的不用麻煩。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C012", "scene": "SC2-06_CALLBACK", "branch": "cb_call", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "不麻煩，順路而已。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C013", "scene": "SC2-06_CALLBACK", "branch": "cb_call", "speaker": "CONCIERGE",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "你別去。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C015", "scene": "SC2-06_CALLBACK", "branch": "cb_call", "speaker": "CONCIERGE",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "車子星期天照常去機場。實話跟你說吧，有人交代下來，飯店這邊不准再打電話確認這件事。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C016", "scene": "SC2-06_CALLBACK", "branch": "cb_call", "speaker": "CONCIERGE",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "奧斯卡，你是在替誰打聽嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C017", "scene": "SC2-06_CALLBACK", "branch": "cb_call", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "抱歉。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C018", "scene": "SC2-06_CALLBACK", "branch": "cb_call", "speaker": "LINE",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "〔對方掛斷了。〕",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C019", "scene": "SC2-06_CALLBACK", "branch": "cb_call", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "下星期一我大概不用去他家下棋了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C020", "scene": "SC2-06_CALLBACK", "branch": "cb_keep", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "接送單我收起來了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C021", "scene": "SC2-06_CALLBACK", "branch": "cb_keep", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "好，那我就不打給他了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C022", "scene": "SC2-06_CALLBACK", "branch": "cb_keep", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "你星期一去下棋的時候再問他為什麼這樣說吧。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_C023", "scene": "SC2-06_CALLBACK", "branch": "cb_keep", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "謝謝妳，柯倫小姐。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.3 中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH2_070", "scene": "SC2-07_DIE", "branch": "main", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp2_03_drawer_dice",
+      "zh": "好，我們把今晚的行動再確認一次。",
+      "en_draft": "Good, the numbers are clear. Let's recap tonight's operation.",
+      "en_final": "Good, the numbers are clear. Let's run through tonight's plan.",
+      "voice_direction": "Grounded, calm veteran chief"
+    },
+    {
+      "id": "CH2_071", "scene": "SC2-07_DIE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_03_drawer_dice",
+      "zh": "奧斯卡 21 點 10 分登船，先進藍廳，再想辦法拿到星期天船長晚宴的邀請卡。",
+      "en_draft": "Oscar boards at 21:10, enters the Blue Room, and wins an invitation to Sunday's Captain's Table.",
+      "en_final": "Oscar boards at 21:10, enters the Blue Room, and wins an invitation to Sunday's Captain's Table.",
+      "voice_direction": "Crisp"
+    },
+    {
+      "id": "CH2_072", "scene": "SC2-07_DIE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_03_drawer_dice",
+      "zh": "我會順便接近北海承保人協會的范德堡夫人，她可能也是買家，在藍廳連續打了三個星期的牌，沒有一個晚上輸超過一次。",
+      "en_draft": "And get close to Madame Vanderborg of the North Sea Underwriters. Three weeks in the Blue Room, never lost more than once a night. A very bored prospective buyer looking for amusement.",
+      "en_final": "And get close to Madame Vanderborg of the North Sea Underwriters. Three weeks in the Blue Room, never lost more than once a night. A very bored buyer looking for something interesting.",
+      "voice_direction": "Smooth briefing"
+    },
+    {
+      "id": "CH2_073", "scene": "SC2-07_DIE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_03_drawer_dice",
+      "zh": "咦，艾達，妳怎麼順手放了一顆二十面骰進提奧多的抽屜裡？",
+      "en_draft": "Wait, Ada, why did you just drop a twenty-sided die into Teodor's drawer?",
+      "en_final": "Wait, Ada, why did you just drop a twenty-sided die into Teodor's drawer?",
+      "voice_direction": "Curious, leaning on the platform rail"
+    },
+    {
+      "id": "CH2_074", "scene": "SC2-07_DIE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_03_drawer_dice",
+      "zh": "萬一哪天算出來兩邊機率平手，就交給它決定。順便幫提奧多留著當幸運物。",
+      "en_draft": "In case the odds ever come out dead even, it breaks the tie. Consider it a lucky charm for Teodor.",
+      "en_final": "In case the odds ever tie, it breaks the deadlock. Call it a lucky charm for Teodor.",
+      "voice_direction": "Light, affectionate, pushing the drawer shut"
+    },
+    {
+      "id": "CH2_075", "scene": "SC2-07_DIE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_03_drawer_dice",
+      "zh": "柯倫小姐，我怎麼好像聽到妳那邊的抽屜裡有骰子在滾？",
+      "en_draft": "Ada, did I just hear a die rolling in a drawer over there?",
+      "en_final": "Ada, did I just hear a die rolling over there?",
+      "voice_direction": "Ears like a hawk, warm smile"
+    },
+    {
+      "id": "CH2_076", "scene": "SC2-07_DIE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_03_drawer_dice",
+      "zh": "你聽錯了。",
+      "en_draft": "You're hearing things.",
+      "en_final": "You're hearing things.",
+      "voice_direction": "Instant, playful deadpan"
+    },
+    {
+      "id": "CH2_077", "scene": "SC2-08_TIE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "對了，出門前我要請教妳今晚最重要的一件事，領帶要打酒紅色絲質的，還是深藍色針織的？",
+      "en_draft": "One more thing, Ada, the most important consultation of the night before I leave. The tie: burgundy silk, or navy knit?",
+      "en_final": "One last thing, Ada. The most vital consultation before I step out. The tie: burgundy silk, or navy knit?",
+      "voice_direction": "Light, relaxed warmth after an intense hour"
+    },
+    {
+      "id": "CH2_078A", "scene": "SC2-08_TIE", "branch": "tie_crimson", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "酒紅色嗎，我自己挑的話也會拿這一條。",
+      "en_draft": "Teodor swore I'd pick burgundy. Why on earth did you still choose it for me?",
+      "en_final": "Teodor swore I'd pick burgundy. Why on earth did you still choose it?",
+      "voice_direction": "Amused suspicion"
+    },
+    {
+      "id": "CH2_079A", "scene": "SC2-08_TIE", "branch": "tie_crimson", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "這條跟我的檔案資料夾同一個顏色，比較好找。",
+      "en_draft": "Matches my case folder. Easier to spot.",
+      "en_final": "Same colour as my case folder. Easier to spot.",
+      "voice_direction": "Deadpan Ada logic"
+    },
+    {
+      "id": "CH2_080A", "scene": "SC2-08_TIE", "branch": "tie_crimson", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "欸艾達，妳脖子上的領巾也是酒紅色的耶，你們兩個今天撞色了。",
+      "en_draft": "Hey, Ada, your scarf is burgundy too. You two are matching tonight.",
+      "en_final": "Hey, Ada, your scarf is burgundy too. You two are matching tonight.",
+      "voice_direction": "Looking up from the tech desk, grinning"
+    },
+    {
+      "id": "CH2_078B", "scene": "SC2-08_TIE", "branch": "tie_navy", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_05_tie_navy",
+      "zh": "好，那就深藍色，提奧多四年來每次都賭我會挑酒紅色，我也每次都真的挑了，今晚就不讓他猜中。",
+      "en_draft": "Navy. For four years Teodor bet I'd take the burgundy, and every single time I did. Right. Not tonight.",
+      "en_final": "Navy. Four years Teodor bet I'd take the burgundy, and every time I did. Right. Not tonight.",
+      "voice_direction": "Quiet rustle of silk returning to its box"
+    },
+    {
+      "id": "CH2_078C", "scene": "SC2-08_TIE", "branch": "tie_self", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "讓我自己挑的話就酒紅色吧，提奧多一定早就猜到了，他太了解我，這是他唯一的缺點。",
+      "en_draft": "Up to me? Burgundy, then. Teodor already called it? That old fool knows me far too well; his sole flaw.",
+      "en_final": "Up to me? Burgundy, then. Teodor already called it? That old fool knows me far too well. His only flaw.",
+      "voice_direction": "Warm wry smile matching CH1 '這老傢伙'"
+    },
+    {
+      "id": "CH2_081", "scene": "SC2-08_TIE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "領帶打好了，艾達，我要出門了。",
+      "en_draft": "All set. Ada, I'm heading out.",
+      "en_final": "All set. Ada, I'm heading out.",
+      "voice_direction": "Crisp fabric pull, poised departure"
+    },
+    {
+      "id": "CH2_082", "scene": "SC2-08_TIE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "九號碼頭，21 點 10 分，你自己小心一點，奧斯卡。",
+      "en_draft": "Pier 9, 21:10. Stay sharp, Oscar.",
+      "en_final": "Pier Nine, 21:10. Stay sharp, Oscar.",
+      "voice_direction": "Steady, quiet care"
+    },
+    {
+      "id": "CH2_083", "scene": "SC2-08_TIE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "放心，我知道我的船停在哪裡。",
+      "en_draft": "Don't worry. I know where my ship is.",
+      "en_final": "Don't worry. I know where my ship is.",
+      "voice_direction": "Soft chuckle, door click; distant laundry drum spinning"
+    },
+    {
+      "id": "CH2_084A", "scene": "SC2-09_SUMMARY", "branch": "grade_A", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "艾達，妳整理得比提奧多還清楚。",
+      "en_draft": "Four times. Ada, your notes are cleaner than Teodor's.",
+      "en_final": "Four times. Ada, your notes are cleaner than Teodor's.",
+      "voice_direction": "Warm, understated pride closing the chapter"
+    },
+    {
+      "id": "CH2_084B", "scene": "SC2-09_SUMMARY", "branch": "grade_B", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我今晚會記得我說的話值幾倍，大部分的客人連這個都不知道。",
+      "en_draft": "I'll remember what I'm worth tonight. That's more than most guests ever know.",
+      "en_final": "I'll remember what I'm worth tonight. That's more than most guests ever know.",
+      "voice_direction": "Quiet wry composure"
+    },
+    {
+      "id": "CH2_084C", "scene": "SC2-09_SUMMARY", "branch": "grade_C", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "至少領帶是對的。",
+      "en_draft": "At least the tie is right.",
+      "en_final": "At least the tie is right.",
+      "voice_direction": "Gentle dry humour"
+    },
+    {
+      "id": "CH2_K001", "scene": "SC2-05_BUY", "branch": "k31_hotel", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "等一下，你會賭錢喔？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K002", "scene": "SC2-05_BUY", "branch": "k31_hotel", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "米洛，我在有賭場的飯店工作了 14 年。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K003", "scene": "SC2-05_BUY", "branch": "k31_hotel", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "所以你很會賭？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K004", "scene": "SC2-05_BUY", "branch": "k31_hotel", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "所以我很清楚那些賭客最後是怎麼付房錢的。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K005", "scene": "SC2-05_BUY", "branch": "k31_hotel", "speaker": "LINE",
+      "radio": false, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "〔米洛笑了。電話那頭又傳來熨斗的蒸氣聲。〕",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K005a", "scene": "SC2-05_BUY", "branch": "k31_hotel", "speaker": "LINE",
+      "radio": false, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "〔米洛笑了。電話那頭傳來熨斗的蒸氣聲。〕",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.0-E.1：未播 B013 蒸氣聲的路線用（K005 去掉「又」）。未配音。"
+    },
+    {
+      "id": "CH2_K006", "scene": "SC2-05_BUY", "branch": "k31_hold", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "奧斯卡，你先別出門，我還有一件事要問。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K007", "scene": "SC2-05_BUY", "branch": "k31_hold", "speaker": "LINE",
+      "radio": false, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "〔蒸氣聲停了。〕",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K008", "scene": "SC2-05_BUY", "branch": "k31_hold", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "怎麼了？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K009", "scene": "SC2-05_BUY", "branch": "k31_resume", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "艾達，把奧斯卡接回來，叫他先別出門。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K010", "scene": "SC2-05_BUY", "branch": "k31_resume", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我還在燙袖口呢，處長。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K011", "scene": "SC2-05_BUY", "branch": "k31_question", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "紅隼的簡報說，光看差旅紀錄就能認出 93% 的情報員。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K012", "scene": "SC2-05_BUY", "branch": "k31_question", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我讀過了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K013", "scene": "SC2-05_BUY", "branch": "k31_question", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "奧斯卡，你今年住過幾家飯店？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K014", "scene": "SC2-05_BUY", "branch": "k31_question", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "您要我算上只住過一個下午的嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K015", "scene": "SC2-05_BUY", "branch": "k31_question", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "艾達，如果妳是星期天那幾位客人，妳會買紅隼嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K016", "scene": "SC2-05_BUY", "branch": "k31_buy", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "能認出 93%，我會買。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K017", "scene": "SC2-05_BUY", "branch": "k31_buy", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "那底下這一行呢？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K018", "scene": "SC2-05_BUY", "branch": "k31_buy", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "等等，底下還有一行，它說 1000 個普通旅客裡會認錯 2 個。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K019", "scene": "SC2-05_BUY", "branch": "k31_errors", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "要看它會認錯多少普通旅客。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K020", "scene": "SC2-05_BUY", "branch": "k31_errors", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "照他們的說法，1000 個普通旅客裡會認錯 2 個。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K021", "scene": "SC2-05_BUY", "branch": "k31_proof", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "我要先看測試紀錄。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K022", "scene": "SC2-05_BUY", "branch": "k31_proof", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "妳想先查哪個數字？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K023", "scene": "SC2-05_BUY", "branch": "k31_proof", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "1000 個普通旅客只認錯 2 個，這個數字是怎麼來的？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K024", "scene": "SC2-05_BUY", "branch": "k31_request", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "米洛，把港口這 12 週的商務旅客人數傳一份給我。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K025", "scene": "SC2-05_BUY", "branch": "k31_request", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我有上個季度的。妳要嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K026", "scene": "SC2-05_BUY", "branch": "k31_request", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "要。傳到我那邊。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K027", "scene": "SC2-05_BUY", "branch": "k31_request", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "艾達，假設星期天有人買下了它。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K028", "scene": "SC2-05_BUY", "branch": "k31_request", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "要是星期天有人買了紅隼，下星期五我還能派誰出去？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K029", "scene": "SC2-05_BUY", "branch": "k31_leave", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這三張接送單先留在牆上，我要盡快知道答案。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K030", "scene": "SC2-06_SEVEN", "branch": "k31_sandwich", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "傳過去了。過去十二個星期，按週分好的。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K031", "scene": "SC2-06_SEVEN", "branch": "k31_sandwich", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "對了，這個三明治妳要不要吃一半？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K032", "scene": "SC2-06_SEVEN", "branch": "k31_sandwich", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "你剛才已經咬過了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K033", "scene": "SC2-06_SEVEN", "branch": "k31_sandwich", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我是說另一半啦，艾達。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K034", "scene": "SC2-06_SEVEN", "branch": "k31_askBoss", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "處長，您是要我算紅隼會挑出幾個人嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K035", "scene": "SC2-06_SEVEN", "branch": "k31_askBoss", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我要知道星期五還能派誰出去。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K036", "scene": "SC2-06_SEVEN", "branch": "k31_mean", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "先看看平常一個星期有多少人經過這裡。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K037", "scene": "SC2-06_SEVEN", "branch": "k31_seven", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "三千五百人。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K038", "scene": "SC2-06_SEVEN", "branch": "k31_seven", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "處長，這星期我們有幾個人在港口？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K039", "scene": "SC2-06_SEVEN", "branch": "k31_seven", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我們有七個人。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K040", "scene": "SC2-06_SEVEN", "branch": "k31_seven", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這個數字別存進檔案裡。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K041", "scene": "SC2-06_SEVEN", "branch": "k31_seven", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "您有算我吧？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K042", "scene": "SC2-06_SEVEN", "branch": "k31_seven", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "有，第一個算的就是你。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K043", "scene": "SC2-07_BLIND", "branch": "k31_printer", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "米洛，借我一下你的印表機。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K044", "scene": "SC2-07_BLIND", "branch": "k31_printer", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "妳要印三千五百份東西？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K045", "scene": "SC2-07_BLIND", "branch": "k31_printer", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "米洛，如果要查一個人的公司、住過的飯店，還有他跟誰見過面，你一個星期能查幾個人？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K046", "scene": "SC2-07_BLIND", "branch": "k31_printer", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "要查到什麼程度？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K047", "scene": "SC2-07_BLIND", "branch": "k31_printer", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "他住過哪裡、跟誰見過面、公司是不是真的存在。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K048", "scene": "SC2-07_BLIND", "branch": "k31_printer", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "大概七個吧，上次我光查一個牙醫就花了兩天。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K049", "scene": "SC2-07_BLIND", "branch": "k31_printer", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "簡報上寫這份名單兩個調查人員就核對得完，照你的速度兩個人一個星期是 14 份。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K050", "scene": "SC2-07_BLIND", "branch": "k31_printer", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "那他們運氣不錯。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K051", "scene": "SC2-07_BLIND", "branch": "k31_printer", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "我們就給他們十四份。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K052", "scene": "SC2-07_BLIND", "branch": "k31_mix", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "把七位情報員的編號混進去，對照表你留著。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K053", "scene": "SC2-07_BLIND", "branch": "k31_mix", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "七個人放進去了。順序也打亂了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K054", "scene": "SC2-07_BLIND", "branch": "k31_mix", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "好。先假裝他們沒買紅隼。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K055", "scene": "SC2-07_BLIND", "branch": "k31_zero", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "沒有。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K056", "scene": "SC2-07_BLIND", "branch": "k31_zero", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這 14 份裡面沒有我們的人。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K057", "scene": "SC2-07_BLIND", "branch": "k31_zero", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "一個都沒碰到？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K058", "scene": "SC2-07_BLIND", "branch": "k31_zero", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "嗯。妳要再抽一次嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K059", "scene": "SC2-07_BLIND", "branch": "k31_again", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這批也沒有。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K060", "scene": "SC2-07_BLIND", "branch": "k31_paper", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "艾達，我的印表機快沒紙了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K061", "scene": "SC2-07_BLIND", "branch": "k31_one", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這次有一個我們的人，不過不是你，奧斯卡。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K062", "scene": "SC2-07_BLIND", "branch": "k31_one", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "誰？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K063", "scene": "SC2-07_BLIND", "branch": "k31_one", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "不是你。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K064", "scene": "SC2-07_BLIND", "branch": "k31_one", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "那就好。繼續。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K065", "scene": "SC2-07_BLIND", "branch": "k31_several", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這次有好幾個我們的人，不過沒有你，奧斯卡。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K066", "scene": "SC2-07_BLIND", "branch": "k31_several", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我呢？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K067", "scene": "SC2-07_BLIND", "branch": "k31_several", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "你不在這張上。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K068", "scene": "SC2-07_BLIND", "branch": "k31_blindOscar", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "奧斯卡，艾達抽到你了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K069", "scene": "SC2-07_BLIND", "branch": "k31_blindOscar", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "妳手氣這麼好，今晚應該換妳去賭場才對。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K070", "scene": "SC2-08_MARK", "branch": "k31_paid", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "那要是他們買了紅隼呢？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K071", "scene": "SC2-08_MARK", "branch": "k31_paid", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "米洛，還是剛才那批人。位置也別動。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K072", "scene": "SC2-08_MARK", "branch": "k31_paid", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "好。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K073", "scene": "SC2-08_MARK", "branch": "k31_paid", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "我們照他們自己說的試一次。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K074", "scene": "SC2-08_MARK", "branch": "k31_backwards", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "艾達，妳看一下 93% 那一行，妳把它填到哪一種人身上了？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K075", "scene": "SC2-08_MARK", "branch": "k31_equal", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "剛好 14 份，這個星期查得完。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K076", "scene": "SC2-08_MARK", "branch": "k31_equal", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "剛好？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K077", "scene": "SC2-08_MARK", "branch": "k31_equal", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "剛好。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K078", "scene": "SC2-08_MARK", "branch": "k31_equal", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "給我看看。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K079", "scene": "SC2-08_MARK", "branch": "k31_overflow", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這個星期只能查到這一行，下面的要等下星期了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K080", "scene": "SC2-08_MARK", "branch": "k31_short", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我連背面都翻過了，名單上就只有這些人。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K081", "scene": "SC2-08_MARK", "branch": "k31_empty", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "紙印出來了，可是上面一個編號都沒有。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K082", "scene": "SC2-09_FILES", "branch": "k31_source", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "妳翻檔案，我來對照片。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K083", "scene": "SC2-09_FILES", "branch": "k31_dental", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這個人每次都挑星期四晚上回家。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K084", "scene": "SC2-09_FILES", "branch": "k31_dental", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "是我們的人嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K085", "scene": "SC2-09_FILES", "branch": "k31_dental", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "不是。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K086", "scene": "SC2-09_FILES", "branch": "k31_watch", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這個是。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K087", "scene": "SC2-09_FILES", "branch": "k31_match", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "她用的是哪個身分？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K088", "scene": "SC2-09_FILES", "branch": "k31_match", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "她去年春天才換了這個身分。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K089", "scene": "SC2-09_FILES", "branch": "k31_offer", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "剩下的檔案我來翻吧？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K090", "scene": "SC2-09_FILES", "branch": "k31_pass", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這份妳自己看。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K091", "scene": "SC2-09_FILES", "branch": "k31_photo", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "怎麼突然這麼安靜？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K092", "scene": "SC2-09_FILES", "branch": "k31_photo", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "……有我嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K093", "scene": "SC2-09_FILES", "branch": "k31_yes", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "有。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K094", "scene": "SC2-09_FILES", "branch": "k31_yes", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "嗯。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K095", "scene": "SC2-09_FILES", "branch": "k31_yes", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "好，妳繼續看吧。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K096", "scene": "SC2-09_FILES", "branch": "k31_hair", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "你那時候頭髮真多。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K097", "scene": "SC2-09_FILES", "branch": "k31_hair", "speaker": "LINE",
+      "radio": false, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "〔電話裡傳來一聲很輕的笑。〕",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K098", "scene": "SC2-09_FILES", "branch": "k31_hair", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "那張照片啊，我跟人事室說過兩次了，他們就是不肯換。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K099", "scene": "SC2-09_FILES", "branch": "k31_hair", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我跟人事室提過兩次，請他們換掉。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K100", "scene": "SC2-09_FILES", "branch": "k31_hair", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "我覺得拍得挺好的。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K101", "scene": "SC2-09_FILES", "branch": "k31_hair", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "謝謝。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K102", "scene": "SC2-09_FILES", "branch": "k31_hair", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "所以，有我。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K103", "scene": "SC2-09_FILES", "branch": "k31_hair", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "嗯，這一份就是你。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K104", "scene": "SC2-09_FILES", "branch": "k31_exercise", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "奧斯卡，這只是推演。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K105", "scene": "SC2-09_FILES", "branch": "k31_exercise", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我知道，柯倫小姐。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K106", "scene": "SC2-09_FILES", "branch": "k31_exercise", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我知道，我是問妳手上那一份是不是我。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K107", "scene": "SC2-09_FILES", "branch": "k31_exercise", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "……有。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K108", "scene": "SC2-09_FILES", "branch": "k31_known", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "還是那張舊照片。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K109", "scene": "SC2-10_REMAINS", "branch": "k31_half", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "14 個人裡面認錯了七個，這樣也敢拿出來拍賣喔？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K110", "scene": "SC2-10_REMAINS", "branch": "k31_half", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "這樣也敢拿出去賣啊？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K111", "scene": "SC2-10_REMAINS", "branch": "k31_remaining", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我們那七個人呢，還有誰沒被查到？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K112", "scene": "SC2-10_REMAINS", "branch": "k31_remaining", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "什麼？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K113", "scene": "SC2-10_REMAINS", "branch": "k31_remaining", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我們的人。這疊裡沒有的，還有誰？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K114", "scene": "SC2-10_REMAINS", "branch": "k31_noneLeft", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "……沒了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K115", "scene": "SC2-10_REMAINS", "branch": "k31_someLeft", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "檯燈下面這幾個人，我在那疊檔案裡沒有找到。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K116", "scene": "SC2-10_REMAINS", "branch": "k31_leftAll", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "七張照片都還在檯燈下面。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K117", "scene": "SC2-11_UNKNOWN", "branch": "k31_recall", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "艾達，妳說這七個人要不要先撤回來？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K118", "scene": "SC2-11_UNKNOWN", "branch": "k31_withdraw", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "先把他們叫回來。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K119", "scene": "SC2-11_UNKNOWN", "branch": "k31_withdraw", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "好，星期五先不派他們。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K120", "scene": "SC2-11_UNKNOWN", "branch": "k31_withdraw", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "那今晚奧斯卡還要不要上船？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K121", "scene": "SC2-11_UNKNOWN", "branch": "k31_withdraw", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "今晚他還是要去，我還有一個問題沒弄清楚。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K122", "scene": "SC2-11_UNKNOWN", "branch": "k31_doubt", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "先等一下，要是紅隼認錯的人比簡報說的還多呢？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K123", "scene": "SC2-11_UNKNOWN", "branch": "k31_doubt", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "怎麼說？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K124", "scene": "SC2-11_UNKNOWN", "branch": "k31_doubt", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "照剛才的算法，兩個人忙一個星期，也就查完這十四份。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K125", "scene": "SC2-11_UNKNOWN", "branch": "k31_doubt", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "一個星期還是只能查 14 份，我把誤報率改成 1% 試試看。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K126", "scene": "SC2-11_UNKNOWN", "branch": "k31_doubtLater", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "這一週也用 1% 試試看。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K127", "scene": "SC2-11_UNKNOWN", "branch": "k31_doubtLater", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "怎麼說？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K128", "scene": "SC2-11_UNKNOWN", "branch": "k31_doubtLater", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "我只改一般旅客那一欄。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K129", "scene": "SC2-11_UNKNOWN", "branch": "k31_load", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "米洛，要是這星期交到你手上的，有三十幾份呢？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K130", "scene": "SC2-11_UNKNOWN", "branch": "k31_load", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "那我得問問下個星期還有沒有薪水可領。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K131", "scene": "SC2-11_UNKNOWN", "branch": "k31_load", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "四十份？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K132", "scene": "SC2-11_UNKNOWN", "branch": "k31_load", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "妳自己查。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K133", "scene": "SC2-11_UNKNOWN", "branch": "k31_another", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "換一週看看。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K134", "scene": "SC2-11_UNKNOWN", "branch": "k31_another", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "好。這疊先放旁邊。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K135", "scene": "SC2-11_UNKNOWN", "branch": "k31_stress", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "這次有我嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K136", "scene": "SC2-11_UNKNOWN", "branch": "k31_stress", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我查完的這 14 份裡面沒有你。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K137", "scene": "SC2-11_UNKNOWN", "branch": "k31_compare", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "名單下面這些人你看過了嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K138", "scene": "SC2-11_UNKNOWN", "branch": "k31_compare", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "還沒，一個星期只查得完 14 份，名單下面這些人要等下星期才輪得到。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K139", "scene": "SC2-11_UNKNOWN", "branch": "k31_probe", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "處長，1000 個只認錯 2 個的那個數字，他們是用多少個普通旅客測出來的？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K140", "scene": "SC2-11_UNKNOWN", "branch": "k31_probe", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "簡報上寫「經嚴格驗證」。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K141", "scene": "SC2-11_UNKNOWN", "branch": "k31_probe", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "到底是測了多少人？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K142", "scene": "SC2-11_UNKNOWN", "branch": "k31_probe", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "沒有寫人數。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K143", "scene": "SC2-11_UNKNOWN", "branch": "k31_sail", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "那就讓奧斯卡上船去問清楚。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K144", "scene": "SC2-11_UNKNOWN", "branch": "k31_sail", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "奧斯卡，你 21 點 10 分在九號碼頭登船，上船之後要跟艾達保持聯絡。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K145", "scene": "SC2-11_UNKNOWN", "branch": "k31_sail", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "我明白了，處長。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K146", "scene": "SC2-11_UNKNOWN", "branch": "k31_sail", "speaker": "LINE",
+      "radio": false, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "〔電話那頭，熨斗放回了架子上。〕",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K147", "scene": "SC2-11_UNKNOWN", "branch": "k31_copy", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "米洛？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K148", "scene": "SC2-11_UNKNOWN", "branch": "k31_copy", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "嗯？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K149", "scene": "SC2-11_UNKNOWN", "branch": "k31_copy", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "米洛，那張舊照片幫我丟掉吧。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K150", "scene": "SC2-11_UNKNOWN", "branch": "k31_copy", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "我剛又印了一張。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K151", "scene": "SC2-11_UNKNOWN", "branch": "k31_copy", "speaker": "LINE",
+      "radio": false, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "〔奧斯卡嘆了口氣。〕",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K152", "scene": "SC2-11_UNKNOWN", "branch": "k31_ring", "speaker": "LINE",
+      "radio": false, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "〔電話那頭，奧斯卡拿起另一支電話撥了號碼。〕",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K153", "scene": "SC2-11_UNKNOWN", "branch": "k31_ring", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "等我一下，我出門前再跟安布拉飯店確認一次星期天的車子。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K154", "scene": "SC2-11_UNKNOWN", "branch": "k31_back", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "柯倫小姐，妳還在嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K155", "scene": "SC2-11_UNKNOWN", "branch": "k31_back", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "在。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K156", "scene": "SC2-11_UNKNOWN", "branch": "k31_back", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "柯倫小姐，安布拉飯店那張接送單還在牆上嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K157", "scene": "SC2-11_UNKNOWN", "branch": "k31_keep", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "還在牆上。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_K158", "scene": "SC2-11_UNKNOWN", "branch": "k31_keep", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
+      "zh": "妳先別收起來。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.1 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N001", "scene": "SC2-12", "branch": "n32_news", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "我剛剛打給安布拉飯店的夜班禮賓，他說星期天那位客人不來了，車子不用去機場接了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N002", "scene": "SC2-12", "branch": "n32_dispute", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "他在說謊。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N003", "scene": "SC2-12", "branch": "n32_tell", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "他什麼都沒說錯，連航班號碼都記得。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N004", "scene": "SC2-12", "branch": "n32_tell", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "可是他跟我說了三次抱歉。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N005", "scene": "SC2-12", "branch": "n32_tell", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "有一年他把比利時大使的行李送到別的城市去，那天晚上他也只說了一次抱歉。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N006", "scene": "SC2-12", "branch": "n32_friend", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "我們認識 22 年了，我離開飯店的時候，是我推薦他接我的班。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N007", "scene": "SC2-12", "branch": "n32_friend", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "只要星期一我人在城裡，就會去他家下棋。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N008", "scene": "SC2-12", "branch": "n32_no", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "他棋下得很差。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N009", "scene": "SC2-12", "branch": "n32_no", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "不過他太太做的杏仁蛋糕很好吃。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N010", "scene": "SC2-12", "branch": "n32_others", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "另外兩家飯店我還沒打聽到消息。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N011", "scene": "SC2-12", "branch": "n32_shortFriend", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "星期一我人在城裡的話，都會去找他下棋。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N012", "scene": "SC2-12", "branch": "n32_yes", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "我可以再打回去問他。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N013", "scene": "SC2-12", "branch": "n32_yes", "speaker": "LINE",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "〔電話那頭，兩個衣架碰了一下。〕",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N014", "scene": "SC2-12", "branch": "n32_cost", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "可是我為了同一位客人打兩次電話，他就會知道我不是隨口問問，是在替別人打聽。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N015", "scene": "SC2-12", "branch": "n32_close", "speaker": "RAINER",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "奧斯卡，你先別打給他，去準備出門吧。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N016", "scene": "SC2-12", "branch": "n32_close", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "柯倫小姐，妳想好了再告訴我。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N017", "scene": "SC2-13", "branch": "n32_start", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "米洛，奧斯卡說別人在說謊的時候通常準不準？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N018", "scene": "SC2-13", "branch": "n32_ask", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "這個妳要問提奧多，他跟奧斯卡搭檔了四年。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N019", "scene": "SC2-13", "branch": "n32_ask", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "他現在住在市立醫院 408 號病房。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N020", "scene": "SC2-13", "branch": "n32_charger", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "有一次他只看了我一眼，就知道他的充電器是我拿的。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N021", "scene": "SC2-13", "branch": "n32_charger", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "那時候充電器還插在你的電腦上吧。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N022", "scene": "SC2-13", "branch": "n32_answer", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "喂？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N023", "scene": "SC2-13", "branch": "n32_answer", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "提奧多？我是艾達。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N024", "scene": "SC2-13", "branch": "n32_jelly", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "艾達，妳來幫我評評理，我問護士這個果凍是什麼口味，她跟我說是「醫院口味」。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N025", "scene": "SC2-13", "branch": "n32_first", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "奧斯卡說他在安布拉飯店的一個老朋友騙了他，我應該讓他打回去問嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N026", "scene": "SC2-13", "branch": "n32_case", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "奧斯卡說的是「他在說謊」，還是「他很緊張」？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N027", "scene": "SC2-13", "branch": "n32_quote", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "他說的是「他在說謊」。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N028", "scene": "SC2-13", "branch": "n32_notebook", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "那妳去拿我的筆記本。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N029", "scene": "SC2-14", "branch": "n32_origin", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "四年前有一個女服務生，她每次經過我們那一桌都會摸一下圍裙的口袋。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N030", "scene": "SC2-14", "branch": "n32_origin", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "奧斯卡說她很緊張，我以為她在替別人送東西，就叫人去查她。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N031", "scene": "SC2-14", "branch": "n32_detail", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "等我們把她問完，早就過了她下班的時間。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N032", "scene": "SC2-14", "branch": "n32_letter", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "結果她口袋裡是一封音樂學院寄來的信，她那天一早就收到了，一直不敢拆開。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N033", "scene": "SC2-14", "branch": "n32_concert", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "她後來有考上音樂學院嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N034", "scene": "SC2-14", "branch": "n32_concert", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "有，她主修大提琴。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N035", "scene": "SC2-14", "branch": "n32_after", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "奧斯卡隔天就回去跟她道歉，後來她第一次公演，他還買了兩張票。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N036", "scene": "SC2-14", "branch": "n32_slow", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "她的經理還以為她偷了東西。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N037", "scene": "SC2-14", "branch": "n32_book", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "從那次以後，奧斯卡說了什麼我就照他的原話記下來，事後查到的結果我寫在下一行。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N038", "scene": "SC2-14", "branch": "n32_directions", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "筆記本是藍色的那一本，放在檔案籠第三格，鑰匙在我的抽屜裡。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N039", "scene": "SC2-14", "branch": "n32_stuck", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "妳先把抽屜往上抬一下。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N040", "scene": "SC2-14", "branch": "n32_repair", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "你怎麼知道我在拉抽屜？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N041", "scene": "SC2-14", "branch": "n32_repair", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "那個抽屜我報修兩年了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N042", "scene": "SC2-14", "branch": "n32_tax", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "綠色那本是我報稅用的。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N043", "scene": "SC2-14", "branch": "n32_green", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "艾達，人家還住在醫院裡耶。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N044", "scene": "SC2-14", "branch": "n32_receipt", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "去年那筆捐款的收據我是真的找不到了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N045", "scene": "SC2-14", "branch": "n32_tie", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "對了，妳別讓奧斯卡自己挑領帶，他每次都拿酒紅色那一條。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N046", "scene": "SC2-15", "branch": "n32_shoes", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "奧斯卡，筆記本裡寫到安布拉飯店那一次，你那雙皮鞋到底怎麼了？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N047", "scene": "SC2-15", "branch": "n32_shoes", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "……提奧多連這個都寫進去了？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N048", "scene": "SC2-15", "branch": "n32_shoes", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "我到現在還是覺得，那天的晚餐我不應該穿那雙皮鞋去。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N049", "scene": "SC2-12", "branch": "n32_past", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "我剛進飯店的時候他還在幫客人搬行李，後來是我推薦他接我的班。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    },
+    {
+      "id": "CH2_N050", "scene": "SC2-14", "branch": "n32_shoeRule", "speaker": "TEODOR",
+      "radio": true, "audio_fx": "phone", "expression": null, "panel": null,
+      "zh": "還有，奧斯卡要是跟妳說他那雙皮鞋穿起來很舒服，妳千萬不要相信。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "3.2 中文試演，未配音。"
+    }
+  ]
+}

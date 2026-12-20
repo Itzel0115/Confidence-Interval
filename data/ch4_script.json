@@ -1,0 +1,2294 @@
+{
+  "script_version": "1.0",
+  "chapter": "CH4_TWO_DOCTORS",
+  "chapter_title_zh": "兩位阿爾托博士",
+  "chapter_title_en": "TWO DOCTORS",
+  "set_piece": "SP4_TWO_DOCTORS_AND_ESCAPE",
+  "voice_cast": {
+    "OSCAR": { "name": "Oscar Lind (奧斯卡・林德)", "direction": "54yo European ex-chief concierge turned covert field agent; poised, courteous dry wit, politely sharper under pressure, calls protagonist '艾達' / 'Ada'" },
+    "VERA": { "name": "Ada Coren (艾達・柯倫)", "direction": "34yo intelligence data analyst; crisp, calm, dryly humorous, concise operational comms" },
+    "MILO": { "name": "Milo Sand (米洛・尚德)", "direction": "27yo earnest late-night technician; warm, quick-talking, proud of his mirroring and camera feeds" },
+    "VDB": { "name": "Countess Vanderbilt (范德堡夫人)", "direction": "71yo sharp-witted aristocratic insurer; amused, crisp, impatient with nonsense, sly conspirator" },
+    "SABINE": { "name": "Sabine Hale (薩賓娜・海爾)", "direction": "39yo Roche's chief analyst and ex-actuary; brisk, razor-precise, dry professional amusement when meeting a worthy mind" },
+    "DASK": { "name": "Major Ivo Dask (達斯克少校)", "direction": "38yo Viscka military technical evaluator; clipped, proud, territorial about jargon" },
+    "PELL": { "name": "Nils Pell (尼爾斯・佩爾)", "direction": "33yo private intelligence startup CEO; slick, buzzword-heavy, overly enthusiastic" },
+    "AALTO": { "name": "Dr. Pieter Aalto (彼得・阿爾托博士)", "direction": "52yo mild-mannered maritime actuary; polite, rain-soaked, bewildered" },
+    "BENNO": { "name": "Benno (班諾)", "direction": "Veteran funicular operator; gruff, practical, fond of Oscar from old hotel days" }
+  },
+  "lines": [
+    {
+      "id": "CH4_001", "scene": "SC4-00_OPENING", "branch": "retired_round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp2_04_tie_crimson",
+      "zh": "週六晚上八點半，白鴿洗衣店樓上還亮著燈。奧斯卡正在燙一件他說學者會穿的襯衫，刻意燙得沒那麼平整。",
+      "en_draft": "Saturday at 20:30, the lamp above the White Dove Laundry is still on. Oscar is ironing a shirt he says a scholar would wear, leaving it slightly imperfect on purpose.",
+      "en_final": "Saturday, 20:30. The lamp above the White Dove Laundry is still burning. Oscar is pressing a shirt he says an academic would wear, deliberately leaving a few creases.",
+      "voice_direction": "Quiet, dry noir opening"
+    },
+    {
+      "id": "CH4_002", "scene": "SC4-00_OPENING", "branch": "retired_round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp2_01_meridian_ship",
+      "zh": "子午線號七層圖書室今晚九點十分有一場紅隼技術說明會。范德堡夫人付了四萬雇來一位評估博士，但他搭的夜車被暴風雨困在路上。",
+      "en_draft": "Tonight at 21:10, there is a Kestrel technical briefing in the Deck Seven library aboard The Meridian. Countess Vanderbilt paid forty thousand for an actuarial evaluator, but his night train is stuck in the storm.",
+      "en_final": "At 21:10 tonight, The Meridian hosts a Kestrel technical briefing in the Deck Seven library. Countess Vanderbilt paid forty thousand for an evaluator, but his night train is delayed in the storm.",
+      "voice_direction": "Crisp operational framing"
+    },
+    {
+      "id": "CH4_003", "scene": "SC4-00_OPENING", "branch": "retired_round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_02_night_train",
+      "zh": "這班從布倫霍爾特開來的夜車晚了將近一小時。只要它在說明會結束前都還沒到站，我們就有一段借來的時間。",
+      "en_draft": "The night train from Brunnholt left nearly an hour late. As long as it does not pull in before the briefing wraps, we have a borrowed window.",
+      "en_final": "The night train out of Brunnholt is running nearly an hour behind. As long as it stays behind schedule until the briefing ends, we have a borrowed window.",
+      "voice_direction": "Measured suspense"
+    },
+    {
+      "id": "CH4_004", "scene": "SC4-00_OPENING", "branch": "retired_round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "於是夫人讓奧斯卡坐進那張皮椅。一個除了小費以外什麼數字都不算的前禮賓，要在紅隼發明人面前假扮統計專家，而我在耳機裡替他寫台詞。",
+      "en_draft": "So the Countess puts Oscar in that leather chair. A former concierge who only counts tips will impersonate a statistician in front of Kestrel's creator, while I feed him lines through an earpiece.",
+      "en_final": "So the Countess puts Oscar in that chair. A former concierge who only counts tips will play a statistician in front of Kestrel's architect, while I feed him lines from twenty-three floors up.",
+      "voice_direction": "Understated dry irony"
+    },
+
+    {
+      "id": "CH4_005", "scene": "SC4-01_HUB", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "妳今天比奧斯卡早，他還在白鴿洗衣店樓上燙襯衫。",
+      "en_draft": "You beat him in today. He is upstairs at the laundry ironing a shirt he says an academic would wear.",
+      "en_final": "You beat him in today. He is above the laundry ironing a shirt he claims an academic would wear.",
+      "voice_direction": "Warm, amused"
+    },
+    {
+      "id": "CH4_006", "scene": "SC4-01_HUB", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "學者會穿的襯衫長什麼樣？",
+      "en_draft": "What does an academic shirt look like?",
+      "en_final": "What makes a shirt look academic?",
+      "voice_direction": "Deadpan curiosity"
+    },
+    {
+      "id": "CH4_007", "scene": "SC4-01_HUB", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": null,
+      "zh": "要燙得比較差，這叫專業。",
+      "en_draft": "He said an academic shirt should be ironed worse. He called it professionalism.",
+      "en_final": "He said you press it slightly worse. Called it professional commitment.",
+      "voice_direction": "Grinning, peeling an orange"
+    },
+    {
+      "id": "CH4_009D", "scene": "SC4-01_HUB", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "紅隼到底準不準，要看他們當初驗證它用的那張原始表格，簡報上不會有。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_008", "scene": "SC4-01_HUB", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "奧斯卡把夫人秘書傳來的資料轉給我了，我印好夾成卷宗，放在妳鍵盤上。",
+      "en_draft": "Let me check the doctor's file on the wall or ask about your gear, then I will take the desk.",
+      "en_final": "I will check the doctor's file on the board or go over your gear, then take the desk.",
+      "voice_direction": "Calm, organized"
+    },
+    {
+      "id": "CH4_020A", "scene": "SC4-01_HUB", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "真的阿爾托博士要是在說明會散會前趕到船上，奧斯卡就穿幫了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_020B", "scene": "SC4-01_HUB", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "他搭的那班夜車我找到了，現在晚了快一個小時，每一站的時間我都拉到妳螢幕上了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_009A", "scene": "SC4-01_HUB", "branch": "milo_gear", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "袖扣鏡頭的畫面進來了！鏡頭有點斜，他一比手勢妳的畫面就會晃。",
+      "en_draft": "Left cufflink is wide-angle, slightly tilted, so the feed shakes whenever he gestures. Right ear is the same earpiece, fresh battery this morning.",
+      "en_final": "Left cufflink is a tilted wide-angle, so the picture tilts every time he talks with his hands. Right ear is the same bud, fresh battery this morning.",
+      "voice_direction": "Crisp tech briefing"
+    },
+    {
+      "id": "CH4_009B", "scene": "SC4-01_HUB", "branch": "milo_proj", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "海爾要是肯把那張表投到銀幕上，我就錄得下來，圖書室的投影機走訪客網路。不過第二條連線只撐得了 90 秒左右。",
+      "en_draft": "The library projector runs on guest Wi-Fi. Once she opens the raw validation table, I can mirror it, though the firmware kicks a second connection after about ninety seconds.",
+      "en_final": "The library projector sits on guest Wi-Fi. Once she opens the raw validation table, I can mirror it, though the firmware boots a second client after ninety seconds.",
+      "voice_direction": "Focused technical precision"
+    },
+    {
+      "id": "CH4_009C", "scene": "SC4-01_HUB", "branch": "milo_traffic", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "還有，艾達，市交通局的行車時間我拉到了，可是只有晴天的，因為那些資料要讀車牌，雨夜讀不到。",
+      "en_draft": "I printed the harbor traffic times and bridge schedule just in case. Fair warning: rain blinds the plate readers, so the dataset only saw dry nights.",
+      "en_final": "I printed the harbor travel times and bridge schedule just in case. Fair warning, rain blinds the plate cameras, so that model only ever saw dry nights.",
+      "voice_direction": "Helpful with a wry caveat"
+    },
+    {
+      "id": "CH4_101_R3", "scene": "SC4-01_HUB", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": null,
+      "zh": "走貨櫃中間那條，第二條路。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_101_R3V", "scene": "SC4-01_HUB", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "好，第二條。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_102_CUSTOMS", "scene": "SC4-01_HUB", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "海關路跑完了，可是灰車看到你們了！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH4_016", "scene": "SC4-01_SEAT", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "2304 室，艾達，容我一邊燙襯衫，一邊報告今天的午餐。",
+      "en_draft": "Room 2304, Ada. Just set the iron down. Permit me to report on lunch.",
+      "en_final": "Room 2304, Ada. Iron is down. Allow me to report on lunch.",
+      "voice_direction": "Polished, warm over radio"
+    },
+    {
+      "id": "CH4_017_S0", "scene": "SC4-01_SEAT", "branch": "vdb_s0", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "范德堡夫人昨晚誇我喊潮喊得漂亮。今天中午她點了湯，說想看我在別的場合喊點別的。",
+      "en_draft": "Countess Vanderbilt praised my calls last night. Today she ordered soup and said she wanted to see me call something else.",
+      "en_final": "Countess Vanderbilt complimented my calls last night. Over soup today, she said she wanted to see me call a different room.",
+      "voice_direction": "Amused understatement"
+    },
+    {
+      "id": "CH4_017_S1", "scene": "SC4-01_SEAT", "branch": "vdb_s1", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "范德堡夫人說她還在想我昨晚那幾手。今天中午每上一道菜她就問我一個問題，我差點沒吃飽。",
+      "en_draft": "Last night she said I owed lunch since I won. Today she seized the check anyway so I would owe her a favor.",
+      "en_final": "Last night she said I was buying since I won. Today she took the check anyway, just to put me in her debt.",
+      "voice_direction": "Dry charm"
+    },
+    {
+      "id": "CH4_017_S2", "scene": "SC4-01_SEAT", "branch": "vdb_s2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "范德堡夫人昨晚要我下次別再讓她，今天中午她竟然讓我先點菜，我想她是在報仇。",
+      "en_draft": "Last night she told me not to let her win next time. Today she insisted I order first. I suspect it was revenge.",
+      "en_final": "Last night she told me not to throw the next game. Today she insisted I order first. I suspect mild revenge.",
+      "voice_direction": "Light self-deprecating humor"
+    },
+    {
+      "id": "CH4_017_S3", "scene": "SC4-01_SEAT", "branch": "vdb_s3", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp2_04_tie_crimson",
+      "zh": "范德堡夫人今天連湯都沒點，就先跟我要昨晚欠她的解釋。我只說了一半，她說另一半她自己猜得到。",
+      "en_draft": "She did not even order soup before asking for an explanation. I gave her half; she said she could guess the rest.",
+      "en_final": "She asked for an explanation before the menus arrived. I gave her half. She said she could guess the rest.",
+      "voice_direction": "Guarded respect"
+    },
+    {
+      "id": "CH4_010", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp2_04_tie_crimson",
+      "zh": "等一下，夫人打來了，我手上拿著熨斗，開擴音接。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_011", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp2_04_tie_crimson",
+      "zh": "林德先生，中午我忘了問你一件事。要是有人拿一樣你看不懂的東西要賣你，你會先問他什麼？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_012", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp2_04_tie_crimson",
+      "zh": "我會先問他，上一位買的客人後來滿不滿意。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_013", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp2_04_tie_crimson",
+      "zh": "我今晚就要買一樣我看不懂的東西，偏偏沒有上一位客人可以問。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_014", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp2_04_tie_crimson",
+      "zh": "我花四萬請了一位統計學博士替我看，他叫阿爾托。他搭的夜車被暴風雨耽擱了，現在還在路上。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_015", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp2_04_tie_crimson",
+      "zh": "21 點 10 分賣方在圖書室開說明會，每個買家只能帶一個人進去發問。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_018", "scene": "SC4-01_SEAT", "branch": "main", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
+      "zh": "我沒見過博士本人，船上也沒有人見過他，所以今晚那張椅子由你來坐。",
+      "en_draft": "She hired an evaluator she has never met, Dr. Pieter Aalto, for tonight's Kestrel briefing. He is stuck on a storm-delayed night train, so the Countess wants me in his seat.",
+      "en_final": "She hired an evaluator she has never met, Dr. Pieter Aalto, for tonight's Kestrel briefing. His night train is caught in the storm, so she wants me in his chair.",
+      "voice_direction": "Crisp, matter-of-fact"
+    },
+    {
+      "id": "CH4_019", "scene": "SC4-01_SEAT", "branch": "main", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "我的協會是替船東保險的，你只要替我問清楚，他們那套東西拿來挑有問題的船東準不準。",
+      "en_draft": "Her exact words: I paid him forty thousand, someone should at least ask whether this thing works on my shipowners. The speaker is Roche's chief analyst, Sabine Hale, a former actuary.",
+      "en_final": "Her exact words: I paid forty thousand, so someone had better ask if this thing works on my shipowners. Presenting is Roche's chief analyst, Sabine Hale, an ex-actuary.",
+      "voice_direction": "Poised, raising the stakes"
+    },
+    {
+      "id": "CH4_019A", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "主講的是卡西米爾的首席分析師海爾，一個很厲害的精算師，整艘船上我只不想跟她一個人打牌。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_019B", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "那我今晚不跟她打牌，只問她問題。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_019C", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士的資料我讓秘書傳給你，別遲到了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_026", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "妳都聽到了吧，我這輩子只算過小費。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_027", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "你負責開口就好，要說什麼我在耳機裡告訴你。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_027A", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "那給我十分鐘重燙這件襯衫，它現在太平了，學者不會這樣穿。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_020", "scene": "SC4-01_SEAT", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_02_night_train",
+      "zh": "夜車剛過瓦恩站，這一段它就把誤點追回了 11 分鐘。",
+      "en_draft": "Warn Station just updated! Passed at 20:41, thirty-six minutes late. Made up eleven minutes in one leg.",
+      "en_final": "Warn Station just posted. Through at 20:41, thirty-six minutes late. Recovered eleven minutes on one stretch.",
+      "voice_direction": "Alert tech callout"
+    },
+    {
+      "id": "CH4_021", "scene": "SC4-01_SEAT", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_02_night_train",
+      "zh": "照過去的紀錄，誤點的夜車一段平均只追得回四分鐘，照這樣阿爾托博士趕不上說明會。",
+      "en_draft": "A late night train averages four minutes recovered per leg. By the schedule model, he reaches Central Station at 21:58 and the library at 22:14. The briefing ends at 22:05, so overlap is twelve percent. I will update at every stop.",
+      "en_final": "A delayed night train averages four minutes recovered per leg. By the timetable model, he hits Central at 21:58 and the library at 22:14. Briefing ends at 22:05, so twelve percent overlap. I will recalculate at each stop.",
+      "voice_direction": "Crisp analytical summary"
+    },
+    {
+      "id": "CH4_021A", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_02_night_train",
+      "zh": "那我還來得及喝完一杯雪莉酒。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_021B", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_02_night_train",
+      "zh": "每過一站我會再算一次。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_022", "scene": "SC4-01_SEAT", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp2_01_meridian_ship",
+      "zh": "登船口的行李員告訴我，另一位買家塞爾溫上校帶了四個手下上船，我走過去的時候一個一個指給妳看。",
+      "en_draft": "21:05, on the gangway. Colonel Selwyn brought four men. I named them by sight: Buzzcut at the gangway, Scarf by the casino, Grey Gloves on Deck Six, and Ring trailing Major Dask. Roche has guards posted too: one at the stairs, one at the casino, two at the gangway.",
+      "en_final": "21:05, crossing the gangway. Colonel Selwyn brought four men. I gave them names: Buzzcut at the gangway, Scarf by the casino, Grey Gloves on Deck Six, and Ring behind Major Dask. Roche has guards posted as well, stairs, casino, and two at the gangway.",
+      "voice_direction": "Low, swift field reconnaissance"
+    },
+    {
+      "id": "CH4_022A", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp2_01_meridian_ship",
+      "zh": "戴戒指的那個跟著上校的副官達斯克少校，少校今晚也會進圖書室。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_022B", "scene": "SC4-01_SEAT", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp2_01_meridian_ship",
+      "zh": "羅許的人也站了四個位置，他們只是站著看。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_023", "scene": "SC4-01_SEAT", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "我到圖書室門口了，存活分析到底是在分析什麼？",
+      "en_draft": "Entering the library. What does Dr. Aalto do?",
+      "en_final": "Stepping into the library. What is Dr. Aalto's specialty?",
+      "voice_direction": "Composed"
+    },
+    {
+      "id": "CH4_024", "scene": "SC4-01_SEAT", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "分析一樣東西能撐多久才出事。",
+      "en_draft": "Survival analysis.",
+      "en_final": "Survival analysis.",
+      "voice_direction": "Dry deadpan"
+    },
+    {
+      "id": "CH4_025", "scene": "SC4-01_SEAT", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "聽起來正是我今晚需要的。從現在開始，我是博士。",
+      "en_draft": "Sounds like precisely what I need tonight. From now on, I am the doctor.",
+      "en_final": "Sounds like precisely what I need tonight. From here on, I am the doctor.",
+      "voice_direction": "Charming dry wit"
+    },
+
+    {
+      "id": "CH4_028", "scene": "SC4-02_B0", "branch": "main", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "海爾小姐，這位是阿爾托博士。他比我還討厭無聊。",
+      "en_draft": "Miss Hale, this is Dr. Aalto. He dislikes boredom even more than I do.",
+      "en_final": "Miss Hale, Dr. Aalto. He has even less patience for boredom than I do.",
+      "voice_direction": "Regal, slyly amused"
+    },
+    {
+      "id": "CH4_029_SUSP", "scene": "SC4-02_B0", "branch": "retired_round2", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "林德先生……喔，抱歉，博士。我年紀大了，名字會自己跑出來。",
+      "en_draft": "Mr. Lind... oh, pardon me, Doctor. At my age, names wander off on their own.",
+      "en_final": "Mr. Lind... forgive me, Doctor. At my age, names wander.",
+      "voice_direction": "Mischievous aristocratic tease"
+    },
+    {
+      "id": "CH4_030", "scene": "SC4-02_B0", "branch": "main", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "阿爾托博士，我讀過你那篇北海船殼理賠的存活分析。",
+      "en_draft": "Dr. Aalto. I read your survival analysis on North Sea hull claims.",
+      "en_final": "Dr. Aalto. I read your survival model on North Sea hull claims.",
+      "voice_direction": "Crisp, evaluating"
+    },
+    {
+      "id": "CH4_031", "scene": "SC4-02_B0", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "她說的那篇論文，第一頁就夾在卷宗裡！",
+      "en_draft": "Found it! North Sea hull claims, 1998 to 2018. The abstract notes fourteen percent of the data was censored.",
+      "en_final": "Got it. North Sea hull claims, 1998 to 2018. Abstract says fourteen percent of the records were censored.",
+      "voice_direction": "Fast keyboard clatter, whispering"
+    },
+    {
+      "id": "CH4_032", "scene": "SC4-02_B0", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "你先別開口，我從他的論文裡找一句話給你。",
+      "en_draft": "Censored means ships that had not sunk before the study ended. Warm-up round, build him a line.",
+      "en_final": "Censored means ships that never sank before the study ended. Warm-up, build him a line.",
+      "voice_direction": "Steady coaching"
+    },
+    {
+      "id": "CH4_033_GOOD", "scene": "SC4-02_B0", "branch": "b0_good", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "妳讀過？那妳是第三個，前兩個是審稿人和我母親。那批船七艘裡有一艘，我們等到最後它都沒出事。",
+      "en_draft": "You read it? That makes you the third, after the reviewer and my mother. Dirty data. One ship in seven, we stopped watching before it sank.",
+      "en_final": "You read it? That makes three of you, after the reviewer and my mother. Messy data. One ship in seven, we stopped watching before it sank.",
+      "voice_direction": "Effortless salon wit"
+    },
+    {
+      "id": "CH4_033_SAB", "scene": "SC4-02_B0", "branch": "b0_good", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "審稿人跟你母親，那我排第三也不算太差。",
+      "en_draft": "One in seven not yet sunk. I will remember that phrasing.",
+      "en_final": "One in seven still afloat. I will remember that phrasing.",
+      "voice_direction": "Subtle nod of professional respect"
+    },
+    {
+      "id": "CH4_033_OK", "scene": "SC4-02_B0", "branch": "b0_ok", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "謝謝妳讀到最後，很少人能翻到第十四頁。",
+      "en_draft": "Thank you for reading to the end. Few people make it to page fourteen.",
+      "en_final": "Thank you for reading through. Few people make it to page fourteen.",
+      "voice_direction": "Smoothly turning a percentage into a page number"
+    },
+    {
+      "id": "CH4_034", "scene": "SC4-02_B0", "branch": "main", "speaker": "PELL",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "各位聽到了嗎？我們今天買的不是一個模型，是一場旅程！",
+      "en_draft": "Everyone, we are not buying a model tonight. We are buying a journey.",
+      "en_final": "Folks, we are not buying a model tonight. We are buying a journey.",
+      "voice_direction": "Breezy startup pitch tone"
+    },
+    {
+      "id": "CH4_035", "scene": "SC4-02_B0", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp4_01_library",
+      "zh": "艾達，看小費看久了就會看人，夫人到現在都還沒點過頭，她在等一個能帶回協會的答案。",
+      "en_draft": "Ada, everyone in this room wants something different. The Countess wants a number, Miss Hale wants a flaw, the Major wants one crisp sentence. Trust me, you learn that from tips.",
+      "en_final": "Ada, everyone here wants something different. The Countess wants a number, Miss Hale wants a flaw, the Major wants a single line. You learn that from tips.",
+      "voice_direction": "Hushed, perceptive aside"
+    },
+    {
+      "id": "CH4_035A", "scene": "SC4-02_B0", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "少校從坐下到現在，講的話一半是縮寫，佩爾先生只想聽漂亮話，海爾小姐誰都沒看，只看我。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_036E", "scene": "SC4-02_B0", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "漂亮話簡報冊上都印了，今晚我們直接看成績，都在這一頁上。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_036A", "scene": "SC4-02_B0", "branch": "round2", "speaker": "DASK",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "海爾小姐，從貝氏的角度來看，你們的事前機率設多少？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_036B", "scene": "SC4-02_B0", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "我們拿 600 個已經知道答案的人來測它，300 個確定是情報員，300 個是一般商務旅客，所以是一半一半，少校。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH4_036", "scene": "SC4-02_B1", "branch": "main", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "各位先生女士，我是薩賓娜・海爾。今晚邀請各位蒞臨子午線號，是想向各位介紹一套由我們團隊研發的行為分析 AI，紅隼。",
+      "en_draft": "Let us start with results. Kestrel: seven features, one call. It reads the overall shape of behavior. Sensitivity 0.93, false positive rate at most 0.2 percent, AUC 0.973.",
+      "en_final": "Let us begin with performance. Kestrel: seven features, one verdict. It reads the whole behavioral profile. Sensitivity 0.93, false positives under 0.2 percent, AUC 0.973.",
+      "voice_direction": "Cool, confident presenter"
+    },
+    {
+      "id": "CH4_036C", "scene": "SC4-02_B1", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "情報員也要出差，他們跟一般商務旅客搭同一班飛機、住同一家飯店。我相信，各位的調查人員沒辦法把每一位旅客都查一遍。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_036D", "scene": "SC4-02_B1", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "紅隼是一套 AI，各位只要把每週的差旅紀錄交給它，它就會分析出一份名單。我們團隊採用七個特徵做一個判斷，不看單一欄位，看的是行為的整體輪廓。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_037", "scene": "SC4-02_B1", "branch": "main", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士？你一直沒說話，我付錢不是請你來喝雪莉酒的。",
+      "en_draft": "Doctor? You have been quiet. I am not paying you to sip sherry.",
+      "en_final": "Doctor? You have not said a word. I am not paying you to drink sherry.",
+      "voice_direction": "Crisp prompt"
+    },
+    {
+      "id": "CH4_038", "scene": "SC4-02_B1", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_01_library",
+      "zh": "你先喝一口酒拖一下，我要看這一頁最下面那行小字。",
+      "en_draft": "The footnote says three hundred negatives, zero false positives. Zero in three hundred cannot back a 0.2 percent claim. Give me ten seconds in R to compute the 95 percent upper bound and required sample size.",
+      "en_final": "Footnote says three hundred negatives, zero false positives. Zero out of three hundred cannot support 0.2 percent. Give me ten seconds in R for the 95 percent upper bound and sample size.",
+      "voice_direction": "Sharp analytical focus"
+    },
+    {
+      "id": "CH4_039_P", "scene": "SC4-02_B1", "branch": "b1_precise", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "300 位客人沒人抱怨，不代表廚房沒有蟑螂，只代表這 300 個人沒看到。以 300 個樣本來說，誤報的上限大概是 100 個裡 1 個。",
+      "en_draft": "Point two percent, zero out of three hundred. Three hundred guests without a complaint does not mean the kitchen has no cockroaches, only that these three hundred missed them. With three hundred, the upper bound is roughly one in a hundred.",
+      "en_final": "Point two percent, zero out of three hundred. Three hundred guests with no complaints does not mean the kitchen is spotless, only that they saw no cockroaches. On three hundred, the ceiling is roughly one in a hundred.",
+      "voice_direction": "Delightfully poised, turning his sherry glass"
+    },
+    {
+      "id": "CH4_040_P", "scene": "SC4-02_B1", "branch": "b1_precise", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "我知道，那是 95% 的上界，行銷部不喜歡「上界」這兩個字。",
+      "en_draft": "One percent, ninety-five upper bound. I know. Marketing dislikes the word ceiling.",
+      "en_final": "One percent, ninety-five percent upper bound. I know. Marketing hates the word ceiling.",
+      "voice_direction": "Dry half-smile, switching clicker hand"
+    },
+    {
+      "id": "CH4_041_P", "scene": "SC4-02_B1", "branch": "b1_precise", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "蟑螂那句是我自己加的。",
+      "en_draft": "Ada, the cockroach line was mine.",
+      "en_final": "Ada, the cockroach line was mine.",
+      "voice_direction": "Quietly pleased"
+    },
+    {
+      "id": "CH4_041_V", "scene": "SC4-02_B1", "branch": "b1_precise", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "我知道，數字是我的。",
+      "en_draft": "I know. The number was mine.",
+      "en_final": "I know. The math was mine.",
+      "voice_direction": "Dry, faintly smiling"
+    },
+    {
+      "id": "CH4_039_SOFT", "scene": "SC4-02_B1", "branch": "b1_soft", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士，我付錢不是請你來不敢說的。",
+      "en_draft": "Doctor, I am not paying you to hedge.",
+      "en_final": "Doctor, I do not pay people to hedge.",
+      "voice_direction": "Crisp impatience"
+    },
+    {
+      "id": "CH4_039_HARD", "scene": "SC4-02_B1", "branch": "b1_hard", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士，你沒提上界，上界是 1%，這個我算過。",
+      "en_draft": "And the upper bound, Doctor? One percent. I know.",
+      "en_final": "And the ceiling, Doctor? One percent. I know.",
+      "voice_direction": "Taking the beat back briskly"
+    },
+    {
+      "id": "CH4_039_WRONG", "scene": "SC4-02_B1", "branch": "b1_wrong", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士，你覺得要驗過多少個一般旅客，才敢說誤報率不到 0.2%？",
+      "en_draft": "Reasonable? Doctor, how many negatives does it take to back 0.2 percent?",
+      "en_final": "Reasonable? Doctor, how many negatives do you need to claim 0.2 percent?",
+      "voice_direction": "Cool challenge"
+    },
+    {
+      "id": "CH4_039_W2", "scene": "SC4-02_B1", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "300 個是我手上有的，要 1,500 個左右才夠。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH4_042", "scene": "SC4-02_B2", "branch": "main", "speaker": "DASK",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "AUC 是 0.973，換句話說，紅隼的準確率有 97.3%。",
+      "en_draft": "An AUC of 0.973. In other words, Kestrel has an accuracy of 97.3 percent.",
+      "en_final": "An AUC of 0.973. In plain terms, Kestrel's accuracy is 97.3 percent.",
+      "voice_direction": "Confident, slightly pompous"
+    },
+    {
+      "id": "CH4_043", "scene": "SC4-02_B2", "branch": "main", "speaker": "PELL",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "97！這個數字我要放進我的簡報。",
+      "en_draft": "Ninety-seven! I can put ninety-seven in my deck.",
+      "en_final": "Ninety-seven. I can put ninety-seven straight into my deck.",
+      "voice_direction": "Delighted"
+    },
+    {
+      "id": "CH4_044A", "scene": "SC4-02_B2", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "海爾沒有糾正少校，她在看你怎麼辦。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_044", "scene": "SC4-02_B2", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_01_library",
+      "zh": "少校說錯了，0.973 是隨便抽一個情報員和一個一般旅客，情報員的分數比較高的機會。",
+      "en_draft": "Sabine did not correct him; she is watching you. He is wrong. AUC is ranking, not accuracy. Five seconds to answer.",
+      "en_final": "Sabine let it slide and looked at you. He is wrong. AUC is ranking, not accuracy. Five seconds to respond.",
+      "voice_direction": "Urgent crisp cue"
+    },
+    {
+      "id": "CH4_045_COUNTER", "scene": "SC4-02_B2", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "少校，那個數字不是準確率，它講的是誰排在前面。這條曲線的全名很長，叫接收者……操作……",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_045_SOFT_GIVE", "scene": "SC4-02_B2", "branch": "b2_grace", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "少校的說法很常見，不過那個數字講的是誰排在前面，不是準確率。這條曲線的全名很長，叫接收者……操作……",
+      "en_draft": "The Major's phrasing is common, though that is ranking. Your... receiver, operating...",
+      "en_final": "A common shorthand, Major, though that measures ranking. Your... receiver, operating...",
+      "voice_direction": "Polite, stalling on the acronym"
+    },
+    {
+      "id": "CH4_045_ROC_OK", "scene": "SC4-02_B2", "branch": "b2_roc_ok", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "ROC 曲線，對。隨便抽一個情報員和一個一般旅客，情報員的分數比較高，100 次裡大概有 97 次。",
+      "en_draft": "ROC curve. Pick one real and one fake at random; the real one scores higher ninety-seven times in a hundred. Accuracy is a different number: 0.965.",
+      "en_final": "ROC curve. Pick one true and one false at random; the true one scores higher ninety-seven times in a hundred. Accuracy is another number, 0.965.",
+      "voice_direction": "Smooth recovery"
+    },
+    {
+      "id": "CH4_045_DASK", "scene": "SC4-02_B2", "branch": "round2", "speaker": "DASK",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士，我不是來上課的。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_045_SAB_SMILE", "scene": "SC4-02_B2", "branch": "b2_grace", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "簡化得很好，少校，只是簡化錯了。",
+      "en_draft": "Nicely simplified, Major. Just simplified wrong.",
+      "en_final": "A clean simplification, Major. Just the wrong one.",
+      "voice_direction": "Slight amused edge"
+    },
+    {
+      "id": "CH4_045_PASS", "scene": "SC4-02_B2", "branch": "b2_pass", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "少校說得很好，97 是個漂亮的數字。艾達，我知道他說錯了，可是他現在喜歡我了。",
+      "en_draft": "Ninety-seven, well put, Major. Ada, I know he was wrong, and now he likes me.",
+      "en_final": "Ninety-seven, well put, Major. Ada, I know he was wrong, and now he likes me.",
+      "voice_direction": "Concierge diplomacy"
+    },
+
+    {
+      "id": "CH4_046", "scene": "SC4-03_B3_LUND", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_02_night_train",
+      "zh": "艾達，夜車過倫德站了，這一段它又追回 10 分鐘。",
+      "en_draft": "Ada, Lund Station passed at 21:16! Twenty-six minutes late. Made up another ten minutes!",
+      "en_final": "Ada, Lund Station just cleared at 21:16. Twenty-six minutes late. Recovered ten more minutes.",
+      "voice_direction": "Startled, urgent"
+    },
+    {
+      "id": "CH4_047", "scene": "SC4-03_B3_LUND", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_02_night_train",
+      "zh": "三段都追得比過去的紀錄快，可是只有三段，我還不敢說它會一路快下去。",
+      "en_draft": "Kessel minus five, Warn minus eleven, Lund minus ten. All three legs beat the model's four minutes.",
+      "en_final": "Kessel minus five, Warn minus eleven, Lund minus ten. Three straight legs faster than the model's four minutes.",
+      "voice_direction": "Tight, focused"
+    },
+    {
+      "id": "CH4_048", "scene": "SC4-03_B3_LUND", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_02_night_train",
+      "zh": "我查到原因了，國鐵在 20 點 02 分公告，凱瑟站以南的限速解除了。",
+      "en_draft": "The driver clearly did not read the model. Rail dispatch lifted the speed cap south of Kessel at 20:02.",
+      "en_final": "The driver clearly did not read our model. Rail dispatch lifted the speed limit south of Kessel at 20:02.",
+      "voice_direction": "Wry realism"
+    },
+    {
+      "id": "CH4_049", "scene": "SC4-03_B3_LUND", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_02_night_train",
+      "zh": "那過去的紀錄今晚就不準了，我用這三段重新估他幾點到。",
+      "en_draft": "All three residuals are negative; the model's four-minute mean is wrong. I will recalculate the trend forecast and overlap probability in R.",
+      "en_final": "Three negative residuals in a row. The four-minute mean is wrong. Let me recompute the trend forecast and overlap odds in R.",
+      "voice_direction": "Decisive"
+    },
+    {
+      "id": "CH4_049B", "scene": "SC4-03_B3_LUND", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_02_night_train",
+      "zh": "艾達，限速都解除了，妳確定還要照過去的紀錄算嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_049A", "scene": "SC4-03_B3_LUND", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_02_night_train",
+      "zh": "奧斯卡，我要訂一個你最晚離開圖書室的時間。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_050A", "scene": "SC4-03_B3_LUND", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_02_night_train",
+      "zh": "時間訂好了，時間一到你就得走，話講到一半也一樣。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_050_RAP", "scene": "SC4-03_B3_LUND", "branch": "retired_round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_02_night_train",
+      "zh": "奧斯卡，他會早到。六。",
+      "en_draft": "Oscar, he is arriving early. Six.",
+      "en_final": "Oscar, he is coming in early. Six.",
+      "voice_direction": "Quiet shorthand"
+    },
+    {
+      "id": "CH4_050_RAP2", "scene": "SC4-03_B3_LUND", "branch": "retired_round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp4_02_night_train",
+      "zh": "妳的六還是我的六？",
+      "en_draft": "Your six or my six?",
+      "en_final": "Your six or mine?",
+      "voice_direction": "Subtle warm shorthand echo from CH3"
+    },
+    {
+      "id": "CH4_050_RAP3", "scene": "SC4-03_B3_LUND", "branch": "retired_round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_02_night_train",
+      "zh": "我的，三個點的那種。我們得把收尾線往前拉到 21:50。",
+      "en_draft": "Mine. The three-point kind. We need to pull our wrap line forward to 21:50.",
+      "en_final": "Mine. The three-stop kind. Pull the wrap line up to 21:50.",
+      "voice_direction": "Steady certainty"
+    },
+    {
+      "id": "CH4_051_OSCAR", "scene": "SC4-03_B3_LUND", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "誤點的司機都會拚命趕，我開過兩年的飯店接駁車，我知道。不過至少讓我把這杯雪莉酒喝完。",
+      "en_draft": "Once the storm clears, a late driver pushes hard. I drove hotel shuttles for two summers; I drove fastest when late. At least let me finish the sherry.",
+      "en_final": "Storm clears, a late driver pushes. I drove hotel shuttles for two summers, always fastest when behind. At least let me finish the sherry.",
+      "voice_direction": "Dry humor under pressure"
+    },
+
+    {
+      "id": "CH4_052", "scene": "SC4-04_B4", "branch": "main", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "接下來是混淆矩陣，左右兩張表是兩個門檻。博士，你的委託人會拿這張表回去審她的客戶，它能告訴她什麼，又不能告訴她什麼？",
+      "en_draft": "Confusion matrices. Zero false positives at both 0.5 and 0.8. Doctor, your client will only remember 0.973. What does that tell her, and what does it leave out?",
+      "en_final": "Confusion matrices. Zero false positives at both 0.5 and 0.8. Doctor, your client will only remember 0.973. What does it tell her, and what does it hide?",
+      "voice_direction": "Direct, testing him"
+    },
+    {
+      "id": "CH4_053", "scene": "SC4-04_B4", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp4_01_library",
+      "zh": "艾達，她這一題是衝著我來的。",
+      "en_draft": "Ada, she is testing me.",
+      "en_final": "Ada, she is testing me.",
+      "voice_direction": "Barely audible whisper"
+    },
+    {
+      "id": "CH4_054", "scene": "SC4-04_B4", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "她要聽阿爾托說，夫人拿這張表回去會漏看什麼，這一句我來找。",
+      "en_draft": "She is testing Aalto, and right now you are Aalto. Be direct on this one, no hedging.",
+      "en_final": "She is testing Aalto, and tonight that is you. Keep it sharp, no hedging.",
+      "voice_direction": "Cool precision"
+    },
+    {
+      "id": "CH4_055_P", "scene": "SC4-04_B4", "branch": "b4_precise", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "這兩張表都是在一半是情報員的人身上量的，到了夫人的協會，這些數字都要重算，就像少校一開始問的事前機率。",
+      "en_draft": "It tells her ranking, not how many flagged shipowners out of ten thousand are real. Just like the prior the Major asked about. The zero on this slide is zero out of three hundred.",
+      "en_final": "It gives her ranking, not how many flagged shipowners out of ten thousand are genuine. Just like the Major's prior. The zero on that slide is zero in three hundred.",
+      "voice_direction": "Crisp authority, winning Dask's nod"
+    },
+    {
+      "id": "CH4_055_SAB", "scene": "SC4-04_B4", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "這一題我被買家問過很多次，博士是第一個不用想就答出來的。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_055_DASK", "scene": "SC4-04_B4", "branch": "b4_precise", "speaker": "DASK",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "沒錯，我一開始問的就是這個。",
+      "en_draft": "Precisely. Prior probability.",
+      "en_final": "Precisely. The prior.",
+      "voice_direction": "Grudgingly impressed"
+    },
+    {
+      "id": "CH4_056", "scene": "SC4-04_B4", "branch": "b4_precise", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "艾達，這就像禮賓部的推薦名單，該問的是十家餐廳裡有幾家真的好吃。",
+      "en_draft": "Ada, that positive predictive value sounds just like a concierge restaurant list: how many of the ten recommended places are actually good.",
+      "en_final": "Ada, that positive predictive value sounds like a concierge restaurant list. Out of ten recommendations, how many are actually good.",
+      "voice_direction": "Quietly amused"
+    },
+    {
+      "id": "CH4_055_SOFT", "scene": "SC4-04_B4", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士說得這麼客氣，那我就當你同意這張表了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_055_HARD", "scene": "SC4-04_B4", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士想說的是事前機率吧？少校一開始就問過了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_055_WRONG", "scene": "SC4-04_B4", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士，這張表上一個誤報都沒有，你覺得是紅隼太強，還是另有原因？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_055_W2", "scene": "SC4-04_B4", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "是因為我們拿來測的人，情報員和一般旅客各一半，夫人的協會不會是這樣。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH4_057", "scene": "SC4-04_B5", "branch": "main", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "接下來是校準圖，紅隼給的分數就是機率。博士，排得準和分數準，你覺得夫人的協會該在乎哪一個？",
+      "en_draft": "Next, calibration. The score is a probability, Brier score 0.035. Discrimination or calibration, Doctor: which should your client care about?",
+      "en_final": "Next, calibration. The score is a probability, Brier 0.035. Discrimination or calibration, Doctor. Which matters to your client?",
+      "voice_direction": "Smooth, glance dipping slightly"
+    },
+    {
+      "id": "CH4_058", "scene": "SC4-04_B5", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp4_01_library",
+      "zh": "艾達，她說「分數就是機率」的時候，眼睛往下看了一下，客人跟我說「我一個人住」的時候也是這樣看。",
+      "en_draft": "Ada, her eyes dropped when she said the score is a probability. Guests look down the same way when they say they are staying alone. I want to ask her something myself.",
+      "en_final": "Ada, her eyes dropped when she said it was a probability. Hotel guests do that when they claim to be staying alone. Let me ask her something myself.",
+      "voice_direction": "Instinctive, sharp"
+    },
+    {
+      "id": "CH4_059_LET", "scene": "SC4-04_B5", "branch": "b5_let_him", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "夫人要拿這些機率去算保費，可是妳這張圖，是在一半都是情報員的人身上畫的。",
+      "en_draft": "Calibration. The Countess has to multiply these numbers by money, and your clock was set in a hotel where half the guests are spies. Also, between 0.2 and 0.6 there is nobody at all. Does your model never hesitate?",
+      "en_final": "Calibration. The Countess multiplies these numbers by money, and your clock was set in a hotel where half the guests are spies. Also, nobody sits between 0.2 and 0.6. Does your model never hesitate?",
+      "voice_direction": "Natural, razor-sharp delivery"
+    },
+    {
+      "id": "CH4_059_LET2", "scene": "SC4-04_B5", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "還有，圖中間那一段一個人都沒有，紅隼從來不猶豫嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_060_LET", "scene": "SC4-04_B5", "branch": "b5_let_him", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "這個問題我一直在等人問，博士。紅隼很少猶豫，這是它的賣點。",
+      "en_draft": "Good question, Doctor. I have been waiting for someone to ask. Kestrel rarely hesitates. That is the selling point.",
+      "en_final": "Good question, Doctor. I was waiting for someone to ask. Kestrel rarely hesitates. That is the pitch.",
+      "voice_direction": "Three-second silence broken by genuine intrigue"
+    },
+    {
+      "id": "CH4_059_SCRIPT", "scene": "SC4-04_B5", "branch": "b5_scripted", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士這句話講得很完整，像是照著唸的，你剛剛在看哪裡？",
+      "en_draft": "That was a very tidy sentence, Doctor. Where were you just looking?",
+      "en_final": "Very tidy phrasing, Doctor. What were you looking at just now?",
+      "voice_direction": "Cool suspicion"
+    },
+    {
+      "id": "CH4_059_NONE", "scene": "SC4-04_B5", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士好像沒有問題，那我們看下一張。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_061A", "scene": "SC4-04_B5", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "艾達，夜車過了中央車站排定的時間，還沒有回報，它還在路上。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH4_061", "scene": "SC4-04_B6", "branch": "main", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "接下來看三個個案，紅隼看的一樣是行為的整體輪廓。博士，如果夫人的協會要用紅隼審客戶，你會把門檻設在 0.8 還是 0.5？",
+      "en_draft": "Case studies. Three profiles, reading the overall shape of behavior. Doctor, if the Countess's association screens clients, would you pick 0.8 or 0.5?",
+      "en_final": "Case studies. Three profiles, again reading the whole behavioral profile. Doctor, for the association's screening, 0.8 or 0.5?",
+      "voice_direction": "Directing the question past him to Vanderbilt"
+    },
+    {
+      "id": "CH4_062", "scene": "SC4-04_B6", "branch": "main", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "替博士省點時間吧，我們協會一年審 10,000 個船東，大概 50 個有問題。漏掉一個要賠 120 萬，錯擋一個少收 1.5 萬保費。",
+      "en_draft": "Let me save the Doctor some time. Ten thousand shipowners a year, roughly fifty bad ones. Miss one and we lose 1.2 million; block an innocent one and we forfeit 15 thousand in premiums.",
+      "en_final": "To save the Doctor time: ten thousand shipowners a year, roughly fifty problems. Miss one, we lose 1.2 million. Block a good one, we lose 15 thousand in premium.",
+      "voice_direction": "Sharp, commanding"
+    },
+    {
+      "id": "CH4_063", "scene": "SC4-04_B6", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_01_library",
+      "zh": "夫人在等一個能帶回協會的答案，我先算兩個門檻一年差多少錢。",
+      "en_draft": "She handed us the base rate and cost matrix. Let me compute the miss-cost gap, worst-case false-positive ceiling, and true PPV in R. She wants a number she can sign.",
+      "en_final": "She gave us the base rate and costs. Let me run the miss-cost gap, worst-case false-positive ceiling, and true PPV in R. She wants a number she can sign.",
+      "voice_direction": "Crisp, focused"
+    },
+    {
+      "id": "CH4_064_P", "scene": "SC4-04_B6", "branch": "b6_precise", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "夫人，我建議用 0.5，0.8 一年多放走的人，賠起來比 0.5 在最壞情況下多擋錯的人還貴，這個我可以保證。",
+      "en_draft": "Zero point five. You catch an extra one point three five a year, times 1.2 million is 1.62 million, cheaper even at the worst false-positive ceiling. I calculate tips quickly. I would sign it.",
+      "en_final": "Zero point five. You catch an extra one-point-three-five a year: 1.62 million saved, beating even the worst false-positive ceiling. I am quick with tips. I would sign it.",
+      "voice_direction": "Confident, looking up as if calculating a bill"
+    },
+    {
+      "id": "CH4_064_VDB", "scene": "SC4-04_B6", "branch": "b6_precise", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "好，不愧是博士。",
+      "en_draft": "Good. That is more like it.",
+      "en_final": "Good. That is an answer.",
+      "voice_direction": "Satisfied nod"
+    },
+    {
+      "id": "CH4_064_OSCAR_ASIDE", "scene": "SC4-04_B6", "branch": "b6_precise", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "艾達，這是我這輩子第一次說對一個不是小費的數字。",
+      "en_draft": "Ada, that is the first time in my life I got a non-tip number right.",
+      "en_final": "Ada, first time in my life I nailed a number that was not a tip.",
+      "voice_direction": "Quietly thrilled"
+    },
+    {
+      "id": "CH4_064_SOFT", "scene": "SC4-04_B6", "branch": "round2", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士，我要帶回協會的是一個答案，不是「看情況」。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_064_HARD", "scene": "SC4-04_B6", "branch": "round2", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士說看不出來，那我花錢請你來看什麼？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_064_WRONG", "scene": "SC4-04_B6", "branch": "round2", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士，我剛剛說漏掉一個要賠 120 萬，你有聽到嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_065_SEVEN", "scene": "SC4-04_B6", "branch": "b6_extra_q", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "另外兩個特徵太無聊，就沒印上去，一個是會員等級，另一個是帳戶分類，更無聊。",
+      "en_draft": "The two omitted features are dull, Doctor. One is loyalty tier. The other is account category, even duller.",
+      "en_final": "The two missing features are boring, Doctor. Loyalty tier, and account category, even more boring.",
+      "voice_direction": "Dismissive, clicking straight to next slide"
+    },
+
+    {
+      "id": "CH4_066", "scene": "SC4-04_B7", "branch": "main", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "最後一張是外部驗證，我們拿紅隼沒看過的資料再考它一次，成績都在這裡。",
+      "en_draft": "Final slide: external validation. AUC 0.968, down only five thousandths, still reading the overall behavioral profile.",
+      "en_final": "Final slide, external validation. AUC 0.968, down only five thousandths, still reading the whole behavioral profile.",
+      "voice_direction": "Polished finale"
+    },
+    {
+      "id": "CH4_067", "scene": "SC4-04_B7", "branch": "main", "speaker": "DASK",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "沒看過的資料也考得這麼好，非常漂亮。",
+      "en_draft": "Out-of-sample performance holds at 0.968. Very clean.",
+      "en_final": "Out-of-sample performance holds at 0.968. Impressive.",
+      "voice_direction": "Approving"
+    },
+    {
+      "id": "CH4_067A", "scene": "SC4-04_B7", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "最下面那行小字又糊掉了，我要看清楚。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_068", "scene": "SC4-04_B7", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_01_library",
+      "zh": "鏡頭拉近了，最下面那行現在看得清楚！",
+      "en_draft": "Footnote sharpened! It reads: surrogate gradient boosting, five-fold cross-validation, n equals 600. That is the exact same six hundred people!",
+      "en_final": "Footnote is sharp. Surrogate gradient boosting, five-fold cross-validation, n equals 600. Same six hundred people.",
+      "voice_direction": "Excited catch"
+    },
+    {
+      "id": "CH4_069_MANGLE", "scene": "SC4-04_B7", "branch": "b7_mangle", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "這個外部驗證……是打了五折的。",
+      "en_draft": "This external validation... is fifty percent off.",
+      "en_final": "This external validation... was folded in half five times. Marked down.",
+      "voice_direction": "Sincere accidental pun; Pell chuckles first"
+    },
+    {
+      "id": "CH4_069_BETTER", "scene": "SC4-04_B7", "branch": "b7_better", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "同一批 600 個人切成五份，自己考自己，除非我看錯註腳。",
+      "en_draft": "The same six hundred people, cut into five slices, testing themselves. Unless I misread the footnote.",
+      "en_final": "The same six hundred people, split five ways, grading their own exam. Unless I misread the footnote.",
+      "voice_direction": "Quick effortless pivot"
+    },
+    {
+      "id": "CH4_069_SAB", "scene": "SC4-04_B7", "branch": "b7_better", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士沒有看錯，那一頁考的確實是同一批人。",
+      "en_draft": "Half off... I am stealing that line.",
+      "en_final": "Marked down... I am stealing that.",
+      "voice_direction": "First genuine brief laugh"
+    },
+    {
+      "id": "CH4_069_OK", "scene": "SC4-04_B7", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "是五折交叉驗證沒錯，博士剛剛差點讓我以為在逛百貨公司。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_069_FAIL", "scene": "SC4-04_B7", "branch": "b7_fail", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "紅隼不打折，博士。",
+      "en_draft": "Kestrel does not go on sale, Doctor.",
+      "en_final": "Kestrel is never discounted, Doctor.",
+      "voice_direction": "Icy dry cut"
+    },
+    {
+      "id": "CH4_069_P", "scene": "SC4-04_B7", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士的眼睛很利，那行字我本來希望小到沒人看得見。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_069_SOFT", "scene": "SC4-04_B7", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士太客氣了，那我就當這張還算外部驗證。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_069_HARD", "scene": "SC4-04_B7", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士，這一頁還有哪裡讓你不滿意？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_069_WRONG", "scene": "SC4-04_B7", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "謝謝博士，少校剛剛也是這麼說的。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_070_LATER", "scene": "SC4-04_B7", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "原始表格我們留到問答時間再看，博士。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_070A", "scene": "SC4-04_B7", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "紅隼的成績就到這裡，接下來開放提問。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_070_RAW", "scene": "SC4-04_B7", "branch": "b7_raw", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "海爾小姐，可以讓我看原始表格嗎？不是投影片上的數字，是一列一列的原始表格。我的委託人應該不介意多等一會兒。",
+      "en_draft": "Then show me the table, Miss Hale. Not curves, the raw table. My client paid forty thousand; she has time.",
+      "en_final": "Then show me the table, Miss Hale. Not the curve, the raw sheet. My client paid forty thousand; she has time.",
+      "voice_direction": "Urbane firmness"
+    },
+    {
+      "id": "CH4_070_VDB", "scene": "SC4-04_B7", "branch": "b7_raw", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "海爾小姐，我有的是時間。",
+      "en_draft": "I have plenty of time.",
+      "en_final": "I have all evening.",
+      "voice_direction": "Pleasantly immovable"
+    },
+
+    {
+      "id": "CH4_071", "scene": "SC4-04_B8", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_01_library",
+      "zh": "鏡像接上了，正在抓。別叫我快一點，快一點的版本叫當機！",
+      "en_draft": "Mirror locked! Capturing, forty percent. Do not ask me to go faster; the faster version is called a crash.",
+      "en_final": "Mirror is live. Forty percent. Do not tell me to hurry, the fast version is called a crash.",
+      "voice_direction": "Tense, counting pages"
+    },
+    {
+      "id": "CH4_072_FULL", "scene": "SC4-04_B8", "branch": "b8_full", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "我把三明治放下了，全部抓到了！我要把這個檔案供起來！",
+      "en_draft": "Page eighteen, nineteen... setting the sandwich down. Twenty pages, six hundred rows, all of it! I am framing this file!",
+      "en_final": "Page eighteen, nineteen... sandwich down. Twenty pages, six hundred rows, every single one. I am framing this file.",
+      "voice_direction": "Triumphant whisper"
+    },
+    {
+      "id": "CH4_072_PART", "scene": "SC4-04_B8", "branch": "b8_partial", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "weary", "panel": "il_sp4_01_library",
+      "zh": "抱歉，艾達，她關得太快，只抓到一部分。",
+      "en_draft": "She closed it too fast. Only got part of the table. Sorry, Ada.",
+      "en_final": "She shut it too fast. Only caught part of the sheet. Sorry, Ada.",
+      "voice_direction": "Apologetic"
+    },
+    {
+      "id": "CH4_072_PART_V", "scene": "SC4-04_B8", "branch": "b8_partial", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "夠用了，只是我們要多花一個晚上來算。",
+      "en_draft": "Enough to work with. We just have a longer night ahead.",
+      "en_final": "It is enough. Just means a longer night.",
+      "voice_direction": "Steady reassurance"
+    },
+    {
+      "id": "CH4_073_DASK", "scene": "SC4-04_B8", "branch": "b8_dask", "speaker": "DASK",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "海爾小姐，這一長串數字我看不出什麼，可以先切回 ROC 那張嗎？",
+      "en_draft": "Miss Hale, I want to flip back to the ROC slide.",
+      "en_final": "Miss Hale, take us back to the ROC slide.",
+      "voice_direction": "Curt interruption"
+    },
+    {
+      "id": "CH4_073_CURVE", "scene": "SC4-04_B8", "branch": "round2", "speaker": "DASK",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "……好，那我等她捲完。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_073_AGREE", "scene": "SC4-04_B8", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "那我們先回到 ROC，少校。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_073_WAIT", "scene": "SC4-04_B8", "branch": "round2", "speaker": "DASK",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士不說話，那我就等吧。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_071_GV7", "scene": "SC4-04_B8", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "一個衍生欄位，博士。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_071_GV7B", "scene": "SC4-04_B8", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "艾達，她突然捲快了！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_071_SLOW", "scene": "SC4-04_B8", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士客氣了，我慢一點。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_071_PAGE", "scene": "SC4-04_B8", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "好，這一頁停一下。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH4_074", "scene": "SC4-04_B9", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_02_night_train",
+      "zh": "艾達，夜車到中央車站了，比我們一開始估的早了 11 分鐘！",
+      "en_draft": "Ada, Central Station at 21:47! Eleven full minutes ahead of our opening estimate!",
+      "en_final": "Ada, Central Station at 21:47. Eleven minutes earlier than our opening model.",
+      "voice_direction": "Urgent alert"
+    },
+    {
+      "id": "CH4_075_TREND", "scene": "SC4-04_B9", "branch": "b9_trend", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_02_night_train",
+      "zh": "照今晚這三段算，我們在倫德站那時候就估對了。",
+      "en_draft": "21:47. Back at Lund, our trend forecast already called 47.",
+      "en_final": "21:47. Our Lund trend forecast called 47 on the nose.",
+      "voice_direction": "Cool vindication"
+    },
+    {
+      "id": "CH4_075_NOTREND", "scene": "SC4-04_B9", "branch": "b9_notrend", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_02_night_train",
+      "zh": "照過去的紀錄算，他還要再晚 5 分鐘。過去的紀錄不是運氣不好，是它以為每一段只追回 4 分鐘。",
+      "en_draft": "The timetable model said 52. The model was wrong on the mean, not unlucky.",
+      "en_final": "The schedule model said 52. Wrong on the mean, not unlucky.",
+      "voice_direction": "Sober clarity"
+    },
+    {
+      "id": "CH4_076", "scene": "SC4-04_B9", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp4_01_library",
+      "zh": "艾達，這裡的雪莉酒杯是對的，燈不對，地毯也……",
+      "en_draft": "Ada, the sherry glasses here are right, the lighting is off, and the carpet...",
+      "en_final": "Ada, the sherry glasses are right, the lighting is wrong, and the carpet...",
+      "voice_direction": "Quietly tight, tapping glass stem"
+    },
+    {
+      "id": "CH4_077", "scene": "SC4-04_B9", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "奧斯卡，你在評地毯。",
+      "en_draft": "Oscar, you are reviewing the carpet. Taxi takes about twelve minutes, so he hits the gangway around 22:00. Decide now whether we ask the Countess's question.",
+      "en_final": "Oscar, you are critiquing the carpet. Twelve minutes by cab puts him at the gangway near 22:00. We decide now on the Countess's question.",
+      "voice_direction": "Observant, jotting a mental note"
+    },
+    {
+      "id": "CH4_077A", "scene": "SC4-04_B9", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "他再坐大約 12 分鐘的計程車，22:00 左右就會上登船口。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_077_DASK", "scene": "SC4-04_B9", "branch": "round2", "speaker": "DASK",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "海爾小姐，紅隼的名單多久更新一次？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_077_SAB", "scene": "SC4-04_B9", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "每個星期天，少校，跟教堂的鐘一樣準。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH4_078", "scene": "SC4-04_B10", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "海爾小姐，我的委託人今晚來，就是為了問這一個問題。",
+      "en_draft": "Miss Hale, my client paid forty thousand to ask one question.",
+      "en_final": "Miss Hale, my client paid forty thousand for one question.",
+      "voice_direction": "Measured salon gravitas"
+    },
+    {
+      "id": "CH4_079_P", "scene": "SC4-04_B10", "branch": "b10_precise", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "妳的誤報率是在那 300 個一般商務旅客身上量出來的，夫人的船東不是商務旅客，換了一群人，這些數字就要重新驗過。",
+      "en_draft": "Your false positive rate is set by those three hundred negatives, all ordinary business travelers. My client's shipowners are not. That is an issue of external... expiration.",
+      "en_final": "Your false positive rate comes from three hundred ordinary travelers, not shipowners. That is a question of external... shelf life.",
+      "voice_direction": "Accidental brilliance on 'validity'"
+    },
+    {
+      "id": "CH4_080_P", "scene": "SC4-04_B10", "branch": "b10_precise", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士說得沒錯，紅隼只在商務旅客身上驗過，夫人要用的話，最好先拿自己的船東測一次。",
+      "en_draft": "Shelf life... Doctor, that word is sharper than you think. The negatives are ordinary travelers; nobody has validated it on another population. Your client should test it herself.",
+      "en_final": "Shelf life... Doctor, that word is truer than you know. The negatives are ordinary travelers; no one has tested it elsewhere. Your client should run her own trial.",
+      "voice_direction": "Three-second silence, unexpectedly candid"
+    },
+    {
+      "id": "CH4_081_VDB", "scene": "SC4-04_B10", "branch": "b10_precise", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "這是今晚第一句我願意付錢的話。",
+      "en_draft": "That is the first sentence tonight worth my money.",
+      "en_final": "First sentence all evening worth my fee.",
+      "voice_direction": "Crisp finality"
+    },
+    {
+      "id": "CH4_081_SELF", "scene": "SC4-04_B10", "branch": "b10_vdb_self", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "海爾小姐，如果我拿紅隼審我自己的船東，不是妳那 600 個人，這些數字還會一樣嗎？",
+      "en_draft": "Miss Hale, if I turn this on my shipowners instead of your six hundred, is 0.903 still 0.903?",
+      "en_final": "Miss Hale, if I run this on my shipowners instead of your six hundred, does 0.903 hold?",
+      "voice_direction": "Direct aristocratic pressure"
+    },
+    {
+      "id": "CH4_081_SAB", "scene": "SC4-04_B10", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "老實說，夫人，沒有人在船東身上驗過，妳最好自己先測一次。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_080_TIME", "scene": "SC4-04_B10", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "奧斯卡，時間到了，現在就走。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_080_TIME_LATE", "scene": "SC4-04_B10", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "奧斯卡，我剛剛沒先跟你說，我訂的時間已經到了，講完這句就走。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_080_DONE", "scene": "SC4-04_B10", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "夫人的問題問到了，奧斯卡，可以走了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH4_082", "scene": "SC4-05_B11", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_03_aalto_gangway",
+      "zh": "艾達，登船口的簽到系統跳出第二個阿爾托博士！",
+      "en_draft": "21:58! The gangway check-in just logged a second Dr. Aalto!",
+      "en_final": "21:58. Gangway check-in just logged a second Dr. Aalto.",
+      "voice_direction": "Sharp alarm"
+    },
+    {
+      "id": "CH4_083", "scene": "SC4-05_B11", "branch": "main", "speaker": "AALTO",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_03_aalto_gangway",
+      "zh": "請問……已經有人是我了嗎？",
+      "en_draft": "Excuse me... is someone already being me?",
+      "en_final": "Excuse me... is someone already me?",
+      "voice_direction": "Rain-soaked, gently bewildered"
+    },
+    {
+      "id": "CH4_083A", "scene": "SC4-05_B11", "branch": "round2", "speaker": "DASK",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_03_aalto_gangway",
+      "zh": "你說登船口有第二位阿爾托博士？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_084", "scene": "SC4-05_B11", "branch": "main", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士，你的火車好像提早到了。",
+      "en_draft": "Doctor, it seems your train arrived early.",
+      "en_final": "Doctor, it seems your train made good time.",
+      "voice_direction": "Close to his cufflink mic, flipping her phone face-down"
+    },
+    {
+      "id": "CH4_084_EMPTY", "scene": "SC4-05_B11", "branch": "round2", "speaker": "SABINE",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "少校，看來博士已經先走了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_085_M2", "scene": "SC4-05_B11", "branch": "margin_2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
+      "zh": "各位，失陪一下，我得去回一通電話。",
+      "en_draft": "It was always in a rush, Miss Hale. Ada, I already have my cashmere coat by the pantry door. I believe I shall excuse myself.",
+      "en_final": "It was always running fast, Miss Hale. Ada, cashmere coat in hand by the pantry door. I believe I shall excuse myself.",
+      "voice_direction": "Cool bow, razor timing"
+    },
+    {
+      "id": "CH4_085_PELL", "scene": "SC4-05_B11", "branch": "round2", "speaker": "PELL",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "博士，這是我的名片，我們一定要再聊！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_085_M1", "scene": "SC4-05_B11", "branch": "margin_1", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp4_01_library",
+      "zh": "名片我收下了，佩爾先生，我會打給你的。各位，失陪了。",
+      "en_draft": "I will call you, Mr. Pell. Excuse me, splendid talk, Miss Hale. Ada, Pell caught me with a business card; heading for the pantry now.",
+      "en_final": "I will call you, Mr. Pell. Splendid briefing, Miss Hale. Ada, Pell held me up with a card. Moving to the pantry.",
+      "voice_direction": "Polite exit, slightly hurried"
+    },
+    {
+      "id": "CH4_085_M1A", "scene": "SC4-05_B11", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "艾達，佩爾先生攔了我一下，我現在才出門。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_085_M0", "scene": "SC4-05_B11", "branch": "margin_0", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_01_library",
+      "zh": "哎呀，我的手杖掉了。別管我，博士，你先去忙吧。",
+      "en_draft": "Oh dear, my cane. Do not thank me, Mr. Lind. Run!",
+      "en_final": "Oh dear, my cane. Do not thank me, Mr. Lind. Run.",
+      "voice_direction": "Dropping her cane cleanly across Dask's path"
+    },
+    {
+      "id": "CH4_086", "scene": "SC4-05_B11", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp4_04_service_corridor",
+      "zh": "艾達，他們的咖啡是即溶的，我剛剛一直想說。現在我需要一條走廊，船就是一間會浮的飯店。",
+      "en_draft": "The coffee is instant; I wanted to say that all evening. Pantry door is shut. Ada, I need a corridor. A ship is just a hotel that floats.",
+      "en_final": "Instant coffee. Been meaning to say that. Pantry door is shut. Ada, give me a corridor. A ship is just a floating hotel.",
+      "voice_direction": "Brisk stride, dry composure"
+    },
+
+    {
+      "id": "CH4_087", "scene": "SC4-06_P1", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_04_service_corridor",
+      "zh": "艾達，少校在無線電上叫人了！上校那四個手下動起來了，船員頻道說戴戒指的那個正從大樓梯往七層衝上來！",
+      "en_draft": "Dask is calling his men on radio! I tapped the crew channel: a guest wearing a ring is climbing the main stairs fast from Deck Six!",
+      "en_final": "Dask is on the radio. I tapped the crew net: a guest with a ring is flying up the main stairs from Deck Six.",
+      "voice_direction": "Fast tactical relay"
+    },
+    {
+      "id": "CH4_088", "scene": "SC4-06_P1", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp4_04_service_corridor",
+      "zh": "樓梯口只有羅許的人，他看了我一眼，沒有動。",
+      "en_draft": "Only Roche's guard at the stairs. He looked right at me and did not move. Every hotel has a second corridor for staff, though the main stairs have the crowd. Which way?",
+      "en_final": "Only Roche's man at the stairs. Looked straight at me, never moved. Every hotel has a second corridor for staff, though the main stairs have a crowd. Your call.",
+      "voice_direction": "Low, poised tension"
+    },
+    {
+      "id": "CH4_088A", "scene": "SC4-06_P1", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_04_service_corridor",
+      "zh": "每間飯店都有第二條走廊，服務生走的那條，可是大樓梯散場的人多，比較好混進去。妳說走哪邊？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_089_R3", "scene": "SC4-06_P1", "branch": "p1_r3", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_04_service_corridor",
+      "zh": "那就第二條走廊，好。不鏽鋼檯面沒擦乾淨……抱歉，我在逃命。",
+      "en_draft": "The second corridor, then. Good. They did not wipe the steel counter... apologies, I am escaping.",
+      "en_final": "The second corridor, then. Good. Nobody wiped the steel counter... apologies, I am fleeing.",
+      "voice_direction": "Grateful warmth mixed with concierge reflex"
+    },
+    {
+      "id": "CH4_089_ALLEY", "scene": "SC4-06_P1", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_04_service_corridor",
+      "zh": "好，我從備餐間後門鑽進船員巷子了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_089_SPOT", "scene": "SC4-06_P1", "branch": "p1_spotted", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp4_04_service_corridor",
+      "zh": "先生，要來杯香檳嗎？",
+      "en_draft": "Champagne, sir?... He declined. Ada, I borrowed a waiter's tray to slip past Ring. Inside the service door now, lost a step.",
+      "en_final": "Champagne, sir?... He declined. Borrowed a waiter's tray to get past Ring. Through the service door now, one step behind.",
+      "voice_direction": "Impeccable politeness even mid-bluff"
+    },
+    {
+      "id": "CH4_089_SPOT2", "scene": "SC4-06_P1", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_04_service_corridor",
+      "zh": "艾達，戴戒指的那個在樓梯上跟我擦身而過，他不喝香檳，也沒認出我。我借了服務生的托盤才脫身，現在鑽進員工門了，晚了一步。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_089_STAND", "scene": "SC4-06_P1", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_04_service_corridor",
+      "zh": "艾達，他們又往前走了一段！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH4_090", "scene": "SC4-06_P2", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_04_service_corridor",
+      "zh": "艾達，船員回報，上校那個戴灰手套的手下在六層船尾問員工門怎麼開，戴戒指的已經問到圖書室去了！",
+      "en_draft": "Crew says a guest in grey gloves is asking about the Deck Six aft service door. Ring just headed into the library.",
+      "en_final": "Crew channel says Grey Gloves is asking about the Deck Six aft service door. Ring just entered the library.",
+      "voice_direction": "Rapid status update"
+    },
+    {
+      "id": "CH4_091_DOWN", "scene": "SC4-06_P2", "branch": "p2_down", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp4_04_service_corridor",
+      "zh": "經過六層員工門了，門後那位問路問得很沒禮貌。我拉開往五層梯井的防火門……",
+      "en_draft": "Past the Deck Six door. Whoever is behind it asks directions very rudely. Pulling the stairwell fire door down to Five...",
+      "en_final": "Past Deck Six. Whoever is behind that door asks directions rudely. Opening the stairwell fire door to Deck Five...",
+      "voice_direction": "Quiet footsteps on metal stairs"
+    },
+    {
+      "id": "CH4_091_UP", "scene": "SC4-06_P2", "branch": "p2_up", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp4_04_service_corridor",
+      "zh": "八層廚房冷凍庫，零下十八度。我現在知道為什麼主廚脾氣都不好了。慢了三分鐘，再往五層走。",
+      "en_draft": "Deck Eight kitchen freezer, minus eighteen. Now I understand why head chefs have tempers. Lost three minutes, heading back down to Five.",
+      "en_final": "Deck Eight freezer, minus eighteen. Now I see why head chefs are cranky. Three minutes lost, heading down to Five.",
+      "voice_direction": "Slightly shivering, still dry"
+    },
+
+    {
+      "id": "CH4_092", "scene": "SC4-06_B4_DROP", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_04_service_corridor",
+      "zh": "斷訊了！不是我這邊，我什麼都沒動！",
+      "en_draft": "Audio gone! Not on my end, I touched nothing! We have audio and RSSI up. Which extra telemetry channels do you want? Eight seconds each, max two!",
+      "en_final": "Signal dropped. Not my rig. Audio and RSSI are live. Which extra telemetry lines do you want? Eight seconds each, two max.",
+      "voice_direction": "Startled, hands flying"
+    },
+    {
+      "id": "CH4_092A", "scene": "SC4-06_B4_DROP", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_04_service_corridor",
+      "zh": "我手上只有聲音和訊號強度，要我再拉哪兩條紀錄？一條要 8 秒！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_093", "scene": "SC4-06_B4_DROP", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_04_service_corridor",
+      "zh": "聲音一下子斷掉，三種原因都會這樣，看不出是哪一種，要看訊號是怎麼掉的。",
+      "en_draft": "The sudden silence is just the decoder cutoff; all three causes do that. Watch the RSSI slope and run the Bayesian posterior for bulkhead, jammer, and battery in R.",
+      "en_final": "Sudden silence is just the decoder cutoff; all three causes trigger it. Watch the RSSI slope and compute the Bayesian posterior in R.",
+      "voice_direction": "Ice-calm analytical control"
+    },
+    {
+      "id": "CH4_094_OK", "scene": "SC4-06_B4_DROP", "branch": "b4_bulkhead", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_04_service_corridor",
+      "zh": "這扇水密門是誰設計的……我回來了。妳怎麼知道我在哪？",
+      "en_draft": "Who designed this watertight door... I am back. How did you know where I was?",
+      "en_final": "Who designed this bulkhead door... I am back. How did you know?",
+      "voice_direction": "Relieved breath"
+    },
+    {
+      "id": "CH4_094_OK_V", "scene": "SC4-06_B4_DROP", "branch": "b4_bulkhead", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_04_service_corridor",
+      "zh": "訊號是一層一層掉的，所以你在金屬艙壁後面。剛剛我順便叫米洛看了五層賭場的攝影機，沒浪費你的時間。",
+      "en_draft": "Steel bulkhead. The signal stepped down deck by deck. I had Milo check the Deck Five casino camera while you were dark, no time lost.",
+      "en_final": "Steel bulkhead. Signal stepped down deck by deck. Had Milo check the Deck Five casino camera while you were out, zero seconds lost.",
+      "voice_direction": "Crisp satisfaction"
+    },
+    {
+      "id": "CH4_094_MISS", "scene": "SC4-06_B4_DROP", "branch": "b4_wrong", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp4_04_service_corridor",
+      "zh": "艾達，我在梯井多停那一分鐘撞見上校那個平頭的手下了。我跟他說這裡是員工區、我們今晚人手不足，他盯著我的禮服看，總算讓我走了。",
+      "en_draft": "Ada, stopping that extra minute got me spotted by Buzzcut. I told him it was staff-only and we were short-handed tonight. He stared at my tuxedo, then let me slip into the casino.",
+      "en_final": "Ada, that extra minute put Buzzcut right in front of me. Told him it was staff-only and we were short-handed. He stared at my dinner jacket, but I made the casino.",
+      "voice_direction": "Wry recovery under tension"
+    },
+    {
+      "id": "CH4_094_WAIT", "scene": "SC4-06_B4_DROP", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_04_service_corridor",
+      "zh": "艾達？妳還在嗎？剛剛 20 秒我什麼都聽不到。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH4_095", "scene": "SC4-06_P3", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_01_main_hall",
+      "zh": "艾達，那個平頭從四層船尾往上走，上面也有人在開門。賭場裡有 400 個人，400 個人裡沒人會盯著穿禮服的人看。",
+      "en_draft": "Buzzcut is climbing from Deck Four, and there is a door slamming above. Ada, the casino has four hundred people. Nobody notices a dinner jacket in a crowd of four hundred.",
+      "en_final": "Buzzcut is coming up from Deck Four, and a door clicked overhead. Ada, there are four hundred people in the casino. Nobody notices a dinner jacket in four hundred.",
+      "voice_direction": "Earnest disagreement"
+    },
+    {
+      "id": "CH4_096_CASINO", "scene": "SC4-06_P3", "branch": "p3_casino", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp3_01_main_hall",
+      "zh": "上校那個戴圍巾的手下在輪盤那桌背對我，這裡的地毯三天沒吸了。",
+      "en_draft": "Scarf is at roulette, back turned. This carpet has not been vacuumed in three days, the croupier leans right, and the bar ice is store-bought.",
+      "en_final": "Scarf is at roulette, back to me. Carpet has not seen a vacuum in three days, croupier favors his right foot, and the bar ice is bagged.",
+      "voice_direction": "Rapid nervous concierge commentary"
+    },
+    {
+      "id": "CH4_096_CALLOUT", "scene": "SC4-06_P3", "branch": "p3_callout", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
+      "zh": "我沒有在怕，我在點評。……這位太太，您的籌碼掉了。",
+      "en_draft": "I am not scared, I am reviewing... Madam, your chip. The service door behind me just opened. Ada, slipping through the starboard glass onto the promenade. It is raining.",
+      "en_final": "I am not frightened, I am reviewing... Madam, your chip. Service door behind me just opened. Ada, out the starboard glass onto the deck. Raining.",
+      "voice_direction": "Caught smiling, instantly smooth"
+    },
+    {
+      "id": "CH4_096_QUIET", "scene": "SC4-06_P3", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp3_01_main_hall",
+      "zh": "這位太太，您的籌碼掉了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_096_CALLOUT2", "scene": "SC4-06_P3", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp3_01_main_hall",
+      "zh": "艾達，後面的員工門有人推開了，我從右邊的玻璃門出來，外面在下雨。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_096_ALLEY", "scene": "SC4-06_P3", "branch": "p3_alley", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_04_service_corridor",
+      "zh": "抱歉，撞到您了，湯沒灑出來吧？艾達，船員走道的地板居然比客人的還乾淨。",
+      "en_draft": "Understood. Apologies, your soup is unharmed. Crew floors are cleaner than the salon, and the bow stair rail is freshly painted. Someone cares.",
+      "en_final": "Understood. Pardon me, the soup survived. Crew corridors are cleaner than the salon, and the bow rail is fresh paint. Someone cares.",
+      "voice_direction": "Grudgingly admitting the corridor is quiet"
+    },
+
+    {
+      "id": "CH4_097", "scene": "SC4-06_P4", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp4_05_gangway_guards",
+      "zh": "艾達，附近有三個出口，登船口站滿了人，引水梯下面沒有船。",
+      "en_draft": "22:06, all three exits nearby. The main gangway is crowded, no launch under the pilot ladder, and Rasmus in the Deck Two laundry used to press sheets at the Ambra. He will open the service hatch.",
+      "en_final": "22:06, three exits in reach. Gangway is crowded, no boat at the pilot ladder, and Rasmus in Deck Two laundry pressed sheets at the Ambra. He will unbolt the service hatch.",
+      "voice_direction": "Rain pouring on mooring deck"
+    },
+    {
+      "id": "CH4_097A", "scene": "SC4-06_P4", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_05_gangway_guards",
+      "zh": "二層補給門旁邊是洗衣房，那裡的拉斯穆斯是我在安布拉飯店的老同事，以前專門燙床單，他會替我開門。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_098_CAM", "scene": "SC4-06_P4", "branch": "p4_cam", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_05_gangway_guards",
+      "zh": "登船口的攝影機抓到了！戴灰手套的站在那裡，旁邊是兩個羅許的人，那個大個子從真博士上船到現在一步都沒動。而且有人正跟我同時在看這支鏡頭！",
+      "en_draft": "Gangway camera is up! Grey Gloves is there, beside two of Roche's guards. The big one has his hands folded in the exact same spot as 21:58. And someone else is viewing this feed with me!",
+      "en_final": "Gangway camera is live. Grey Gloves is right there beside two of Roche's men. The big one has not moved an inch since 21:58. Wait, someone else is watching this exact feed.",
+      "voice_direction": "Chilled realization"
+    },
+    {
+      "id": "CH4_098_CASINO", "scene": "SC4-06_P4", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_05_gangway_guards",
+      "zh": "賭場的攝影機，戴圍巾的在輪盤那桌！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_098_SIX", "scene": "SC4-06_P4", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_05_gangway_guards",
+      "zh": "六層走廊的攝影機，畫面裡沒有追兵！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_099_PILOT", "scene": "SC4-06_P4", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_05_gangway_guards",
+      "zh": "艾達，引水梯下面真的沒有船，還撞上了戴圍巾的那個，我翻過欄杆繞回補給門了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_099_SUPPLY", "scene": "SC4-06_P4", "branch": "p4_supply", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_05_gangway_guards",
+      "zh": "謝謝你，拉斯穆斯，我欠你一條床單。",
+      "en_draft": "Thank you, Rasmus, I owe you a bedsheet. He handed me an umbrella. Out the service hatch onto the floating pier, heading for the drivers' lounge.",
+      "en_final": "Thank you, Rasmus, I owe you a sheet. He slipped me an umbrella. Out on the floating pier now, making for the drivers' lounge.",
+      "voice_direction": "Quiet relief in the rain"
+    },
+    {
+      "id": "CH4_099_SUPPLY2", "scene": "SC4-06_P4", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_05_gangway_guards",
+      "zh": "艾達，他塞給我一把傘。我從補給門出來，到浮動碼頭了，現在去司機休息室。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_099_GANGWAY", "scene": "SC4-06_P4", "branch": "p4_gangway", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp4_05_gangway_guards",
+      "zh": "這位太太，小心台階。",
+      "en_draft": "Watch the step, Madam. Ada, I held an umbrella for a departing guest down the gangway. Three pairs of eyes clocked me; the chase car will start closer.",
+      "en_final": "Mind the step, Madam. Ada, I escorted a guest down the gangway under her umbrella. Three pairs of eyes saw me; the tail car will start closer.",
+      "voice_direction": "Tight polite grit"
+    },
+    {
+      "id": "CH4_099_GANGWAY2", "scene": "SC4-06_P4", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_05_gangway_guards",
+      "zh": "艾達，我替一位太太撐傘，混在人群裡下了登船口。有三雙眼睛盯著我，後面的車一定會跟得更近。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH4_100", "scene": "SC4-07_D1", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_06_drawbridge",
+      "zh": "艾達，夫人傳簡訊叫我開她司機艾米爾的車，說他反正睡著了。他真的在打呼，備用鑰匙果然在菸灰缸裡。這麼老的真皮座椅，我可能要賠。",
+      "en_draft": "The Countess texted to take Emil's car since he is asleep anyway. Snoring away, spare key right in the ashtray. 1968 leather seats. I may owe her upholstery.",
+      "en_final": "The Countess texted to take Emil's car since he is asleep. Sure enough, snoring away, spare key in the ashtray. 1968 leather seats. I may have to pay for them.",
+      "voice_direction": "Engine coughing once, then catching"
+    },
+    {
+      "id": "CH4_101", "scene": "SC4-07_D1", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_06_drawbridge",
+      "zh": "閘口的攝影機抓到了！海關路北邊 200 公尺停著一台灰色的廂型車，沒熄火；碼頭停車場有台黑色的車剛亮大燈！",
+      "en_draft": "Gate camera! Two hundred meters up Customs Road, a grey van idling: Car A. Black sedan in the pier lot just lit its headlights: Car B!",
+      "en_final": "Gate camera: grey van idling two hundred meters up Customs Road, that is Car A. Black sedan in the pier lot just lit up, Car B.",
+      "voice_direction": "Urgent chase launch"
+    },
+    {
+      "id": "CH4_102", "scene": "SC4-07_D2", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_06_drawbridge",
+      "zh": "艾達，碼頭便道跑得比妳估的慢了一分多鐘，掉到估計的範圍外面了！",
+      "en_draft": "Service pier road took 4.2 minutes! You estimated three. A full 1.2 minutes slower!",
+      "en_final": "Pier road took 4.2 minutes. You called three. Full 1.2 minutes behind.",
+      "voice_direction": "Surprised callout"
+    },
+    {
+      "id": "CH4_103", "scene": "SC4-07_D2", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_06_drawbridge",
+      "zh": "我的估法是用晴天的資料學的，今晚下雨。我先借鄰港去年雨夜的倍率來用，這個倍率是我估的。",
+      "en_draft": "My traffic model was trained on dry nights, and tonight is not dry. Switching to rain mode using last year's wet-night multiplier from the next harbor; the scale is my estimate.",
+      "en_final": "My traffic model only knows dry nights, and tonight is pouring. Switching to rain mode using wet-night multipliers from the neighboring port; the scale is my estimate.",
+      "voice_direction": "Crisp, honest correction"
+    },
+    {
+      "id": "CH4_103_HIDE", "scene": "SC4-07_D2", "branch": "d2_hide", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_06_drawbridge",
+      "zh": "熄了燈不動，讓他們以為這只是一台停著的空車。……他們的車燈掃過去了，引擎很新很吵，沒看到我們。",
+      "en_draft": "In a hotel, you hide by standing still and pretending to be furniture... Their headlights swept right past. Brand new engine, loud, missed us.",
+      "en_final": "In a hotel, you hide by standing still and becoming furniture... Headlights swept past. New engine, too loud, missed us.",
+      "voice_direction": "Hushed, breathing out"
+    },
+    {
+      "id": "CH4_103_FAIL", "scene": "SC4-07_D2", "branch": "d2_fail", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp4_06_drawbridge",
+      "zh": "他們發現我們了，我倒車擠出貨櫃之間，右邊刮了一道。",
+      "en_draft": "The furniture has been spotted. Reversed between the containers, scraped the right side.",
+      "en_final": "The furniture has been noticed. Backed out between the containers, scraped the right flank.",
+      "voice_direction": "Tight wheel-spin calm"
+    },
+    {
+      "id": "CH4_103_GO", "scene": "SC4-07_D2", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_06_drawbridge",
+      "zh": "不停了，衝！……艾達，黑車貼得好近，我從後照鏡看得到他們的車牌。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH4_104", "scene": "SC4-07_D3", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_06_drawbridge",
+      "zh": "鹽倉街口到了，這一段又慢了，又掉在晴天的範圍外面！",
+      "en_draft": "Salt Wharf corner, 6.1 minutes, outside the dry interval again! And Harbor Camera Three is panning on its own under a Port Authority login, except they are closed tonight!",
+      "en_final": "Salt Wharf corner, 6.1 minutes, outside the dry band again. And Harbor Camera Three is panning by itself on a Port Authority login, except nobody works tonight.",
+      "voice_direction": "Uneasy urgency"
+    },
+    {
+      "id": "CH4_104A", "scene": "SC4-07_D3", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_06_drawbridge",
+      "zh": "艾達，還有件怪事，港區三號攝影機自己在轉，登入的是港務局的帳號，可是港務局現在根本沒人上班。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_105_R5", "scene": "SC4-07_D3", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_06_drawbridge",
+      "zh": "鹽倉開合橋 22:30 要打開讓拖船過，我們得先算趕不趕得上。",
+      "en_draft": "Salt Wharf drawbridge opens at 22:30 and a tugboat is already waiting. Let me compute dry versus wet bridge-open probabilities with the log-normal in R.",
+      "en_final": "Salt Wharf drawbridge opens at 22:30 and a tug is waiting. Let me run dry versus rain bridge-open odds with the log-normal in R.",
+      "voice_direction": "Razor focus"
+    },
+    {
+      "id": "CH4_105_RAP", "scene": "SC4-07_D3", "branch": "rapport", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp4_06_drawbridge",
+      "zh": "奧斯卡，橋要是開了，就走第二條。",
+      "en_draft": "Bridge. Open, three. If it lifts, turn left for the tram bridge immediately, do not wait.",
+      "en_final": "Bridge. Open, three. If it is up, cut left for the tram bridge, do not wait.",
+      "voice_direction": "Fast crisp command"
+    },
+    {
+      "id": "CH4_105_TIMEOUT", "scene": "SC4-07_D3", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_06_drawbridge",
+      "zh": "妳沒說話，我照老習慣，直接上橋了！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_106_CROSS", "scene": "SC4-07_D3", "branch": "d3_cross", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_06_drawbridge",
+      "zh": "我們剛剛被一根木頭打了，柵欄敲到後車廂！",
+      "en_draft": "We were just struck by a plank of wood; the barrier tapped the trunk. Black sedan is stopped at the bridgehead in my mirror. They do not know about the tram bridge upstream. I live here.",
+      "en_final": "Just got tapped by a wooden barrier on the trunk. Black sedan is trapped at the bridgehead in my mirror. They do not know the upstream tram bridge. I live here.",
+      "voice_direction": "Exhilarated dry triumph"
+    },
+    {
+      "id": "CH4_106_CROSS2", "scene": "SC4-07_D3", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_06_drawbridge",
+      "zh": "艾達，後照鏡裡黑車停在橋頭，橋在轉，他們不知道上游還有一座電車橋。我住這裡，我知道。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_106_CLEAN", "scene": "SC4-07_D3", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_06_drawbridge",
+      "zh": "柵欄還沒放下，我們通過橋了！這台老車比艾米爾還有精神。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_106_DETOUR", "scene": "SC4-07_D3", "branch": "d3_detour", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp4_06_drawbridge",
+      "zh": "左轉上了電車橋，進電車廣場了。三條電車線裡，我只認得那個賣烤栗子的攤子。",
+      "en_draft": "Turned left over the tram bridge into Tram Square. Out of three tram lines, I only recognize the chestnut stall.",
+      "en_final": "Cut over the tram bridge into Tram Square. Three tram lines, and I only know the chestnut stand.",
+      "voice_direction": "Wry calm"
+    },
+
+    {
+      "id": "CH4_107", "scene": "SC4-07_D4", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_06_drawbridge",
+      "zh": "魚市街有台魚貨車在倒貨。卸貨巷剛好塞得進這台車，可是艾米爾好像在車子兩邊自己加裝了後照鏡，比原本的寬。",
+      "en_draft": "Fish truck unloading on Market Street. Milo measured the loading alley at two-point-one meters against our one-point-seven, though Emil fitted the mirrors himself and is very proud of them.",
+      "en_final": "Fish truck blocking Market Street. Milo says the alley is two-point-one meters wide against our one-point-seven, though Emil mounted those mirrors himself and is proud of them.",
+      "voice_direction": "Fondly protective of the driver's car"
+    },
+    {
+      "id": "CH4_107_ALLEY", "scene": "SC4-07_D4", "branch": "d4_alley", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_06_drawbridge",
+      "zh": "對不起！……艾達，我剛才在跟一箱鱈魚道歉。這巷子的排水溝倒是我見過最乾淨的。",
+      "en_draft": "Apologies!... Ada, I just apologized to a crate of cod. Cleanest gutters I have ever seen in an alley, though.",
+      "en_final": "Excuse me... Ada, I just apologized to a crate of cod. Cleanest alley drains in town, though.",
+      "voice_direction": "Effortless comedic timing"
+    },
+    {
+      "id": "CH4_107_PUBLIC", "scene": "SC4-07_D4", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_06_drawbridge",
+      "zh": "我們在等魚貨車倒完貨，司機跟我比了「再一分鐘」，他的一分鐘看起來比較長。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_107_T", "scene": "SC4-07_D4", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_06_drawbridge",
+      "zh": "艾達，電車廣場這邊有兩條路，穿過電車機廠，或是等廣場的平交道。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_107_DEPOT", "scene": "SC4-07_D4", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_06_drawbridge",
+      "zh": "我從機廠穿過去了，兩台電車停在裡面睡覺，我們沒吵醒它們。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_107_CROSSING", "scene": "SC4-07_D4", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_06_drawbridge",
+      "zh": "平交道的柵欄放下來了，電車慢吞吞地過去，它比我們還不急。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_107_RAIN2", "scene": "SC4-07_D4", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_06_drawbridge",
+      "zh": "四段都比雨天的估法還慢，16 次才會碰上一次，我把它再往慢的那邊調一點。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_108", "scene": "SC4-07_D5", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_06_drawbridge",
+      "zh": "灰車回到電車廣場了，正往鐘樓街開過去！",
+      "en_draft": "Car A is back at Tram Square, heading straight up Clocktower Street!",
+      "en_final": "Car A just hit Tram Square, turning onto Clocktower Street.",
+      "voice_direction": "Sharp alert"
+    },
+    {
+      "id": "CH4_108_TURN", "scene": "SC4-07_D5", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_06_drawbridge",
+      "zh": "港邊路，我知道，我已經在轉了。從這裡看過去，對岸那艘船很漂亮，我不會再上去了。",
+      "en_draft": "Harbor Road, I know, already turning. From across the water that liner looks lovely. I am not boarding her again.",
+      "en_final": "Harbor Road. Already turning. Across the water that ship looks lovely. I am not setting foot on her again.",
+      "voice_direction": "Finishing her sentence in perfect sync"
+    },
+    {
+      "id": "CH4_108_BELL", "scene": "SC4-07_D5", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_06_drawbridge",
+      "zh": "鐘樓街？灰車剛剛就是往那邊開的，妳確定？……好，我轉回去。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH4_109", "scene": "SC4-07_D6", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp4_06_drawbridge",
+      "zh": "雨變大了，煞車踩下去像踩一塊海綿。",
+      "en_draft": "Rain is heavier. The brake feels like a sponge. Canal Embankment is wet cobblestones on a 1968 brake, and this is Emil's car. Embankment, or Uphill Lane past the bakery that used to be a bank?",
+      "en_final": "Rain is pouring. Brake pedal feels like a sponge. Canal Embankment is wet cobbles on 1968 brakes, and this is Emil's car. Embankment, or Uphill Lane by the bakery that used to be a bank?",
+      "voice_direction": "Firm, pleading for the old car"
+    },
+    {
+      "id": "CH4_109A", "scene": "SC4-07_D6", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_06_drawbridge",
+      "zh": "艾達，運河堤是濕石板陡坡，這台老車的煞車……這是艾米爾的車。走運河堤，還是繞上坡巷那家以前是銀行的麵包店？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_109_UPHILL", "scene": "SC4-07_D6", "branch": "d6_uphill", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_07_funicular_doors",
+      "zh": "麵包店左轉！灰車剛好出現在轉角，晚了我們 15 秒。到纜車下站了，棄車！",
+      "en_draft": "Left at the bakery! Grey van just hit the corner fifteen seconds late. Funicular lower station, abandoning the car!",
+      "en_final": "Left at the bakery. Grey van hit the corner fifteen seconds late. Funicular station. Leaving the car.",
+      "voice_direction": "Crisp adrenaline"
+    },
+    {
+      "id": "CH4_109_SKID", "scene": "SC4-07_D6", "branch": "d6_skid", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp4_07_funicular_doors",
+      "zh": "車子在坡上轉了半圈，停住了，我橫在斜坡道上擋路了。……我說過煞車，我只是想讓紀錄上有。",
+      "en_draft": "Spun halfway around on the cobbles, stopped, parked it across the ramp to block them... I did mention the brakes. Just wanted it on the record.",
+      "en_final": "Spun half a turn on the cobbles, stopped, left it across the ramp to block them... I did mention the brakes. Just for the record.",
+      "voice_direction": "Dry deadpan right after a skid"
+    },
+    {
+      "id": "CH4_109_SLIDE", "scene": "SC4-07_D6", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_07_funicular_doors",
+      "zh": "車子在濕石板上滑了一下，停穩了。到纜車下站了，棄車！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_101_CAM", "scene": "SC4-07_D6", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_07_funicular_doors",
+      "zh": "灰車還停在海關路北邊，引擎沒關！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_102_CAM", "scene": "SC4-07_D6", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_07_funicular_doors",
+      "zh": "灰車在電車廣場北邊，黑車在貨櫃場出口！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_108_CAM", "scene": "SC4-07_D6", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_07_funicular_doors",
+      "zh": "灰車正往鐘樓街開！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_109_CAM", "scene": "SC4-07_D6", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_07_funicular_doors",
+      "zh": "灰車往上城的方向繞過去了！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH4_110", "scene": "SC4-08_B15", "branch": "main", "speaker": "BENNO",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_07_funicular_doors",
+      "zh": "林德先生？以前都是你打電話來替飯店的客人留位子，今晚怎麼自己用跑的來了？",
+      "en_draft": "Mr. Lind. You are running.",
+      "en_final": "Mr. Lind. You are running.",
+      "voice_direction": "Gruff, dryly amused veteran"
+    },
+    {
+      "id": "CH4_111", "scene": "SC4-08_B15", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp4_07_funicular_doors",
+      "zh": "班諾，晚安，末班車一位。我不是在跑，我是在趕，這不一樣。",
+      "en_draft": "Evening, Benno. Last car, one ticket. I am hurrying, not running. Different.",
+      "en_final": "Evening, Benno. Last car, one. I am hurrying, not running. Different.",
+      "voice_direction": "Slightly breathless, impeccable manners"
+    },
+    {
+      "id": "CH4_112", "scene": "SC4-08_B15", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_07_funicular_doors",
+      "zh": "黑車停在站前街了！下來兩個人，正往月台跑！",
+      "en_draft": "Car A hit Station Street! Two men out and running!",
+      "en_final": "Car A just reached Station Street. Two men out, sprinting.",
+      "voice_direction": "Peak tension"
+    },
+    {
+      "id": "CH4_112_GRAY", "scene": "SC4-08_B15", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_07_funicular_doors",
+      "zh": "灰車停在站前街了！下來兩個人，正往月台跑！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_113", "scene": "SC4-08_B15", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_07_funicular_doors",
+      "zh": "奧斯卡，他們會比發車早到月台，請班諾現在就關門。",
+      "en_draft": "Doors. Five seconds.",
+      "en_final": "Doors. Five seconds.",
+      "voice_direction": "Barely breathing"
+    },
+    {
+      "id": "CH4_113_ASK", "scene": "SC4-08_B15", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_07_funicular_doors",
+      "zh": "班諾，車上就我一個，今晚雨這麼大，可以先開了嗎？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_113_BENNO", "scene": "SC4-08_B15", "branch": "round2", "speaker": "BENNO",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_07_funicular_doors",
+      "zh": "末班車本來就沒人在等，坐好，我關門了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_114", "scene": "SC4-08_B15", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_07_funicular_doors",
+      "zh": "門關上了，那兩個人才衝上月台，手拍在玻璃上，纜車已經往山上開了。",
+      "en_draft": "Doors shut. Six seconds later they slapped the glass. We are climbing. Ada, I need a drink and a new pair of shoes. You pick the order.",
+      "en_final": "Doors closed. Six seconds later they hit the glass. We are climbing. Ada, I need a drink and new shoes. You pick the order.",
+      "voice_direction": "Long exhale, quiet warmth"
+    },
+    {
+      "id": "CH4_113_CLEAN", "scene": "SC4-08_B15", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_07_funicular_doors",
+      "zh": "奧斯卡，他們還在站前街，車門會先關，你坐好就好。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_114_CLEAN", "scene": "SC4-08_B15", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_07_funicular_doors",
+      "zh": "門關上了，纜車往山上開，他們這時候才跑上月台，只能站在那裡看著我們走。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_114A", "scene": "SC4-08_B15", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_07_funicular_doors",
+      "zh": "艾達，我現在需要一杯酒和一雙新鞋，妳幫我決定順序吧。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_114_DRINK", "scene": "SC4-08_B15", "branch": "order_drink", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_07_funicular_doors",
+      "zh": "好選擇，鞋子可以等，酒不行。",
+      "en_draft": "Good choice. Shoes can wait; a drink cannot.",
+      "en_final": "Sound judgment. Shoes can wait; a drink cannot.",
+      "voice_direction": "Warm chuckle"
+    },
+    {
+      "id": "CH4_114_SHOES", "scene": "SC4-08_B15", "branch": "order_shoes", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_07_funicular_doors",
+      "zh": "先換鞋也對，我現在每走一步，鞋子裡都會擠出水來。",
+      "en_draft": "You really are a practical woman.",
+      "en_final": "Ever the pragmatist.",
+      "voice_direction": "Fond dry smile"
+    },
+    {
+      "id": "CH4_114_DRYER", "scene": "SC4-08_B15", "branch": "order_dryer", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_07_funicular_doors",
+      "zh": "洗衣店的烘乾機，我怎麼沒想到，鞋子烘一烘還能穿，酒錢也省下來了。",
+      "en_draft": "The laundry has a dryer. You really know how to spoil a man.",
+      "en_final": "A dryer at the laundry. You really know how to spoil a man.",
+      "voice_direction": "Dry laugh"
+    },
+
+    {
+      "id": "CH4_115", "scene": "SC4-09_EPILOGUE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp4_07_funicular_doors",
+      "zh": "艾達，我把今晚的紀錄對過了，船上跟港區的攝影機，每一支都有人比我早一秒點開，從頭到尾都是這樣。",
+      "en_draft": "Ada, someone else watched the exact same ship and harbor cameras with me from start to finish. Same habits, always one second ahead of me.",
+      "en_final": "Ada, someone else watched every single ship and harbor camera alongside me. Same rhythm, always a second ahead.",
+      "voice_direction": "Quietly unsettled"
+    },
+    {
+      "id": "CH4_115_VERA", "scene": "SC4-09_EPILOGUE", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_07_funicular_doors",
+      "zh": "先把紀錄存好，等奧斯卡回到白鴿洗衣店再說。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_116", "scene": "SC4-09_EPILOGUE", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp2_04_tie_crimson",
+      "zh": "艾達，我回到白鴿洗衣店了，人還好，襪子不太好。對了，今晚羅許的人一直沒動。",
+      "en_draft": "23:10, back at White Dove. I am fine; my socks are not. One last thing, Ada: Roche's guards never moved once tonight.",
+      "en_final": "23:10, safe at White Dove. I am fine; the socks are not. One thing, Ada. Roche's guards never moved once.",
+      "voice_direction": "Low, thoughtful sign-off"
+    },
+    {
+      "id": "CH4_116_NOTICED", "scene": "SC4-09_EPILOGUE", "branch": "roche_noticed", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp2_04_tie_crimson",
+      "zh": "我知道，船上那幾支攝影機我都看過，他們每次都站在同一個地方。",
+      "en_draft": "I know. They stood on the exact same spot for thirteen minutes. Go dry your socks; I am opening the validation table.",
+      "en_final": "I saw. Same coordinates for thirteen straight minutes. Go dry your socks. I am opening the validation sheet.",
+      "voice_direction": "Quietly piercing"
+    },
+    {
+      "id": "CH4_116_ASK", "scene": "SC4-09_EPILOGUE", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp2_04_tie_crimson",
+      "zh": "你確定？我在攝影機上沒特別注意他們。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_116_SURE", "scene": "SC4-09_EPILOGUE", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp2_04_tie_crimson",
+      "zh": "確定，我每經過一次都特別看了一眼，他們連交握的手都沒放下來過。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_116A", "scene": "SC4-09_EPILOGUE", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp2_04_tie_crimson",
+      "zh": "去把襪子烘乾吧，我來看剛剛抓回來的驗證表。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_117_R6", "scene": "SC4-09_EPILOGUE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "紅隼這份驗證表有地方不對勁，我先把分數由高到低排開來看。",
+      "en_draft": "Something is off in this Kestrel validation table. Let me sort the captured scores in R, count everyone between 0.2 and 0.6, and measure the largest gap.",
+      "en_final": "Something is wrong in this Kestrel sheet. Let me sort the scores in R, count who sits between 0.2 and 0.6, and measure the biggest drop.",
+      "voice_direction": "Cold forensic focus"
+    },
+    {
+      "id": "CH4_118_CLIFF", "scene": "SC4-09_EPILOGUE", "branch": "main", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": null,
+      "zh": "0.2 到 0.6 之間一個人都沒有，分數斷得這麼乾淨，這張表像是先知道答案才排出來的。",
+      "en_draft": "Row 279 is 0.613, and the next row drops straight to 0.136. There is nobody in the middle.",
+      "en_final": "Rank 279 is 0.613. Next row drops straight to 0.136. Nobody in the middle.",
+      "voice_direction": "Chilling quiet realization"
+    },
+    {
+      "id": "CH4_118_PARTIAL", "scene": "SC4-09_EPILOGUE", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "抓到的這幾列全都在 0.6 以上，中間到底有沒有人，答案在我們沒抓到的那一半。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_119_COFFEE", "scene": "SC4-09_OFFICE", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
+      "zh": "妳要按那台咖啡機？……妳從來不喝那台的。",
+      "en_draft": "You are hitting that coffee machine?... You never drink from that one.",
+      "en_final": "You are using that coffee machine?... You never touch that one.",
+      "voice_direction": "Quiet, tired, sensing a long night ahead"
+    },
+    {
+      "id": "CH4_119_VERA", "scene": "SC4-09_OFFICE", "branch": "round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": null,
+      "zh": "今晚還沒結束，那張表我要從第一列再看一遍。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH4_SUM_A", "scene": "SC4-10_SUMMARY", "branch": "grade_a", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": null,
+      "zh": "艾達，今晚的合作，我會寫一張很長的意見卡，全部都是好話。",
+      "en_draft": "Ada, for tonight's service, I am writing a very long comment card. All praise.",
+      "en_final": "Ada, for tonight's service, I am writing a very long comment card. Nothing but praise.",
+      "voice_direction": "Warm, deeply earned respect"
+    },
+    {
+      "id": "CH4_SUM_B", "scene": "SC4-10_SUMMARY", "branch": "grade_b", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": null,
+      "zh": "我們到了，資料也帶回來了，只是路上有一兩個地方，我們之後得好好談談。",
+      "en_draft": "We made it, and we brought the data back. A few turns on the road we can discuss later.",
+      "en_final": "We made it, with the data intact. A few corners along the way we can revisit later.",
+      "voice_direction": "Poised, gentle wryness"
+    },
+    {
+      "id": "CH4_SUM_C", "scene": "SC4-10_SUMMARY", "branch": "grade_c", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "weary", "panel": null,
+      "zh": "我們到了，可是今晚這條路走得太驚險，明天我得先去跟艾米爾道個歉。",
+      "en_draft": "We made it; Emil's car did not quite make it unscathed. I will apologize to him in person tomorrow.",
+      "en_final": "We made it; Emil's car less so. I will apologize to him in person tomorrow.",
+      "voice_direction": "Rueful gentlemanly grace"
+    },
+    {
+      "id": "CH4_SP4A_A", "scene": "SC4-10_SUMMARY", "branch": "sp4a_a", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": null,
+      "zh": "艾達，我今晚當了五十分鐘的博士，我想我還滿會的，尤其是妳寫的那部分。",
+      "en_draft": "Ada, I played a doctor for fifty minutes tonight. I think I was rather good at it, especially the lines you wrote.",
+      "en_final": "Ada, I played a doctor for fifty minutes tonight. Rather well, I think, especially the part you wrote.",
+      "voice_direction": "Fond pride"
+    },
+    {
+      "id": "CH4_SP4A_B", "scene": "SC4-10_SUMMARY", "branch": "sp4a_b", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": null,
+      "zh": "有幾句我講得不太像博士，不過沒有人站起來走掉，我決定把它當成稱讚。",
+      "en_draft": "I said half off and someone laughed. I have decided to take it as a compliment.",
+      "en_final": "I said half off and she laughed. I am taking it as a compliment.",
+      "voice_direction": "Light amusement"
+    },
+    {
+      "id": "CH4_SP4A_C", "scene": "SC4-10_SUMMARY", "branch": "sp4a_c", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "weary", "panel": null,
+      "zh": "下次給我短一點的字，或者乾脆給我一張小抄，我照著念總行吧。",
+      "en_draft": "Next time give me shorter words, or a cheat sheet, or just let me talk about cockroaches.",
+      "en_final": "Next time give me shorter words, a note card, or just let me stick to cockroaches.",
+      "voice_direction": "Weary humor"
+    }
+  ]
+}
