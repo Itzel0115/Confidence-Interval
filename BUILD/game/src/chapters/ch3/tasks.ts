@@ -1,3 +1,4 @@
+// 第二輪起主線不再呼叫這裡的題目：R1、R3–R6 是第一輪的固定題，留作歷史對照；第十一手的 R2 已換成「我的程式」第三段（tool.ts）。玩家工具見 tool.ts，藍廳逐手紀錄見 replay.ts。
 // CH3 六階 Base R 任務（R1–R6）：每格最多 3 個帶白話副標的積木（副標只描述、不評價）；
 // R1–R2 主賭廳（條件機率、期望值、凱利比例），R3–R6 藍廳與總帳稽核（binom.test、chisq.test、lm 殘差、累積概似比）。
 // 檢核值一律由本局實際紀錄算出（固定牌盒＋玩家實際喊注），與 sp3_model.py／verify_sp3.R 同一套公式。
@@ -6,7 +7,7 @@ import type { Interp, RList, RVal } from '../../rlab/rmini'
 import type { RTask } from '../../rlab/tasks'
 import { mult, pbDist, probs } from './core'
 import type { BlueRound, MainHand } from './core'
-import { blueDfR, mainDfR, rNum, rVec, sp3 } from './data'
+import { blueDfR, mainDfR, rVec, sp3 } from './data'
 
 const get = (it: Interp, name: string) => numValue(it.env.get(name))
 const tolNow = () => Math.max(1e-6, CHECK_TOL.v)
@@ -79,68 +80,6 @@ export function taskR1(counts: number[], tide: number): RTask {
     },
     after:
       '# 三種下注每押 1 的期望值：0 以上才是正的\nev_down <- p_down * (1/3) - p_up - 0.5 * p_tie\nev_tie  <- 11 * p_tie - 1\nev_h3 <- c("漲" = ev_up, "退" = ev_down, "平潮" = ev_tie)\nbarplot(ev_h3, col = c("#6B2F2C", "#8A9095", "#B87333"), main = "H3 潮 7：每押 1 的期望值", ylab = "期望值")\nabline(h = 0, lty = 2, col = "#1D252D")',
-  }
-}
-
-// ----------------------------------------------------------------- R2：H11 期望值最大的不該押最多
-export function taskR2(counts: number[], tide: number, fUp: number): RTask {
-  const p = probs(tide, counts)
-  const evTie = 11 * p.tie - 1
-  const fTie = evTie / 10
-  return {
-    id: 'ch3_r2',
-    goal: 'H11 潮是 6：平潮的期望值比較高，該押多少？',
-    logTitle: 'R 實作 2｜H11 潮 6：期望值與凱利比例',
-    brief: {
-      title: '期望值與凱利比例 ・ R 實作 2',
-      lines: [
-        `這一手兩注都是正的：押漲贏的機率 ${(p.up * 100).toFixed(1)}%；押平潮贏的機率只有 ${(p.tie * 100).toFixed(1)}%，但賠十倍。`,
-        '凱利比例＝長期讓籌碼長得最快的下注比例。押漲的已經算好（f_up11），換妳算平潮的。',
-      ],
-      note: '平潮押 1 開中：拿回本金 1，再贏 10。',
-    },
-    setup: `# H11：潮 6，牌盒還剩 ${p.n} 張\nrem_h11 <- ${rVec(counts)}\np_up11 <- sum(rem_h11[ranks > 6]) / sum(rem_h11)\np_dn11 <- sum(rem_h11[ranks < 6]) / sum(rem_h11)\np_ti11 <- rem_h11[6] / sum(rem_h11)\nf_up11 <- ${rNum(fUp)}  # 押漲的凱利比例（艾達的追蹤器已算好）`,
-    template:
-      '# 平潮：開中拿回本金再贏 10，沒中輸 1\nev_tie <- ⟦pay⟧ * p_ti11 - 1\nev_up11 <- p_up11 * (5/3) - p_dn11 - 0.5 * p_ti11\n# 平潮注的凱利比例＝期望值 ÷ 賠率\nf_tie <- ev_tie / ⟦div⟧\nround(c("期望值・漲" = ev_up11, "期望值・平潮" = ev_tie), 4)\nround(c("凱利・漲" = f_up11, "凱利・平潮" = f_tie), 4)',
-    blanks: [
-      {
-        id: 'pay',
-        answer: '11',
-        chips: [
-          { v: '11', zh: '開中時拿回的總倍數（含本金）' },
-          { v: '10', zh: '只算贏的部分' },
-          { v: '1', zh: '本金' },
-        ],
-      },
-      {
-        id: 'div',
-        answer: '10',
-        chips: [
-          { v: '10', zh: '平潮的賠率' },
-          { v: '11', zh: '拿回的總倍數' },
-          { v: '1', zh: '本金' },
-        ],
-      },
-    ],
-    freeStart: '# 目標：ev_tie ＝ 平潮每押 1 的期望值；f_tie ＝ 平潮的凱利比例（期望值 ÷ 賠率 10）\n# 可用：p_up11、p_dn11、p_ti11、f_up11\n',
-    concept: '期望值看的是「平均」，凱利比例還看「多常贏」。平潮賠十倍但十次只中一次多，押重了，連輸幾手就回不來。',
-    syntax: '開中時拿回 1＋10＝11 倍，所以 ev_tie ＝ 11 × p_ti11 − 1；平潮注的凱利比例＝期望值除以賠率 10。',
-    check: (it) => {
-      const e = one(get(it, 'ev_tie'))
-      const f = one(get(it, 'f_tie'))
-      if (e === null) return '請把平潮的期望值存進 ev_tie。'
-      if (!close(e, evTie)) {
-        if (close(e, 10 * p.tie - 1)) return `ev_tie 算出 ${fmt(e)}：只算了贏的 10，開中時本金也會拿回來，共 11 倍。`
-        return `ev_tie 算出 ${fmt(e)}，跟紀錄對不上。開中拿回 11 倍、沒中輸 1。`
-      }
-      if (f === null) return '請把平潮的凱利比例存進 f_tie。'
-      if (close(f, fTie)) return true
-      if (close(f, evTie / 11)) return `f_tie 算出 ${fmt(f)}：除的是賠率（贏多少），不是拿回的總倍數。`
-      if (close(f, evTie)) return `f_tie 算出 ${fmt(f)}：這還是期望值。凱利比例要再除以賠率。`
-      return `f_tie 算出 ${fmt(f)}，跟紀錄對不上。`
-    },
-    after:
-      '# 期望值最大的，不一定該押最多\ncmp11 <- c("期望值・漲" = ev_up11, "期望值・平潮" = ev_tie, "凱利・漲" = f_up11, "凱利・平潮" = f_tie)\nbarplot(cmp11, col = c("#6B2F2C", "#B87333", "#6B2F2C", "#B87333"), main = "H11 潮 6：期望值與凱利比例", ylab = "每押 1")\nabline(h = 0, lty = 2, col = "#1D252D")',
   }
 }
 

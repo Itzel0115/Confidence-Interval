@@ -1,7 +1,7 @@
 {
   "name": "confidence-interval-meridian",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "scan-media": "node scripts/scan-media.mjs",
@@ -10,7 +10,8 @@
     "prebuild": "node scripts/scan-media.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsc -b --noEmit",
+    "check": "node scripts/run-checks.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.23.0",

@@ -3,7 +3,9 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useMemo, useState } from 'react'
 import { audio } from '../audio/AudioManager'
 import { useEngine, useSequence } from '../engine'
-import { CANDS, CAND_LABEL, grade, pct } from '../logic/sp1'
+import { CANDS, CAND_LABEL, clockLabel, grade, pct } from '../logic/sp1'
+import { LEAVE_AT, TRAM_PLAN, arrivalFor, queryText } from '../logic/tram'
+import { clearCh1Checkpoint } from './ch1save'
 import type { Grade } from '../logic/sp1'
 import type { Ev } from '../data/types'
 import { Icon } from '../components/TopBar'
@@ -64,13 +66,18 @@ export function SummaryCard() {
   )
   useSequence(async (s) => {
     audio.setRain('indoor')
-    await s.wait(700)
+    await s.wait(420)
+    audio.stampThud()
+    await s.wait(280)
     await s.say(LINE_FOR[result.overall])
   }, [])
   // CH2 繼承旗標：之後從檔案室直接進第二章也讀得回來（外套、灰風衣小費彩蛋）
   useEffect(() => {
     saveCh1Flags({ wrongFirst: gs.wrongFirst, tookCoat: gs.tookCoat })
   }, [gs.wrongFirst, gs.tookCoat])
+  // 走到結算就不再需要月台的中途存檔
+  useEffect(() => clearCh1Checkpoint(), [])
+  const arrival = gs.leavePlan ? arrivalFor(gs.leavePlan) : null
 
   const script = useMemo(
     () => buildSessionScript(truth, lab.log, { mode: lab.mode, when: new Date().toLocaleString('zh-TW', { hour12: false }), overall: result.overall }),
@@ -183,6 +190,18 @@ export function SummaryCard() {
             </div>
           )}
         </div>
+
+        {gs.leavePlan && arrival && (
+          <div className="mt-4 bg-[#111A22] px-3 py-2" data-testid="tram-recap">
+            <div className="text-[13.5px] leading-relaxed text-[#E4DFD4]">
+              妳叫他 <span className="font-mono">{clockLabel(LEAVE_AT[gs.leavePlan])}</span> 離開柱子。
+              {gs.tramQuery ? `下令前妳查的是「${queryText(gs.tramQuery)}」（${pct(gs.tramQuery.share, 1)}）。` : ''}
+              今晚七號車比表定慢 {TRAM_PLAN.tonightDelayS} 秒：
+              {arrival.inPlace ? `他比車早 ${arrival.leadS} 秒站定。` : `車先到，他晚了 ${-arrival.leadS} 秒，車門只剩 ${arrival.doorLeftS} 秒。`}
+            </div>
+            <div className="mt-0.5 text-[12px] text-[#8FA1AB]">紀錄裡的比例說的是過去九十天；今晚這一班不在裡面，也沒有人記下那些晚上有沒有下雨。</div>
+          </div>
+        )}
 
         {result.luck && (
           <div className="mt-5 rounded-sm border border-[#2F404B] bg-[#17222C] p-3" data-testid="luck">

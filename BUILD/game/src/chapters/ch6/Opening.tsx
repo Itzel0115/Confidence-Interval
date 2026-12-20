@@ -1,4 +1,4 @@
-// CH6 序幕：4 格非對稱動態漫畫（九號碼頭登船 → 船長餐廳長桌 → 機架 R-2 綠燈 → 九樓無線電室剪影）＋章節卡。
+// CH6 序幕：登船口一格（il_sp6_01），奧斯卡上船時認出克羅爾；接章節卡。
 import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
 import { audio } from '../../audio/AudioManager'
@@ -23,24 +23,20 @@ export function Ch6Opening({ onDone }: { onDone: () => void }) {
         await s.wait(450)
         setStep(1)
         await s.wait(420)
+        // 登船口一格：001、002，接著奧斯卡在登船口認出克羅爾（001B～001F）
         await s.say('CH6_001')
-        setStep(2)
-        audio.setRain('indoor')
-        audio.glassTap(2)
-        await s.wait(380)
         await s.say('CH6_002')
-        setStep(3)
-        await s.wait(300)
-        await s.say('CH6_003')
-        setStep(4)
-        audio.squelch()
-        await s.wait(380)
-        await s.say('CH6_004')
+        await s.say('CH6_001B')
+        await s.say('CH6_001C')
+        await s.say('CH6_001D')
+        await s.say('CH6_001E')
+        await s.say('CH6_001F')
         await s.wait(260)
         setChapter(true)
         return
       }
-      setStep(4)
+      setStep(1)
+      audio.sceneSwell()
       await s.wait(CHAPTER_IN + CHAPTER_HOLD + 300)
       onDone()
     },
@@ -53,36 +49,9 @@ export function Ch6Opening({ onDone }: { onDone: () => void }) {
   return (
     <div className="relative h-screen w-screen cursor-pointer overflow-hidden select-none" style={{ background: DARK }} onClick={advance} data-testid="ch6-prologue">
       <motion.div className="absolute inset-0" animate={{ opacity: chapter ? 0.16 : 1 }} transition={{ duration: 0.9 }}>
-        <ComicCell show={step >= 1} style={{ left: G, top: G, bottom: G, width: `calc(30% - ${G}px)` }} clip="polygon(0 0, 100% 0, 86% 100%, 0 100%)" testid="ch6-prologue-1">
+        <ComicCell show={step >= 1} style={{ left: G, top: G, right: G, bottom: G }} clip="polygon(0 0, 100% 0, 100% 100%, 0 100%)" testid="ch6-prologue-1">
           <Ch6Plate id="il_sp6_01_pier_boarding" rain="heavy" kenBurns={0.05} className="h-full w-full" />
-          <PaperTag className="left-3 top-3">17:30・九號碼頭</PaperTag>
-        </ComicCell>
-        <ComicCell
-          show={step >= 2}
-          style={{ left: `calc(30% - 3% + ${G}px)`, top: G, width: `calc(40% - ${G}px)`, height: `calc(50% - ${G * 1.5}px)` }}
-          clip="polygon(5% 0, 100% 0, 96% 100%, 0 100%)"
-          testid="ch6-prologue-2"
-        >
-          <Ch6Plate id="il_sp6_02_captains_table" kenBurns={0.05} className="h-full w-full" />
-          <PaperTag className="bottom-3 left-[8%]">船長餐廳・長桌</PaperTag>
-        </ComicCell>
-        <ComicCell
-          show={step >= 3}
-          style={{ left: `calc(70% - 4% + ${G}px)`, top: G, right: G, height: `calc(50% - ${G * 1.5}px)` }}
-          clip="polygon(6% 0, 100% 0, 100% 100%, 0 100%)"
-          testid="ch6-prologue-3"
-        >
-          <Ch6Plate id="il_sp6_05_server_rack" kenBurns={0.07} className="h-full w-full" />
-          <PaperTag className="bottom-3 right-3">事務長室・機架 R-2</PaperTag>
-        </ComicCell>
-        <ComicCell
-          show={step >= 4}
-          style={{ left: `calc(30% - 4% + ${G}px)`, top: `calc(50% + ${G / 2}px)`, right: G, bottom: G }}
-          clip="polygon(3% 0, 100% 0, 100% 100%, 0 100%)"
-          testid="ch6-prologue-4"
-        >
-          <Ch6Plate id="il_sp6_06_sabine_radio" rain="light" kenBurns={0.05} className="h-full w-full" />
-          <PaperTag className="left-[6%] top-3">九層・無線電室</PaperTag>
+          <PaperTag className="left-3 top-3">17:30・九號碼頭・登船口</PaperTag>
         </ComicCell>
       </motion.div>
       <AnimatePresence>

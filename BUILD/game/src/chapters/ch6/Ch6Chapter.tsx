@@ -13,7 +13,7 @@ import { Act6C } from './Act6C'
 import { Act6D } from './Act6D'
 import { Act6E } from './Act6E'
 import type { Sp6Truth } from './core'
-import { REF_ALLOC, d0Of, demoInit } from './core'
+import { REF_ALLOC, d0Of, demoInit, importRun } from './core'
 import { Ch6Epilogue } from './Epilogue'
 import { loadCh6Flags } from './flags'
 import { buildCh6Script, registerCh6Speakers } from './lines'
@@ -21,6 +21,7 @@ import { Ch6Opening } from './Opening'
 import { assetUrl } from './Plates'
 import type { Run, Stage } from './run'
 import { initialRun } from './run'
+import { Ch6UIProvider, useCh6SpeakerNames } from './Stage6'
 import { Ch6Summary } from './Summary'
 import { ch6Env, describeCh6 } from './tasks'
 
@@ -85,19 +86,22 @@ export function Ch6Chapter(props: Ch6ChapterProps) {
     )
   return (
     <EngineProvider truth={outer.truth} scriptFile={data.script}>
-      <Ch6Inner {...props} t={data.truth} timeMode={outer.gs.timeMode} />
+      <Ch6UIProvider>
+        <Ch6Inner {...props} t={data.truth} timeMode={outer.gs.timeMode} />
+      </Ch6UIProvider>
     </EngineProvider>
   )
 }
 
 const ORDER: Stage[] = ['OPENING', 'ACT_6A', 'ACT_6B', 'ACT_6C', 'ACT_6D', 'ACT_6E', 'EPILOGUE', 'SUMMARY']
 
-/** QA 直跳時以參考局補齊前段結果（克3＋達1＋佩1，FIXED 串流同步後 D = 8、m = 2） */
-function seedRun(stage: Stage): Run {
+/** QA 直跳時以參考局補齊前段結果（克3＋達1＋佩1，FIXED 串流八點抓訂位後 D = 8、m = 2） */
+function seedRun(stage: Stage, t: Sp6Truth): Run {
   const r = initialRun()
   if (ORDER.indexOf(stage) <= ORDER.indexOf('ACT_6A')) return r
   const k = [3, 1, 0, 0, 0, 0]
-  const base = { ...r, alloc: { ...REF_ALLOC }, k, slots: ['D', 'P', 'K', 'K', 'K'] as Run['slots'] }
+  const slots = ['D', 'P', 'K', 'K', 'K'] as Run['slots']
+  const base = { ...r, alloc: { ...REF_ALLOC }, k, slots, importLines: importRun(slots, t).lines }
   if (stage === 'ACT_6B') return base
   const demo = demoInit(k)
   return { ...base, demo, tier: 'ROUT', d0: d0Of(demo.m, true, false, false) }
@@ -106,8 +110,10 @@ function seedRun(stage: Stage): Run {
 function Ch6Inner({ onExitArchive, startAt = 'OPENING', t, timeMode }: Ch6ChapterProps & { t: Sp6Truth; timeMode: 'standard' | 'relaxed' | 'untimed' }) {
   const eng = useEngine()
   const lab = useRLab()
+  useCh6SpeakerNames()
   const [stage, setStage] = useState<Stage>(startAt)
-  const [run, setRunState] = useState<Run>(() => seedRun(startAt))
+  const [replayCredits, setReplayCredits] = useState(false)
+  const [run, setRunState] = useState<Run>(() => seedRun(startAt, t))
   const f = useMemo(() => loadCh6Flags(), [])
   const setRun = useCallback((p: Partial<Run> | ((r: Run) => Partial<Run>)) => setRunState((r) => ({ ...r, ...(typeof p === 'function' ? p(r) : p) })), [])
   const booted = useRef(false)
@@ -128,6 +134,20 @@ function Ch6Inner({ onExitArchive, startAt = 'OPENING', t, timeMode }: Ch6Chapte
   // 本章對話的 Space 推進與 Esc 關閉對話紀錄（外層 GlobalKeys 先處理 R 三拍確認，已處理者略過）
   const engRef = useRef(eng)
   engRef.current = eng
+  const stageRef = useRef(stage)
+  stageRef.current = stage
+  const runRef = useRef(run)
+  runRef.current = run
+  // QA（?qa=1）：讓自動測試讀到這一章播過哪些句子（完整，不像通話紀錄只留最後 120 句）、現在在哪一幕、run 的內容
+  const heardAll = useRef<string[]>([])
+  const lastHeard = eng.transcript[eng.transcript.length - 1]
+  useEffect(() => {
+    if (eng.qa && lastHeard) heardAll.current.push(lastHeard.id)
+  }, [eng.qa, lastHeard])
+  useEffect(() => {
+    if (!eng.qa) return
+    ;(window as unknown as { __ch6: unknown }).__ch6 = { heard: () => [...heardAll.current], stage: () => stageRef.current, run: () => runRef.current }
+  }, [eng.qa])
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if (e.defaultPrevented) return
@@ -153,9 +173,30 @@ function Ch6Inner({ onExitArchive, startAt = 'OPENING', t, timeMode }: Ch6Chapte
       {stage === 'ACT_6B' && <Act6B {...props} next={go('ACT_6C')} />}
       {stage === 'ACT_6C' && <Act6C {...props} next={go('ACT_6D')} />}
       {stage === 'ACT_6D' && <Act6D {...props} next={go('ACT_6E')} />}
-      {stage === 'ACT_6E' && <Act6E {...props} next={go('EPILOGUE')} />}
-      {stage === 'EPILOGUE' && <Ch6Epilogue f={f} run={run} setRun={setRun} onDone={go('SUMMARY')} />}
-      {stage === 'SUMMARY' && <Ch6Summary f={f} run={run} onExitArchive={onExitArchive} />}
+      {stage === 'ACT_6E' && <Act6E {...props} next={() => { setReplayCredits(false); setStage('EPILOGUE') }} />}
+      {stage === 'EPILOGUE' && (
+        <Ch6Epilogue
+          f={f}
+          run={run}
+          setRun={setRun}
+          creditsOnly={replayCredits}
+          onDone={() => {
+            setReplayCredits(false)
+            setStage('SUMMARY')
+          }}
+        />
+      )}
+      {stage === 'SUMMARY' && (
+        <Ch6Summary
+          f={f}
+          run={run}
+          onExitArchive={onExitArchive}
+          onReplayEnding={() => {
+            setReplayCredits(true)
+            setStage('EPILOGUE')
+          }}
+        />
+      )}
       <DialogueLog />
     </div>
   )

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="698" viewBox="0 0 1200 698" font-family="Microsoft JhengHei, PingFang TC, Noto Sans CJK TC, sans-serif">
+<title>六章統計驗證</title><defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#1d303b"/></pattern><marker id="a0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8abbb8"/></marker><marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#df8e80"/></marker></defs>
+<rect width="100%" height="100%" fill="#101d27"/><rect width="100%" height="100%" fill="url(#grid)"/><path d="M48 134H1152" stroke="#59727a"/><text x="48" y="46" font-size="17" font-weight="500" text-anchor="start" fill="#e5bd7d">C O N F I D E N C E    I N T E R V A L     /     02    •    VERIFICATION</text>
+<text x="48" y="102" font-size="37" font-weight="700" text-anchor="start" fill="#f1e9d6">六章統計驗證</text>
+<text x="1152" y="98" font-size="19" font-weight="500" text-anchor="end" fill="#8abbb8">同一批輸入  /  兩套獨立算式</text>
+<rect x="375" y="165" width="450" height="92" rx="5" fill="#342f27" stroke="#e5bd7d" stroke-width="1.7"/><text x="600" y="201" font-size="23" font-weight="700" text-anchor="middle" fill="#e5bd7d">章節規則與合成資料</text>
+<text x="600" y="234" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">固定情境、資料欄位與抽樣假設</text>
+<path d="M600 257V285H293V313" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="68" y="315" width="450" height="92" rx="5" fill="#192f3d" stroke="#8abbb8" stroke-width="1.7"/><text x="293" y="351" font-size="23" font-weight="700" text-anchor="middle" fill="#8abbb8">Python  ·  模型與參考表</text>
+<text x="293" y="384" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">情境模擬、參考值、單元測試</text>
+<path d="M293 407V498H368" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<path d="M600 257V285H907V313" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="682" y="315" width="450" height="92" rx="5" fill="#192f3d" stroke="#8abbb8" stroke-width="1.7"/><text x="907" y="351" font-size="23" font-weight="700" text-anchor="middle" fill="#8abbb8">Base R  ·  獨立重算</text>
+<text x="907" y="384" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">依欄位與鍵值對應同一筆資料</text>
+<path d="M907 407V498H832" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="370" y="452" width="460" height="92" rx="42" fill="#16332f" stroke="#96cfab" stroke-width="1.7"/><text x="600" y="488" font-size="23" font-weight="700" text-anchor="middle" fill="#96cfab">逐列比對  ·  5,454 列</text>
+<text x="600" y="521" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">檢查缺漏與絕對誤差是否小於 10⁻¹²</text>
+<path d="M600 544V581" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="370" y="583" width="460" height="92" rx="5" fill="#192f3d" stroke="#8abbb8" stroke-width="1.7"/><text x="600" y="619" font-size="23" font-weight="700" text-anchor="middle" fill="#8abbb8">遊戲端  ·  159 項檢查</text>
+<text x="600" y="652" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">另驗任務判定、分支、資產與畫面狀態</text>
+<path d="M370 629H48V211H372" fill="none" stroke="#df8e80" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1)"/>
+<text x="206" y="611" font-size="18" font-weight="500" text-anchor="middle" fill="#df8e80">異常回查輸入與公式</text>
+</svg>

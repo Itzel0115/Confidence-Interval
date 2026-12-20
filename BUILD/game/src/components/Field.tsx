@@ -8,7 +8,7 @@ import { CANDS, CAND_LABEL, pct } from '../logic/sp1'
 import { useRLab } from '../rlab/RLab'
 import { CAND_CROP, CctvFeed, LIGHTS, LivingComicFrame, STAIRS_CROP, SWAY } from './Comic'
 import type { Light, Region, Sway } from './Comic'
-import { ASSET, PANEL_INFO, Placeholder } from './Media'
+import { ASSET, PANEL_INFO, Placeholder, hasMedia } from './Media'
 import { useRainOverlay } from './TopBar'
 
 const BRASS = '#C89A5B'
@@ -560,6 +560,230 @@ export function RouteMap({ lit, step, activeCams, onRoute }: {
         </motion.g>
       </svg>
       <div className="text-[10px] text-[#8FA1AB]">銅線＝選定路線 ・ 虛線＝原訂海關路直達安全屋 ・ 拱廊為私人產權，無市政攝影機</div>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------- CH1 開場與到站：整條月台（奧斯卡的柱子 → 販賣機那頭的上車處）
+/** 開場：連柱子旁的奧斯卡一起入鏡 */
+const PLAN_CROP: Region = { x: 0.025, y: 0.42, w: 0.775, h: 0.4 }
+/** 到站那一刻：鏡頭往上車處帶（柱子在畫面外，他的位置改由標記表示） */
+const ARRIVE_CROP: Region = { x: 0.2, y: 0.42, w: 0.6, h: 0.4 }
+const OSCAR_X = 6.5
+const SPOT_X = 70.8
+const FOOT_Y = 76.8
+
+/** mode＝plan：奧斯卡在柱子旁、上車處與步行時間標在實景上；mode＝arrive：七號車進站那一刻他走到哪裡（walked 0–1）。 */
+export function PlatformPlanView({ mode, walked = 0, showSpot = true, stamp, caption, glow = false }: {
+  mode: 'plan' | 'arrive'
+  walked?: number
+  showSpot?: boolean
+  /** 右上角的時間戳 */
+  stamp?: string
+  /** 畫面下緣的一行說明 */
+  caption?: string
+  /** 隧道口的車燈 */
+  glow?: boolean
+}) {
+  const [rain] = useRainOverlay()
+  const ox = OSCAR_X + Math.max(0, Math.min(1, walked)) * (SPOT_X - OSCAR_X)
+  const arrive = mode === 'arrive'
+  return (
+    <div className="relative h-full overflow-hidden bg-[#080C10] shadow-[0_14px_38px_rgba(0,0,0,0.68),inset_0_0_0_2px_rgba(255,255,255,0.04)]" data-testid="platform-plan" data-mode={mode} data-walked={walked.toFixed(2)}>
+      <LivingComicFrame
+        src={PLAT}
+        crop={arrive ? ARRIVE_CROP : PLAN_CROP}
+        contain
+        sway={SWAY.platform}
+        lights={LIGHTS.platform}
+        rain={rain ? 'normal' : 'none'}
+        className="h-full w-full"
+        alt="鐘樓站 3 號月台全景"
+        fallback={<Placeholder className="h-full w-full" label="插畫格 A04｜鐘樓站 3 號月台" file="il_sp1_01_platform.png" />}
+        overlay={(map, box) => {
+          const [sx] = map(SPOT_X, FOOT_Y)
+          const [, fy] = map(SPOT_X, FOOT_Y)
+          const [, hy] = map(SPOT_X, 61.5)
+          const [oxp] = map(ox, FOOT_Y)
+          const [o0] = map(OSCAR_X, FOOT_Y)
+          const tag = 'pointer-events-none absolute whitespace-nowrap px-1 text-[10.5px] tracking-wider'
+          return (
+            <>
+              {glow && (
+                <motion.div
+                  className="pointer-events-none absolute rounded-full"
+                  style={{ right: -box.W * 0.06, top: hy - box.H * 0.04, width: box.W * 0.34, height: box.H * 0.42, background: 'radial-gradient(ellipse at 80% 50%, rgba(226,170,104,0.55) 0%, rgba(200,140,80,0.2) 40%, transparent 72%)' }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: [0, 0.9, 0.7, 0.95] }}
+                  transition={{ duration: 2.4, ease: 'easeOut' }}
+                />
+              )}
+              {showSpot && (
+                <>
+                  {!arrive && (
+                    <>
+                      <div className="pointer-events-none absolute border-t border-dashed border-[#D6CEBE]/55" style={{ left: o0, top: fy + 4, width: Math.max(0, sx - o0) }} />
+                      <div className={tag} style={{ left: (o0 + sx) / 2, top: fy + 8, transform: 'translateX(-50%)', background: 'rgba(13,20,26,0.78)', color: '#D6CEBE' }} data-testid="plan-walk">
+                        貼牆走過去 60 秒
+                      </div>
+                    </>
+                  )}
+                  <div className="pointer-events-none absolute w-px bg-[#C89A5B]/80" style={{ left: sx, top: hy, height: fy - hy + 4 }} />
+                  <div className={tag} style={{ left: sx, top: hy - 18, transform: 'translateX(-50%)', background: 'rgba(13,20,26,0.78)', color: '#E9C58D' }} data-testid="plan-spot">
+                    上車處
+                  </div>
+                </>
+              )}
+              {arrive && sx - oxp > 6 && (
+                <>
+                  <div className="pointer-events-none absolute border-t border-dashed border-[#E9C58D]/70" style={{ left: oxp, top: fy + 9, width: sx - oxp }} />
+                  <div className={tag} style={{ left: (oxp + sx) / 2, top: fy + 13, transform: 'translateX(-50%)', background: 'rgba(13,20,26,0.82)', color: '#E9C58D' }} data-testid="plan-gap">
+                    還沒走完
+                  </div>
+                </>
+              )}
+              <motion.div className="pointer-events-none absolute" initial={false} animate={{ left: oxp }} transition={{ duration: 1.1, ease: 'easeInOut' }} style={{ top: hy }} data-testid="plan-oscar">
+                {arrive ? (
+                  /* 到站那一刻他不在原畫裡：用腳邊的一枚黃銅標記表示位置，不框人（避免跟畫裡的灰風衣混在一起） */
+                  <div className="absolute h-[9px] w-[9px] rotate-45 bg-[#E9C58D] shadow-[0_0_0_2px_rgba(13,20,26,0.85)]" style={{ left: -4.5, top: fy - hy + 4.5 }} />
+                ) : (
+                  <div className="absolute border border-[#D6CEBE]/70" style={{ left: -box.W * 0.024, width: box.W * 0.048, height: fy - hy }} />
+                )}
+                <div className={tag} style={{ left: 0, top: fy - hy + (arrive ? -16 : 22), transform: 'translateX(-50%)', background: 'rgba(13,20,26,0.82)', color: '#F0E9DC' }}>
+                  奧斯卡
+                </div>
+              </motion.div>
+            </>
+          )
+        }}
+      />
+      <div className="pointer-events-none absolute left-3.5 top-2.5 px-2.5 py-0.5 font-serif-tc text-[11.5px] tracking-[0.2em] text-[#222930] shadow-md" style={{ background: '#DFD5C0', transform: 'rotate(-1.1deg)' }}>
+        三號月台・實景
+      </div>
+      {stamp && (
+        <div className="pointer-events-none absolute right-3 top-2.5 bg-[#0D141A]/80 px-2 py-0.5 font-mono text-[13px] tracking-[0.12em] text-[#F0E9DC]" data-testid="plan-stamp">
+          {stamp}
+        </div>
+      )}
+      {caption && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-[#0D141A]/82 px-3 py-1.5 text-center font-serif-tc text-[13px] tracking-[0.08em] text-[#F0E9DC]" data-testid="plan-caption">
+          {caption}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** 22:04:18 七號車進站的兩張實景（A82＝他已在販賣機右側站定；A83＝他剛過長椅、還在走）。兩張是互斥的分支，不在彼此之間溶接。 */
+export const ARRIVAL_ART = { early: ASSET.illustration('il_sp1_01_arrival_early'), late: ASSET.illustration('il_sp1_01_arrival_late') } as const
+/** 兩張共用的取景：左邊留住帽子，右邊留住車頭雙燈與車門邊（舊的 20%–80% 會切掉 88% 才出現的車頭與下車的人） */
+const ARRIVAL_CROP: Region = { x: 0.18, y: 0.42, w: 0.82, h: 0.4 }
+/** 圖在不在清單裡、載不載得起來。載入失敗或逾時回 false，呼叫端退回原圖與舊標記。 */
+export function preloadArrival(inPlace: boolean, timeoutMs = 2500): Promise<boolean> {
+  const src = inPlace ? ARRIVAL_ART.early : ARRIVAL_ART.late
+  if (!hasMedia(src)) return Promise.resolve(false)
+  return new Promise((resolve) => {
+    const img = new Image()
+    const t = window.setTimeout(() => resolve(false), timeoutMs)
+    const done = (ok: boolean) => {
+      window.clearTimeout(t)
+      resolve(ok)
+    }
+    img.onload = () => done(true)
+    img.onerror = () => done(false)
+    img.src = `./${src}`
+  })
+}
+
+/** 七號車進站那一刻：畫面自己交代他站在哪裡，不疊標記、路徑或車燈；只留時間與一行字幕（貼在畫框下緣，不蓋到腳步）。 */
+export function PlatformArrivalView({ inPlace, stamp, caption, onError }: { inPlace: boolean; stamp?: string; caption?: string; onError?: () => void }) {
+  const [rain] = useRainOverlay()
+  const src = inPlace ? ARRIVAL_ART.early : ARRIVAL_ART.late
+  return (
+    <div className="relative h-full overflow-hidden bg-[#080C10] shadow-[0_14px_38px_rgba(0,0,0,0.68),inset_0_0_0_2px_rgba(255,255,255,0.04)]" data-testid="platform-arrival" data-art={inPlace ? 'early' : 'late'}>
+      <LivingComicFrame
+        src={src}
+        aspect={1672 / 941}
+        crop={ARRIVAL_CROP}
+        contain
+        rain={rain ? 'normal' : 'none'}
+        className="h-full w-full"
+        alt={inPlace ? '七號車進站，奧斯卡已經站在販賣機旁' : '七號車進站，奧斯卡剛走過長椅'}
+        fallback={<Placeholder className="h-full w-full" label="插畫格｜七號車進站" file={`${src.split('/').pop()}`} />}
+      />
+      {/* 只為了接住載入失敗：圖本身由上面的畫格顯示 */}
+      <img src={`./${src}`} alt="" className="hidden" onError={onError} />
+      <div className="film-grain pointer-events-none absolute inset-0" />
+      {stamp && (
+        <div className="pointer-events-none absolute right-3 top-2.5 bg-[#0D141A]/80 px-2 py-0.5 font-mono text-[13px] tracking-[0.12em] text-[#F0E9DC]" data-testid="plan-stamp">
+          {stamp}
+        </div>
+      )}
+      {caption && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-[#0D141A]/82 px-3 py-1.5 text-center font-serif-tc text-[13px] tracking-[0.08em] text-[#F0E9DC]" data-testid="plan-caption">
+          {caption}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** 現場備忘：時刻、位置、步行與停站時間，加上一條把兩個離開時間排在表定進站旁邊的時間軸。只給事實，不給門檻。 */
+export function TramFacts({ picked }: { picked?: 'early' | 'late' | null }) {
+  // 時間軸：22:02:45 – 22:05:00（135 秒）
+  const T0 = 165
+  const SPAN = 135
+  const pos = (s: number) => `${((s - T0) / SPAN) * 100}%`
+  const wid = (s: number) => `${(s / SPAN) * 100}%`
+  const rows: { id: 'early' | 'late'; leave: number; label: string }[] = [
+    { id: 'early', leave: 180, label: '22:03:00 離開' },
+    { id: 'late', leave: 210, label: '22:03:30 離開' },
+  ]
+  return (
+    <div className="shrink-0 bg-[#131C25] px-3 py-2 shadow-[0_6px_16px_rgba(0,0,0,0.45)]" data-testid="tram-facts">
+      <div className="flex items-baseline justify-between">
+        <span className="font-serif-tc text-[11px] tracking-[0.22em] text-[#C8A679]">現場備忘</span>
+        <span className="text-[10.5px] text-[#8E9BA3]">他跟車同時到，算先到</span>
+      </div>
+      <div className="mt-1 grid grid-cols-3 gap-x-2 text-[11px] leading-snug text-[#8E9BA3]">
+        <div>
+          表定進站
+          <div className="font-mono text-[14px] tabular text-[#F0E9DC]">22:04:00</div>
+        </div>
+        <div>
+          車門停留
+          <div className="font-mono text-[14px] tabular text-[#F0E9DC]">40 秒</div>
+        </div>
+        <div>
+          柱子到上車處
+          <div className="font-mono text-[14px] tabular text-[#F0E9DC]">60 秒</div>
+        </div>
+      </div>
+      <div className="relative mt-2 h-[58px]" aria-label="時間軸">
+        {/* 表定車門開著的那 40 秒 */}
+        <div className="absolute top-0 h-[40px] bg-[#C89A5B]/14" style={{ left: pos(240), width: wid(40) }} />
+        <div className="absolute top-0 h-[40px] w-px bg-[#C89A5B]/80" style={{ left: pos(240) }} />
+        <div className="absolute top-0 h-[40px] w-px bg-[#C89A5B]/45" style={{ left: pos(280) }} />
+        {rows.map((r, i) => {
+          const on = picked === r.id
+          const dim = picked && !on
+          return (
+            <div key={r.id} className="absolute h-[14px]" style={{ top: 4 + i * 18, left: pos(r.leave), width: wid(60), opacity: dim ? 0.35 : 1 }} data-plan-row={r.id}>
+              <div className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2" style={{ background: on ? '#E4DFD4' : '#6E8794' }} />
+              <div className="absolute left-0 top-1/2 h-[9px] w-[2px] -translate-y-1/2 bg-[#E4DFD4]" />
+              <div className="absolute right-0 top-1/2 h-[9px] w-[2px] -translate-y-1/2 bg-[#E4DFD4]" />
+              <div className="absolute right-full top-1/2 mr-1 -translate-y-1/2 whitespace-nowrap font-mono text-[9.5px] text-[#C9C2B3]">{r.label.slice(3, 8)} 走</div>
+              <div className="absolute left-full top-1/2 ml-1 -translate-y-1/2 whitespace-nowrap font-mono text-[9.5px] text-[#C9C2B3]">到</div>
+            </div>
+          )
+        })}
+        <div className="absolute bottom-0 -translate-x-1/2 whitespace-nowrap font-mono text-[9.5px] text-[#E9C58D]" style={{ left: pos(240) }}>
+          22:04:00 表定進站
+        </div>
+        <div className="absolute bottom-0 whitespace-nowrap font-mono text-[9.5px] text-[#B49568]" style={{ left: `calc(${pos(280)} + 3px)` }}>
+          :40 關門
+        </div>
+      </div>
     </div>
   )
 }

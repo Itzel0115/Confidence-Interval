@@ -1,0 +1,182 @@
+/* 紅隼簡報內頁的排印（R2）。座標以 405×540 的 A85b 內頁為準：最上層那張紙約在 x 28～362、y 35～500，
+   左上角迴紋針約在 x 45～78、y 20～82，所以版心從 y 88 開始、左緣留 64。 */
+.kd {
+  position: absolute;
+  left: 64px;
+  top: 88px;
+  width: 272px;
+  height: 392px;
+  display: block;
+  color: #261e17;
+  text-align: left;
+}
+.kd > span {
+  display: block;
+}
+
+/* ---- 第 1～4 頁：圖（3:2）＋大標＋內文 */
+.kd-art {
+  position: relative;
+  width: 272px;
+  height: 181px;
+  overflow: hidden;
+  /* 印刷的圖不是照片：四邊壓一道極淡的紙色，像墨沒有吃滿 */
+  box-shadow: inset 0 0 0 1px rgba(236, 226, 206, 0.5);
+}
+.kd-art > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.88) contrast(0.96);
+}
+/* 第 2 頁：三條線起點旁的小字（深色圖上用紙色字；整層 multiply 後仍讀得出） */
+.kd-feed {
+  position: absolute;
+  left: 6px;
+  translate: 0 -118%;
+  font: 600 11px/1 var(--ming);
+  letter-spacing: 1.5px;
+  color: #efe6d2;
+  white-space: nowrap;
+}
+.kd-title {
+  font: 850 22px/1.3 var(--ming);
+  letter-spacing: 1px;
+  margin-top: 13px;
+}
+.kd-body {
+  font: 550 15px/1.62 var(--ming);
+  margin-top: 8px;
+  text-align: justify;
+}
+.kd-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex !important;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid #6f6253;
+  padding-top: 4px;
+  font: 550 11px/1.4 var(--ming);
+  letter-spacing: 2px;
+  color: #4b443c;
+}
+.kd-foot b {
+  font: 600 13px var(--roman);
+  letter-spacing: 0;
+}
+
+/* ---- 第 5 頁：兩個比率是主角（93% 最大）、一行小字、角落的徽章 */
+.kd-p5 .kd-title {
+  margin-top: 0;
+  font-size: 24px;
+}
+.kd-rate {
+  display: flex !important;
+  align-items: center;
+  gap: 14px;
+}
+.kd-rate.big {
+  margin-top: 14px;
+}
+.kd-rate.small {
+  margin-top: 10px;
+  /* 小圓環對齊大圓環的中心 */
+  padding-left: 26px;
+}
+.kd-dial {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.kd-dial > em {
+  position: absolute;
+  font: 700 40px var(--roman);
+  font-style: normal;
+  letter-spacing: -0.5px;
+  color: #3d1f1a;
+}
+.kd-rate.small .kd-dial > em {
+  font-size: 23px;
+}
+.kd-ring .track {
+  fill: none;
+  stroke: #cfc4b0;
+}
+.kd-ring .arc {
+  fill: none;
+  stroke: #9b3328;
+}
+.kd-label {
+  font: 700 17px/1.3 var(--ming);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+/* 小的那一列：名稱靠上，底下留給加試時的鉛筆字「試 1%」（.k31-pencil） */
+.kd-rate.small .kd-label {
+  align-self: flex-start;
+  margin-top: 16px;
+  font: 650 15px/1.3 var(--ming);
+}
+.kd-claim {
+  margin-top: 12px;
+  font: 550 15px/1.4 var(--ming);
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+.kd-seal {
+  position: absolute;
+  right: 0;
+  bottom: 24px;
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  font: 700 15px/1 var(--ming);
+  letter-spacing: 3px;
+  color: #5b241d;
+}
+.kd-seal > img {
+  width: 56px;
+  height: 56px;
+}
+
+/* ---- 封面 A85a 上的字 */
+.kd-cover {
+  position: absolute;
+  top: 37%;
+  width: 100%;
+  text-align: center;
+  color: #f0e4cd;
+  font: 36px var(--roman);
+  letter-spacing: 6px;
+}
+.kd-cover small {
+  display: block;
+  margin-top: 8px;
+  font: 700 21px var(--ming);
+  letter-spacing: 7px;
+  color: #d5cdb9;
+}
+.kd-cover-lines {
+  position: absolute;
+  bottom: 16%;
+  width: 100%;
+  text-align: center;
+}
+.kd-cover-lines i {
+  display: block;
+  font: 600 15px/1.7 var(--ming);
+  font-style: normal;
+  letter-spacing: 2px;
+  color: #dcc9aa;
+}
+.kd-cover-lines i + i {
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #cbb898;
+}

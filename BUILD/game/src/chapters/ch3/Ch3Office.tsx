@@ -81,11 +81,11 @@ export function Ch3Office() {
     () => [
       { id: 'coffee', at: { x: 96, y: 368 }, approach: { x: 146, y: 392 }, label: done ? '咖啡機（水箱空了）' : '咖啡機', urgent: !done },
       { id: 'wall', at: { x: 490, y: 300 }, approach: { x: 490, y: 370 }, label: '情報牆：新釘上的卡片' },
-      ...(ch3.flagged ? [{ id: 'screen' as const, at: { x: 508, y: 156 }, approach: { x: 508, y: 186 }, label: '工作站螢幕上的便利貼' }] : []),
+      ...(ch3.kept.length ? [{ id: 'screen' as const, at: { x: 508, y: 156 }, approach: { x: 508, y: 186 }, label: '工作站螢幕上的便利貼' }] : []),
       { id: 'milo', at: { x: 822, y: 282 }, approach: NPC_SPOT.milo.approach, label: '米洛（睡著了）' },
       { id: 'elevator', at: { x: 915, y: 440 }, approach: { x: 905, y: 528 }, label: done ? '電梯：下樓' : '電梯', locked: !done, urgent: done },
     ],
-    [done, ch3.flagged],
+    [done, ch3.kept.length],
   )
   const nearest =
     hotspots
@@ -104,7 +104,7 @@ export function Ch3Office() {
         setMilo(true)
         run(async (s) => {
           await s.say('CH3_090')
-          setInfo('米洛趴在技術台上，胸口那袋花生跟著一起一伏。別吵醒他。')
+          setInfo('米洛趴在技術台上睡著了，手邊壓著半袋花生。別吵醒他。')
         })
         return
       }
@@ -115,7 +115,7 @@ export function Ch3Office() {
         return
       }
       if (id === 'screen') {
-        setInfo('螢幕邊貼著今晚那張便利貼：「運氣好得太不正常。」底下是米洛的字：「同意。」')
+        setInfo(`螢幕邊貼著今晚那張便利貼：「藍廳第 ${ch3.kept.join('、')} 手，先留著。」底下是米洛的字：「留著幹嘛？」`)
         return
       }
       if (id === 'coffee') {
@@ -126,17 +126,21 @@ export function Ch3Office() {
         setInfo(null)
         run(async (s) => {
           setInfo('水箱是空的。')
-          await s.wait(900)
+          await s.wait(1400)
+          // 手機震兩下：聲音線索一律有看得見的字
+          setInfo('手機震了兩下。')
           audio.uiTick()
           await s.wait(180)
           audio.uiTick()
+          await s.wait(1100)
           setInfo(null)
+          // 先看到奧斯卡的名字和照片，再出簡訊泡泡。CH3_091 停播；CH3_092 只出在泡泡上（記進對話紀錄，不出字幕）
           await s.comic('ch3_deck_msg')
-          await s.say('CH3_091')
+          await s.wait(1200)
           engRef.current.comicStep(1)
           audio.uiTick()
-          await s.say('CH3_092')
-          await s.comicEnd({ autoMs: 1400, fade: true })
+          engRef.current.logLine('CH3_092')
+          await s.comicEnd({ autoMs: 5200, fade: true })
           setCh3({ deckMsg: true })
           setInfo('電梯在東側。今晚可以下班了。')
         })
@@ -144,7 +148,7 @@ export function Ch3Office() {
       }
       if (id === 'elevator') {
         if (!done) {
-          setInfo('手機還沒響。先去倒杯咖啡。')
+          setInfo('還不想走，先去倒杯咖啡。')
           return
         }
         lockRef.current = true

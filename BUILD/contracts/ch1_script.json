@@ -253,7 +253,7 @@
     {
       "id": "CH1_015b",
       "scene": "SC1-04_FIRST_CONTACT",
-      "branch": "main",
+      "branch": "retired_round2",
       "speaker": "OSCAR",
       "radio": true,
       "audio_fx": "radio",
@@ -265,9 +265,65 @@
       "voice_direction": "Senses she's deflecting, stays polite, and quietly tests whether the new voice in his ear knows what she's doing"
     },
     {
+      "id": "CH1_015R",
+      "scene": "SC1-04_FIRST_CONTACT",
+      "branch": "round2_plan",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "listening",
+      "panel": "il_sp1_01_platform",
+      "zh": "……好。拿報紙的有三個。我躲在這根柱子後頭，正好看得見他們的手。偏偏要上七號車，得去販賣機那頭。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH1_015S",
+      "scene": "SC1-04_FIRST_CONTACT",
+      "branch": "round2_plan",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "weary",
+      "panel": "il_sp1_01_platform",
+      "zh": "貼著牆走過去，整整一分鐘。我得趕在車門開的時候站好。等人一湧出來，連誰跟著誰都看不清。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH1_015T",
+      "scene": "SC1-04_FIRST_CONTACT",
+      "branch": "round2_plan",
+      "speaker": "VERA",
+      "radio": false,
+      "audio_fx": "room",
+      "expression": "listening",
+      "panel": "il_sp1_01_platform",
+      "zh": "表定十點零四分，開門四十秒。你還想在柱子後面待多久？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH1_015U",
+      "scene": "SC1-04_FIRST_CONTACT",
+      "branch": "round2_plan",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "calm",
+      "panel": "il_sp1_01_platform",
+      "zh": "提奧多每次都叫我零三分整走。我今晚想多看半分鐘。妳幫我翻翻紀錄，看它平常肯不肯等我？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
+    },
+    {
       "id": "CH1_016",
       "scene": "SC1-04_FIRST_CONTACT",
-      "branch": "main",
+      "branch": "retired_round2",
       "speaker": "VERA",
       "radio": false,
       "audio_fx": "room",
@@ -281,7 +337,7 @@
     {
       "id": "CH1_017",
       "scene": "SC1-04_FIRST_CONTACT",
-      "branch": "main",
+      "branch": "retired_round2",
       "speaker": "OSCAR",
       "radio": true,
       "audio_fx": "radio",
@@ -295,7 +351,7 @@
     {
       "id": "CH1_018",
       "scene": "SC1-04_FIRST_CONTACT",
-      "branch": "main",
+      "branch": "retired_round2",
       "speaker": "VERA",
       "radio": false,
       "audio_fx": "room",
@@ -307,9 +363,65 @@
       "voice_direction": "Calm, grounded pride in data"
     },
     {
+      "id": "CH1_016A",
+      "scene": "SC1-04_FIRST_CONTACT",
+      "branch": "round2_order_early",
+      "speaker": "VERA",
+      "radio": false,
+      "audio_fx": "room",
+      "expression": "listening",
+      "panel": "il_sp1_01_platform",
+      "zh": "零三分整就走。車要是準點，你跟它剛好一起到。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH1_017A",
+      "scene": "SC1-04_FIRST_CONTACT",
+      "branch": "round2_order_early",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "calm",
+      "panel": "il_sp1_01_platform",
+      "zh": "零三分整。妳跟提奧多倒是合得來。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH1_016B",
+      "scene": "SC1-04_FIRST_CONTACT",
+      "branch": "round2_order_late",
+      "speaker": "VERA",
+      "radio": false,
+      "audio_fx": "room",
+      "expression": "listening",
+      "panel": "il_sp1_01_platform",
+      "zh": "留到零三分三十。要是車先到，你可得自己擠進去了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH1_017B",
+      "scene": "SC1-04_FIRST_CONTACT",
+      "branch": "round2_order_late",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "calm",
+      "panel": "il_sp1_01_platform",
+      "zh": "多半分鐘。那就看這班車今晚給不給面子了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
+    },
+    {
       "id": "CH1_019",
       "scene": "SC1-04_FIRST_CONTACT",
-      "branch": "main",
+      "branch": "retired_round2",
       "speaker": "OSCAR",
       "radio": true,
       "audio_fx": "radio",
@@ -319,6 +431,20 @@
       "en_draft": "...Remarkable. It seems I have a rather capable Analyst tonight after all. Three men on the platform are carrying the Courier folded in thirds: Hat by the pillar, Green Scarf on the bench, Grey Coat by the vending machine. Which one are we after?",
       "en_final": "...Impressive. Looks as though I've got a capable Analyst tonight after all. There are three men on the platform, each with a copy of The Courier folded into thirds: the man in the hat by the pillar, the one in the green scarf on the bench, and the one in the grey coat by the vending machine. Which one are we after?",
       "voice_direction": "Warm dry smile audible in his voice, smoothly shifting into crisp field briefing"
+    },
+    {
+      "id": "CH1_019R",
+      "scene": "SC1-04_FIRST_CONTACT",
+      "branch": "round2_main",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "calm",
+      "panel": "il_sp1_01_platform",
+      "zh": "三份《信使報》，全摺成三折。戴帽子的靠著柱子，綠圍巾坐長椅，灰風衣在販賣機前面。妳要我跟誰？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
     },
     {
       "id": "CH1_020",
@@ -337,7 +463,7 @@
     {
       "id": "CH1_020b",
       "scene": "SC1-04_FIRST_CONTACT",
-      "branch": "main",
+      "branch": "retired_round2",
       "speaker": "VERA",
       "radio": false,
       "audio_fx": "room",
@@ -347,6 +473,20 @@
       "en_draft": "Hold off on Grey Coat for a moment. Teodor's notes say our courier works at the casino, likely a dealer. Nervousness alone only puts him at sixty per cent, and we can't risk lifting the wrong man's pocket. We have three and a half minutes; let's check another lead first.",
       "en_final": "Let's not move on the grey coat just yet. Teodor's note says the contact works at the casino, most likely as a dealer. Nervously patting a pocket gives us only sixty per cent confidence. If it's just his own belongings in there, we'll have made a very public mistake. We've three and a half minutes. Let's verify one more thing before we make our move.",
       "voice_direction": "Thoughtful, respectful of his experience yet firm on evidence"
+    },
+    {
+      "id": "CH1_020c",
+      "scene": "SC1-04_FIRST_CONTACT",
+      "branch": "round2_main",
+      "speaker": "VERA",
+      "radio": false,
+      "audio_fx": "room",
+      "expression": "listening",
+      "panel": "il_sp1_01_platform",
+      "zh": "先別跟。提奧多的便條上寫著，交貨的是賭場的人，可能是發牌員。摸口袋可看不出他在哪兒上班。趁你還在柱子那兒，再查一樣。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
     },
     {
       "id": "CH1_021",
@@ -491,7 +631,7 @@
     {
       "id": "CH1_031",
       "scene": "SC1-05_ASSESS",
-      "branch": "req_E4",
+      "branch": "retired_round2",
       "speaker": "OSCAR",
       "radio": true,
       "audio_fx": "radio",
@@ -501,6 +641,20 @@
       "en_draft": "And don't worry, I picked the chip back up as promised.",
       "en_final": "And, just as promised, I've retrieved the chip.",
       "voice_direction": "Light, affectionate dryness"
+    },
+    {
+      "id": "CH1_031R",
+      "scene": "SC1-05_ASSESS",
+      "branch": "round2_req_E4",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "calm",
+      "panel": "il_sp1_01_platform",
+      "zh": "籌碼撿回來了。我也回柱子這兒了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 continuity line (zh trial read, approved by creative director 2026-12-14); EN blank, old take not to be reused"
     },
     {
       "id": "CH1_031b",
@@ -531,6 +685,20 @@
       "voice_direction": "Calm, steady time check"
     },
     {
+      "id": "CH1_032R",
+      "scene": "SC1-05_EVENTS",
+      "branch": "round2_leave_minus_60",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "listening",
+      "panel": "il_sp1_01_platform",
+      "zh": "分析師，我得準備挪地方了。妳看準了就叫我。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
+    },
+    {
       "id": "CH1_033",
       "scene": "SC1-05_EVENTS",
       "branch": "timer_220300",
@@ -557,6 +725,34 @@
       "en_draft": "Headlights are in the tunnel, can't wait any longer. Allow me to trust my own instinct. Moving on Grey Coat.",
       "en_final": "I can see its headlights in the tunnel. No time to wait for another instruction. If you'll forgive me, I'll trust my own judgement and make for Grey Coat.",
       "voice_direction": "Decisive, stepping into the crowd on deadline"
+    },
+    {
+      "id": "CH1_034A",
+      "scene": "SC1-05_EVENTS",
+      "branch": "round2_timeout_early",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "weary",
+      "panel": "il_sp1_01_platform",
+      "zh": "零三分整。……好，這回我自己挑。灰風衣。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH1_034B",
+      "scene": "SC1-05_EVENTS",
+      "branch": "round2_timeout_late",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "weary",
+      "panel": "il_sp1_01_platform",
+      "zh": "零三分半了，得走了。我去跟灰風衣。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 continuity line (zh trial read, approved by creative director 2026-12-14); EN blank, old take not to be reused"
     },
     {
       "id": "CH1_035",
@@ -671,6 +867,34 @@
       "voice_direction": "Polite disbelief"
     },
     {
+      "id": "CH1_042A",
+      "scene": "SC1-06_ARRIVAL",
+      "branch": "round2_in_place",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "calm",
+      "panel": "il_sp1_01_platform",
+      "zh": "車來了。我在販賣機旁邊，三個人都看得見。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
+    },
+    {
+      "id": "CH1_042B",
+      "scene": "SC1-06_ARRIVAL",
+      "branch": "round2_late",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "weary",
+      "panel": "il_sp1_01_platform",
+      "zh": "車先到了。我剛過長椅。……借過，勞駕。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
+    },
+    {
       "id": "CH1_043",
       "scene": "SC1-06A_LIFT_OK",
       "branch": "lift_ok",
@@ -713,9 +937,23 @@
       "voice_direction": "Genuine warmth and respect"
     },
     {
+      "id": "CH1_045L",
+      "scene": "SC1-06A_LIFT_OK",
+      "branch": "round2_late",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "weary",
+      "panel": "il_sp1_02_tram_lift",
+      "zh": "對了，剛才多要那半分鐘的事……別跟提奧多說。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
+    },
+    {
       "id": "CH1_046",
       "scene": "SC1-06B_REMEDY",
-      "branch": "remedy_wrong_C",
+      "branch": "retired_round2",
       "speaker": "OSCAR",
       "radio": true,
       "audio_fx": "radio",
@@ -727,9 +965,23 @@
       "voice_direction": "Urgent yet dryly composed under real-time pressure"
     },
     {
+      "id": "CH1_046R",
+      "scene": "SC1-06B_REMEDY",
+      "branch": "round2_remedy_wrong_C",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "weary",
+      "panel": "il_sp1_02_tram_lift",
+      "zh": "灰風衣口袋裡是酒保的小費。還真不少。……塞回去了。快，換誰？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 continuity line (zh trial read, approved by creative director 2026-12-14); EN blank, old take not to be reused"
+    },
+    {
       "id": "CH1_047",
       "scene": "SC1-06B_REMEDY",
-      "branch": "remedy_wrong_A",
+      "branch": "retired_round2",
       "speaker": "OSCAR",
       "radio": true,
       "audio_fx": "radio",
@@ -739,6 +991,20 @@
       "en_draft": "Wrong man, Analyst. Hat only had a bank pen and a salad receipt. Eats terribly well. Slipped it back, less than forty seconds left, your call!",
       "en_final": "Wrong man, Analyst. Hat's got a banker's fountain pen and a salad receipt in his pocket. A very healthy gentleman. I've put them back. Less than forty seconds. Make the call!",
       "voice_direction": "Fast, crisp urgency"
+    },
+    {
+      "id": "CH1_047R",
+      "scene": "SC1-06B_REMEDY",
+      "branch": "round2_remedy_wrong_A",
+      "speaker": "OSCAR",
+      "radio": true,
+      "audio_fx": "radio",
+      "expression": "weary",
+      "panel": "il_sp1_02_tram_lift",
+      "zh": "一支鋼筆，一張沙拉收據。……都放回去了。下一個找誰？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Round 2.1 continuity line (zh trial read, approved by creative director 2026-12-14); EN blank, old take not to be reused"
     },
     {
       "id": "CH1_048",

@@ -1,0 +1,13 @@
+255 passed in 7.86s
+[R] cross-check rows: 129 | missing: 0 | max_abs_diff: 5.551e-16
+SP2 rows compared: 120 | max_abs_diff: 4.547e-13
+ALL SP2 CHECKS PASSED (max_abs_diff < 1e-12)
+SP3 rows compared: 437 | max_abs_diff: 2.274e-13
+ALL SP3 CHECKS PASSED (max_abs_diff < 1e-12)
+SP4 rows compared: 578 | max_abs_diff: 2.487e-14
+ALL SP4 CHECKS PASSED (max_abs_diff < 1e-12)
+SP5 rows compared: 414 | max_abs_diff: 1.412e-13
+ALL SP5 CHECKS PASSED (max_abs_diff < 1e-12)
+SP6 rows compared: 3776 | max_abs_diff: 1.776e-15
+ALL SP6 CHECKS PASSED (max_abs_diff < 1e-12)
+All checks passed in 41.1 s

@@ -23,6 +23,8 @@ export interface Ch4Flags {
   askedSevenFeatures: boolean
   rainSecondAdjust: boolean
   habit: Habit
+  /** 船尾樓梯（22:00）是誰決定的。選「讓奧斯卡自己選」是 OSCAR；舊存檔沒有這一欄，讀的時候當成 ADA（readStairDecidedBy） */
+  stairDecidedBy: 'ADA' | 'OSCAR'
 }
 
 const CH2_FLAGS_KEY = 'ci_ch2_flags'
@@ -55,6 +57,11 @@ export function saveCh4Flags(f: Ch4Flags) {
   } catch {
     /* private mode */
   }
+}
+
+/** 讀 ci_ch4_flags 的「誰決定的」：沒有這一欄（舊存檔）或值不對，一律當成艾達 */
+export function readStairDecidedBy(f: Record<string, unknown> | null | undefined): 'ADA' | 'OSCAR' {
+  return f?.stairDecidedBy === 'OSCAR' ? 'OSCAR' : 'ADA'
 }
 
 const susp = (v: unknown): 0 | 1 | 2 | 3 => (v === 0 || v === 1 || v === 2 || v === 3 ? v : 2)

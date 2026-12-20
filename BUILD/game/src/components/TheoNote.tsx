@@ -2,6 +2,7 @@
 // CH2 起預設顯示《紅隼簡報・今晚行動備忘》（隨劇情進度補上），可切回 11/19 提奧多便條。
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
+import { audio } from '../audio/AudioManager'
 import { useEngine } from '../engine'
 import type { GS } from '../engine'
 
@@ -103,7 +104,10 @@ export function TheoNote() {
                 ] as const).map(([k, label]) => (
                   <button
                     key={k}
-                    onClick={() => setDoc(k)}
+                    onClick={() => {
+                      if (doc !== k) audio.paperFlip()
+                      setDoc(k)
+                    }}
                     className={`tracking-widest ${doc === k ? 'font-bold text-[#25303a] underline decoration-[#6B2F2C] decoration-2 underline-offset-4' : 'text-[#7A6A5C] hover:text-[#25303a]'}`}
                     data-testid={`note-tab-${k}`}
                   >

@@ -237,6 +237,48 @@ def test_sp4a_v_cases(name):
     assert (r["open"], r["S_open"], r["H"], r["capture"], r["rows"], r["wrap"], r["margin"]) == (o, s, h, cap, n, wrap, mg)
 
 
+# 第二輪場四「最晚離開照線走」：(自然講完, 離席, 原因, 撤離餘裕, 計幾窗)
+L_EXPECT = {
+    "L01": ("21:50:00", "21:47:48", "line", 2, 7),
+    "L02": ("21:56:00", "21:53:48", "line", 1, 7),
+    "L03": ("21:56:00", "21:53:48", "line", 1, 7),
+    "L04": ("21:53:00", "21:50:00", "line", 2, 6),
+    "L05": ("21:53:00", "21:52:00", "line", 1, 7),
+    "L06": ("21:54:00", "21:54:00", "done", 1, 7),
+    "L07": ("21:54:00", "21:52:00", "line", 1, 7),
+    "L08": ("21:56:00", "21:56:00", "done", 0, 7),
+    "L09": ("21:59:45", "21:59:45", "done", 0, 7),
+    "L10": ("21:47:00", "21:47:00", "done", 2, 6),
+    "L11": ("21:38:00", "21:38:00", "done", 2, 7),
+    "L12": ("21:56:00", "21:56:00", "done", 0, 7),
+}
+
+
+@pytest.mark.parametrize("name", sorted(L_EXPECT))
+def test_sp4a_departure_line(name):
+    r = m.run_case(name)
+    assert (r["wrap"], r["depart"], r["depart_by"], r["margin"], r["windows"]) == L_EXPECT[name]
+
+
+def test_sp4a_no_line_keeps_old_algorithm():
+    for k in m.SP4A_CASES:
+        if not k.startswith("L"):
+            r = m.run_case(k)
+            assert r["depart"] == r["wrap"] and r["depart_by"] == "done"
+
+
+def test_sp4a_line_only_moves_departure():
+    """同一組輸入加上那條線：擷取、開表時間不變；離席只會提早；夫人的問題沒被跳過時 S、D、E 也不變"""
+    base = {"L01": "V01", "L02": "V05", "L03": "V05", "L04": "V13", "L05": "V13", "L06": "V06", "L07": "V06", "L08": "V11", "L09": "V12", "L12": "V05"}
+    for k, v in base.items():
+        a, b = m.run_case(v), m.run_case(k)
+        for key in ("open", "H", "capture", "rows", "cap_sec", "S_open", "D_open", "E_open", "wrap"):
+            assert a[key] == b[key], (k, key)
+        assert b["depart_sec"] <= a["depart_sec"]
+        if b["windows"] == 7:
+            assert (a["S"], a["D"], a["E"], a["precise"], a["wrong"]) == (b["S"], b["D"], b["E"], b["precise"], b["wrong"]), k
+
+
 def test_sp4a_v_side_values():
     assert m.run_case("V01")["D"] == 30 and m.run_case("V01")["E"] == 5
     assert m.run_case("V04")["E_open"] == 0

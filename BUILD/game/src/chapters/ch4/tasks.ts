@@ -12,217 +12,254 @@ const close = (a: number, b: number, tol = tolNow()) => Math.abs(a - b) < tol
 const one = (v: number[] | null) => (v && v.length === 1 ? v[0] : null)
 const fmt = (v: number, d = 4) => (Number.isInteger(v) ? String(v) : v.toFixed(d))
 
-// ----------------------------------------------------------------- R1：三的法則
+// ----------------------------------------------------------------- R1：零誤報有多可靠
+// 第二輪（製作人 12/18，CH4_spec 場二頁尾）：先用三個誤報率試算「300 個人都沒被誤報」有多常發生，
+// 再把 1 到 2000 人一整排算出來，用 which() 挑出第一個夠的人數。答案 54.8%、22.2%、4.9%，上限 0.994%，1,497 人。
+export const R1_TEMPLATE =
+  '# 如果真正的誤報率是下面三種，300 個人剛好都沒被誤報的機會各是多少？\np_try <- c(0.002, 0.005, 0.01)\n(1 - p_try)^⟦n⟧\n\n# 誤報率最高到多少，300 個人都沒被誤報的機會還有 5%？\np_upper <- 1 - alpha^(1 / n_neg)\n\n# 要驗幾個人，才能把這個上限壓到 0.2%？把 1 到 2000 人一整排算出來\nn_grid <- 1:2000\nenough <- (1 - claim)^n_grid <= ⟦al⟧\nn_need <- ⟦fn⟧(enough)[1]'
+const pct = (v: number, d = 1) => `${(v * 100).toFixed(d)}%`
 export function taskR1(): RTask {
   const t = sp4()
+  const r = t.r1
   return {
     id: 'ch4_r1',
-    goal: '三百個裡零個：誤報率最多可能到多少？要幾個負例才撐得起千分之二？',
-    logTitle: 'R 實作 1｜S1 零誤報：95% 上界與所需負例',
+    goal: '300 個一般旅客都沒被誤報，誤報率最高可能到多少？要驗幾個人才夠？',
+    logTitle: 'R 實作 1｜效能預覽的小字：零誤報有多可靠',
     brief: {
-      title: '三的法則與樣本數 ・ R 實作 1',
-      lines: [
-        '投影片註腳：負例 n_neg＝300 位商務旅客，零誤報；宣稱誤報率 claim＝千分之二。',
-        '零誤報時，誤報率 p 的 95% 上界滿足 (1 − p)^n＝alpha，所以 p＝1 − alpha^(1/n)。',
-      ],
-      note: '想先看資料？切到「自由試跑」打 n_neg、3 / n_neg；試跑不計分。',
+      title: '零誤報有多可靠 ・ R 實作 1',
+      lines: ['投影片最下面那行小字：300 位一般旅客，0 個誤報。簡報說誤報率不到 0.2%。'],
+      note: '想先看資料？切到「自由試跑」打 n_neg、claim；試跑不計分。',
     },
-    setup: '# 投影片 S1 註腳：負例 300 位商務旅客，零誤報；行銷宣稱誤報率 ≤ 0.2%\nn_neg <- 300\nalpha <- 0.05\nclaim <- 0.002',
-    template:
-      '# 零誤報時，誤報率的 95% 上界：(1 - p)^n = alpha 解出 p\np_upper <- 1 - alpha^(1 / ⟦n⟧)\n# 要把上界壓到宣稱的千分之二，需要幾個負例？\nn_need <- ceiling(log(alpha) / log(1 - ⟦cl⟧))\nround(p_upper, 6)\nn_need',
+    setup: '# 投影片最下面那行小字：300 位一般旅客，0 個誤報；簡報說誤報率不到 0.2%\nn_neg <- 300\nclaim <- 0.002\nalpha <- 0.05',
+    template: R1_TEMPLATE,
     blanks: [
       {
         id: 'n',
         answer: 'n_neg',
         chips: [
-          { v: 'n_neg', zh: '負例人數' },
-          { v: '600', zh: '驗證集全部人數' },
-          { v: '3', zh: '三的法則裡的 3' },
+          { v: 'n_neg', zh: '一般旅客的人數' },
+          { v: '600', zh: '驗證名單全部的人數' },
+          { v: 'claim', zh: '簡報說的誤報率' },
         ],
       },
       {
-        id: 'cl',
-        answer: 'claim',
+        id: 'al',
+        answer: 'alpha',
         chips: [
-          { v: 'claim', zh: '行銷宣稱的誤報率' },
-          { v: 'p_upper', zh: '剛算出的上界' },
-          { v: 'alpha', zh: '顯著水準' },
+          { v: 'alpha', zh: '5%' },
+          { v: 'claim', zh: '簡報說的誤報率' },
+          { v: 'p_upper', zh: '剛算出的上限' },
+        ],
+      },
+      {
+        id: 'fn',
+        answer: 'which',
+        chips: [
+          { v: 'which', zh: '哪幾個位置夠了' },
+          { v: 'sum', zh: '一共有幾個夠了' },
+          { v: 'max', zh: '最大的那一個' },
         ],
       },
     ],
-    freeStart: '# 目標：p_upper ＝ 零誤報時誤報率的 95% 上界；n_need ＝ 要把上界壓到 claim 所需的負例人數\n# 可用：n_neg、alpha、claim。提示：(1 - p)^n = alpha\n',
-    concept: '三百個人裡一個誤報都沒有，不代表誤報率是零；它只說明誤報率大概不會超過 3／n。精確一點的上界是 1 − 0.05^(1/n)。',
-    syntax: '次方用 ^，開 n 次方就是 ^(1 / n)。ceiling() 無條件進位。',
-    check: (it) => {
+    freeStart: '# 目標：p_upper ＝ 300 個人都沒被誤報時，誤報率最高可能到多少；n_need ＝ 要驗幾個人才能把上限壓到 claim\n# 可用：n_neg、claim、alpha\n',
+    concept: '300 個人都沒被誤報，不代表誤報率是零。就算真正的誤報率是 1%，300 個人剛好都沒事的機會也還有 5% 左右。',
+    syntax: '`1:2000` 是 1 到 2000 的一整排數字，算式會一次算完整排。`which()` 回答「哪幾個位置是 TRUE」，後面加 `[1]` 取第一個。',
+    check: (it, code) => {
+      const src = (code ?? '').replace(/\s+/g, '')
+      if (/\(1-p_try\)\^600/.test(src)) return '600 是驗證名單全部的人數，裡面有 300 個是情報員。誤報只會發生在一般旅客身上，次方要放一般旅客的人數。'
+      if (/\(1-p_try\)\^claim/.test(src)) return '次方要放的是人數：有幾個人都沒被誤報，就乘幾次（1 − 誤報率）。'
+      const u = one(get(it, 'p_upper'))
+      if (u === null) return '請把上限存進 p_upper。'
+      if (!close(u, r.p_upper)) return `p_upper 算出 ${fmt(u, 6)}，跟小字對不上。上限是 1 − alpha^(1 / 一般旅客的人數)。`
+      const nv = get(it, 'n_need')
+      const n = one(nv)
+      if (n === null || Number.isNaN(n)) return 'n_need 是 NA：1 到 2000 人裡一個夠的都沒有。比的對象要是 5%（alpha）：誤報率真的只有 0.2% 時，n 個人都沒被誤報的機會掉到 5% 以下，才算驗夠了。'
+      if (n === r.n_need_which) return true
+      if (n === 2000 - r.n_need_which + 1) return `n_need 是 ${n}：那是 1 到 2000 人裡一共有幾個夠，不是第一個夠的人數。要的是位置。`
+      if (n === 1) return 'n_need 是 1：max 只回答最大的那個值（TRUE），不回答它在第幾個位置。'
+      return `n_need 算出 ${n}，跟上限對不上。要的是第一個夠的人數。`
+    },
+    resultCard: (it) => {
       const u = one(get(it, 'p_upper'))
       const n = one(get(it, 'n_need'))
-      if (u === null) return '請把上界存進 p_upper。'
-      if (!close(u, t.r1.p_upper)) {
-        if (close(u, 1 - 0.05 ** (1 / 600))) return `p_upper 算出 ${fmt(u, 6)}：用了全部六百人。誤報只會發生在負例身上，只有那三百位商務旅客算數。`
-        if (close(u, 1 - 0.05 ** (1 / 3))) return `p_upper 算出 ${fmt(u, 6)}：3 是三的法則的分子，不是人數。這裡要放負例人數。`
-        return `p_upper 算出 ${fmt(u, 6)}，跟註腳對不上。上界是 1 − alpha^(1 / 負例人數)。`
+      if (u === null) return null
+      return {
+        title: '零誤報有多可靠',
+        cells: [
+          { label: '誤報率 0.2%、0.5%、1%：300 人都沒被誤報', value: [r.try_002, r.try_005, r.try_010].map((v) => pct(v)).join('、') },
+          { label: '誤報率的上限', value: pct(u, 3) },
+          { label: '要驗幾個人', value: n === null || Number.isNaN(n) ? 'NA' : n.toLocaleString('en-US') },
+        ],
       }
-      if (n === null) return '請把所需負例存進 n_need。'
-      if (n === t.r1.n_need) return true
-      if (n === 300) return 'n_need 寫成 300：那是她手上有的，不是撐起千分之二需要的。'
-      if (n < 0) return `n_need 是 ${n}：負號跑掉了。log(alpha) 和 log(1 − claim) 都是負數，相除會是正的。`
-      return `n_need 算出 ${n}，跟宣稱對不上。把 log(alpha) 除以 log(1 − 宣稱的誤報率)，再無條件進位。`
     },
     after:
-      'n_grid <- seq(100, 1800, by = 50)\nup_grid <- 1 - alpha^(1 / n_grid)\nplot(n_grid, up_grid * 100, type = "l", col = "#3E6B53", main = "零誤報時誤報率的 95% 上界", xlab = "負例人數", ylab = "上界（%）")\nabline(h = claim * 100, lty = 2, col = "#6B2F2C")\nabline(v = n_neg, lty = 3, col = "#B87333")\nabline(v = n_need, lty = 3, col = "#6B2F2C")\npoints(c(n_neg, n_need), c(p_upper, claim) * 100, pch = 19, col = c("#B87333", "#6B2F2C"))',
+      'plot(n_grid, (1 - claim)^n_grid * 100, type = "l", col = "#3E6B53", main = "誤報率真的是 0.2% 時，n 個人都沒被誤報的機會", xlab = "驗了幾個一般旅客", ylab = "機會（%）")\nabline(h = alpha * 100, lty = 2, col = "#6B2F2C")\nabline(v = n_neg, lty = 3, col = "#B87333")\nabline(v = n_need, lty = 3, col = "#6B2F2C")',
   }
 }
 
-// ----------------------------------------------------------------- R2：夜車趨勢預測
+// ----------------------------------------------------------------- R2：倫德站，照今晚這三段
+// 第二輪（製作人 12/18 選甲，CH4_spec 場二頁尾）：pnorm 算散會前趕到的機率，qnorm 算他最早可能幾點到登船口。
+// 時間都寫成 21:00 之後幾分鐘。答案 60%、大約 21:50；照過去的紀錄是 30% 和 21:55（直接顯示在時刻條上）。
+export const R2_TEMPLATE =
+  '# 他在 22:05 散會前走進圖書室的機率\np_before <- ⟦cdf⟧(65, mean = lib, sd = sd_all)\n\n# 他最早可能幾點到登船口？取「只有 5% 的機會比它更早」的那個時間\nearliest <- ⟦inv⟧(⟦q⟧, mean = gang, sd = sd_all)'
+export const hhmm21 = (m: number) => {
+  const r = Math.round(m)
+  return `${21 + Math.floor(r / 60)}:${String(((r % 60) + 60) % 60).padStart(2, '0')}`
+}
 export function taskR2(): RTask {
   const t = sp4()
   const r = t.r2
   return {
     id: 'ch4_r2',
-    goal: '三段全都追得比模型快：重算阿爾托走進圖書室的時刻，和 22:05 散會前撞期的機率',
-    logTitle: 'R 實作 2｜倫德站：趨勢調整的到站預測',
+    goal: '照今晚這三段，阿爾托博士在散會前趕到的機會有多大？他最早可能幾點到登船口？',
+    logTitle: 'R 實作 2｜倫德站：照今晚這三段重估',
     brief: {
-      title: '常態後驗預測 ・ R 實作 2',
-      lines: [
-        'delta＝凱瑟、瓦恩、倫德三段各追回幾分鐘（負＝追回）；倫德那班晚 late_lund＝26 分。',
-        '時刻表模型說一段平均追 4 分；三段實測平均是多少？再加上計程車的 16 分鐘進圖書室。',
-      ],
-      note: '想先看資料？切到「自由試跑」打 delta、mean(delta)；試跑不計分。',
+      title: '照今晚這三段 ・ R 實作 2',
+      lines: ['時間都寫成「21:00 之後幾分鐘」，22:05 散會就是 65。三段追回的平均已經算好了。'],
+      note: '想先看資料？切到「自由試跑」打 back、lib、gang；試跑不計分。',
     },
     setup:
-      '# N37 夜車：凱瑟、瓦恩、倫德三段各追回幾分鐘（負＝追回）；倫德 20:50 那班晚 26 分\ndelta <- c(-5, -11, -10)\nlate_lund <- 26\nsd_seg <- 5\nsd_taxi <- 3\n# 時刻表模型：最後一段平均追回 4 分；到中央車站後 16 分鐘進圖書室\nsched_mean <- 21*60 + 30 + late_lund - 4 + 16\nsched_sd <- sqrt(sd_seg^2 + sd_taxi^2)',
-    template:
-      '# 趨勢：用三段實測的平均追回量，取代時刻表的「一段追 4 分」\nd_bar <- ⟦fn⟧(delta)\nlib_mean <- 21*60 + 30 + late_lund + d_bar + 16\n# 預測標準差：最後一段本身的變動、平均值的不確定、計程車\nsd_lib <- sqrt(sd_seg^2 + sd_seg^2 / ⟦n_obs⟧ + sd_taxi^2)\n# 他在 22:05 散會前就走進圖書室的機率\np_2205 <- ⟦cdf⟧(22*60 + 5, mean = lib_mean, sd = sd_lib)\nround(c(d_bar = d_bar, lib_mean = lib_mean, sd_lib = sd_lib, p_2205 = p_2205), 4)',
+      '# 三段各追回幾分鐘，平均下來一段追回 8.7 分鐘\nback <- c(5, 11, 10)\n# 表定 21:30 到中央車站，倫德站時還晚 26 分鐘，下一段照平均再追回一些\narrive <- 30 + 26 - mean(back)\ngang <- arrive + 13    # 坐計程車到登船口\nlib <- arrive + 16     # 走進圖書室\n# 這一段會快會慢、三段的平均不一定準、計程車也會快會慢，合起來前後大約差 6.5 分鐘\nsd_all <- sqrt(5^2 + 5^2 / 3 + 3^2)',
+    template: R2_TEMPLATE,
     blanks: [
-      {
-        id: 'fn',
-        answer: 'mean',
-        chips: [
-          { v: 'mean', zh: '平均' },
-          { v: 'median', zh: '中位數' },
-          { v: 'sum', zh: '加總' },
-        ],
-      },
-      {
-        id: 'n_obs',
-        answer: 'length(delta)',
-        chips: [
-          { v: 'length(delta)', zh: '量到的段數' },
-          { v: '1', zh: '當成只量一次' },
-        ],
-      },
       {
         id: 'cdf',
         answer: 'pnorm',
         chips: [
-          { v: 'pnorm', zh: '常態累積機率' },
-          { v: 'dnorm', zh: '常態密度' },
-          { v: 'qnorm', zh: '常態分位數' },
+          { v: 'pnorm', zh: '給時間，問機率' },
+          { v: 'qnorm', zh: '給機率，問時間' },
+          { v: 'dnorm', zh: '曲線在那一點的高度' },
+        ],
+      },
+      {
+        id: 'inv',
+        answer: 'qnorm',
+        chips: [
+          { v: 'qnorm', zh: '給機率，問時間' },
+          { v: 'pnorm', zh: '給時間，問機率' },
+          { v: 'mean', zh: '平均' },
+        ],
+      },
+      {
+        id: 'q',
+        answer: '0.05',
+        chips: [
+          { v: '0.05', zh: '' },
+          { v: '0.95', zh: '' },
+          { v: '0.5', zh: '' },
         ],
       },
     ],
-    freeStart: '# 目標：d_bar、lib_mean（午夜起算分鐘）、sd_lib、p_2205 ＝ 22:05 前走進圖書室的機率\n# 可用：delta、late_lund、sd_seg、sd_taxi、sched_mean、sched_sd\n',
-    concept: '殘差全部同號，代表模型的平均錯了，不是運氣不好。用三段實測的平均當新的趨勢；平均值本身也有不確定，所以變異數要再加 sd_seg² ／ 段數。',
-    syntax: 'pnorm(x, mean = , sd = ) 給「小於 x」的機率。sqrt() 開根號。',
+    freeStart: '# 目標：p_before ＝ 22:05（65）散會前走進圖書室的機率；earliest ＝ 只有 5% 的機會比它更早到登船口的時間\n# 可用：back、arrive、gang、lib、sd_all（時間都是 21:00 之後幾分鐘）\n',
+    concept: '同一個分布可以問兩個方向。給一個時間，問「比它早到的機率」用 `pnorm`。給一個機率，問「對應到幾點」用 `qnorm`。',
+    syntax: '`pnorm(時間, mean = , sd = )` 回答機率。`qnorm(機率, mean = , sd = )` 回答時間。',
     check: (it) => {
-      const d = one(get(it, 'd_bar'))
-      const s = one(get(it, 'sd_lib'))
-      const p = one(get(it, 'p_2205'))
-      if (d === null) return '請把三段平均存進 d_bar。'
-      if (!close(d, r.d_bar)) {
-        if (close(d, -10)) return 'd_bar 是 −10：那是中位數。三段裡有一段只追 5 分，平均會把它算進去。'
-        if (close(d, -26)) return 'd_bar 是 −26：把三段加起來了。這裡要的是一段平均追回多少。'
-        return `d_bar 算出 ${fmt(d)}，跟三站紀錄對不上。`
+      const p = one(get(it, 'p_before'))
+      const e = one(get(it, 'earliest'))
+      if (p === null) return '請把機率存進 p_before。'
+      if (Number.isNaN(p)) return 'p_before 算不出來（NaN）：qnorm 要的是一個機率，65 是時間。給時間、問機率要用 pnorm。'
+      if (!close(p, r.p_before)) {
+        if (p > 0 && p < 0.2) return `p_before 是 ${fmt(p)}：那是曲線在 22:05 那一點的高度，不是機率。要的是比 22:05 早的機會。`
+        return `p_before 算出 ${fmt(p)}，跟今晚這三段對不上。用 lib 和 sd_all，問比 65 早的機率。`
       }
-      if (s === null) return '請把預測標準差存進 sd_lib。'
-      if (!close(s, r.sd_lib)) {
-        if (close(s, r.sd_lib_no_n)) return `sd_lib 算出 ${fmt(s)}：把平均當成只量一次，帶太寬了。我們量了三段，平均值的變異要除以 3。`
-        if (close(s, r.sd_lib_no_taxi)) return `sd_lib 算出 ${fmt(s)}：漏了計程車那段 sd_taxi²，帶太窄了。他到站之後還要坐車。`
-        return `sd_lib 算出 ${fmt(s)}，跟紀錄對不上。`
+      if (e === null) return '請把最早的時間存進 earliest。'
+      if (close(e, r.earliest)) return true
+      if (e >= 0 && e <= 1) return `earliest 是 ${fmt(e)}：這是一個機率，不是時間。給機率、問幾點要用 qnorm。`
+      if (close(e, r.gang)) return `earliest 算出 ${fmt(e, 1)}，就是平均（${hhmm21(e)}）：一半的機會比它早。最早的時間要取只有 5% 的機會更早的那一點。`
+      if (e > r.gang) return `earliest 算出 ${fmt(e, 1)}，大約 ${hhmm21(e)}：那是只有 5% 的機會比它更晚的時間。我們要的是最早，取 5% 那一端。`
+      return `earliest 算出 ${fmt(e, 1)}，跟今晚這三段對不上。用 gang 和 sd_all，取只有 5% 的機會比它更早的時間。`
+    },
+    resultCard: (it) => {
+      const p = one(get(it, 'p_before'))
+      const e = one(get(it, 'earliest'))
+      if (p === null) return null
+      return {
+        title: '照今晚這三段',
+        cells: [
+          { label: '散會前趕到的機會', value: Number.isNaN(p) ? 'NaN' : pct(p, 0) },
+          { label: '最早到登船口', value: e === null || Number.isNaN(e) || e < 1 ? '—' : `大約 ${hhmm21(e)}` },
+        ],
+        note: `照過去的紀錄算是 ${pct(r.old_p_before, 0)} 和 ${hhmm21(r.old_earliest)}，時刻條上會一起列出來。`,
       }
-      if (p === null) return '請把撞期機率存進 p_2205。'
-      if (close(p, r.p_2205)) return true
-      if (p < 0.2 && p > 0 && close(p, Math.exp(-((1325 - r.lib_mean) ** 2) / (2 * r.sd_lib ** 2)) / (r.sd_lib * Math.sqrt(2 * Math.PI)))) return `p_2205 算出 ${fmt(p)}：那是密度的高度，不是機率。要的是「小於 22:05」的累積機率。`
-      return `p_2205 算出 ${fmt(p)}，跟預測對不上。用常態累積機率算 22:05 之前到的機率。`
     },
     after:
-      'xs <- seq(45, 95, by = 0.5)\nplot(xs, dnorm(xs, lib_mean - 21*60, sd_lib), type = "l", col = "#6B2F2C", ylim = c(0, 0.075), main = "阿爾托博士走進圖書室的時刻", xlab = "21:00 之後幾分鐘", ylab = "密度")\nlines(xs, dnorm(xs, sched_mean - 21*60, sched_sd), col = "#3E6B53")\nabline(v = 65, lty = 2, col = "#B87333")\nlegend("topright", legend = c("趨勢調整", "時刻表模型", "22:05 散會"), col = c("#6B2F2C", "#3E6B53", "#B87333"), lty = c(1, 1, 2))',
+      'xs <- seq(40, 90, by = 0.5)\nplot(xs, dnorm(xs, gang, sd_all), type = "l", col = "#6B2F2C", main = "他幾點到登船口（21:00 之後幾分鐘）", xlab = "21:00 之後幾分鐘", ylab = "密度")\nlines(xs, dnorm(xs, 30 + 26 - 4 + 13, sqrt(5^2 + 3^2)), col = "#3E6B53")\nabline(v = earliest, lty = 3, col = "#6B2F2C")\nabline(v = 65, lty = 2, col = "#B87333")\nlegend("topright", legend = c("照今晚這三段", "照過去的紀錄", "22:05 散會"), col = c("#6B2F2C", "#3E6B53", "#B87333"), lty = c(1, 1, 2))',
   }
 }
 
-// ----------------------------------------------------------------- R3：基率、PPV 與期望成本
+// ----------------------------------------------------------------- R3：兩個門檻一年差多少錢（第二輪場三：結構不動，只把字改成一般的說法）
 export function taskR3(): RTask {
   const t = sp4()
   const r = t.r3
   const ins = t.insurance
   return {
     id: 'ch4_r3',
-    goal: '夫人的一萬個船東：0.5 和 0.8 哪個門檻便宜？最壞情況下被點名的人有幾成是真的？',
-    logTitle: 'R 實作 3｜S5 個案：基率、漏報成本與最壞誤報上界',
+    goal: '照夫人協會的數字，門檻 0.5 和 0.8 一年差多少錢？最壞的情況下，被點名的船東有幾成真的有問題？',
+    logTitle: 'R 實作 3｜兩個門檻一年差多少錢',
     brief: {
-      title: '基率 PPV 與期望成本 ・ R 實作 3',
+      title: '兩個門檻的一年成本 ・ R 實作 3',
       lines: [
-        'N＝一年審的船東數、pi＝有問題的比例；c_fn＝漏掉一個的損失、c_fp＝錯擋一個少收的錢（單位：萬）。',
-        'p_upper＝R1 算出的誤報率上界。sens05、sens08＝兩個門檻的敏感度。',
+        'N＝一年審的船東數、pi＝有問題的比例；c_fn＝漏掉一個要賠的錢、c_fp＝錯擋一個少收的保費（單位：萬）。',
+        'p_upper＝R1 算出的誤報率上限。sens05、sens08＝兩個門檻各抓到幾成的情報員。',
       ],
       note: '想先看資料？切到「自由試跑」打 N * pi、c_fn / c_fp；試跑不計分。',
     },
     setup: `# 范德堡夫人的協會：一年審 N 個船東、有問題的比例 pi；漏掉一個賠 120 萬、錯擋一個少收 1.5 萬（單位：萬）\nN <- ${ins.N}\npi <- ${rNum(ins.pi)}\nsens05 <- ${rNum(ins.sens05)}\nsens08 <- ${rNum(ins.sens08)}\nc_fn <- ${rNum(ins.c_fn)}\nc_fp <- ${rNum(ins.c_fp)}\np_upper <- 1 - alpha^(1 / n_neg)`,
     template:
-      'pos <- N * pi\nneg <- N - pos\ntp_05 <- pos * sens05\nfn_05 <- pos - tp_05\nfn_08 <- pos - pos * sens08\n# 0.8 門檻比 0.5 多漏的人，乘上每漏一個的損失\ndiff_fn <- (fn_08 - fn_05) * ⟦loss⟧\n# 最壞情況：0.5 門檻的誤報率碰到 95% 上界，多擋錯的成本\nmax_fp <- neg * ⟦up⟧ * c_fp\n# 最壞情況下，0.5 門檻點名的人裡真的有問題的比例\nppv_worst <- tp_05 / (tp_05 + ⟦fpw⟧)\nround(c(diff_fn = diff_fn, max_fp = max_fp, ppv_worst = ppv_worst), 4)',
+      'pos <- N * pi\nneg <- N - pos\ntp_05 <- pos * sens05\nfn_05 <- pos - tp_05\nfn_08 <- pos - pos * sens08\n# 0.8 門檻比 0.5 多放走的人，乘上漏掉一個要賠的錢\ndiff_fn <- (fn_08 - fn_05) * ⟦loss⟧\n# 最壞的情況：0.5 門檻的誤報率高到 95% 上限，錯擋的人少收的保費\nmax_fp <- neg * ⟦up⟧ * c_fp\n# 最壞的情況下，0.5 門檻點名的船東裡真的有問題的比例\nppv_worst <- tp_05 / (tp_05 + ⟦fpw⟧)\nround(c(diff_fn = diff_fn, max_fp = max_fp, ppv_worst = ppv_worst), 4)',
     blanks: [
       {
         id: 'loss',
         answer: 'c_fn',
         chips: [
-          { v: 'c_fn', zh: '漏掉一個的損失' },
-          { v: 'c_fp', zh: '錯擋一個少收的錢' },
-          { v: 'pos', zh: '有問題的人數' },
+          { v: 'c_fn', zh: '漏掉一個要賠的錢' },
+          { v: 'c_fp', zh: '錯擋一個少收的保費' },
+          { v: 'pos', zh: '有問題的船東數' },
         ],
       },
       {
         id: 'up',
         answer: 'p_upper',
         chips: [
-          { v: 'p_upper', zh: '誤報率的 95% 上界' },
-          { v: 'claim', zh: '行銷宣稱的誤報率' },
-          { v: 'alpha', zh: '顯著水準' },
+          { v: 'p_upper', zh: '誤報率的 95% 上限' },
+          { v: 'claim', zh: '簡報說的誤報率' },
+          { v: 'alpha', zh: '5%' },
         ],
       },
       {
         id: 'fpw',
         answer: 'neg * p_upper',
         chips: [
-          { v: 'neg * p_upper', zh: '負例數乘上界' },
-          { v: 'pos * p_upper', zh: '正例數乘上界' },
-          { v: 'neg * claim', zh: '負例數乘宣稱值' },
+          { v: 'neg * p_upper', zh: '沒問題的船東數乘上限' },
+          { v: 'pos * p_upper', zh: '有問題的船東數乘上限' },
+          { v: 'neg * claim', zh: '沒問題的船東數乘簡報的誤報率' },
         ],
       },
     ],
-    freeStart: '# 目標：diff_fn ＝ 0.8 比 0.5 多漏的成本；max_fp ＝ 最壞誤報成本；ppv_worst ＝ 最壞情況下的陽性預測值\n# 可用：N、pi、sens05、sens08、c_fn、c_fp、p_upper\n',
-    concept: '驗證集正負各半，PPV 看起來是 1.000；到了千分之五的世界，同樣的誤報率會讓點名名單裡大部分是無辜的人。',
-    syntax: '向量具名：c(a = x, b = y)。round(x, 4) 取四位。',
+    freeStart: '# 目標：diff_fn ＝ 0.8 一年多放走的人要賠的錢；max_fp ＝ 最壞的情況下 0.5 錯擋的人少收的保費；ppv_worst ＝ 最壞的情況下，被點名的船東有幾成真的有問題\n# 可用：N、pi、sens05、sens08、c_fn、c_fp、p_upper\n',
+    concept: '驗證名單一半是情報員，所以被點名的人看起來全都對。夫人的協會 200 個船東裡才 1 個有問題，同樣的誤報率會讓名單上大部分是沒問題的船東。',
+    syntax: 'c(diff_fn = …, max_fp = …) 把幾個結果排在一起，每個都有名字。round(x, 4) 取到小數第四位。',
     check: (it) => {
       const d = one(get(it, 'diff_fn'))
       const m = one(get(it, 'max_fp'))
       const p = one(get(it, 'ppv_worst'))
-      if (d === null) return '請把漏報成本差存進 diff_fn。'
+      if (d === null) return '0.8 一年多放走的人要賠多少錢，要存進 diff_fn。'
       if (!close(d, r.diff_fn, 1e-6)) {
-        if (close(d, (r.fn_08 - r.fn_05) * ins.c_fp, 1e-6)) return `diff_fn 算出 ${fmt(d)}：乘的是錯擋的錢。多漏的人是放走的間諜，要乘漏掉一個的損失。`
-        return `diff_fn 算出 ${fmt(d)}，跟夫人給的數字對不上。`
+        if (close(d, (r.fn_08 - r.fn_05) * ins.c_fp, 1e-6)) return `diff_fn 算出 ${fmt(d)}：乘的是錯擋一個少收的保費。多放走的是有問題的船東，要乘漏掉一個要賠的錢。`
+        return `diff_fn 算出 ${fmt(d)}，跟夫人報的數字對不上。多放走的人數乘上漏掉一個要賠的錢。`
       }
-      if (m === null) return '請把最壞誤報成本存進 max_fp。'
+      if (m === null) return '最壞的情況下 0.5 錯擋的人少收多少保費，要存進 max_fp。'
       if (!close(m, r.max_fp, 1e-6)) {
-        if (close(m, r.neg * ins.claim * ins.c_fp, 1e-6)) return `max_fp 算出 ${fmt(m)}：用了行銷的千分之二。最壞情況要用三百個樣本撐得住的上界。`
-        return `max_fp 算出 ${fmt(m)}，跟上界對不上。`
+        if (close(m, r.neg * ins.claim * ins.c_fp, 1e-6)) return `max_fp 算出 ${fmt(m)}：用的是簡報說的 0.2%。最壞的情況要用 R1 算出的上限：只驗了 300 個人，誤報率可能高到那裡。`
+        return `max_fp 算出 ${fmt(m)}，跟上限對不上。沒問題的船東數乘上限，再乘少收的保費。`
       }
-      if (p === null) return '請把最壞 PPV 存進 ppv_worst。'
+      if (p === null) return '最壞的情況下被點名的船東有幾成真的有問題，要存進 ppv_worst。'
       if (close(p, r.ppv_worst)) return true
-      if (close(p, r.ppv_claim)) return `ppv_worst 算出 ${fmt(p)}：用了宣稱值。最壞情況的誤報人數是負例數乘上界。`
-      return `ppv_worst 算出 ${fmt(p)}，跟紀錄對不上。分母是「真的抓到的」加「錯抓的」。`
+      if (close(p, r.ppv_claim)) return `ppv_worst 算出 ${fmt(p)}：用的是簡報說的誤報率。最壞的情況下錯抓的人數是沒問題的船東數乘上限。`
+      return `ppv_worst 算出 ${fmt(p)}，對不上。分母是「真的抓到的」加「錯抓的」，錯抓的人是沒問題的船東數乘上限。`
     },
     after:
-      'fpr <- seq(0, 0.02, by = 0.0005)\ncost05 <- fn_05 * c_fn + neg * fpr * c_fp\ncost08 <- rep(fn_08 * c_fn, length(fpr))\nplot(fpr * 100, cost05, type = "l", col = "#B87333", ylim = c(400, 740), main = "兩個門檻的一年期望成本", xlab = "0.5 門檻的真實誤報率（%）", ylab = "期望成本（萬）")\nlines(fpr * 100, cost08, col = "#3E6B53")\nabline(v = p_upper * 100, lty = 2, col = "#6B2F2C")\nabline(v = diff_fn / (neg * c_fp) * 100, lty = 3, col = "#1D252D")\nlegend("topleft", legend = c("門檻 0.5", "門檻 0.8", "95% 上界", "損益兩平"), col = c("#B87333", "#3E6B53", "#6B2F2C", "#1D252D"), lty = c(1, 1, 2, 3))',
+      'fpr <- seq(0, 0.02, by = 0.0005)\ncost05 <- fn_05 * c_fn + neg * fpr * c_fp\ncost08 <- rep(fn_08 * c_fn, length(fpr))\nplot(fpr * 100, cost05, type = "l", col = "#B87333", ylim = c(400, 740), main = "兩個門檻的一年期望成本", xlab = "0.5 門檻的真實誤報率（%）", ylab = "期望成本（萬）")\nlines(fpr * 100, cost08, col = "#3E6B53")\nabline(v = p_upper * 100, lty = 2, col = "#6B2F2C")\nabline(v = diff_fn / (neg * c_fp) * 100, lty = 3, col = "#1D252D")\nlegend("topleft", legend = c("門檻 0.5", "門檻 0.8", "95% 上限", "兩邊一樣貴"), col = c("#B87333", "#3E6B53", "#6B2F2C", "#1D252D"), lty = c(1, 1, 2, 3))',
   }
 }
 
@@ -244,7 +281,7 @@ export function taskR4(extra: Tele[]): RTask {
   const lines = [
     `prior <- c(bulkhead = ${rNum(t.dropout.prior[0])}, jammer = ${rNum(t.dropout.prior[1])}, battery = ${rNum(t.dropout.prior[2])})`,
     telR(),
-    '# 每種遙測長成這樣的機率（概似）：依序是艙壁、干擾、電池',
+    '# 每條紀錄長成這樣的機率：依序是艙壁、干擾、電池',
     `l_aud  <- ${rVec(L.audio)}`,
     `l_rssi <- ${rVec(L.rssi)}`,
     ...(ex.includes('noise') ? [`l_noise <- ${rVec(L.noise)}`, `l_ripple <- ${rVec(L.ripple)}   # 雜訊底上那 4 秒雷達漣漪：三種原因都一樣會有`] : []),
@@ -254,51 +291,52 @@ export function taskR4(extra: Tele[]): RTask {
   const chips =
     ex.length === 0
       ? [
-          { v: '1', zh: '沒有別的遙測' },
-          { v: 'l_aud', zh: '再乘一次音訊' },
+          { v: '1', zh: '沒有別的紀錄' },
+          { v: 'l_aud', zh: '再乘一次聲音' },
         ]
       : [
-          { v: answer, zh: '米洛拉出的遙測' },
-          ...(ex.includes('noise') ? [{ v: 'l_ripple', zh: '雷達漣漪' }] : [{ v: 'l_aud', zh: '再乘一次音訊' }]),
-          { v: '1', zh: '不用別的遙測' },
+          { v: answer, zh: '米洛拉出的紀錄' },
+          ...(ex.includes('noise') ? [{ v: 'l_ripple', zh: '雷達漣漪' }] : [{ v: 'l_aud', zh: '再乘一次聲音' }]),
+          { v: '1', zh: '不用別的紀錄' },
         ]
   return {
     id: 'ch4_r4',
-    goal: '二十秒斷訊：金屬艙壁、干擾器，還是耳機電池？',
-    logTitle: 'R 實作 4｜22:01 梯井斷訊：三種原因的後驗機率',
+    goal: '奧斯卡斷訊 20 秒：是金屬艙壁、干擾器，還是耳機沒電？',
+    logTitle: 'R 實作 4｜梯井斷訊是哪一種原因',
     brief: {
-      title: '斷訊貝氏診斷 ・ R 實作 4',
+      title: '斷訊的原因 ・ R 實作 4',
       lines: [
-        'prior＝三種原因的事前機率；l_＝每條遙測在三種原因下長成這樣的機率（概似）。',
-        `預設只有音訊與訊號強度；${ex.length ? `米洛另外拉了 ${ex.map((x) => TELE_ZH[x]).join('、')}。` : '米洛沒有另外拉遙測。'}`,
+        'prior＝還沒看紀錄之前，三種原因各有多可能；l_ 開頭的＝每一條紀錄在三種原因下，長成現在這樣的機率。',
+        `預設只有聲音和訊號強度；${ex.length ? `米洛另外拉了 ${ex.map((x) => TELE_ZH[x]).join('、')}。` : '米洛沒有另外拉紀錄。'}`,
       ],
       note: '想先看資料？切到「自由試跑」打 tel、prior * l_aud；試跑不計分。',
     },
     setup: lines.join('\n'),
-    template: `# 事前乘上每一條遙測的概似，再除以總和\nraw_post <- prior * l_aud * l_rssi * ⟦extra⟧\npost <- raw_post / ⟦norm⟧(raw_post)\nround(post, 4)`,
+    template: `# 事前乘上每一條紀錄的機率，再換成加起來是 1 的比例\nraw_post <- prior * l_aud * l_rssi * ⟦extra⟧\npost <- ⟦norm⟧(raw_post)\nround(post, 4)`,
     blanks: [
       { id: 'extra', answer, chips },
       {
         id: 'norm',
-        answer: 'sum',
+        answer: 'prop.table',
         chips: [
+          { v: 'prop.table', zh: '換成比例（加起來是 1）' },
           { v: 'sum', zh: '加總' },
           { v: 'max', zh: '最大值' },
-          { v: 'length', zh: '個數' },
         ],
       },
     ],
-    freeStart: '# 目標：post ＝ 艙壁、干擾、電池三種原因的後驗機率（加起來是 1）\n# 可用：prior、tel、l_aud、l_rssi' + (ex.length ? `、${ex.map((x) => `l_${x}`).join('、')}` : '') + '\n',
-    concept: '三種原因都會讓音訊瞬間靜音，那條證據的概似幾乎一樣，乘進去等於沒乘。真正能分辨的是訊號怎麼掉：一層一層掉的是艙壁。',
-    syntax: '向量逐項相乘：prior * l_aud；除以 sum() 讓三個數加起來等於 1。',
+    freeStart: '# 目標：post ＝ 看過紀錄之後，艙壁、干擾、電池三種原因各有多可能（加起來是 1）\n# 可用：prior、tel、l_aud、l_rssi' + (ex.length ? `、${ex.map((x) => `l_${x}`).join('、')}` : '') + '\n',
+    concept: '三種原因都會讓聲音一下子斷掉，這條紀錄在三種原因下的機率幾乎一樣，乘進去等於沒乘。真正分得出來的是訊號怎麼掉：一層一層往下掉的是金屬艙壁。',
+    syntax: 'prior * l_aud 會把三個數一個對一個相乘。prop.table() 把一排數字換成比例，三個數加起來等於 1。',
     check: (it) => {
       const v = get(it, 'post')
-      if (!v || v.length !== 3) return '請把三種原因的後驗機率存進 post（三個數）。'
+      if (v && v.length === 1) return `post 只剩一個數 ${fmt(v[0])}：加總或取最大值會把三個數併成一個。要的是三個加起來是 1 的比例，用 prop.table()。`
+      if (!v || v.length !== 3) return '請把三種原因各有多可能存進 post（三個數）。'
       if (post.every((p, i) => close(v[i], p))) return true
       const s = v.reduce((a, b) => a + b, 0)
-      if (!close(s, 1, 1e-6)) return `post 加起來是 ${fmt(s)}：還沒除以總和。後驗三個數要加起來等於 1。`
-      if (close(v[0], t.dropout.posteriors.default[0]) && ex.length) return `post 艙壁 ${fmt(v[0])}：米洛拉出來的遙測沒有乘進去。雷達漣漪三種原因都一樣，它不是證據。`
-      return `post 艙壁 ${fmt(v[0])}，跟遙測對不上。`
+      if (!close(s, 1, 1e-6)) return `post 加起來是 ${fmt(s)}：還沒換成比例。三個數要加起來等於 1，用 prop.table()。`
+      if (close(v[0], t.dropout.posteriors.default[0]) && ex.length) return `post 艙壁 ${fmt(v[0])}：米洛拉出來的紀錄沒有乘進去。雷達漣漪三種原因都一樣，它分不出是哪一種。`
+      return `post 艙壁 ${fmt(v[0])}，跟紀錄對不上。`
     },
     after:
       'plot(tel$sec, tel$rssi, type = "l", col = "#6B2F2C", ylim = c(-100, -55), main = "22:01 梯井斷訊：訊號強度與雜訊底", xlab = "22:01:00 之後幾秒", ylab = "dBm")\nlines(tel$sec, tel$noise, col = "#3E6B53")\nabline(h = -97 + 14, lty = 2, col = "#B87333")',
@@ -311,22 +349,32 @@ export function taskR5(): RTask {
   const h = t.harbor.r5
   return {
     id: 'ch4_r5',
-    goal: '22:30 開合橋：照晴天模型和雨天模型，這一段撞上開橋的機率各是多少？',
-    logTitle: 'R 實作 5｜鹽倉開合橋：晴天與雨天的對數常態',
+    goal: '22:30 開合橋就要打開：照晴天和雨天的估法，各有多少機會趕不上？',
+    logTitle: 'R 實作 5｜開合橋趕不趕得上',
     brief: {
-      title: '對數常態開橋機率 ・ R 實作 5',
+      title: '開橋前趕不趕得上 ・ R 實作 5',
       lines: [
-        '鹽倉街口到開合橋：晴天中位數 m_dry＝3.0 分、對數標準差 s_dry＝0.10；22:25:48 出發，還剩 t_limit＝4.2 分。',
-        '雨天模型：中位數乘 M_rain、對數標準差乘 S_rain（借鄰港去年的雨夜倍率）。',
+        '鹽倉街口到開合橋，晴天一般要 m_dry＝3.0 分鐘，s_dry＝0.10 是快慢的幅度（取對數之後的標準差）；22:25:48 出發，離開橋還剩 t_limit＝4.2 分鐘。',
+        '雨天：時間乘 M_rain、幅度乘 S_rain，這兩個倍率是借鄰港去年雨夜的。',
       ],
-      note: '想先看資料？切到「自由試跑」打 z_e1a、z_e2a（前兩段的殘差 z 值）；試跑不計分。',
+      note: '想先看資料？切到「自由試跑」打 z_e1a、z_e2a（前兩段比估的慢了幾個標準差）；試跑不計分。',
     },
     setup: `# 鹽倉街口到開合橋這一段：晴天中位數 3.0 分、對數標準差 0.10；22:25:48 出發，還剩 4.2 分鐘開橋\nm_dry <- 3.0\ns_dry <- 0.10\nM_rain <- 1.30\nS_rain <- 1.50\nt_limit <- 4.2\n# 前兩段實跑的殘差 z 值（晴天模型、雨天模型）\nz_e1a <- c(dry = ${rNum(h.z_e1a_dry)}, rain = ${rNum(h.z_e1a_rain)})\nz_e2a <- c(dry = ${rNum(h.z_e2a_dry)}, rain = ${rNum(h.z_e2a_rain)})`,
     template:
-      '# 晴天模型：這一段跑超過 t_limit 分鐘（撞上開橋）的機率\np_dry <- ⟦ln_fn⟧(t_limit, meanlog = log(m_dry), sdlog = s_dry, lower.tail = FALSE)\n# 雨天模型：中位數乘雨夜倍率、對數標準差乘 S_rain\np_rain <- plnorm(t_limit, meanlog = log(m_dry * ⟦M⟧), sdlog = s_dry * S_rain, lower.tail = ⟦tail⟧)\nround(c(p_dry = p_dry, p_rain = p_rain), 6)',
+      '# 晴天模型：這一段跑超過 t_limit 分鐘（撞上開橋）的機率\np_dry <- ⟦ln_fn⟧(t_limit, meanlog = log(m_dry), sdlog = s_dry, lower.tail = FALSE)\n# 雨天模型：中位數乘雨夜倍率、對數標準差乘 S_rain\np_rain <- ⟦ln_fn_rain⟧(t_limit, meanlog = log(m_dry * ⟦M⟧), sdlog = s_dry * S_rain, lower.tail = ⟦tail⟧)\nround(c(p_dry = p_dry, p_rain = p_rain), 6)',
     blanks: [
       {
         id: 'ln_fn',
+        answer: 'plnorm',
+        chips: [
+          { v: 'plnorm', zh: '對數常態累積機率' },
+          { v: 'pnorm', zh: '常態累積機率' },
+          { v: 'dlnorm', zh: '對數常態密度' },
+        ],
+      },
+      // 第二行原本直接印出 plnorm，等於把第 1 格的答案寫在下一行。改成同一組選項的空格（CH4_ART_Claude.md 第 4 節）
+      {
+        id: 'ln_fn_rain',
         answer: 'plnorm',
         chips: [
           { v: 'plnorm', zh: '對數常態累積機率' },
@@ -339,7 +387,7 @@ export function taskR5(): RTask {
         answer: 'M_rain',
         chips: [
           { v: 'M_rain', zh: '雨夜的時間倍率' },
-          { v: 'S_rain', zh: '雨夜的離散倍率' },
+          { v: 'S_rain', zh: '雨夜的幅度倍率' },
           { v: '1', zh: '不乘倍率' },
         ],
       },
@@ -353,21 +401,23 @@ export function taskR5(): RTask {
       },
     ],
     freeStart: '# 目標：p_dry、p_rain ＝ 晴天／雨天模型下這一段跑超過 t_limit 分鐘的機率\n# 可用：m_dry、s_dry、M_rain、S_rain、t_limit、z_e1a、z_e2a\n',
-    concept: '行車時間不會是負的，而且慢的那一側拖得比較長，所以用對數常態。前兩段在晴天模型下 z 都超過 2.8，模型本身錯了，不是我們運氣差。',
+    concept: '開車的時間不會是負的，塞起來又可能拖很久，慢的那一邊拖得比較長，所以用對數常態。前兩段都比晴天的估法慢了快三個標準差，是晴天的估法不適用今晚，不是我們運氣差。',
     syntax: 'plnorm(q, meanlog = , sdlog = , lower.tail = FALSE) 給「超過 q」的機率。',
     check: (it) => {
       const d = one(get(it, 'p_dry'))
       const r = one(get(it, 'p_rain'))
-      if (d === null) return '請把晴天機率存進 p_dry。'
+      if (d === null) return '請把晴天趕不上的機率存進 p_dry。'
       if (!close(d, h.p_dry, 1e-7)) {
-        if (d < 1e-12) return `p_dry 幾乎是 0：把分鐘直接丟進常態分布了。時間要先取對數，用對數常態。`
-        return `p_dry 算出 ${fmt(d, 6)}，跟晴天模型對不上。`
+        if (d < 1e-12) return `p_dry 幾乎是 0：分鐘數直接套了常態分布。行車時間要先取對數，用對數常態。`
+        return `p_dry 算出 ${fmt(d, 6)}，跟晴天的估法對不上。`
       }
-      if (r === null) return '請把雨天機率存進 p_rain。'
+      if (r === null) return '請把雨天趕不上的機率存進 p_rain。'
       if (close(r, h.p_rain)) return true
-      if (close(r, h.p_rain_lower)) return `p_rain 算出 ${fmt(r)}：那是來得及的機率。我們要的是撞上開橋那一邊，lower.tail = FALSE。`
-      if (close(r, 1 - h.p_rain_lower) === false && r < 0.05) return `p_rain 算出 ${fmt(r, 6)}：中位數沒乘上雨夜倍率，還是晴天的車流。`
-      return `p_rain 算出 ${fmt(r)}，跟雨天模型對不上。`
+      if (close(r, h.p_rain_lower)) return `p_rain 算出 ${fmt(r)}：那是趕得上的機率。我們要的是趕不上的那一邊，lower.tail = FALSE。`
+      // 第二行的空格選了 pnorm：小到不像「沒乘倍率」（0.0124），用原本那句對不上，不要誤導成倍率的問題
+      if (r < 1e-3) return `p_rain 算出 ${fmt(r, 6)}，跟雨天的估法對不上。`
+      if (close(r, 1 - h.p_rain_lower) === false && r < 0.05) return `p_rain 算出 ${fmt(r, 6)}：時間沒乘上雨夜倍率，算的還是晴天。`
+      return `p_rain 算出 ${fmt(r)}，跟雨天的估法對不上。`
     },
     after:
       'xs <- seq(2, 6.5, by = 0.02)\nplot(xs, dlnorm(xs, log(m_dry * M_rain), s_dry * S_rain), type = "l", col = "#3E6B53", ylim = c(0, 1.45), main = "往開合橋這一段的行車時間", xlab = "分鐘", ylab = "密度")\nlines(xs, dlnorm(xs, log(m_dry), s_dry), col = "#B87333")\nabline(v = t_limit, lty = 2, col = "#6B2F2C")\nlegend("topright", legend = c("雨天模型", "晴天模型", "22:30 開橋"), col = c("#3E6B53", "#B87333", "#6B2F2C"), lty = c(1, 1, 2))',
@@ -375,8 +425,12 @@ export function taskR5(): RTask {
 }
 
 // ----------------------------------------------------------------- R6：驗證表斷崖
+/** 抓到這麼多列才看得到第 279、280 列之間的斷層（等於 Ch4Workstation 的 CLIFF_ROWS，檢查會對） */
+export const R6_CLIFF_ROWS = 280
 export function taskR6(rows: number): RTask {
   const n = Math.max(1, Math.min(600, rows))
+  // 沒抓到 280 列：概念提示和圖的標題不能照全表寫（製作人 2026-12-19）
+  const cliff = n >= R6_CLIFF_ROWS
   const sc = capturedScores(n)
   const sorted = [...sc].sort((a, b) => b - a)
   const mid = sorted.filter((s) => s >= 0.2 && s < 0.6).length
@@ -419,7 +473,9 @@ export function taskR6(rows: number): RTask {
       },
     ],
     freeStart: '# 目標：mid_cnt ＝ 分數落在 0.2 到 0.6 的人數；max_gap ＝ 排好的分數相鄰最大落差\n# 可用：kestrel_cap（kestrel_score、label）\n',
-    concept: '一個真的在打分數的模型，分數會連續分布。正例全在 0.613 以上、負例全在 0.136 以下，中間一個人都沒有，這張表像是先知道答案再排的。',
+    concept: cliff
+      ? '一個真的在打分數的模型，分數會連續分布。正例全在 0.613 以上、負例全在 0.136 以下，中間一個人都沒有，這張表像是先知道答案再排的。'
+      : '一個真的在打分數的模型，分數會連續分布。抓到的這幾列全在 0.6 以上，還看不出中間有沒有人。',
     syntax: 'sort(x, decreasing = TRUE) 由大到小；diff(x) 相鄰兩項相減；sum(條件) 數有幾個 TRUE。',
     check: (it) => {
       const m = one(get(it, 'mid_cnt'))
@@ -433,6 +489,6 @@ export function taskR6(rows: number): RTask {
       if (close(g, gap, 1e-9)) return true
       return `max_gap 算出 ${fmt(g)}：要先把相鄰兩個分數相減，再取絕對值的最大值。`
     },
-    after: 'hist(kestrel_cap$kestrel_score, breaks = seq(0, 1, by = 0.1), col = "#B87333", border = "#1D252D", main = "紅隼分數十區間：中間沒有人", xlab = "紅隼分數", ylab = "人數")',
+    after: `hist(kestrel_cap$kestrel_score, breaks = seq(0, 1, by = 0.1), col = "#B87333", border = "#1D252D", main = "${cliff ? '紅隼分數十區間：中間沒有人' : `紅隼分數十區間：只抓到前 ${n} 列`}", xlab = "紅隼分數", ylab = "人數")`,
   }
 }

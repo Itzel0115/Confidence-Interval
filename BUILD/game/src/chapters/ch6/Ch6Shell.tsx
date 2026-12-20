@@ -1,6 +1,6 @@
 // CH6 工作站外殼：直接掛載共用 WorkstationShell。
 // 無 R 任務時 76fr 24fr 寬屏（hideCenter）；寫 R 時 30fr 48fr 22fr 三欄（writingR）。
-// 右欄相紙依目前說話者切換：奧斯卡／艾達用奧斯卡相紙，其餘配角用各自肖像，6E 的薩賓娜用冷灰空白框。
+// 右欄相紙依目前說話者切換：奧斯卡／艾達用奧斯卡相紙，其餘配角用各自肖像，6E 的海爾用冷灰空白框。
 import { useCallback, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { OscarPortrait, SceneClock } from '../../components/Comms'
@@ -12,13 +12,14 @@ import type { RTask } from '../../rlab/tasks'
 import { useRLab } from '../../rlab/RLab'
 import type { Ch6PortraitId } from './Plates'
 import { SabineBlankFrame, SpeakerCard } from './Plates'
+import { MapButton, ShipMapOverlay } from './Stage6'
 
 export const CH6_STEPS: DossierStep[] = [
   { id: 0, code: '6A', label: '壹 下毒配置' },
   { id: 1, code: '6B', label: '貳 晚宴示範' },
   { id: 2, code: '6C', label: '參 清除競速' },
   { id: 3, code: '6D', label: '肆 硬碟對齊' },
-  { id: 4, code: '6E', label: '伍 另一把椅子' },
+  { id: 4, code: '6E', label: '伍 隔海對局' },
 ]
 
 const SPEAKER_PORTRAIT: Partial<Record<string, Ch6PortraitId>> = {
@@ -29,6 +30,7 @@ const SPEAKER_PORTRAIT: Partial<Record<string, Ch6PortraitId>> = {
   PELL: 'pell',
   KROLL: 'kroll',
   SELWYN: 'selwyn',
+  ANDRE: 'andre',
   FINK: 'fink',
   RAINER: 'rainer',
   TEODOR: 'teodor_phone',
@@ -58,6 +60,7 @@ export function Ch6Shell({
   toast,
   sabineBlank,
   stageOverlay,
+  portrait,
 }: {
   step: number
   title: string
@@ -73,6 +76,8 @@ export function Ch6Shell({
   toast?: string | null
   sabineBlank?: boolean
   stageOverlay?: ReactNode
+  /** 換掉右欄相紙（例如場五海爾切進頻道時的 A141） */
+  portrait?: ReactNode
 }) {
   const eng = useEngine()
   const lab = useRLab()
@@ -84,13 +89,19 @@ export function Ch6Shell({
       focus={showR ? 'center' : 'left'}
       writingR={showR}
       hideCenter={!showR}
+      topExtra={<MapButton />}
       leftLabel="現場情報"
-      left={left}
+      left={
+        <div className="relative flex min-h-0 flex-1 flex-col">
+          {left}
+          <ShipMapOverlay />
+        </div>
+      }
       goal={goal}
       clock={<SceneClock label={clock} sub={clockSub} progress={progress} />}
       portraitCompact={compact}
-      portrait={<Ch6Portrait compact={compact} sabineBlank={sabineBlank} />}
-      statusNote={statusNote ?? (lab.task ? <span className="font-serif-tc text-[11px] text-[#8E9BA3]">寫程式時，現場時鐘會暫停</span> : undefined)}
+      portrait={portrait ?? <Ch6Portrait compact={compact} sabineBlank={sabineBlank} />}
+      statusNote={statusNote ?? (lab.task ? <span className="font-serif-tc text-[12px] text-[#8E9BA3]">寫程式時，現場時鐘會暫停</span> : undefined)}
       toast={toast}
       rightActions={rightActions}
       dossierSteps={rightActions || eng.choice ? undefined : CH6_STEPS}
@@ -107,7 +118,7 @@ export function Ch6Shell({
 export function ActionCard({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2 bg-[#111820]/85 px-3 py-2.5 shadow-[0_4px_14px_rgba(0,0,0,0.35)]">
-      <div className="font-serif-tc text-[11px] tracking-[0.22em] text-[#8E9BA3]">{title}</div>
+      <div className="font-serif-tc text-[12px] tracking-[0.22em] text-[#8E9BA3]">{title}</div>
       {children}
     </div>
   )

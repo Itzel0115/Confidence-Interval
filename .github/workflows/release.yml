@@ -1,0 +1,58 @@
+name: Build game and publish v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: game-release
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify game and build static site
+        working-directory: BUILD/game
+        run: |
+          npm ci
+          npm run check
+          npm run typecheck
+          npm run build
+      - name: Publish versioned game archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view v1.0.0 >/dev/null 2>&1; then
+            (cd BUILD/game/dist && zip -qr "$RUNNER_TEMP/Confidence-Interval-web.zip" .)
+            gh release create v1.0.0 "$RUNNER_TEMP/Confidence-Interval-web.zip" docs/game/preview.mp4 --target "$GITHUB_SHA" --title "信賴區間 · Confidence Interval v1.0.0" --notes-file CHANGELOG.md
+          fi
+      - name: Stage static files on gh-pages
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          touch BUILD/game/dist/.nojekyll
+          export GIT_INDEX_FILE="$RUNNER_TEMP/pages-index"
+          git -C BUILD/game/dist --git-dir="$GITHUB_WORKSPACE/.git" --work-tree="$GITHUB_WORKSPACE/BUILD/game/dist" add -f --all -- .
+          tree=$(git write-tree)
+          git ls-tree --name-only "$tree" | grep -x index.html
+          test "$(git ls-tree -r --name-only "$tree" | wc -l)" -eq "$(find BUILD/game/dist -type f | wc -l)"
+          parent=()
+          if git ls-remote --exit-code origin refs/heads/gh-pages; then
+            git fetch origin gh-pages
+            parent=(-p FETCH_HEAD)
+          fi
+          site=$(git commit-tree "$tree" "${parent[@]}" -m "Build game from $GITHUB_SHA")
+          git push origin "$site:refs/heads/gh-pages"
+      - name: Check Pages configuration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages" -f 'source[branch]=gh-pages' -f 'source[path]=/' --jq .html_url || echo '::warning::Select gh-pages / (root) in Settings > Pages.'
+          fi

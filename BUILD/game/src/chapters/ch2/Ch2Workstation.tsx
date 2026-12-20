@@ -1,6 +1,7 @@
 // CH2 工作站（直接掛載 WorkstationShell）：
 // kestrel＝第二幕 R1 入境底數 → R2 紅隼基率（放反＝電話簿）→ 給處長一句話 → R3 長期平均 95% t 區間＋三滑桿 → 醫院內線；
-// calib＝第四幕 R4 命中率 5:1 → 「直接值 5 倍嗎？」→ 核對頁 → R5 真實倍率 → R6 95% 區間森林圖＋搭檔判讀卡 → SC2-07 二十面骰 → SC2-08 領帶。
+// calib＝第四幕 R4 命中率 5:1 → 「直接值 5 倍嗎？」→ 核對頁 → R5 真實倍率 → R6 95% 區間森林圖＋搭檔判讀卡
+//   → 回電決定（CH2_069 之後：刻度、擴音電話或接送單；callback33.ts）→ SC2-07 二十面骰 → SC2-08 領帶。
 import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { audio } from '../../audio/AudioManager'
@@ -12,6 +13,7 @@ import type { Ch2State } from '../../engine'
 import type { GridData } from '../../rlab/PlotPane'
 import { useRLab } from '../../rlab/RLab'
 import type { RTask } from '../../rlab/tasks'
+import { solution } from '../../rlab/tasks'
 import { ch2Env, describeCh2, sp2 } from './data'
 import type { ReadType } from './data'
 import { CLAIM, KestrelGrid } from './KestrelGrid'
@@ -19,7 +21,15 @@ import type { GridParams, GridStage } from './KestrelGrid'
 import { BlueNotebook, PartnerCard } from './Notebook'
 import type { NotebookPage } from './Notebook'
 import { SidePortrait } from './Plates'
-import { PPV_SIM_PLOT, playerScenarioR, taskR1, taskR2, taskR3, taskR4, taskR5, taskR6 } from './tasks'
+import { taskR4, taskR5, taskR6 } from './tasks'
+import { Files31 } from './Files31'
+import { did32, foldSeen32 } from './n32'
+import { clearCh2Checkpoint, saveCh2Checkpoint } from './start'
+import { AMBRA_LINES, ambraIndex, gridCaption, initialAmbra, priorLine } from './ambra33'
+import type { AmbraChoice, AmbraState, Prior } from './ambra33'
+import { CallbackTray, CardTonight } from './Callback33'
+import { CALIB_ASK, CALIB_FIVE, CALIB_LINES as CL, TIE_OPTIONS } from './calib33'
+import type { TrayStage } from './Callback33'
 
 export const CH2_STEPS: DossierStep[] = [
   { id: 0, code: '壹', label: '壹 核對每週旅客數' },
@@ -27,7 +37,6 @@ export const CH2_STEPS: DossierStep[] = [
   { id: 2, code: '參', label: '參 藍色筆記本分組' },
   { id: 3, code: '肆', label: '肆 校準判讀卡與登船' },
 ]
-const SWAPPED_CHUNK = '# 第一次把敏感度和誤報率放反：名單變成電話簿\nswapped_len <- 7 * 0.002 + (3500 - 7) * 0.93\nround(swapped_len, 1)'
 type CastId = 'rainer' | 'milo' | 'teodor_phone' | 'fink'
 const PORTRAIT_OF: Partial<Record<string, CastId>> = { RAINER: 'rainer', MILO: 'milo', TEODOR: 'teodor_phone', FINK: 'fink' }
 const CAST_PLACE: Record<CastId, string> = { rainer: '2304 室・簡報桌', milo: '2304 室・技術台', teodor_phone: '市立醫院・聽筒', fink: '走廊' }
@@ -38,7 +47,12 @@ const clockProgress = (hhmm: string) => {
   return (h * 60 + m - 19 * 60) / (21 * 60 + 10 - 19 * 60)
 }
 
+/** CH2 工作站：kestrel＝3.1《十四份檔案》（Kestrel31）；calib＝第四幕（原樣保留） */
 export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
+  return act === 'kestrel' ? <Files31 /> : <CalibWorkstation act="calib" />
+}
+
+function CalibWorkstation({ act }: { act: 'kestrel' | 'calib' }) {
   const eng = useEngine()
   const lab = useRLab()
   const labRef = useRef(lab)
@@ -57,35 +71,27 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
 
   const [clock, setClock] = useState(act === 'kestrel' ? '19:20' : '20:20')
   const [step, setStep] = useState(act === 'kestrel' ? 0 : 2)
-  const [toast, setToastState] = useState<string | null>(null)
-  const toastTimer = useRef<number | null>(null)
-  const showToast = useCallback((msg: string, ms = 3400) => {
-    if (toastTimer.current) window.clearTimeout(toastTimer.current)
-    setToastState(msg)
-    toastTimer.current = window.setTimeout(() => {
-      toastTimer.current = null
-      setToastState(null)
-    }, ms)
-  }, [])
-  useEffect(() => () => void (toastTimer.current && window.clearTimeout(toastTimer.current)), [])
-  // 第二幕
-  const [gridStage, setGridStage] = useState<GridStage>(0)
-  const [trap, setTrap] = useState(false)
-  const trapSeen = useRef(false)
-  const [sliders, setSliders] = useState(false)
+  const [toast] = useState<string | null>(null)
+  // 第二幕（3.1 起由 Files31 接手；這裡只剩第四幕會用到的版面狀態）
+  const [gridStage] = useState<GridStage>(0)
+  const [trap] = useState(false)
+  const [sliders] = useState(false)
   const [params, setParams] = useState<GridParams>(CLAIM)
   const paramsRef = useRef(params)
   paramsRef.current = params
   const triedRef = useRef<GridParams | null>(null)
   const finishRef = useRef<(() => void) | null>(null)
-  const [canFinish, setCanFinish] = useState(false)
-  const [ringing, setRinging] = useState(false)
+  const [canFinish] = useState(false)
+  const [ringing] = useState(false)
   const answerRef = useRef<(() => void) | null>(null)
   const [gridData, setGridData] = useState<GridData | null>(null)
   // 第四幕
   const [nbPage, setNbPage] = useState<NotebookPage>('log')
   const [nbGroup, setNbGroup] = useState<ReadType | 'all'>('all')
-  const [checkOpen, setCheckOpen] = useState(false)
+  // 3.2 在藍本裡已攤開過第 3 頁：一開始就能翻，不再閃、不再播 CH2_058
+  const n32 = eng.gs.ch2.n32
+  const folded32 = !!n32 && foldSeen32(n32)
+  const [checkOpen, setCheckOpen] = useState(folded32)
   const [flash, setFlash] = useState(false)
   const [card, setCard] = useState<'none' | 'shown' | 'locked'>('none')
   const [callLive, setCallLive] = useState(act === 'calib')
@@ -93,6 +99,15 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
   /** 解完 R 題、圖紙剛產出：緊接討論該圖紙的對話期間中欄維持寬敞（48fr），直到劇情要玩家操作左欄才放手 */
   const [hold, setHold] = useState(false)
   const missionAck = useRef<(() => void) | null>(null)
+  // 回電決定：刻度（判讀卡下方）、卡上的鉛筆數字、中欄的擴音電話與接送單
+  const [ticks, setTicks] = useState(false)
+  const [cbPrior, setCbPrior] = useState<Prior | null>(null)
+  const [tray, setTray] = useState<TrayStage | null>(null)
+  const [slipPencil, setSlipPencil] = useState(false)
+  /** 下半頁是當場翻出來的（讀檔回來就直接攤開，不再翻一次） */
+  const [unfold, setUnfold] = useState(false)
+  const priorRes = useRef<((p: Prior) => void) | null>(null)
+  const choiceRes = useRef<((c: AmbraChoice) => void) | null>(null)
 
   // 左監視器＝全螢幕動態漫畫展開起點
   const monitorRef = useCallback(
@@ -107,89 +122,97 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
     await s.until(labRef.current.request(t))
     setHold(true)
   }
-  const onTrap = useCallback(
-    (fp: number) => {
-      setTrap(true)
-      setCh2({ trap: true })
-      if (!trapSeen.current) {
-        trapSeen.current = true
-        labRef.current.record('R 實作 2｜先放反的版本：電話簿', SWAPPED_CHUNK)
-        showToast(`名單 ${Math.round(fp).toLocaleString('en-US')} 人——放反了`, 3200)
-        engRef.current.say('CH2_029', { auto: true }).catch(() => undefined)
-      }
-    },
-    [setCh2, showToast],
-  )
   const onParams = useCallback((p: GridParams) => {
     setParams(p)
     if (p.ours !== CLAIM.ours || p.sens !== CLAIM.sens || p.fpr !== CLAIM.fpr) triedRef.current = p
   }, [])
 
-  // ---------------------------------------------------------------- 第二幕
-  useSequence(
-    async (s) => {
-      if (act !== 'kestrel') return
-      audio.setRain('indoor')
-      await s.wait(600)
-      await s.say('CH2_021', 'CH2_022')
-      await runTask(s, taskR1())
-      await s.say('CH2_023')
-      setClock('19:40')
-      setStep(1)
-      await s.say('CH2_024', 'CH2_025')
-      setHold(false)
-      setGridStage(1)
-      await s.say('CH2_026', 'CH2_027', 'CH2_028')
-      await runTask(s, taskR2((fp) => onTrap(fp)))
-      setTrap(false)
-      setGridStage(2)
-      const B = sp2().grid_scenarios.baseline_7_02_93
-      setGridData({
-        probs: [B.ppv, 1 - B.ppv],
-        labels: ['我們的人', '無辜旅客'],
-        colors: ['#6B2F2C', '#B87333'],
-        seed: 20261120,
-        caption: `名單上每 1,000 人：約 ${Math.round(B.ppv * 1000)} 個是我們的人`,
-      })
-      // 網格亮出後留一口氣，再回給處長
-      await s.wait(900)
-      const r = (await s.ask(
-        [
-          { id: 'A', label: '「它每週交出十四個名字，一半是我們的人。」' },
-          { id: 'B', label: '「我們在那邊的人，十個裡它抓得到九個。」' },
-          { id: 'C', label: '「如果它沒吹牛：每週十四個名字，一半是我們的人。」' },
-        ],
-        '回給處長一句話',
-      )) as 'A' | 'B' | 'C'
-      setCh2({ reply: r })
-      if (r === 'B') await s.say('CH2_030B', 'CH2_032B', 'CH2_033B', 'CH2_034B')
-      else await s.say(`CH2_030${r}`, `CH2_031${r}`, 'CH2_032AC', 'CH2_033AC', 'CH2_034AC')
-      // R3 開場：先收掉 R2 的千次網格，圖紙只留這一題
-      setGridData(null)
-      await runTask(s, taskR3())
-      setHold(false)
-      setSliders(true)
-      setCanFinish(true)
-      showToast('左邊的網格可以拉了：我們的人、誤報率、辨識準確率', 3600)
-      await s.until(new Promise<void>((res) => (finishRef.current = res)))
-      setCanFinish(false)
-      setParams(CLAIM)
-      // 結束試算：此時才清屏（R3 的 t.test 結果一直留到這裡），再跑四組「如果」
-      labRef.current.clearView()
-      const tried = triedRef.current
-      if (tried) labRef.current.exec(playerScenarioR(tried.ours, tried.sens, tried.fpr), 'R 實作 3｜妳在網格上拉的情境')
-      labRef.current.exec(PPV_SIM_PLOT, 'R 實作 3｜四組「如果」：名單佔比')
-      setHold(true)
-      await s.say('CH2_035', 'CH2_035b', 'CH2_036', 'CH2_037', 'CH2_037b', 'CH2_038', 'CH2_039', 'CH2_040')
-      setClock('20:05')
-      setHold(false)
-      setRinging(true)
-      audio.phoneRing()
-      await s.until(new Promise<void>((res) => (answerRef.current = res)))
-      go('CH2_HUB_NOTEBOOK')
-    },
-    [act],
-  )
+  // 第二幕（舊 R1～R3、CH2_021～040、三條滑桿）已由 3.1《十四份檔案》取代：見 Kestrel31.tsx
+
+  // ---------------------------------------------------------------- 回電決定（CH2_069 之後、CH2_070 之前）
+  /** 3.2 已交棒（n32 停在 handoff、沒有待播字幕）才存：QA 直跳或沒有 3.2 存檔時不寫，免得蓋掉別段的存檔 */
+  const saveAmbra = (p: Partial<AmbraState>): AmbraState => {
+    const g = engRef.current.gsRef.current.ch2
+    const next: AmbraState = { ...(g.ambra ?? initialAmbra(labRef.current.fails, labRef.current.log)), ...p }
+    const ch2 = { ...g, ambra: next }
+    setCh2({ ambra: next })
+    if (g.n32?.at === 'handoff' && !g.n32.pending.length) saveCh2Checkpoint('CH2_HUB_NOTEBOOK', ch2)
+    return next
+  }
+  /** 中欄格點圖：玩家選了事前之後改用他選的數字（還沒選照舊用事前三成） */
+  const gridFor = (prior: Prior | null): GridData => {
+    const g = gridCaption(prior, sp2().calibration[0])
+    return { probs: [g.p, 1 - g.p], labels: ['真的在說謊', '其實沒有'], colors: ['#6B2F2C', '#8A9095'], seed: 20261120, caption: g.caption }
+  }
+  /** 讀檔直接回回電決定：R4～R6 已做完，判讀卡蓋好章、核對頁攤開、醫院那頭已掛斷 */
+  const restoreCard = () => {
+    setCheckOpen(true)
+    setStep(3)
+    setGridData(gridFor(engRef.current.gsRef.current.ch2.ambra?.prior ?? null))
+    // R6 的森林圖也補回中欄：R4～R6 的標準解靜默重跑一次（不寫進匯出腳本，紀錄由 ambra.log 接回）
+    for (const t of [taskR4(), taskR5(), taskR6()]) {
+      const after = typeof t.after === 'string' ? t.after : ''
+      labRef.current.exec([t.setup, solution(t), after].filter(Boolean).join('\n'), t.logTitle ?? t.id, { record: false, quiet: true })
+    }
+    labRef.current.setOutTab('plot')
+    setCard('locked')
+    setNbPage('card')
+    setHold(false)
+    setCallLive(false)
+    setCh2({ partnerCard: { lying: 4.0, nervous: 1.5, gut: 1.0 } })
+  }
+  const callback = async (s: Seq) => {
+    let a = engRef.current.gsRef.current.ch2.ambra ?? saveAmbra({})
+    if (a.prior) setCbPrior(a.prior)
+    if (ambraIndex(a.at) >= ambraIndex('offer')) setTray(a.choice ?? 'offer')
+    if (a.at === 'done') {
+      setSlipPencil(a.choice === 'call')
+      return
+    }
+    // 1、2：米洛問、艾達想；刻度出現在判讀卡下方
+    if (a.at === 'intro') {
+      setNbPage('card')
+      await s.say(...AMBRA_LINES.intro)
+      // C002b 播完：判讀卡的下半頁往下翻出來
+      setUnfold(true)
+      setTicks(true)
+      const p = await s.until(new Promise<Prior>((res) => (priorRes.current = res)))
+      priorRes.current = null
+      setTicks(false)
+      setCbPrior(p)
+      setGridData(gridFor(p))
+      audio.uiTick()
+      a = saveAmbra({ at: 'prior', prior: p })
+    }
+    if (a.at === 'prior') {
+      await s.say(priorLine(a.prior!))
+      a = saveAmbra({ at: 'offer' })
+    }
+    // 3：接送單擺到電話旁邊；奧斯卡一直在線上，不撥號、不亮燈
+    setTray('offer')
+    if (a.at === 'offer') {
+      await s.wait(500)
+      await s.say(...AMBRA_LINES.offer)
+      a = saveAmbra({ at: 'choose' })
+    }
+    // 4：沒有選單，點擴音電話＝請他打，點接送單＝收起來
+    if (a.at === 'choose') {
+      setTray('choose')
+      const c = await s.until(new Promise<AmbraChoice>((res) => (choiceRes.current = res)))
+      choiceRes.current = null
+      audio.uiTick()
+      a = saveAmbra({ at: c, choice: c })
+    }
+    setTray(a.choice!)
+    if (a.choice === 'call') {
+      await s.say(...AMBRA_LINES.call)
+      setSlipPencil(true)
+      await s.say(...AMBRA_LINES.callAfter)
+    } else {
+      await s.say(...AMBRA_LINES.keep)
+    }
+    saveAmbra({ at: 'done' })
+  }
 
   // ---------------------------------------------------------------- 第四幕
   useSequence(
@@ -197,104 +220,121 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
       if (act !== 'calib') return
       audio.setRain('indoor')
       await s.wait(600)
-      await s.say('CH2_053', 'CH2_054')
-      const a = (await s.ask(
-        [
-          { id: 'A', label: '「做完告訴你。」' },
-          { id: 'B', label: '「你是能把機率條推得最遠的那個。」' },
-          { id: 'C', label: '「你猜你的『說謊』十次對幾次？」' },
-        ],
-        '回奧斯卡',
-      )) as 'A' | 'B' | 'C'
-      setCh2({ ask: a })
-      await s.say(`CH2_055${a}`)
-      await runTask(s, taskR4())
-      // 5:1 陷阱：先讓玩家自己表態，再讓奧斯卡反問
-      await s.wait(500)
-      const five = (await s.ask(
-        [
-          { id: 'A', label: '「可以直接當 5 倍用。」' },
-          { id: 'B', label: '「還要看現場本來有多少騙子。」' },
-        ],
-        '「他在說謊」這句話，直接值 5 倍嗎？',
-      )) as 'A' | 'B'
-      setCh2({ five })
-      if (five === 'B') await s.say('CH2_056B_PRE')
-      await s.say('CH2_056', 'CH2_057')
-      setHold(false)
-      setCheckOpen(true)
-      setFlash(true)
-      await s.say('CH2_058')
-      setFlash(false)
-      setNbPage('check')
-      await runTask(s, taskR5())
-      setStep(3)
-      await s.say('CH2_059', 'CH2_060', 'CH2_061', 'CH2_062', 'CH2_063', 'CH2_064')
-      if (engRef.current.gsRef.current.wrongFirst) await s.say('CH2_065')
-      await s.say('CH2_066')
-      await runTask(s, taskR6())
-      const L = sp2().calibration[0]
-      setGridData({
-        probs: [L.p030_point, 1 - L.p030_point],
-        labels: ['真的在說謊', '其實沒有'],
-        colors: ['#6B2F2C', '#8A9095'],
-        seed: 20261120,
-        caption: `事前三成，他說「他在說謊」之後：每 1,000 次約 ${Math.round(L.p030_point * 1000)} 次是真的`,
-      })
-      setCard('shown')
-      await s.say('CH2_067')
-      setNbPage('card')
-      await s.say('CH2_068')
-      setCard('locked')
-      setNbPage('card')
-      setHold(false)
-      setCh2({ partnerCard: { lying: 4.0, nervous: 1.5, gut: 1.0 } })
-      // 醫院那頭掛斷：紅點熄滅＋喀噠，奧斯卡才說「另一頭好像喀噠一聲掛掉了」
-      setCallLive(false)
-      audio.phoneHangup()
-      await s.wait(650)
-      await s.say('CH2_069')
+      const n = engRef.current.gsRef.current.ch2.n32
+      // 讀檔已走到回電決定：直接回那一拍
+      if (engRef.current.gsRef.current.ch2.ambra) restoreCard()
+      else {
+        // 3.2 暫橋：奧斯卡在 N016 後離線；藍本裡沒按「問奧斯卡」接回的，先重接，已接過勿重撥
+        if (n && !did32(n, 'askShoes')) {
+          await s.ask([{ id: 'dial', label: '接回奧斯卡' }], '奧斯卡・林德　離線')
+          audio.ringback()
+          await s.wait(1100)
+        }
+        await s.say(...CL.open)
+        // 定稿停用選項 B（CH2_055B 接的是舊 054）；舊存檔裡的 ask: 'B' 照樣讀得進來
+        const a = (await s.ask(CALIB_ASK, '回奧斯卡')) as 'A' | 'C'
+        setCh2({ ask: a })
+        await s.say(CL.ask[a])
+        await runTask(s, taskR4())
+        // 5:1 陷阱：先讓玩家自己表態，再讓奧斯卡反問
+        await s.wait(500)
+        const five = (await s.ask(CALIB_FIVE, '「他在說謊」這句話，直接值 5 倍嗎？')) as 'A' | 'B'
+        setCh2({ five })
+        if (five === 'B') await s.say(CL.fiveB)
+        await s.say(...CL.five)
+        setHold(false)
+        if (!(n && foldSeen32(n))) {
+          setCheckOpen(true)
+          setFlash(true)
+          await s.say(CL.unfold)
+          setFlash(false)
+        }
+        setNbPage('check')
+        await runTask(s, taskR5())
+        setStep(3)
+        await s.say(...CL.check)
+        if (engRef.current.gsRef.current.wrongFirst) await s.say(CL.wrongFirst)
+        await s.say(CL.ci)
+        await runTask(s, taskR6())
+        setGridData(gridFor(null))
+        setCard('shown')
+        await s.say(CL.forest)
+        setNbPage('card')
+        await s.say(CL.card)
+        setCard('locked')
+        setNbPage('card')
+        setHold(false)
+        setCh2({ partnerCard: { lying: 4.0, nervous: 1.5, gut: 1.0 } })
+        // 醫院那頭掛斷：紅點熄滅＋喀噠，奧斯卡才說提奧多那邊掛斷了
+        setCallLive(false)
+        audio.phoneHangup()
+        await s.wait(650)
+        await s.say(CL.hangup)
+      }
+      await callback(s)
       setClock('20:35')
-      await s.say('CH2_070', 'CH2_071', 'CH2_072')
+      await s.say(...CL.plan)
       setMission('open')
       await s.until(new Promise<void>((res) => (missionAck.current = res)))
       setMission('acked')
       await s.comic('ch2_dice')
-      await s.say('CH2_073')
-      // 艾達關上抽屜：骰子在木軌裡滾（影子同步滑入）
+      // 定稿停播 CH2_073、CH2_074：骰子放進抽屜只用畫面交代（艾達關上抽屜，骰子在木軌裡滾）
+      await s.wait(1400)
       engRef.current.comicStep(1)
       audio.drawerRoll()
-      await s.say('CH2_074', 'CH2_075', 'CH2_076')
+      await s.wait(1300)
+      await s.say(...CL.dice)
       await s.comicEnd({ autoMs: 700, fade: true })
       setClock('20:45')
-      await s.say('CH2_077')
+      await s.say(CL.tieAsk)
       setMission('folded')
-      const t = (await s.ask(
-        [
-          { id: 'A', label: '「酒紅絲質。」' },
-          { id: 'B', label: '「深藍針織。」' },
-          { id: 'C', label: '「你自己挑。」' },
-        ],
-        '領帶',
-      )) as 'A' | 'B' | 'C'
+      const t = (await s.ask(TIE_OPTIONS, '領帶')) as 'A' | 'B' | 'C'
       const tie = t === 'A' ? 'CRIMSON' : t === 'B' ? 'NAVY' : 'SELF'
       setCh2({ tie })
-      if (t === 'A') await s.say('CH2_078A', 'CH2_079A', 'CH2_080A')
-      else await s.say(`CH2_078${t}`)
+      // 定稿的 078A 不再拿提奧多那句領帶當前提：選酒紅一律播 078A、079A、080A
+      await s.say(...CL.tie[t])
       await s.comic('ch2_tie', tie === 'NAVY' ? 'navy' : 'crimson')
-      await s.say('CH2_081', 'CH2_082', 'CH2_083')
+      await s.say(...CL.out)
       await s.comicEnd({ autoMs: 900, fade: true })
-      setCh2({ rFails: labRef.current.fails })
+      // 3.1 那一段的未通過次數另記在 k31.fails（終端在兩段之間換過環境）；
+      // 讀檔接回回電決定時終端歸零，校準段的次數取存在 ambra 的那一份
+      const g = engRef.current.gsRef.current.ch2
+      setCh2({ rFails: Math.max(labRef.current.fails, g.ambra?.calibFails ?? 0) + (g.k31?.fails ?? 0) })
+      // 結算：3.2 留下的安全點到這裡才清
+      clearCh2Checkpoint()
       go('CH2_SUMMARY')
     },
     [act],
   )
 
+  // 鍵盤：選項或任務卡一出現就接焦點；方向鍵在選項之間換，Enter 或空白鍵說出口（Tab 留給提奧多的便條）
+  const choiceKey = eng.choice ? eng.choice.options.map((o) => o.id).join('|') + (eng.choice.prompt ?? '') : ''
+  const missionOpen = mission === 'open'
+  useEffect(() => {
+    if (act !== 'calib' || (!choiceKey && !missionOpen)) return
+    const sel = '[data-choice]:not(:disabled), [data-testid=mission-ack]'
+    const t = window.setTimeout(() => document.querySelector<HTMLElement>(sel)?.focus(), 60)
+    const h = (ev: KeyboardEvent) => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(ev.key)) return
+      const items = [...document.querySelectorAll<HTMLElement>(sel)].filter((x) => x.offsetParent !== null)
+      if (!items.length) return
+      ev.preventDefault()
+      const i = items.indexOf(document.activeElement as HTMLElement)
+      const d = ev.key === 'ArrowLeft' || ev.key === 'ArrowUp' ? -1 : 1
+      items[i < 0 ? 0 : (i + d + items.length) % items.length].focus()
+    }
+    window.addEventListener('keydown', h)
+    return () => {
+      window.clearTimeout(t)
+      window.removeEventListener('keydown', h)
+    }
+  }, [act, choiceKey, missionOpen])
+
   // ---------------------------------------------------------------- 版面
   const writing = !!lab.task
   const choosing = !!eng.choice
   const missionUp = mission === 'open' || mission === 'folded'
-  const focus = writing ? 'center' : choosing || ringing || mission === 'open' ? 'right' : hold ? 'center' : 'left'
+  const focus = writing ? 'center' : choosing || ringing || mission === 'open' ? 'right' : tray === 'choose' ? 'center' : hold ? 'center' : 'left'
   const goal =
     lab.task?.goal ??
     (act === 'kestrel'
@@ -305,7 +345,11 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
           : '二十分鐘：紅隼是真的嗎？危不危險？'
       : mission !== 'none'
         ? '21:10 九號碼頭登船'
-        : card !== 'none'
+        : ticks
+          ? '判讀卡：原本有幾成懷疑夜班禮賓'
+          : tray || cbPrior
+            ? '安布拉飯店的接送單：要不要請奧斯卡打回去'
+            : card !== 'none'
           ? '搭檔判讀卡：三句話各值多少'
           : '校準搭檔：奧斯卡的判讀值多少')
   const line = eng.line
@@ -338,7 +382,18 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
           group={nbGroup}
           onGroup={setNbGroup}
           lrRevealed={step >= 3}
-          card={card === 'none' ? null : <PartnerCard locked={card === 'locked'} />}
+          card={
+            card === 'none' ? null : (
+              <PartnerCard
+                locked={card === 'locked'}
+                tonight={
+                  ticks || cbPrior ? (
+                    <CardTonight prior={cbPrior} choosing={ticks} unfold={unfold} row={sp2().calibration[0]} onPick={(p) => priorRes.current?.(p)} />
+                  ) : undefined
+                }
+              />
+            )
+          }
         />
       </div>
     )
@@ -402,7 +457,7 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
           {mission === 'open' && (
             <>
               <ol className="mt-1 space-y-0.5 font-serif-tc text-[12px] leading-snug">
-                <li>一、進藍廳，贏週日船長晚宴的邀請卡</li>
+                <li>一、進藍廳，設法拿到週日船長晚宴的邀請卡</li>
                 <li>二、接近北海承保人協會的范德堡夫人</li>
                 <li>三、21:10，9 號碼頭登船</li>
               </ol>
@@ -436,6 +491,7 @@ export function Ch2Workstation({ act }: { act: 'kestrel' | 'calib' }) {
       left={left}
       goal={goal}
       gridData={gridData}
+      centerBeforeTerminal={tray ? <CallbackTray stage={tray} pencil={slipPencil} onPick={(c) => choiceRes.current?.(c)} /> : undefined}
       clock={<SceneClock label={clock} sub="21:10 登船" progress={clockProgress(clock)} />}
       portraitCompact={compact}
       portrait={portrait}

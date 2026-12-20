@@ -9,6 +9,13 @@
 # 並與 BUILD/stats_py/sp5_py_check.csv 逐列比對（通過門檻：max_abs_diff < 1e-12）。
 #
 # 用法：Rscript BUILD/stats_r/verify_sp5.R
+#
+# 狀態（2026-12-14，第二輪第一批之後；計算與通過門檻未改）：
+#   現役：驗證表、AUC、消融、R1 交叉表、R2 單變數 lm、仿製 OLS、克羅爾補登、港區 PPV、CRC32、循環標籤、PARTIAL 截斷。
+#   歷史：舊 R4 的 Poisson-binomial 動態規劃、努兒概似比與主賭廳對照；舊 R5 的芬克天平固定數字與留一敏感度。
+#         遊戲主線已改用玩家自己的十二手紀錄，這些參考值留作紀錄，仍照常重算比對。
+#   不在本檔：第五章現役的 R4（逐手公平勝率與累積參考值）與 R5（兩張卡與單張卡的事後機率），以匯出的 sp5_session.R 重跑核對。
+#   詳見 BUILD/stats_r/README_R.md。
 # =============================================================================
 
 options(warn = 2, digits = 17, stringsAsFactors = FALSE)

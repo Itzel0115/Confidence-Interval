@@ -71,23 +71,19 @@ function RocheDoor({ tone }: { tone: 'crimson' | 'navy' }) {
 
 function LadyChip({ step }: { step: number }) {
   return (
-    <div className="absolute inset-0" data-testid="ch3-lady-chip">
+    <div className="absolute inset-0" data-testid="ch3-lady-chip" data-step={step}>
+      {/* 原畫上已經畫了一枚立著在轉的籌碼（A42），不再疊程式畫的圓。推鏡與 step 的節奏照舊。 */}
       <Ch3Plate id="il_sp3_05_lady_chip" kenBurns={0.04} className="absolute inset-0 h-full w-full" />
-      {/* 立起來旋轉的籌碼（放在上半，避開下方的選項框）：寬度在 100% 與 8% 之間來回，像硬幣在桌上轉；step 1 之後慢慢倒下 */}
-      <motion.div
-        className="pointer-events-none absolute left-1/2 top-[40%] h-[15vh] w-[15vh] -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{ background: 'radial-gradient(circle at 40% 35%, #9B4A45, #6B2F2C 62%, #3E1A18)', boxShadow: 'inset 0 0 0 6px rgba(200,154,91,0.55)' }}
-        animate={step >= 1 ? { scaleX: [1, 0.3, 1, 0.6, 1], rotate: [0, 8, 0], y: [0, 6, 0] } : { scaleX: [1, 0.08, 1] }}
-        transition={step >= 1 ? { duration: 2.4, ease: 'easeOut' } : { repeat: Infinity, duration: 0.42, ease: 'linear' }}
-        data-testid="ch3-chip-spin"
-      />
       <div className="pointer-events-none absolute inset-0" style={{ boxShadow: 'inset 0 0 220px 70px rgba(11,17,23,0.75)' }} />
       <ComicChoices />
     </div>
   )
 }
 
+/** 深夜甲板簡訊：先看到奧斯卡的名字和照片（step 0），手機震完才出簡訊泡泡（step 1）。泡泡的字讀劇本檔的 CH3_092，不出字幕。 */
 function DeckMsg({ step }: { step: number }) {
+  const { script } = useEngine()
+  const text = script['CH3_092']?.zh ?? ''
   return (
     <div className="absolute inset-0 bg-[#0A0F14]" data-testid="ch3-deck-msg">
       <motion.div className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 0.35 }} transition={{ duration: 1.2 }}>
@@ -117,7 +113,7 @@ function DeckMsg({ step }: { step: number }) {
               style={{ borderRadius: 12 }}
               data-testid="ch3-deck-text"
             >
-              艾達，今晚服務不錯。
+              {text}
             </motion.div>
           )}
         </AnimatePresence>
@@ -130,7 +126,7 @@ let registered = false
 export function registerCh3Comics() {
   if (registered) return
   registered = true
-  registerComicScene('ch3_eight_nine', { tag: () => '22:25 五號桌・H20', render: (c: ComicState) => <EightNine step={c.step} /> })
+  registerComicScene('ch3_eight_nine', { tag: (c: ComicState) => `22:25 ${c.param || '五號桌'}`, render: (c: ComicState) => <EightNine step={c.step} /> })
   registerComicScene('ch3_roche_door', { tag: () => '22:45 藍廳門口', render: (c: ComicState) => <RocheDoor tone={c.param === 'navy' ? 'navy' : 'crimson'} /> })
   registerComicScene('ch3_lady_chip', { tag: () => '23:48 藍廳', render: (c: ComicState) => <LadyChip step={c.step} /> })
   registerComicScene('ch3_deck_msg', { tag: () => '00:41 手機', render: (c: ComicState) => <DeckMsg step={c.step} /> })

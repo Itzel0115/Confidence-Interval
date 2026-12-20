@@ -3,14 +3,61 @@
 // T-12h：進題時 setup 靜默載入（主控台保持乾淨）；答對採三拍節奏：只印玩家那段 → 停住（solvedPending）→ confirmSolved() 才跑 after、出圖、resolve。
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
+import { audio } from '../audio/AudioManager'
 import { useEngine } from '../engine'
-import { CHECK_TOL, Interp } from './rmini'
+import { echo, judgeSubmission, runEchoed } from './judge'
+import { Interp, numValue } from './rmini'
 import type { ConsoleLine, PlotSpec, RVal } from './rmini'
-import { describeEnv, initialEnv, solution } from './tasks'
-import type { LogChunk, RBrief, RMode, RTask } from './tasks'
+import { afterCode, describeEnv, initialEnv, solution } from './tasks'
+import type { LogChunk, RBrief, RMode, RResultCard, RTask } from './tasks'
 import type { Cand } from '../data/types'
 
 const MODE_KEY = 'ci_r_mode_v17'
+
+/** 最近一次執行的結果：固定顯示在程式正下方。失敗的執行顯示這次的失敗，不留上一次成功的數字。
+    ok＝跑完且通過；rejected＝跑完了但結果對不上；error＝R 回報錯誤；try＝自由試跑（不判題） */
+export interface RunReport {
+  /** auto＝劇情自己執行的那一段（不是玩家送出的） */
+  status: 'ok' | 'rejected' | 'error' | 'try' | 'auto'
+  /** 程式在這次執行之後被改過：這份結果是上一次的，不能再拿來下令 */
+  stale?: boolean
+  /** 自由試跑自己畫的圖（不動任務的圖） */
+  plot?: PlotSpec | null
+  /** 判題回饋或錯誤說明 */
+  message?: string
+  /** 這次執行印出來的內容（不含回顯的程式碼） */
+  out: ConsoleLine[]
+  card?: RResultCard | null
+  /** 第幾次執行（讓畫面知道換了一份結果） */
+  n: number
+}
+const outOf = (lines: ConsoleLine[]) => lines.filter((l) => l.kind !== 'in')
+
+/** 輸出區的分頁：結果（只有這一次）／圖表／變數／紀錄（完整回顯與先前的輸出） */
+export type OutTab = 'result' | 'plot' | 'vars' | 'log'
+export interface VarRow { name: string; text: string }
+/** 暫時佔用輸出區的一張對帳卡（例如七號車進站那一刻）：這段時間收起試跑編輯器、舊簡報與圖，只留這張卡和「紀錄」。
+    試跑草稿、任務結果與環境都不動；拿掉之後終端照常。 */
+export interface RSpot {
+  title: string
+  sections: { head: string; lines: { text: string; tone?: 'key' | 'dim' }[] }[]
+  foot?: string
+}
+
+const short = (v: number) => (Number.isInteger(v) ? String(v) : String(Number(v.toPrecision(5))))
+/** 「變數」分頁的一列：名稱＋一眼看得完的內容 */
+function describeVar(v: RVal): string {
+  if (v.t === 'df') return `${v.nrow} × ${v.cols.length}　${v.cols.map((c) => c[0]).join('  ')}`
+  if (v.t === 'mat') return `矩陣 ${v.nrow} × ${v.ncol}`
+  if (v.t === 'null') return 'NULL'
+  if (v.t === 'list') return v.fnode ? 'function' : v.cls ?? `list（${v.items.length} 項）`
+  const vals = v.t === 'num' ? v.v.slice(0, 6).map(short) : v.t === 'lgl' ? v.v.slice(0, 8).map((b) => (b ? 'TRUE' : 'FALSE')) : v.v.slice(0, 4).map((x) => `"${x}"`)
+  const more = v.v.length > vals.length ? ` …（共 ${v.v.length} 個）` : ''
+  return vals.join('  ') + more
+}
+export function listVars(env: Map<string, RVal>): VarRow[] {
+  return [...env].map(([name, v]) => ({ name, text: describeVar(v) }))
+}
 
 interface RLab {
   lines: ConsoleLine[]
@@ -27,10 +74,17 @@ interface RLab {
   log: LogChunk[]
   mode: RMode
   setMode: (m: RMode) => void
-  exec: (code: string, title: string) => boolean
+  /** opts.record＝false：只把環境與圖補回來（讀檔接續用），不寫進匯出腳本 */
+  /** opts.keepResult＝照樣印進「紀錄」與匯出，但不佔用「結果」分頁（畫面另外有整理過的呈現時用） */
+  exec: (code: string, title: string, opts?: { record?: boolean; quiet?: boolean; keepResult?: boolean }) => boolean
   record: (title: string, code: string) => void
   warn: (text: string) => void
-  request: (t: RTask) => Promise<void>
+  /** 開一題；玩家送出通過並按「繼續」後 resolve，帶回玩家實際送出的那段程式 */
+  request: (t: RTask) => Promise<string>
+  /** 玩家自己的程式換一批輸入再跑一次：輸入變數寫進環境、程式在沙盒跑完才提交；主控台只留這一次的結果，舊的收進「先前紀錄」。不判題、不計錯。 */
+  rerun: (code: string, vars: [string, RVal][], opts?: { record?: string; inputsR?: string; quiet?: boolean }) => { ok: boolean; err: string | null; env: Map<string, RVal> }
+  /** 從中途存檔接續時，把先前累積的匯出段落放回來 */
+  loadLog: (chunks: LogChunk[]) => void
   submit: (code: string) => boolean
   cancel: (autoFill: boolean) => void
   solvedCount: number
@@ -39,9 +93,18 @@ interface RLab {
   setBrief: (b: RBrief | null) => void
   /** Console 頂部環境變數條 */
   envStrip: string[]
-  /** 寫 R 任務時中欄的智慧切換：寫程式碼／看圖表 */
-  view: 'code' | 'plot'
-  setView: (v: 'code' | 'plot') => void
+  /** 輸出區目前的分頁（每次執行回到「結果」；劇情出圖時切到「圖表」） */
+  outTab: OutTab
+  setOutTab: (t: OutTab) => void
+  /** 「變數」分頁：目前環境裡的每個變數 */
+  vars: VarRow[]
+  /** 自由試跑的結果與紀錄：跟任務的結果分開放，試跑不會蓋掉任務的結果、圖與紀錄 */
+  tryRun: RunReport | null
+  tryLines: ConsoleLine[]
+  /** 玩家改了任務的程式：上一份結果作廢（查詢型的題目連圖和數字一起收回紀錄），要重新執行才能往下走 */
+  noteEdit: () => void
+  spot: RSpot | null
+  setSpot: (s: RSpot | null) => void
   /** 左欄人物 ↔ 中欄圖表長條的雙向 Hover 高亮 */
   hoverCand: Cand | null
   setHoverCand: (c: Cand | null) => void
@@ -57,6 +120,12 @@ interface RLab {
   solvedPending: { code: string } | null
   /** 按 Space／「繼續 ▸」：執行 task.after（出圖）並 resolve 進下一段 */
   confirmSolved: () => void
+  /** 最近一次執行的結果（固定顯示在程式下方） */
+  lastRun: RunReport | null
+  /** 查詢型的題目：這次結果留著，回到可編輯狀態改條件再查 */
+  reopen: () => void
+  /** 讀環境裡某個數值變數（章節要把玩家算出來的數字接回劇情時用） */
+  value: (name: string) => number[] | null
 }
 
 const Ctx = createContext<RLab | null>(null)
@@ -66,64 +135,7 @@ export function useRLab(): RLab {
   return c
 }
 
-/** 依 R 的回顯規則加上提示字元：新敘述 "> "，括號未闔或行尾為運算子時 "+ "。 */
-export function echo(code: string): ConsoleLine[] {
-  const out: ConsoleLine[] = []
-  let depth = 0
-  let cont = false
-  for (const raw of code.split('\n')) {
-    const prompt = depth > 0 || cont ? '+ ' : '> '
-    out.push({ kind: 'in', text: prompt + raw })
-    // 先抹掉字串（色碼 "#B87333" 裡的 # 不是註解），再去掉註解
-    const noComment = raw.replace(/"[^"]*"|'[^']*'/g, '""').replace(/#.*$/, '')
-    for (const ch of noComment) {
-      if (ch === '(' || ch === '[' || ch === '{') depth++
-      else if (ch === ')' || ch === ']' || ch === '}') depth = Math.max(0, depth - 1)
-    }
-    cont = /(<-|[-+*/^,=&|]|%%)\s*$/.test(noComment.trim()) && noComment.trim() !== ''
-  }
-  return out
-}
-
-/** 依頂層敘述切段（括號闔上且行尾不是運算子才算一段結束）。 */
-function splitStatements(code: string): string[] {
-  const chunks: string[] = []
-  let cur: string[] = []
-  let depth = 0
-  for (const raw of code.split('\n')) {
-    cur.push(raw)
-    const noComment = raw.replace(/"[^"]*"|'[^']*'/g, '""').replace(/#.*$/, '')
-    for (const ch of noComment) {
-      if (ch === '(' || ch === '[' || ch === '{') depth++
-      else if (ch === ')' || ch === ']' || ch === '}') depth = Math.max(0, depth - 1)
-    }
-    const cont = /(<-|[-+*/^,=&|]|%%)\s*$/.test(noComment.trim()) && noComment.trim() !== ''
-    if (depth === 0 && !cont) {
-      chunks.push(cur.join('\n'))
-      cur = []
-    }
-  }
-  if (cur.length) chunks.push(cur.join('\n'))
-  return chunks
-}
-
-/** 像真 R 一樣逐敘述回顯：每段程式碼後面緊接它自己的輸出；遇錯即停。 */
-export function runEchoed(it: Interp, code: string): { ok: boolean; lines: ConsoleLine[]; plotChanged: boolean } {
-  const lines: ConsoleLine[] = []
-  let plotChanged = false
-  let ok = true
-  it.out = []
-  for (const chunk of splitStatements(code)) {
-    lines.push(...echo(chunk))
-    ok = it.run(chunk)
-    plotChanged ||= it.plotChanged
-    lines.push(...it.out)
-    it.out = []
-    if (!ok) break
-  }
-  it.plotChanged = plotChanged
-  return { ok, lines, plotChanged }
-}
+export { echo, runEchoed }
 
 export function RLabProvider({ children }: { children: ReactNode }) {
   const { truth, gs } = useEngine()
@@ -143,7 +155,11 @@ export function RLabProvider({ children }: { children: ReactNode }) {
   const describeRef = useRef<(env: Map<string, RVal>) => string[]>(describeEnv)
   /** 自由試跑留下的變數：只在 `>` 列看得到；主環境同名變數一旦被任務改寫就作廢 */
   const replLocals = useRef(new Map<string, { val: RVal; base: RVal | undefined }>())
-  const refreshEnv = useCallback(() => setEnvStrip(describeRef.current(interp.current.env)), [])
+  const [vars, setVars] = useState<VarRow[]>([])
+  const refreshEnv = useCallback(() => {
+    setEnvStrip(describeRef.current(interp.current.env))
+    setVars(listVars(interp.current.env))
+  }, [])
   const [mode, setModeState] = useState<RMode>(() => {
     try {
       const m = localStorage.getItem(MODE_KEY)
@@ -152,10 +168,19 @@ export function RLabProvider({ children }: { children: ReactNode }) {
       return 'blocks'
     }
   })
-  const taskRef = useRef<{ t: RTask; resolve: () => void } | null>(null)
+  const taskRef = useRef<{ t: RTask; resolve: (code: string) => void } | null>(null)
   const [solvedPending, setSolvedPending] = useState<{ code: string } | null>(null)
-  const pendingRef = useRef<{ code: string; plot: PlotSpec | null; plotChanged: boolean } | null>(null)
-  const [view, setView] = useState<'code' | 'plot'>('code')
+  const pendingRef = useRef<{ code: string; plot: PlotSpec | null; plotChanged: boolean; afterDone?: boolean; after?: string } | null>(null)
+  const [lastRun, setLastRun] = useState<RunReport | null>(null)
+  const runN = useRef(0)
+  const report = useCallback((r: Omit<RunReport, 'n'>) => {
+    setLastRun({ ...r, n: ++runN.current })
+    setOutTab('result')
+  }, [])
+  const [outTab, setOutTab] = useState<OutTab>('result')
+  const [tryRun, setTryRun] = useState<RunReport | null>(null)
+  const [tryLines, setTryLines] = useState<ConsoleLine[]>([])
+  const [spot, setSpot] = useState<RSpot | null>(null)
   const [hoverCand, setHoverCand] = useState<Cand | null>(null)
   const modeRef = useRef(mode)
   modeRef.current = mode
@@ -189,7 +214,13 @@ export function RLabProvider({ children }: { children: ReactNode }) {
     setLog([])
     setSolved(0)
     setBrief(null)
+    setLastRun(null)
+    setTryRun(null)
+    setTryLines([])
+    setSpot(null)
+    setOutTab('result')
     setEnvStrip(describeEnv(interp.current.env))
+    setVars(listVars(interp.current.env))
   }, [gs.phase, truth])
 
   const resetEnv = useCallback((env: Map<string, RVal>, opts?: { describe?: (env: Map<string, RVal>) => string[] }) => {
@@ -210,8 +241,13 @@ export function RLabProvider({ children }: { children: ReactNode }) {
     setSolved(0)
     setFails(0)
     setBrief(null)
-    setView('code')
+    setLastRun(null)
+    setTryRun(null)
+    setTryLines([])
+    setSpot(null)
+    setOutTab('result')
     setEnvStrip(describeRef.current(interp.current.env))
+    setVars(listVars(interp.current.env))
   }, [])
   const hasVar = useCallback((name: string) => interp.current.env.has(name), [])
 
@@ -232,6 +268,7 @@ export function RLabProvider({ children }: { children: ReactNode }) {
   const clearView = useCallback(() => {
     setViewStart(linesLen.current)
     setShowAllHistory(false)
+    setLastRun(null)
   }, [])
 
   const clearStage = useCallback(() => {
@@ -240,23 +277,32 @@ export function RLabProvider({ children }: { children: ReactNode }) {
     setPlot(null)
     setBrief(null)
     setFeedback(null)
-    setView('code')
+    setLastRun(null)
+    setSpot(null)
+    setOutTab('result')
   }, [])
 
   const record = useCallback((title: string, code: string) => setLog((l) => [...l, { title, code }]), [])
+  const loadLog = useCallback((chunks: LogChunk[]) => setLog(chunks), [])
 
   const exec = useCallback(
-    (code: string, title: string) => {
+    (code: string, title: string, opts?: { record?: boolean; quiet?: boolean; keepResult?: boolean }) => {
       const it = interp.current
       const { ok, lines, plotChanged } = runEchoed(it, code)
-      push(lines)
+      if (!opts?.quiet) push(lines)
       if (plotChanged) setPlot(it.plot)
-      if (ok) record(title, code)
+      // 劇情自己跑的這一段：沒有任務在寫的時候，輸出區的「結果」就是它印出來的值；有圖就先看圖
+      if (!opts?.quiet && !opts?.keepResult && !taskRef.current) {
+        setLastRun({ status: ok ? 'auto' : 'error', out: outOf(lines), n: ++runN.current })
+        setOutTab(plotChanged ? 'plot' : 'result')
+      }
+      if (ok && opts?.record !== false) record(title, code)
       refreshEnv()
       return ok
     },
     [push, record, refreshEnv],
   )
+  const readValue = useCallback((name: string) => numValue(interp.current.env.get(name)), [])
 
   const warn = useCallback((text: string) => push([{ kind: 'warn', text }]), [push])
 
@@ -270,14 +316,44 @@ export function RLabProvider({ children }: { children: ReactNode }) {
       })
       const sb = new Interp(env)
       sb.plot = main.plot
-      const { lines, plotChanged } = runEchoed(sb, code)
-      push(lines)
+      const { ok, lines, plotChanged } = runEchoed(sb, code)
+      if (!ok) audio.terminalErr()
+      // 試跑的輸出、圖和紀錄都只留在試跑自己這一邊：任務的結果、圖、主控台紀錄與匯出腳本都不動
+      setTryLines((prev) => [...prev, ...lines].slice(-200))
+      setTryRun({ status: ok ? 'try' : 'error', out: outOf(lines), message: ok ? undefined : '試跑：R 回報錯誤。改一改再跑，不計分。', plot: plotChanged ? sb.plot : null, n: ++runN.current })
+      setOutTab('result')
       sb.env.forEach((v, k) => {
         if (env.get(k) !== v) replLocals.current.set(k, { val: v, base: main.env.get(k) })
       })
-      if (plotChanged) setPlot(sb.plot)
     },
-    [push],
+    [],
+  )
+
+  const rerun = useCallback(
+    (code: string, vars: [string, RVal][], opts?: { record?: string; inputsR?: string; quiet?: boolean }) => {
+      const main = interp.current
+      vars.forEach(([k, v]) => main.env.set(k, v))
+      // 每次重跑都從只有輸入的全新環境開始（與送出、快轉、讀檔後重算同一套），不沿用上一手算出來的東西
+      const sandbox = new Interp(new Map(vars))
+      sandbox.plot = main.plot
+      const { ok, lines } = runEchoed(sandbox, code)
+      // quiet＝快轉的常規手：照樣在同一個受控環境裡跑、照樣更新上方的變數列，只是不洗主控台
+      if (!opts?.quiet) {
+        setViewStart(linesLen.current)
+        setShowAllHistory(false)
+        push(opts?.inputsR ? [...echo(opts.inputsR), ...lines] : lines)
+      }
+      const err = ok ? null : ([...lines].reverse().find((l) => l.kind === 'err')?.text ?? 'R 回報錯誤')
+      if (!opts?.quiet) report({ status: ok ? 'ok' : 'error', out: outOf(lines), message: ok ? undefined : '這一手換了新牌，妳的程式跑不完。改好再跑。' })
+      if (ok) {
+        sandbox.env.forEach((v, k) => main.env.set(k, v))
+        main.lastVisible = sandbox.lastVisible
+        if (opts?.record) setLog((l) => [...l, { title: opts.record!, code: [opts.inputsR, code].filter(Boolean).join('\n') }])
+      }
+      refreshEnv()
+      return { ok, err, env: ok ? sandbox.env : main.env }
+    },
+    [push, refreshEnv, report],
   )
 
   const finishTask = useCallback(
@@ -285,13 +361,19 @@ export function RLabProvider({ children }: { children: ReactNode }) {
       const cur = taskRef.current
       if (!cur) return
       const t = cur.t
-      const chunk = [t.setup, code, t.after].filter(Boolean).join('\n')
-      setLog((l) => [...l, { title: t.logTitle, code: chunk }])
-      if (t.after) {
-        const it = interp.current
-        const r = runEchoed(it, t.after)
+      const it = interp.current
+      const after = pendingRef.current?.after ?? afterCode(t, it, code)
+      const chunk = [t.setup, code, after].filter(Boolean).join('\n')
+      if (!t.noLog) setLog((l) => [...l, { title: t.logTitle, code: chunk }])
+      let drew = !!pendingRef.current?.afterDone
+      if (after && !pendingRef.current?.afterDone) {
+        const r = runEchoed(it, after)
         push(r.lines)
         if (r.plotChanged) setPlot(it.plot)
+        drew = r.plotChanged
+        // 收尾那一段有印東西（對照表、小知識）：接在這一次的結果後面
+        const extra = outOf(r.lines)
+        if (extra.length) setLastRun((prev) => (prev ? { ...prev, out: [...prev.out, ...extra], card: null } : prev))
       }
       taskRef.current = null
       pendingRef.current = null
@@ -299,9 +381,10 @@ export function RLabProvider({ children }: { children: ReactNode }) {
       setTask(null)
       setFeedback(null)
       setSolved((n) => n + 1)
-      setView('plot')
+      // 這一題畫了圖：題目收起來之後先看圖（圖表分頁）；沒有圖就留在這次的結果
+      setOutTab(drew ? 'plot' : 'result')
       refreshEnv()
-      cur.resolve()
+      cur.resolve(code)
     },
     [push, refreshEnv],
   )
@@ -310,6 +393,17 @@ export function RLabProvider({ children }: { children: ReactNode }) {
   const hold = useCallback(
     (code: string, plotNow: PlotSpec | null, plotChanged: boolean) => {
       pendingRef.current = { code, plot: plotNow, plotChanged }
+      // 查詢型的題目：每次成功的執行都立刻把圖畫出來（不印進主控台），結果、圖與環境同一個時間點
+      const t = taskRef.current?.t
+      if (t?.rerunnable && t.after) {
+        const it = interp.current
+        const after = afterCode(t, it, code)
+        const r = runEchoed(it, after)
+        if (r.ok && r.plotChanged) {
+          setPlot(it.plot)
+          pendingRef.current = { code, plot: it.plot, plotChanged: true, afterDone: true, after }
+        }
+      }
       setFeedback(null)
       setSolvedPending({ code })
       refreshEnv()
@@ -317,15 +411,45 @@ export function RLabProvider({ children }: { children: ReactNode }) {
     [refreshEnv],
   )
 
+  const reopen = useCallback(() => {
+    const cur = taskRef.current
+    const p = pendingRef.current
+    if (!cur || !p || !cur.t.rerunnable) return
+    // 改條件之前，這一次查詢先記進匯出腳本（之後每一個門檻都留得下來）
+    setLog((l) => [...l, { title: `${cur.t.logTitle}（先前的查詢）`, code: [cur.t.setup, p.code].filter(Boolean).join('\n') }])
+    pendingRef.current = null
+    setSolvedPending(null)
+    // 上一輪的數字和圖收回紀錄：環境裡的輸出變數、圖與結果都拿掉，改過的程式沒跑之前沒有東西可以拿去下令
+    cur.t.clearVars?.forEach((k) => interp.current.env.delete(k))
+    setPlot(null)
+    setLastRun(null)
+    setOutTab('result')
+    refreshEnv()
+  }, [refreshEnv])
+
+  const noteEdit = useCallback(() => {
+    const cur = taskRef.current
+    if (!cur) return
+    if (pendingRef.current) {
+      if (cur.t.rerunnable) reopen()
+      return
+    }
+    setLastRun((prev) => (prev && !prev.stale ? { ...prev, stale: true } : prev))
+  }, [reopen])
+
   const request = useCallback(
     (t: RTask) =>
-      new Promise<void>((resolve) => {
+      new Promise<string>((resolve) => {
         taskRef.current = { t, resolve }
         setFeedback(null)
+        setLastRun(null)
         // 每進入新 R 任務自動清空可視 Console（Ctrl+L 體驗），仍可點「先前紀錄」回看
         setViewStart(linesLen.current)
         setShowAllHistory(false)
         if (t.brief) setBrief(t.brief)
+        t.clearVars?.forEach((k) => interp.current.env.delete(k))
+        // 查詢型的題目重新打開：上一輪的圖跟著上一輪的數字一起收掉，沒執行之前不留舊圖
+        if (t.rerunnable) setPlot(null)
         // 前置變數靜默載入環境（只更新上方「變數」列）：主控台保持乾淨，不再自動倒出 setup 的程式碼與輸出
         if (t.setup) {
           const it = interp.current
@@ -334,7 +458,7 @@ export function RLabProvider({ children }: { children: ReactNode }) {
           if (r.plotChanged) setPlot(it.plot)
         }
         refreshEnv()
-        setView('code')
+        setOutTab('result')
         setTask(t)
       }),
     [push, refreshEnv],
@@ -345,67 +469,49 @@ export function RLabProvider({ children }: { children: ReactNode }) {
       const cur = taskRef.current
       if (!cur) return false
       if (/___/.test(code)) {
+        audio.terminalErr()
         setFeedback('還有空格 ___ 沒填。')
+        report({ status: 'rejected', out: [], message: '還有空格 ___ 沒填。' })
         return false
       }
       const main = interp.current
-      const sandbox = new Interp(new Map(main.env))
-      sandbox.plot = main.plot
-      const { ok, lines } = runEchoed(sandbox, code)
-      const verdict0 = ok ? cur.t.check(sandbox) : null
-      // 通過：先清掉本題的錯誤試跑紀錄（仍留在「先前紀錄」），主控台只留玩家這一段與它的結果
-      if (verdict0 === true) {
+      // 每一次執行只留這一次的輸出在主控台（上一次的收進「先前紀錄」）；失敗時連同上一次成功留下的變數與圖一起拿掉，
+      // 畫面上不會出現「程式沒跑成、數字卻還在」的情況
+      setViewStart(linesLen.current)
+      setShowAllHistory(false)
+      const fail = (status: 'rejected' | 'error', message: string, out: ConsoleLine[]) => {
+        setFeedback(message)
+        setFails((n) => n + 1)
+        report({ status, message, out })
+        if (cur.t.rerunnable) {
+          cur.t.clearVars?.forEach((k) => main.env.delete(k))
+          setPlot(null)
+          refreshEnv()
+        }
+      }
+      const j = judgeSubmission(cur.t, modeRef.current, main.env, main.plot, code)
+      push(j.ownLines)
+      if (j.status !== 'ok') {
+        audio.terminalErr()
+        fail(j.status, j.message ?? '', outOf(j.ownLines))
+        return false
+      }
+      audio.terminalPass()
+      if (j.approx) {
         setViewStart(linesLen.current)
         setShowAllHistory(false)
+        push([{ kind: 'note', text: cur.t.approxNote ?? '# 近似小數也算對！不過讓 R 直接算出精確值更準——已改用精確值重算，讓之後每一步都精確：' }, ...j.lines])
       }
-      push(lines)
-      if (!ok) {
-        const err = [...lines].reverse().find((l) => l.kind === 'err')?.text ?? ''
-        setFeedback(cur.t.explainError?.(err, code) ?? 'R 回報錯誤（見上方 Console）。可以用提示，或切換難度。')
-        setFails((n) => n + 1)
-        return false
-      }
-      let verdict = verdict0 as true | string
-      cur.t.probe?.(sandbox, verdict)
-      let approx = false
-      // 挖空／自由：依統計表輸入近似小數（如 3.333）也算對（tol = 5e-4），改用精確分數重算
-      if (verdict !== true && modeRef.current !== 'blocks') {
-        CHECK_TOL.v = 5e-4
-        try {
-          approx = cur.t.check(sandbox) === true
-        } finally {
-          CHECK_TOL.v = 1e-9
-        }
-      }
-      if (approx) {
-        const exact = solution(cur.t)
-        const sb2 = new Interp(new Map(main.env))
-        sb2.plot = main.plot
-        const r2 = runEchoed(sb2, exact)
-        if (r2.ok && cur.t.check(sb2) === true) {
-          setViewStart(linesLen.current)
-          setShowAllHistory(false)
-          push([{ kind: 'note', text: cur.t.approxNote ?? '# 近似小數也算對！不過讓 R 直接算出精確值更準——已改用精確值重算，讓之後每一步都精確：' }, ...r2.lines])
-          main.env = sb2.env
-          main.plot = sb2.plot
-          main.lastVisible = sb2.lastVisible
-          hold(exact, sb2.plot, sb2.plotChanged)
-          return true
-        }
-        verdict = '數值接近但仍有誤差，請再檢查一次。'
-      }
-      if (verdict !== true) {
-        setFeedback(verdict)
-        setFails((n) => n + 1)
-        return false
-      }
-      main.env = sandbox.env
-      main.plot = sandbox.plot
-      main.lastVisible = sandbox.lastVisible
-      hold(code, sandbox.plot, sandbox.plotChanged)
+      // 受控環境：結果併回主環境只是為了讓玩家在試跑裡看得到；下一次執行仍從乾淨的輸入開始
+      if (cur.t.freshVars && !j.approx) j.sandbox.env.forEach((v, k) => main.env.set(k, v))
+      else main.env = j.sandbox.env
+      main.plot = j.sandbox.plot
+      main.lastVisible = j.sandbox.lastVisible
+      report({ status: 'ok', out: outOf(j.lines), card: cur.t.resultCard?.(j.sandbox, j.code) ?? null })
+      hold(j.code, j.sandbox.plot, j.sandbox.plotChanged)
       return true
     },
-    [push, hold],
+    [push, hold, report, refreshEnv],
   )
 
   const confirmSolved = useCallback(() => {
@@ -463,14 +569,22 @@ export function RLabProvider({ children }: { children: ReactNode }) {
       record,
       warn,
       request,
+      rerun,
+      loadLog,
       submit,
       cancel,
       solvedCount,
       brief,
       setBrief,
       envStrip,
-      view,
-      setView,
+      outTab,
+      setOutTab,
+      vars,
+      tryRun,
+      tryLines,
+      noteEdit,
+      spot,
+      setSpot,
       hoverCand,
       setHoverCand,
       resetEnv,
@@ -479,8 +593,11 @@ export function RLabProvider({ children }: { children: ReactNode }) {
       repl,
       solvedPending,
       confirmSolved,
+      lastRun,
+      reopen,
+      value: readValue,
     }),
-    [lines, viewStart, showAllHistory, clearView, clearStage, plot, task, feedback, log, mode, setMode, exec, record, warn, request, submit, cancel, solvedCount, brief, envStrip, view, hoverCand, resetEnv, fails, hasVar, repl, solvedPending, confirmSolved],
+    [lines, viewStart, showAllHistory, clearView, clearStage, plot, task, feedback, log, mode, setMode, exec, record, warn, request, rerun, loadLog, submit, cancel, solvedCount, brief, envStrip, outTab, vars, tryRun, tryLines, noteEdit, spot, hoverCand, resetEnv, fails, hasVar, repl, solvedPending, confirmSolved, lastRun, reopen, readValue],
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

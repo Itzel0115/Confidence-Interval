@@ -1,0 +1,945 @@
+/* CH2 3.2《兩個座位》：第一人稱鏡頭疊在 DeskStage（1280×720 等比）上；類別一律 s32- 開頭，只在 .ch2d 與抬頭裡生效。
+   A97～A99 未交：藍本＝A85b 紙面、抽屜＝A25、檔案籠＝A26（座標以原圖比例換算，見 Seats32.tsx）。 */
+
+/* ---------------------------------------------------------------- 抬頭：兩條線 */
+.s32-lines {
+  position: fixed;
+  right: 20px;
+  top: 56px;
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+.s32-chip {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 11px 5px;
+  background: rgba(226, 218, 201, 0.93);
+  color: #262e36;
+  font: 12px 'Noto Serif TC', serif;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.6s;
+}
+.s32-chip i {
+  align-self: center;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7a2926;
+  animation: s32-blink 1.4s ease-in-out infinite;
+}
+.s32-chip b {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.s32-chip span {
+  color: #5b473c;
+}
+.s32-chip em {
+  font-style: normal;
+  font-size: 10.5px;
+  color: #5b473c;
+}
+.s32-chip.off {
+  opacity: 0.55;
+}
+.s32-chip.off i {
+  background: #8a9095;
+  animation: none;
+}
+@keyframes s32-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.s32-room-opts {
+  position: fixed;
+  right: 24px;
+  bottom: 40px;
+  z-index: 41;
+  width: min(360px, 34vw);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ---------------------------------------------------------------- 舞台內共用 */
+.ch2d .s32-opts {
+  position: absolute;
+  right: 24px;
+  bottom: 34px;
+  width: 360px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ch2d .s32-zoom {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0 144px;
+  background: rgba(8, 12, 16, 0.72);
+}
+.ch2d img {
+  user-select: none;
+}
+
+/* ---------------------------------------------------------------- 牆前：安布拉的原單 */
+.ch2d .s32-board {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+.ch2d .s32-board .d-note {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.24, 1);
+  text-align: left;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.ch2d .s32-ambra {
+  z-index: 9;
+  transform: translate(410px, 66px) rotate(-2deg);
+}
+.ch2d .s32-under.u1 {
+  z-index: 8;
+  transform: translate(420px, 76px) rotate(1deg);
+}
+.ch2d .s32-under.u2 {
+  z-index: 7;
+  transform: translate(430px, 88px) rotate(2.5deg);
+}
+.ch2d .s32-board.lifted .s32-ambra {
+  transform: translate(64px, 84px) rotate(-6deg);
+}
+.ch2d .s32-board.lifted .s32-under.u1 {
+  transform: translate(466px, 74px) rotate(2deg);
+}
+.ch2d .s32-board.lifted .s32-under.u2 {
+  transform: translate(862px, 98px) rotate(-2deg);
+}
+.ch2d button.s32-under {
+  cursor: pointer;
+}
+.ch2d button.s32-under:hover,
+.ch2d button.s32-under:focus-visible {
+  filter: drop-shadow(10px 11px 6px #060f1a88) drop-shadow(0 0 8px rgba(241, 202, 135, 0.45));
+}
+.ch2d .s32-flight {
+  position: absolute;
+  left: 12%;
+  width: 76%;
+  top: 34%;
+  height: 21%;
+  border-radius: 4px;
+}
+.ch2d .s32-flight span {
+  position: absolute;
+  left: 100%;
+  top: 30%;
+  margin-left: 18px;
+  white-space: nowrap;
+  font: 600 15px var(--ming);
+  letter-spacing: 2px;
+  color: #f6d9a4;
+  background: rgba(10, 16, 21, 0.72);
+  padding: 5px 10px 6px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.ch2d .s32-flight:hover,
+.ch2d .s32-flight:focus-visible {
+  background: rgba(241, 202, 135, 0.14);
+}
+.ch2d .s32-flight:hover span,
+.ch2d .s32-flight:focus-visible span {
+  opacity: 1;
+}
+.ch2d .s32-corner {
+  position: absolute;
+  right: 3%;
+  bottom: 2%;
+  width: 74px;
+  height: 74px;
+  border-radius: 0 0 6px 0;
+  background: linear-gradient(135deg, transparent 52%, rgba(241, 202, 135, 0.16) 53%, rgba(241, 202, 135, 0.05));
+  animation: s32-corner 2.4s ease-in-out infinite;
+}
+@keyframes s32-corner {
+  50% {
+    background-color: rgba(241, 202, 135, 0.08);
+  }
+}
+
+/* ---------------------------------------------------------------- 提奧多的桌面與電話 */
+.ch2d img.s32-teo-desk {
+  /* 只框桌面：A25 的抽屜（和鑰匙）在畫外，留到撥完電話才看見 */
+  transform: scale(1.9);
+  transform-origin: 58% 0;
+  filter: brightness(0.82);
+}
+.ch2d .s32-phone {
+  position: absolute;
+  left: 560px;
+  top: 196px;
+  width: 260px;
+  height: 195px;
+  z-index: 4;
+  transform: rotate(3deg);
+  filter: drop-shadow(7px 10px 5px #07111ba3);
+}
+.ch2d .s32-phone img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ch2d .s32-phone:disabled {
+  cursor: default;
+}
+.ch2d .s32-phone.hot:hover,
+.ch2d .s32-phone.hot:focus-visible {
+  filter: drop-shadow(7px 10px 5px #07111ba3) drop-shadow(0 0 9px rgba(241, 202, 135, 0.5));
+}
+.ch2d .s32-ward-note {
+  position: absolute;
+  left: 336px;
+  top: 250px;
+  width: 196px;
+  height: 261px;
+  z-index: 5;
+  transform: rotate(5deg);
+  color: #263442;
+}
+/* 陰影只上在紙圖上：容器同時旋轉＋濾鏡時，Chromium 會把裡面的字畫丟 */
+.ch2d .s32-ward-note img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(6px 8px 5px #060f1a88);
+}
+.ch2d .s32-ward-note span {
+  position: absolute;
+  left: 11%;
+  right: 6%;
+  color: #2a2620;
+  font: 16px/1.25 var(--kai);
+}
+.ch2d .s32-ward-note span:first-of-type {
+  white-space: nowrap;
+  letter-spacing: -0.5px;
+}
+.ch2d .s32-held {
+  position: absolute;
+  left: 64px;
+  top: 300px;
+  width: 200px;
+  height: 266px;
+  z-index: 6;
+  transform: rotate(-8deg);
+  color: #263442;
+  text-align: left;
+}
+.ch2d .s32-held > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(8px 10px 6px #060f1a99);
+}
+.ch2d .s32-held:disabled {
+  cursor: default;
+}
+.ch2d .s32-held.hot:hover > img,
+.ch2d .s32-held.hot:focus-visible > img {
+  filter: drop-shadow(8px 10px 6px #060f1a99) drop-shadow(0 0 9px rgba(241, 202, 135, 0.5));
+}
+.ch2d .s32-held-verb {
+  left: 30px;
+  top: -44px;
+  transform: rotate(8deg);
+}
+.ch2d .s32-ring {
+  position: absolute;
+  left: 1040px;
+  top: 190px;
+  z-index: 8;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #f2e6cf;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+.ch2d .s32-ring span {
+  font: 30px var(--ming);
+  letter-spacing: 6px;
+}
+.ch2d .s32-ring small {
+  font: 13px var(--ming);
+  letter-spacing: 3px;
+  color: #c8a679;
+}
+.ch2d .s32-ward {
+  position: absolute;
+  right: 36px;
+  top: 128px;
+  width: 380px;
+  margin: 0;
+  z-index: 7;
+  background: #e2dac9;
+  padding: 7px 7px 0;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+  transform: rotate(1deg);
+}
+.ch2d .s32-ward img {
+  width: 100%;
+  display: block;
+}
+.ch2d .s32-ward figcaption {
+  font: 600 13px var(--ming);
+  letter-spacing: 3px;
+  color: #262e36;
+  padding: 6px 4px 7px;
+}
+
+/* ---------------------------------------------------------------- 抽屜（A25） */
+.ch2d .s32-drawer-dark {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 70% at 50% 55%, #18222c, #0a1016 75%);
+}
+.ch2d .s32-front-wrap {
+  position: absolute;
+  inset: 0;
+}
+/* 關著：只留前板與把手（原圖 x≥850、前板上緣以下）；放大 1.3 倍，把手落在 (611, 468) */
+.ch2d .s32-front {
+  position: absolute;
+  left: -1066px;
+  top: -832px;
+  width: 2496px;
+  height: 1404px;
+  clip-path: polygon(44.3% 92.6%, 91.4% 66.2%, 91.7% 100%, 44.3% 100%);
+  /* 前板左右與下緣淡進暗處：只看得到手電筒照到的那一段，不是剪下來的一塊板子 */
+  mask-image: linear-gradient(to right, transparent 44.3%, #000 54%, #000 84%, transparent 91.7%), linear-gradient(to bottom, #000 84%, transparent 100%);
+  mask-composite: intersect;
+  transition: translate 0.35s cubic-bezier(0.2, 0.7, 0.24, 1);
+}
+.ch2d .s32-front img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ch2d .s32-front.up {
+  translate: 0 -12px;
+}
+.ch2d .s32-knob {
+  position: absolute;
+  left: 551px;
+  top: 408px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  z-index: 6;
+  touch-action: none;
+  cursor: grab;
+}
+.ch2d .s32-knob:active {
+  cursor: grabbing;
+}
+.ch2d .s32-knob:hover,
+.ch2d .s32-knob:focus-visible {
+  box-shadow: 0 0 0 2px rgba(241, 202, 135, 0.35), 0 0 18px rgba(241, 202, 135, 0.25);
+}
+.ch2d .s32-knob.open {
+  left: 815px;
+  top: 502px;
+  width: 92px;
+  height: 92px;
+  cursor: pointer;
+}
+.ch2d .s32-knob.open:disabled {
+  cursor: default;
+  box-shadow: none;
+}
+.ch2d .s32-open {
+  position: absolute;
+  inset: 0;
+}
+/* 開著：整張上移 120px，把手避開字幕 */
+.ch2d .s32-open-art {
+  position: absolute;
+  left: 0;
+  top: -120px;
+  width: 1280px;
+  height: 720px;  /* 下緣淡進字幕帶，不留一條硬邊 */
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+}
+.ch2d .s32-key {
+  position: absolute;
+  left: 296px;
+  top: 330px;
+  width: 268px;
+  height: 106px;
+  border-radius: 40px;
+  z-index: 4;
+}
+.ch2d .s32-key:hover,
+.ch2d .s32-key:focus-visible {
+  box-shadow: 0 0 22px rgba(241, 202, 135, 0.35);
+}
+.ch2d .s32-key-verb {
+  left: 572px;
+  top: 372px;
+}
+/* 取走鑰匙：同一張 A25 的空木面蓋上（A98 未交前的暫代），羽化邊緣 */
+.ch2d .s32-clean {
+  position: absolute;
+  left: 232px;
+  top: 304px;
+  width: 400px;
+  height: 148px;
+  z-index: 3;
+  background-image: url('/assets/illustrations/il_sp2_07_drawer_open.png');
+  /* 取樣：鑰匙右邊、迴紋針上方的空木面（1280 座標 560…782 × 398…492），等比 ×1.8 */
+  background-size: 2304px 1296px;
+  background-position: -1008px -716px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent);
+  mask-image: radial-gradient(closest-side, #000 78%, transparent);
+}
+/* 對摺的節目單躺在抽屜左後角（中央與右側迴紋針留給 3.4）；壓扁、斜切成抽屜底板的透視，壓暗到抽屜裡的光 */
+.ch2d .s32-prog-folded {
+  position: absolute;
+  left: 372px;
+  top: 262px;
+  width: 112px;
+  height: 70px;
+  z-index: 4;
+  transform: rotate(-9deg) skewX(24deg) scaleY(0.78);
+  filter: brightness(0.5) drop-shadow(3px 5px 3px #050a0fb0);
+  overflow: hidden;
+}
+.ch2d .s32-prog-folded img {
+  width: 100%;
+  height: 160%;
+  object-fit: cover;
+  display: block;
+}
+/* 摺痕 */
+.ch2d .s32-prog-folded::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 47%, rgba(20, 26, 32, 0.45) 50%, rgba(255, 255, 255, 0.16) 52%, transparent 56%);
+}
+.ch2d .s32-prog-folded:hover,
+.ch2d .s32-prog-folded:focus-visible {
+  filter: brightness(0.72) drop-shadow(3px 5px 3px #050a0fb0) drop-shadow(0 0 6px rgba(241, 202, 135, 0.5));
+}
+/* 未寄的信封：A87 白紙背摺，壓在節目單底下，只露右下一角；不能拆 */
+.ch2d .s32-envelope {
+  position: absolute;
+  left: 398px;
+  top: 280px;
+  width: 128px;
+  height: 74px;
+  z-index: 3;
+  transform: rotate(-4deg) skewX(24deg) scaleY(0.78);
+  filter: brightness(0.42) drop-shadow(2px 4px 3px #050a0fb0);
+  pointer-events: none;
+  overflow: hidden;
+}
+.ch2d .s32-envelope img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  display: block;
+}
+/* 信封口的斜邊 */
+.ch2d .s32-envelope::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, transparent 58%, rgba(20, 26, 32, 0.35) 60%, transparent 63%);
+}
+/* 節目單：兩折依次攤開 */
+.ch2d .s32-prog {
+  position: relative;
+  width: 440px;
+  height: 300px;
+  filter: drop-shadow(10px 14px 10px #000a);
+  cursor: pointer;
+}
+.ch2d .s32-prog .sheet,
+.ch2d .s32-prog .sheet img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+/* 摺起的那半：同一張紙、同一塊紋理對齊疊上，壓暗＋摺邊陰影，看起來是紙背翻過來 */
+.ch2d .s32-prog .flap {
+  position: absolute;
+  background-image: url('/assets/ch2desk/ch2_concierge_note_A87.png');
+  background-size: 440px 300px;
+  filter: brightness(0.8) sepia(0.06);
+}
+.ch2d .s32-prog .flap.v {
+  left: 50%;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transform-origin: 0 50%;
+  background-position: -220px 0;
+  box-shadow: inset 14px 0 14px -10px rgba(30, 24, 18, 0.45), -2px 0 4px rgba(30, 24, 18, 0.25);
+}
+.ch2d .s32-prog .flap.h {
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 50%;
+  transform-origin: 50% 0;
+  background-position: 0 -150px;
+  box-shadow: inset 0 14px 14px -10px rgba(30, 24, 18, 0.45), 0 -2px 4px rgba(30, 24, 18, 0.25);
+}
+.ch2d .s32-prog .seats {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22%;
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+}
+.ch2d .s32-prog .seats b {
+  font: 30px var(--roman);
+  color: #2c2a28;
+  letter-spacing: 2px;
+  padding: 2px 14px;
+  border: 1px solid rgba(44, 42, 40, 0.45);
+}
+
+/* ---------------------------------------------------------------- 檔案籠（A26） */
+/* 籠門近裁：A26 左側門框與鉸鏈鎖板放大 2 倍（原圖 0…640 × 560…920） */
+.ch2d img.s32-cage-shelf {
+  inset: auto;
+  left: 0;
+  top: -40px;
+  width: 1280px;
+  height: 720px;
+  object-fit: fill;
+}
+.ch2d .s32-book {
+  position: absolute;
+  z-index: 4;
+  border-radius: 6px;
+}
+.ch2d .s32-book.blue {
+  left: 192px;
+  top: 140px;
+  width: 422px;
+  height: 410px;
+}
+.ch2d .s32-book.green {
+  left: 640px;
+  top: 104px;
+  width: 538px;
+  height: 396px;
+}
+.ch2d .s32-book:not(:disabled):hover,
+.ch2d .s32-book:not(:disabled):focus-visible {
+  box-shadow: inset 0 0 0 1.5px rgba(200, 154, 91, 0.85);
+}
+.ch2d .s32-book:disabled {
+  cursor: default;
+}
+.ch2d .s32-tax {
+  position: relative;
+  width: 470px;
+  padding: 44px 48px 30px;
+  color: #242d35;
+  font: 15px var(--ming);
+  filter: drop-shadow(10px 14px 10px #000a);
+}
+.ch2d .s32-tax > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.ch2d .s32-tax h4 {
+  margin: 0;
+  font: 700 18px var(--ming);
+  letter-spacing: 0.2em;
+}
+.ch2d .s32-tax small {
+  display: block;
+  margin: 2px 0 14px;
+  font-size: 12px;
+  color: #5b473c;
+}
+.ch2d .s32-tax dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 18px;
+  margin: 0;
+  font: 15px var(--kai);
+}
+.ch2d .s32-tax dd {
+  margin: 0;
+  text-align: right;
+}
+.ch2d .s32-tax dd.wine {
+  color: #7a2926;
+}
+.ch2d .s32-tax p {
+  margin: 14px 0 0;
+  font: 13px var(--kai);
+  color: #5b473c;
+}
+.ch2d .s32-tax-back {
+  margin-top: 14px;
+  float: right;
+  font: 13px var(--ming);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #3b454d;
+}
+
+/* ---------------------------------------------------------------- 藍本（A97 未交：A85b 紙面＋A26 藍封面質地） */
+.ch2d img.s32-ws-bg {
+  filter: blur(7px) brightness(0.42);
+  transform: scale(1.08);
+}
+.ch2d .s32-lamp {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(42% 62% at 94% 26%, rgba(240, 190, 120, 0.2), transparent 72%);
+  z-index: 1;
+}
+.ch2d .s32-cover {
+  position: absolute;
+  left: 232px;
+  top: 44px;
+  width: 816px;
+  height: 522px;
+  z-index: 3;
+  background-image: url('/assets/illustrations/il_sp2_08_cage_notebooks.png');
+  background-size: 2600px auto;
+  background-position: -560px -560px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+  border-radius: 4px;
+}
+.ch2d .s32-cover::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  bottom: 10px;
+  width: 44px;
+  margin-left: -22px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(30, 30, 30, 0.28) 46%, rgba(20, 20, 20, 0.36) 50%, rgba(30, 30, 30, 0.28) 54%, transparent);
+  z-index: 4;
+}
+.ch2d .s32-cover[data-page='3']::after {
+  display: none;
+}
+.ch2d .s32-leaf {
+  position: absolute;
+  top: 10px;
+  width: 398px;
+  height: 502px;
+  text-align: left;
+  cursor: zoom-in;
+  color: #1c2b45;
+}
+.ch2d .s32-leaf.l {
+  left: 10px;
+}
+.ch2d .s32-leaf.r {
+  left: 408px;
+}
+.ch2d .s32-leaf:focus-visible {
+  outline-offset: -4px;
+}
+.ch2d .paper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* A85b 放大裁掉左上迴紋針與紙緣 */
+.ch2d .paper img {
+  position: absolute;
+  left: -22%;
+  top: -22%;
+  width: 142%;
+  max-width: none;
+  height: auto;
+  filter: sepia(0.08) brightness(1.02);
+}
+.ch2d .s32-leaf.r .paper img {
+  transform: scaleX(-1);
+}
+.ch2d .s32-text {
+  position: absolute;
+  inset: 14px 22px 12px 18px;
+  display: flex;
+  flex-direction: column;
+}
+.ch2d .s32-text .hd {
+  font: 600 12.5px var(--ming);
+  letter-spacing: 2px;
+  color: #23324a;
+  padding: 0 0 5px 26px;
+  border-bottom: 1px solid rgba(35, 50, 74, 0.28);
+  margin-bottom: 4px;
+}
+.ch2d .s32-text .row {
+  position: relative;
+  display: block;
+  height: 44px;
+  padding: 3px 0 0 26px;
+}
+.ch2d .s32-text .no {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 22px;
+  text-align: right;
+  font: 11px var(--roman);
+  color: #23324a;
+}
+.ch2d .s32-text .op {
+  position: absolute;
+  left: -4px;
+  top: 19px;
+  width: 28px;
+  text-align: right;
+  font: 9.5px var(--ming);
+  color: #6f6c66;
+}
+.ch2d .s32-text .s32-ink {
+  display: block;
+  font: 14px/18px var(--kai);
+  color: #1c2b45;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.ch2d .s32-text .s32-ink em {
+  font-style: normal;
+  margin-right: 4px;
+}
+.ch2d .s32-text .s32-pen {
+  display: block;
+  padding-left: 14px;
+  font: 12px/16px var(--kai);
+  color: #77746d;
+  white-space: nowrap;
+}
+/* 近讀：單面放大，正文 ≥ 18px */
+.ch2d .s32-leaf.big {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 640px;
+  height: 536px;
+  cursor: default;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+.ch2d .s32-leaf.big .s32-text {
+  inset: 18px 34px 16px 26px;
+}
+.ch2d .s32-leaf.big .hd {
+  font-size: 16px;
+  padding-left: 40px;
+}
+.ch2d .s32-leaf.big .row {
+  height: 47px;
+  padding-left: 40px;
+}
+.ch2d .s32-leaf.big .no {
+  width: 32px;
+  font-size: 15px;
+}
+.ch2d .s32-leaf.big .op {
+  top: 26px;
+  left: -6px;
+  width: 42px;
+  font-size: 12px;
+}
+.ch2d .s32-leaf.big .s32-ink {
+  font-size: 19px;
+  line-height: 24px;
+}
+.ch2d .s32-leaf.big .s32-pen {
+  font-size: 18px;
+  line-height: 22px;
+  padding-left: 22px;
+}
+.ch2d .s32-zoom-back {
+  position: absolute;
+  right: 16px;
+  bottom: -30px;
+  font: 13px var(--ming);
+  color: #d9cdb6;
+  letter-spacing: 2px;
+}
+/* 第 3 頁：另摺的核對頁 */
+.ch2d .s32-foldpage {
+  position: absolute;
+  left: 200px;
+  top: 10px;
+  width: 416px;
+  height: 502px;
+  color: #1c2b45;
+}
+.ch2d .s32-foldpage .paper {
+  transition: clip-path 0.55s cubic-bezier(0.2, 0.7, 0.24, 1);
+  clip-path: inset(0 0 0 0);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+.ch2d .s32-foldpage.folded .paper {
+  clip-path: inset(0 0 50% 0);
+}
+.ch2d .s32-folded {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(0deg, rgba(30, 26, 20, 0.28), transparent 18%);
+}
+.ch2d .s32-folded:not(:disabled):hover,
+.ch2d .s32-folded:focus-visible {
+  box-shadow: inset 0 0 0 1.5px rgba(200, 154, 91, 0.7);
+}
+.ch2d .s32-unfold-verb {
+  left: 150px;
+  top: 200px;
+}
+/* 表在下半張，摺起時藏在背面，攤開才看到 */
+.ch2d .s32-fold {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 270px;
+  border-collapse: collapse;
+  font: 17px var(--kai);
+  z-index: 2;
+}
+.ch2d .s32-fold th,
+.ch2d .s32-fold td {
+  border: 1px solid rgba(35, 50, 74, 0.35);
+  padding: 10px 6px;
+  white-space: nowrap;
+  text-align: center;
+  font-weight: normal;
+}
+.ch2d .s32-fold thead th:first-child {
+  border-top: 0;
+  border-left: 0;
+}
+.ch2d .s32-fold th {
+  font-size: 15px;
+}
+.ch2d .s32-fold tbody td {
+  font: 30px var(--kai);
+}
+.ch2d .s32-fold tfoot td {
+  border: 0;
+  padding-top: 22px;
+  text-align: left;
+  font: 16px var(--kai);
+  color: #77746d;
+}
+/* 鞋的邊註：右頁外緣直寫兩行（正文寫滿二十筆，只剩頁邊） */
+.ch2d .s32-shoe-note {
+  position: absolute;
+  left: 752px;
+  top: 236px;
+  z-index: 5;
+  writing-mode: vertical-rl;
+  font: 15px/21px var(--kai);
+  letter-spacing: 2px;
+  color: #66635d;
+  transform: rotate(1deg);
+}
+.ch2d .s32-shoe-note span {
+  display: block;
+}
+/* 動詞放在書外、緊貼邊註（頁內沒有空位，不壓正文） */
+.ch2d .s32-shoe-note .s32-ask {
+  position: absolute;
+  left: calc(100% + 34px);
+  top: 150px;
+  writing-mode: horizontal-tb;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.ch2d .s32-tabs {
+  position: absolute;
+  left: 1048px;
+  top: 136px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ch2d .s32-tabs button {
+  width: 30px;
+  height: 46px;
+  font: 14px var(--roman);
+  color: #2b3744;
+  background: rgba(205, 196, 176, 0.72);
+  box-shadow: 3px 4px 8px rgba(0, 0, 0, 0.4);
+}
+.ch2d .s32-tabs button.on {
+  background: #e7dfcb;
+  width: 36px;
+}
+.ch2d .s32-turn {
+  position: absolute;
+  top: 280px;
+  z-index: 4;
+  font: 40px var(--roman);
+  color: #d9cdb6;
+  width: 34px;
+  height: 60px;
+}
+.ch2d .s32-turn.prev {
+  left: 192px;
+}
+.ch2d .s32-turn.next {
+  left: 1094px;
+}
+.ch2d .s32-turn:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+.ch2d .s32-folio {
+  position: absolute;
+  left: 640px;
+  top: 16px;
+  transform: translateX(-50%);
+  z-index: 4;
+  font: 13px var(--roman);
+  letter-spacing: 3px;
+  color: #c8bca6;
+}

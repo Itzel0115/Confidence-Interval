@@ -39,14 +39,14 @@ export function Ch2Opening() {
         await s.wait(380)
         await s.say('CH2_001b')
         setStep(3)
-        await s.wait(420)
-        await s.say('CH2_002')
-        await s.wait(260)
+        // 3.0-E：序幕不再念 CH2_002 的長簡報（進門由米洛的短寒暄接上）
+        await s.wait(1600)
         setChapter(true)
         return
       }
       setStep(3)
       audio.setRain('indoor')
+      audio.sceneSwell()
       await s.wait(CHAPTER_IN + CHAPTER_HOLD + 300)
       go('CH2_HUB_BRIEF')
     },
@@ -59,7 +59,7 @@ export function Ch2Opening() {
   return (
     <div className="relative h-screen w-screen cursor-pointer overflow-hidden select-none" style={{ background: DARK }} onClick={advance} data-testid="ch2-prologue">
       <motion.div className="absolute inset-0" animate={{ opacity: chapter ? 0.16 : 1 }} transition={{ duration: 0.9 }}>
-        {/* 格 1：左側直幅——昨晚咖啡館撬開的籌碼牌（CH2_001） */}
+        {/* 格 1：左側直幅，昨晚咖啡館撬開的籌碼牌（CH2_001；CH1 兩條路抵達 22:14／22:18，這裡不寫時刻） */}
         <ComicCell show={step >= 1} style={{ left: G, top: G, bottom: G, width: `calc(34% - ${G}px)` }} clip="polygon(0 0, 100% 0, 90% 100%, 0 100%)" testid="ch2-prologue-1">
           <LivingComicFrame
             src={ASSET.illustration('il_sp1_04_plaque_reveal')}
@@ -70,7 +70,7 @@ export function Ch2Opening() {
             className="h-full w-full"
             fallback={<Placeholder className="h-full w-full" label="咖啡館・撬開籌碼牌" file="il_sp1_04_plaque_reveal.png" />}
           />
-          <PaperTag className="left-3 top-3">11月19日・22:14・咖啡館</PaperTag>
+          <PaperTag className="left-3 top-3">11 月 19 日・咖啡館</PaperTag>
         </ComicCell>
         {/* 格 2：右上寬幅——雨夜九號碼頭・子午線號 */}
         <ComicCell
@@ -107,7 +107,7 @@ export function Ch2Opening() {
               <div className="font-serif-tc mt-2 text-[46px] font-bold tracking-[0.4em] text-[#E4DFD4]">紅隼名單</div>
               <div className="mt-2 text-[14px] tracking-[0.5em] text-[#8FA1AB]">KESTREL LIST</div>
               <div className="mx-auto mt-6 h-px w-12 bg-[#C89A5B]/60" />
-              <div className="mt-4 font-mono text-[13px] tracking-wider text-[#D6CEBE]">11月20日 星期五 19:00 ・ 2304 室</div>
+              <div className="mt-4 font-mono text-[13px] tracking-wider text-[#D6CEBE]">11月20日 星期五 18:57 ・ 2304 室</div>
             </div>
           </motion.div>
         )}

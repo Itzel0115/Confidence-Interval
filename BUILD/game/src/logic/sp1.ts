@@ -40,9 +40,10 @@ export function argmax(p: ProbMap): Cand {
   return best
 }
 
-export function canRequest(truth: Truth, ev: Ev, clockS: number, acq: Ev[]): boolean {
+/** deadlineS＝這一局奧斯卡離開柱子的時間（第二輪起由玩家下令；沒給就用 truth 的 22:03:30） */
+export function canRequest(truth: Truth, ev: Ev, clockS: number, acq: Ev[], deadlineS: number = truth.platform.deadline_s): boolean {
   if (ev === 'E1' || acq.includes(ev)) return false
-  return clockS + truth.platform.evidence[ev].cost_s <= truth.platform.deadline_s + 1e-9
+  return clockS + truth.platform.evidence[ev].cost_s <= deadlineS + 1e-9
 }
 
 export function clockLabel(clockS: number, base = 22 * 3600): string {

@@ -66,9 +66,11 @@ export interface Sp4Truth {
     diag: { deltas: number[]; resid: number[]; mean_delta3: number }
     stations: { station: string; sched: string; late: number; delta: number | null; resid: number | null }[]
   }
-  r1: { p_upper: number; n_need: number }
+  r1: { p_upper: number; n_need: number; try_002: number; try_005: number; try_010: number; n_need_which: number }
   r1_curve: { n: number; upper: number }[]
-  r2: { d_bar: number; lib_mean: number; sd_lib: number; p_2205: number; sched_mean: number; sched_sd: number; p_2205_sched: number; sd_lib_no_n: number; sd_lib_no_taxi: number }
+  r2: { d_bar: number; lib_mean: number; sd_lib: number; p_2205: number; sched_mean: number; sched_sd: number; p_2205_sched: number; sd_lib_no_n: number; sd_lib_no_taxi: number
+    /** 第二輪 R2（21:00 之後幾分鐘） */
+    back_mean: number; arrive: number; gang: number; lib: number; sd_all: number; p_before: number; earliest: number; old_p_before: number; old_earliest: number }
   r3: { pos: number; neg: number; tp_05: number; fn_05: number; fn_08: number; diff_fn: number; max_fp: number; ppv_claim: number; ppv_worst: number; breakeven_fpr: number }
   r3_curve: { fpr: number; cost05: number; cost08: number }[]
   insurance: { N: number; pi: number; sens05: number; sens08: number; c_fn: number; c_fp: number; n_neg: number; alpha: number; claim: number }
@@ -158,7 +160,7 @@ export function capturedScores(n: number, t: Sp4Truth = sp4()): number[] {
 export function telR(t: Sp4Truth = sp4()): string {
   const tel = t.dropout.telemetry
   return [
-    '# 22:01:00 起每 2 秒一列：sec＝秒、rssi＝訊號強度 dBm、noise＝雜訊底 dBm、audio＝音訊有無、batt＝耳機電池伏特、wifi_loss＝米洛 Wi-Fi 掉包',
+    '# 22:01:00 起每 2 秒一列：sec＝秒、rssi＝訊號強度 dBm、noise＝雜訊底 dBm、audio＝有沒有聲音、batt＝耳機電池伏特、wifi_loss＝米洛 Wi-Fi 掉包',
     'tel <- data.frame(',
     `  sec       = ${rVec(tel.map((r) => r[0]))},`,
     `  rssi      = ${rVec(tel.map((r) => r[1]))},`,
@@ -170,19 +172,27 @@ export function telR(t: Sp4Truth = sp4()): string {
   ].join('\n')
 }
 
-export function buildSp4Script(chunks: LogChunk[], meta: { mode: RMode; when: string; overall?: string; line?: string }): string {
+export function buildSp4Script(chunks: LogChunk[], meta: { mode: RMode; when: string; overall?: string; line?: string; rows?: number }): string {
+  const capRows = meta.rows ?? 600
   const header = [
     '# =============================================================================',
     '# sp4_session.R ・ 《信賴區間》第四章《兩位阿爾托博士》：本局 R 腳本',
     `# 匯出時間：${meta.when} ・ R 終端難度：${MODE_LABEL[meta.mode]}${meta.overall ? ` ・ 綜合評價：${meta.overall}` : ''}`,
     ...(meta.line ? [`# 本局路線：${meta.line}`] : []),
     '# 用法：Rscript sp4_session.R（圖存成 sp4_session_01.png …），或在 RStudio 中按 Source with Echo 逐段看輸出',
-    '# 資料：全部是合成規則資料（紅隼驗證表 600 列、夜車時刻、船上遙測、港區路段），各段自帶本局實際數值',
-    '# 變數對照（白話名／統計學名）：',
-    '#   p_upper ＝ 零誤報時誤報率的 95% 上界      n_need ＝ 要撐起宣稱所需的負例人數',
-    '#   d_bar   ＝ 三段追回分鐘的平均（趨勢）    sd_lib ＝ 到圖書室時刻的預測標準差',
-    '#   ppv     ＝ 被點名的人裡真的有問題的比例  post   ＝ 斷訊三種原因的後驗機率',
-    '#   plnorm  ＝ 對數常態累積機率（路段行車時間）  max_gap ＝ 排序後相鄰分數的最大落差',
+    `# 資料：全部是合成規則資料（紅隼驗證表 ${capRows} 列、夜車時刻、船上紀錄、港區路段），各段自帶本局實際數值`,
+    '# 變數對照：',
+    '#   R1  p_upper   ＝ 300 個一般旅客都沒被誤報時，誤報率的 95% 上限',
+    '#       n_need    ＝ 要把上限壓到 0.2%，最少要驗幾個一般旅客',
+    '#   R2  p_before  ＝ 照今晚這三段，22:05 散會前走進圖書室的機率',
+    '#       earliest  ＝ 最早可能幾點到登船口（只有 5% 機會更早，21:00 起算分鐘）',
+    '#   R3  diff_fn   ＝ 0.8 門檻一年多放走的人要賠的錢（萬）',
+    '#       max_fp    ＝ 最壞的情況下 0.5 錯擋的人少收的保費（萬）',
+    '#       ppv_worst ＝ 最壞的情況下，被點名的船東裡真的有問題的比例',
+    '#   R4  post      ＝ 看過紀錄之後，艙壁、干擾、電池三種原因各有多可能（加起來是 1）',
+    '#   R5  p_dry、p_rain ＝ 晴天／雨天估法下，趕不上 22:30 開合橋的機率',
+    '#   R6  mid_cnt   ＝ 紅隼分數落在 0.2 到 0.6 之間的人數',
+    '#       max_gap   ＝ 排好的分數相鄰兩個之間最大的落差',
     '# =============================================================================',
     '',
     'if (!interactive()) png("sp4_session_%02d.png", width = 960, height = 600, res = 110)',

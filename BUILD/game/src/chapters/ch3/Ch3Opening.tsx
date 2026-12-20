@@ -1,19 +1,22 @@
 // CH3 序幕：4 格非對稱動態漫畫（領帶定格 → 雨停的子午線號 → 大賭廳綠絨 → 藍色筆記本的索引卡）＋章節卡「潮線」。
 import { AnimatePresence, motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { audio } from '../../audio/AudioManager'
 import { Subtitles } from '../../components/Comms'
 import { useEngine, useSequence } from '../../engine'
 import { ComicCell, PaperTag } from '../../phases/Cards'
 import { useRLab } from '../../rlab/RLab'
 import { Ch2Plate } from '../ch2/Plates'
-import { ch3Env, describeCh3 } from './data'
+import { CH3_ENV_MARK, ch3Env, describeCh3 } from './data'
 import { Ch3Plate } from './Plates'
+import { CARD_LINES } from './TheoCard'
 
 const DARK = '#0D141A'
 const G = 8
 const CHAPTER_IN = 600
 const CHAPTER_HOLD = 3200
+/** 第 1 格不配台詞（CH3_001 停播），只停這麼久再換格；點一下可以略過 */
+const PANEL1_HOLD = 2400
 
 export function Ch3Opening() {
   const eng = useEngine()
@@ -22,9 +25,11 @@ export function Ch3Opening() {
   const navy = gs.ch3.tie === 'NAVY'
   const [step, setStep] = useState(0)
   const [chapter, setChapter] = useState(false)
+  /** 第 1 格靜默停留時，點一下直接換下一格 */
+  const holdSkip = useRef<(() => void) | null>(null)
   // QA 直跳或舊環境殘留：確保 R 直譯器是 CH3 的乾淨環境
   useEffect(() => {
-    if (!lab.hasVar('table_audit')) lab.resetEnv(ch3Env(), { describe: describeCh3 })
+    if (!lab.hasVar(CH3_ENV_MARK)) lab.resetEnv(ch3Env(), { describe: describeCh3 })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   useSequence(
@@ -33,8 +38,16 @@ export function Ch3Opening() {
         audio.setRain('platform')
         await s.wait(450)
         setStep(1)
-        await s.wait(420)
-        await s.say('CH3_001')
+        await s.until(
+          new Promise<void>((res) => {
+            const t = window.setTimeout(res, PANEL1_HOLD)
+            holdSkip.current = () => {
+              window.clearTimeout(t)
+              res()
+            }
+          }),
+        )
+        holdSkip.current = null
         setStep(2)
         audio.setRain('off')
         await s.wait(380)
@@ -51,6 +64,7 @@ export function Ch3Opening() {
         return
       }
       setStep(4)
+      audio.sceneSwell()
       await s.wait(CHAPTER_IN + CHAPTER_HOLD + 300)
       go('CH3_WS_MAIN')
     },
@@ -58,12 +72,13 @@ export function Ch3Opening() {
   )
   const advance = () => {
     if (chapter) go('CH3_WS_MAIN')
+    else if (holdSkip.current) holdSkip.current()
     else if (eng.speaking || eng.awaiting) eng.skipLine()
   }
   return (
     <div className="relative h-screen w-screen cursor-pointer overflow-hidden select-none" style={{ background: DARK }} onClick={advance} data-testid="ch3-prologue">
       <motion.div className="absolute inset-0" animate={{ opacity: chapter ? 0.16 : 1 }} transition={{ duration: 0.9 }}>
-        {/* 格 1：左側直幅，白鴿洗衣店樓上的領帶定格（CH3_001） */}
+        {/* 格 1：左側直幅，白鴿洗衣店樓上的領帶定格（不配台詞） */}
         <ComicCell show={step >= 1} style={{ left: G, top: G, bottom: G, width: `calc(30% - ${G}px)` }} clip="polygon(0 0, 100% 0, 88% 100%, 0 100%)" testid="ch3-prologue-1">
           <Ch2Plate id={navy ? 'il_sp2_05_tie_navy' : 'il_sp2_04_tie_crimson'} kenBurns={0.05} className="h-full w-full" />
           <PaperTag className="left-3 top-3">20:45・白鴿洗衣店樓上</PaperTag>
@@ -104,7 +119,7 @@ export function Ch3Opening() {
             transition={{ delay: 0.4, duration: 0.6 }}
           >
             <div className="font-serif-tc text-[13px] font-bold tracking-[0.2em]">牌桌上的 O.</div>
-            <div className="mt-1 font-serif-tc text-[11px] leading-snug text-[#4F5A62]">他會把小費給得比該給的多一點。別讓他押他的直覺。</div>
+            <div className="mt-1 font-serif-tc text-[11px] leading-snug text-[#4F5A62]">{CARD_LINES[0]}</div>
           </motion.div>
           <PaperTag className="bottom-3 right-3">21:05・2304 室</PaperTag>
         </ComicCell>

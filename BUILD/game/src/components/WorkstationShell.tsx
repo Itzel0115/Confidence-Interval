@@ -5,6 +5,7 @@
 // - 右欄：頂部全寬時計 → 獨立全寬奧斯卡相紙肖像（自適應收高不擠壓選項）→ 行動卡／選項 → 行動進度與收發速記
 // - 底部：獨立佔位 74px 電影寬銀幕字幕帶（正中平衡換行、0% 遮擋任何按鈕或圖紙）
 import { AnimatePresence, motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { ChoiceArea, OscarPortrait, SPEAKER_ZH, Subtitles } from './Comms'
 import { TopBar } from './TopBar'
@@ -12,6 +13,7 @@ import { useEngine } from '../engine'
 import type { GridData } from '../rlab/PlotPane'
 import { useRLab } from '../rlab/RLab'
 import { RTerminal } from '../rlab/RTerminal'
+import { subtitleText } from '../logic/subtitle'
 
 export const COLS_STORY = '44fr 34fr 22fr'
 export const COLS_WRITE = '30fr 48fr 22fr'
@@ -74,16 +76,63 @@ export function TacticalDossier({
   compact,
   logTitle = '最近無線電收發',
   emptyLogText = '等待前線回報……',
+  analysis = false,
 }: {
   steps: DossierStep[]
   activeIndex: number
   compact: boolean
   logTitle?: string
   emptyLogText?: string
+  /** 分析中（中欄在寫 R）：只留當前這一句通話；過往通話與完整進度按需打開 */
+  analysis?: boolean
 }) {
   const { transcript, setLogOpen } = useEngine()
   const idx = Math.max(0, Math.min(steps.length - 1, activeIndex))
   const recent = transcript.slice(-3)
+  const [stepsOpen, setStepsOpen] = useState(false)
+  useEffect(() => {
+    if (!analysis) setStepsOpen(false)
+  }, [analysis])
+  if (analysis) {
+    const last = transcript[transcript.length - 1]
+    const link = 'font-serif-tc text-[11px] tracking-[0.08em] text-[#8E9BA3] underline decoration-[#4B616E] underline-offset-4 hover:text-[#F0E9DC]'
+    return (
+      <div className="flex flex-col gap-2 pt-0.5" data-testid="tactical-dossier" data-mode="analysis">
+        <div className="bg-[#111820]/85 px-3 py-2.5 shadow-[0_4px_14px_rgba(0,0,0,0.35)]" data-testid="current-call">
+          {last ? (
+            <>
+              <div className="font-serif-tc text-[10.5px] tracking-[0.22em] text-[#C8A679]/85">{SPEAKER_ZH[last.speaker]}</div>
+              <div className="mt-1 font-serif-tc text-[13px] leading-[1.7] tracking-[0.02em] text-[#EFE9DC]">{subtitleText(last.zh)}</div>
+            </>
+          ) : (
+            <div className="font-serif-tc text-[12px] leading-relaxed text-[#8E9BA3]/70">{emptyLogText}</div>
+          )}
+        </div>
+        <div className="flex items-baseline justify-between px-0.5">
+          <button className={link} onClick={() => setLogOpen(true)} data-testid="call-log-open">
+            通話紀錄 ＋
+          </button>
+          <button className={link} aria-expanded={stepsOpen} onClick={() => setStepsOpen((v) => !v)} data-testid="steps-toggle">
+            行動進度 <span className="font-mono text-[10.5px] text-[#C8A679]">{idx + 1} / {steps.length}</span> <span aria-hidden>{stepsOpen ? '▴' : '▾'}</span>
+          </button>
+        </div>
+        {stepsOpen && (
+          <div className="space-y-1.5 bg-[#111820]/85 px-3 py-2.5 shadow-[0_4px_14px_rgba(0,0,0,0.35)]">
+            {steps.map((st) => {
+              const done = st.id < idx
+              const cur = st.id === idx
+              return (
+                <div key={st.code} className={`flex items-center gap-1.5 font-serif-tc text-[12px] ${cur ? 'text-[#F0E9DC]' : done ? 'text-[#7A9C88]' : 'text-[#8E9BA3]/45'}`}>
+                  <span className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${cur ? 'bg-[#9B3430]' : done ? 'bg-[#6E9481]' : 'bg-[#36444E]'}`} />
+                  <span className="truncate">{st.label}</span>
+                </div>
+              )
+            })}
+          </div>
+        )}
+      </div>
+    )
+  }
   return (
     <div className="mt-auto flex flex-col gap-3 pt-1" data-testid="tactical-dossier">
       <div className="bg-[#111820]/85 px-3 py-2.5 shadow-[0_4px_14px_rgba(0,0,0,0.35)]">
@@ -130,7 +179,7 @@ export function TacticalDossier({
                   className={`text-[12px] leading-[1.5] ${i === recent.length - 1 ? 'text-[#EFE9DC]' : 'text-[#8E9BA3]/80'}`}
                 >
                   <span className="mr-1.5 font-serif-tc text-[10.5px] tracking-[0.15em] text-[#C8A679]/85">{SPEAKER_ZH[l.speaker]}</span>
-                  <span className="line-clamp-2">{l.zh}</span>
+                  <span className="line-clamp-2">{subtitleText(l.zh)}</span>
                 </div>
               ))}
             </div>
@@ -147,6 +196,10 @@ export interface WorkstationShellProps {
   subtitle?: string
   topCenter?: ReactNode
   topExtra?: ReactNode
+  /** 可選：置於頂部工具列右側「提奧多的便條 [Tab]」旁的插槽（預設空，不影響其他章節） */
+  topRightExtra?: ReactNode
+  /** 可選：CH4 專用欄寬覆寫（問答拓寬右欄 66fr 34fr、寫 R 平衡三欄 35fr 45fr 20fr；預設不設，不影響其他章節） */
+  ch4Cols?: string
   /** 桌面點擊事件（例如開機略過） */
   onDeskClick?: () => void
   /** 三欄開機階段（預設 4＝全部亮起） */
@@ -158,6 +211,8 @@ export interface WorkstationShellProps {
   writingR?: boolean
   /** 無 R 任務時收起中欄，讓左欄佔滿左＋中兩欄（76fr 24fr）；一有 R 任務自動切回三欄 */
   hideCenter?: boolean
+  /** 選填：hideCenter 時的兩欄欄寬（沒傳＝76fr 24fr，跟原本一樣） */
+  wideCols?: string
   /** 三欄無障礙與開機定位標籤 */
   leftLabel?: string
   centerLabel?: string
@@ -203,12 +258,15 @@ export function WorkstationShell({
   subtitle,
   topCenter,
   topExtra,
+  topRightExtra,
+  ch4Cols,
   onDeskClick,
   bootStage = 4,
   booting = false,
   focus,
   writingR,
   hideCenter = false,
+  wideCols,
   leftLabel = '現場情報',
   centerLabel = 'R 分析終端',
   rightLabel = '無線電通訊',
@@ -235,11 +293,11 @@ export function WorkstationShell({
 }: WorkstationShellProps) {
   const lab = useRLab()
   const isWriting = writingR ?? !!lab.task
-  const cols = hideCenter ? COLS_WIDE : isWriting ? COLS_WRITE : COLS_STORY
+  const cols = ch4Cols ?? (hideCenter ? (wideCols ?? COLS_WIDE) : isWriting ? COLS_WRITE : COLS_STORY)
 
   return (
     <div className="desk-surface flex h-screen flex-col overflow-hidden" onClick={onDeskClick}>
-      <TopBar title={title} subtitle={subtitle} center={topCenter} extra={topExtra} />
+      <TopBar title={title} subtitle={subtitle} center={topCenter} extra={topExtra} rightExtra={topRightExtra} />
       <div className="relative flex min-h-0 flex-1 flex-col">
         <div
           className="grid min-h-0 flex-1 gap-4 px-5 pb-2.5 pt-1"
@@ -285,6 +343,7 @@ export function WorkstationShell({
                   steps={dossierSteps}
                   activeIndex={dossierIndex}
                   compact={dossierCompact ?? portraitCompact}
+                  analysis={!!lab.task}
                   logTitle={dossierLogTitle}
                   emptyLogText={dossierEmptyLogText}
                 />
@@ -299,7 +358,8 @@ export function WorkstationShell({
           style={{ background: 'linear-gradient(180deg, rgba(9,14,19,0.55) 0%, #070B10 100%)' }}
           data-testid="ws-subtitles"
         >
-          <Subtitles variant="cinema" idleText={subtitleIdleText ?? goal} />
+          {/* 寫 R 時任務那句話只在終端上方出現一次：字幕帶沒人說話就留白，不再重述 */}
+          <Subtitles variant="cinema" idleText={lab.task ? '' : subtitleIdleText ?? goal} />
         </div>
 
         {stageOverlay}

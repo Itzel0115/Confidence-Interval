@@ -5,6 +5,11 @@ import type { RDf, RVal } from '../../rlab/rmini'
 import { MODE_LABEL } from '../../rlab/tasks'
 import type { LogChunk, RMode } from '../../rlab/tasks'
 import type { ScriptFile } from '../../data/types'
+import type { KestrelSlideData } from '../../components/KestrelBriefingSlides'
+import { DEMO_SEQS, demoReplay, loadCh3Replay } from '../ch3/replay'
+import type { Card } from '../ch3/core'
+import { handRows } from './investigation'
+import type { Ch5Replay, EvCard, HandRow } from './investigation'
 
 export type Row = [number, number, number, number, number, number, number, number, number, number, number, string]
 export interface DemoRow { order: number; row: number; rank: number; demo_ref: string; kestrel_score: number; label: number; gv7_n: number; label_src: string }
@@ -45,6 +50,8 @@ export interface Sp5Truth {
     post_no1: number; post_no2: number; post_no3: number; post4_no1: number; post4_no2: number; post4_no3: number; post4_no4: number; prior_breakeven: number
   }
   partial: { p266: PartialInfo; p200: PartialInfo; p400: PartialInfo; cliff_weight: number }
+  /** 第二輪 R1、R2 照第四章抓到的列數算（sp5_model.py capture_compare）：600、450、300、280、266、230、200 */
+  capture?: Record<string, CapFacts>
   excerpt: number[]
   /** row, gv7_n, trips_12m, oneway_ratio, pay_corp, lead_days, refund_rate, loyalty, label, kestrel_score, rank, label_src */
   rows: Row[]
@@ -52,7 +59,21 @@ export interface Sp5Truth {
 
 let SP5: Sp5Truth | null = null
 let SCRIPT: ScriptFile | null = null
-export const hasSp5 = () => !!SP5 && !!SCRIPT
+let REPLAY: Ch5Replay | null = null
+let DECK: KestrelSlideData | null = null
+export const hasSp5 = () => !!SP5 && !!SCRIPT && !!REPLAY
+/** 場一簡報檢視器用的真實統計資料（唯讀讀取 sp4_truth.json，與第四章銀幕 100% 同步） */
+export function sp5Deck(): KestrelSlideData | null {
+  return DECK
+}
+/** 玩家第三章的逐手紀錄（或明確標示的示範牌局）；本章藍廳調查只讀這一份。 */
+export function ch5Replay(): Ch5Replay {
+  if (!REPLAY) throw new Error('第三章逐手紀錄尚未載入')
+  return REPLAY
+}
+export const setCh5Replay = (r: Ch5Replay | null) => {
+  REPLAY = r
+}
 export function sp5(): Sp5Truth {
   if (!SP5) throw new Error('sp5_truth.json 尚未載入')
   return SP5
@@ -72,12 +93,49 @@ async function getJson<T>(path: string): Promise<T> {
   if (!r.ok) throw new Error(`${path} HTTP ${r.status}`)
   return (await r.json()) as T
 }
-/** 掛載時載入本章兩份資料（已載入則直接回傳 true） */
-export async function loadSp5(): Promise<boolean> {
-  if (hasSp5()) return true
+/** 開發網址參數（只在 ?qa 下生效）：demo=1|2|3 用示範喊注、keep=3,7 指定示範局留著的手、act=2|3|4 從第幾幕開始 */
+export function qaParams(): { demo: number | null; keep: number[]; act: number | null } {
   try {
-    const [t, s] = await Promise.all([getJson<Sp5Truth>('data/sp5_truth.json'), getJson<ScriptFile>('data/ch5_script.json')])
-    setSp5Data(t, s)
+    const q = new URLSearchParams(window.location.search)
+    if (!q.has('qa')) return { demo: null, keep: [], act: null }
+    const d = Number(q.get('demo'))
+    const a = Number(q.get('act'))
+    const keep = (q.get('keep') ?? '')
+      .split(',')
+      .map(Number)
+      .filter((n) => Number.isInteger(n) && n >= 1 && n <= 12)
+    return { demo: d >= 1 && d <= DEMO_SEQS.length ? d : null, keep, act: a >= 2 && a <= 4 ? a : null }
+  } catch {
+    return { demo: null, keep: [], act: null }
+  }
+}
+async function demoDecks(): Promise<{ main: Card[]; blue: Card[] }> {
+  const t = await getJson<{ decks: { main: [number, string][]; blue: [number, string][] } }>('data/sp3_truth.json')
+  const conv = (d: [number, string][]): Card[] => d.map(([r, s]) => ({ r, s }))
+  return { main: conv(t.decks.main), blue: conv(t.decks.blue) }
+}
+/** 讀玩家的逐手紀錄；?qa&demo=n 用記憶體內的示範局（不寫進存檔）；沒有紀錄或藍廳沒打完時退回示範局一，並標成 demo-fallback。 */
+async function resolveReplay(): Promise<Ch5Replay> {
+  const qa = qaParams()
+  if (qa.demo) return { data: demoReplay(DEMO_SEQS[qa.demo - 1], await demoDecks(), qa.keep), origin: 'demo-qa' }
+  const mine = loadCh3Replay()
+  if (mine && mine.blueDone && mine.blue.length === 12) return { data: mine, origin: mine.source === 'demo' ? 'demo-qa' : 'player' }
+  return { data: demoReplay(DEMO_SEQS[0], await demoDecks()), origin: 'demo-fallback' }
+}
+/** 掛載時載入本章資料。每次進章都重讀一次逐手紀錄：玩家可能剛重打過第三章。 */
+export async function loadSp5(): Promise<boolean> {
+  try {
+    if (!SP5 || !SCRIPT || !DECK) {
+      const [t, s, d] = await Promise.all([
+        SP5 ? Promise.resolve(SP5) : getJson<Sp5Truth>('data/sp5_truth.json'),
+        SCRIPT ? Promise.resolve(SCRIPT) : getJson<ScriptFile>('data/ch5_script.json'),
+        DECK ? Promise.resolve(DECK) : getJson<KestrelSlideData>('data/sp4_truth.json'),
+      ])
+      SP5 = t
+      SCRIPT = s
+      DECK = d
+    }
+    REPLAY = await resolveReplay()
     return true
   } catch {
     return false
@@ -94,11 +152,6 @@ export const FEATURE_ZH: Record<string, string> = {
   loyalty: '常客會員',
 }
 
-/** 與 BUILD/stats_py/sp5_model.py 同一組精確分數（SP3 參考局） */
-export const BLUE_P_R = ['16/35', '4/17', '5/11', '8/31', '1/3', '7/29', '11/27', '4/13', '3/8', '7/23', '4/11', '3/10']
-export const BLUE_Q_R = ['424/595', '208/583', '247/400', '212/465', '205/319', '31/82', '77/117', '236/525', '57/92', '371/836', '19/45', '99/190']
-export const MAIN_P_R = ['4/5', '10/17', '8/31', '11/15', '19/29', '15/28', '8/27', '7/13', '16/25', '17/24', '10/23', '2/11', '1/3', '1/5', '2/19', '13/18', '2/17', '13/16', '4/5', '2/7', '2/3']
-
 /* ----------------------------------------------------------------- R 原始碼產生 */
 export const rNum = (x: number) => String(x)
 const q = (s: string) => `"${s}"`
@@ -109,11 +162,113 @@ function wrap(items: string[], per: number, indent: string): string {
 }
 const col = (name: string, items: string[], per: number, last = false) => `  ${name} = c(\n${wrap(items, per, '    ')}\n  )${last ? '' : ','}`
 
+/* ----------------------------------------------------------------- 第二輪：第四章抓到的列（kestrel_cap） */
+/** 抓到不到 200 列時，R1、R2 照退路用前 200 列（第 N+1 到 200 列在表上以斜體補上） */
+export const CAP_MIN_ROWS = 200
+export interface CapFacts {
+  n: number
+  used: number
+  neg: number
+  pos: number
+  neg_gv: number
+  neg_nogv: number
+  pos_gv: number
+  pos_nogv: number
+  n_mid: number
+  r2_gv7: number
+  r2_trip: number
+}
+/** 照紅隼名次排好的前幾列（第四章抓的是名次最前面的那幾列） */
+export function rowsByRank(t: Sp5Truth = sp5()): Row[] {
+  return [...t.rows].sort((a, b) => a[10] - b[10])
+}
+/** R1、R2 用的列：抓到的列；不到 200 列時用前 200 列 */
+export const capUsed = (n: number) => Math.max(Math.min(600, Math.max(0, n)), CAP_MIN_ROWS)
+export function capRows(n: number, t: Sp5Truth = sp5()): Row[] {
+  return rowsByRank(t).slice(0, capUsed(n))
+}
+export const logitOf = (s: number) => Math.log(s / (1 - s))
+export const gv7Cap = (g: number) => (g >= 3 ? 3 : g)
+/** 單一欄位的最小平方法 R 平方（與 R 的 summary(lm(y ~ x))$r.squared 相同） */
+export function r2Of(x: number[], y: number[]): number {
+  const n = x.length
+  if (n < 3) return 0
+  const mx = x.reduce((a, b) => a + b, 0) / n
+  const my = y.reduce((a, b) => a + b, 0) / n
+  let sxy = 0
+  let sxx = 0
+  let syy = 0
+  for (let i = 0; i < n; i++) {
+    sxy += (x[i] - mx) * (y[i] - my)
+    sxx += (x[i] - mx) ** 2
+    syy += (y[i] - my) ** 2
+  }
+  return sxx === 0 || syy === 0 ? 0 : (sxy * sxy) / (sxx * syy)
+}
+/** R1、R2 的答案照抓到的列數算（與 sp5_model.py 的 capture_compare 同一個算法） */
+export function capFacts(n: number, t: Sp5Truth = sp5()): CapFacts {
+  const rows = capRows(n, t)
+  const neg = rows.filter((r) => r[8] === 0)
+  const pos = rows.filter((r) => r[8] === 1)
+  const mid = rows.filter((r) => r[9] > 0.01 && r[9] < 0.99)
+  const y = mid.map((r) => logitOf(r[9]))
+  return {
+    n,
+    used: rows.length,
+    neg: neg.length,
+    pos: pos.length,
+    neg_gv: neg.filter((r) => r[1] > 0).length,
+    neg_nogv: neg.filter((r) => r[1] === 0).length,
+    pos_gv: pos.filter((r) => r[1] > 0).length,
+    pos_nogv: pos.filter((r) => r[1] === 0).length,
+    n_mid: mid.length,
+    r2_gv7: r2Of(mid.map((r) => gv7Cap(r[1])), y),
+    r2_trip: r2Of(mid.map((r) => r[2]), y),
+  }
+}
+/** 附錄 B 特徵摘要：海爾用完整 600 列印的兩欄平均（情報員／一般旅客） */
+export const APPENDIX_FEATURES: [string, number, string][] = [
+  ['gv7_n', 1, 'GV-7 訂票筆數'],
+  ['trips_12m', 2, '一年出差次數'],
+  ['oneway_ratio', 3, '單程票比例'],
+  ['pay_corp', 4, '公司付款'],
+  ['lead_days', 5, '提前幾天訂票'],
+  ['refund_rate', 6, '退票比例'],
+  ['loyalty', 7, '會員等級'],
+]
+export function appendixMeans(t: Sp5Truth = sp5()): { key: string; zh: string; agent: number; trav: number }[] {
+  const a = t.rows.filter((r) => r[8] === 1)
+  const b = t.rows.filter((r) => r[8] === 0)
+  const m = (xs: Row[], i: number) => xs.reduce((s, r) => s + (r[i] as number), 0) / Math.max(1, xs.length)
+  return APPENDIX_FEATURES.map(([key, i, zh]) => ({ key, zh, agent: m(a, i), trav: m(b, i) }))
+}
+/** kestrel_cap：第四章抓到的列（label、gv7_n、kestrel_score、logit_s、gv7_cap、trips_12m） */
+export function kestrelCapR(n: number, t: Sp5Truth = sp5()): string {
+  const r = capRows(n, t)
+  const used = r.length
+  return [
+    used > n
+      ? `# kestrel_cap：第四章抓到的 ${n} 列不到 200 列，這裡用紅隼名次最前面的 ${used} 列（第 ${n + 1} 到 ${used} 列是投影機檔案裡補回來的）`
+      : `# kestrel_cap：第四章抓到的 ${n} 列（照紅隼的名次，從第 1 名開始）`,
+    '# label 1 是海爾標的情報員，0 是一般旅客；gv7_n 是過去兩年訂票紀錄裡標著 GV-7 的筆數',
+    '# logit_s 是紅隼分數換成對數勝算；gv7_cap 是 GV-7 筆數，三筆以上記 3；trips_12m 是過去一年出差幾次',
+    'kestrel_cap <- data.frame(',
+    col('label', r.map((x) => rNum(x[8])), 30),
+    col('gv7_n', r.map((x) => rNum(x[1])), 30),
+    col('kestrel_score', r.map((x) => rNum(x[9])), 15),
+    col('logit_s', r.map((x) => rNum(logitOf(x[9]))), 6),
+    col('gv7_cap', r.map((x) => rNum(gv7Cap(x[1]))), 30),
+    col('trips_12m', r.map((x) => rNum(x[2])), 30, true),
+    ')',
+  ].join('\n')
+}
+
+
 /** 600 列驗證表（十一欄）：本章開場即在環境裡 */
 export function valR(t: Sp5Truth = sp5()): string {
   const r = t.rows
   return [
-    '# 紅隼驗證表 600 列：label 1＝薩賓娜標成情報人員；label_src＝標籤來源（C 公開確認、P 專屬來源；負例空白）',
+    '# 紅隼驗證表 600 列：label 1＝海爾標成情報員；label_src＝標準答案的來源（C 公開確認、P 專屬來源；一般旅客空白）',
     'val <- data.frame(',
     '  row = 1:600,',
     col('gv7_n', r.map((x) => rNum(x[1])), 30),
@@ -132,7 +287,7 @@ export function valR(t: Sp5Truth = sp5()): string {
 export function regionR(t: Sp5Truth = sp5()): string {
   const g = t.region_gv7
   return [
-    '# 本局帳單上港區過去兩年用過 GV-7 的 119 人：ours＝我們的外勤、civil＝海關、外交部、農業部的公務員',
+    '# 港區兩年內用 GV-7 訂過票的 119 人：ours＝我們的情報員、civil＝其他政府單位的公務員',
     'region_gv7 <- data.frame(',
     col('group', g.map((x) => q(x[0])), 12),
     col('kestrel_score', g.map((x) => rNum(x[1])), 15),
@@ -159,38 +314,46 @@ export function impR(t: Sp5Truth = sp5()): string {
     ')',
   ].join('\n')
 }
-export function blueR(): string {
-  const pb = (name: string, src: string, n: number) => {
-    const lines = [`${name} <- 1`]
-    for (let i = 1; i <= n; i++) lines.push(`${name} <- c(${name} * (1 - ${src}[${i}]), 0) + c(0, ${name} * ${src}[${i}])`)
-    return lines.join('\n')
-  }
-  return [
-    '# 藍廳十二手「想輸」的喊注：p_fair＝公平發牌下他喊的那邊成立的機率；q_noor＝照努兒手法（看牌頂兩張、挑一張給他）時他贏的機率；won＝1 是贏',
-    'blue_hands <- data.frame(',
-    '  hand = 1:12,',
-    `  p_fair = c(${BLUE_P_R.join(', ')}),`,
-    `  q_noor = c(${BLUE_Q_R.join(', ')}),`,
-    '  won = c(1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1)',
+const handDf = (name: string, rows: HandRow[], last: 'kept' | 'auto') =>
+  [
+    `${name} <- data.frame(`,
+    `  hand = c(${rows.map((r) => r.hand).join(', ')}),`,
+    `  tide = c(${rows.map((r) => r.tide).join(', ')}),`,
+    `  call = c(${rows.map((r) => q(r.call)).join(', ')}),`,
+    `  n_win = c(${rows.map((r) => r.n_win).join(', ')}),`,
+    `  n_left = c(${rows.map((r) => r.n_left).join(', ')}),`,
+    `  won = c(${rows.map((r) => r.won).join(', ')}),`,
+    `  stake = c(${rows.map((r) => r.stake).join(', ')}),`,
+    `  ${last} = c(${rows.map((r) => (r[last] ? 'TRUE' : 'FALSE')).join(', ')})`,
     ')',
-    '# 主賭廳對照組：同一套追蹤器建議的 21 注',
-    'main_hands <- data.frame(',
-    '  hand = 1:21,',
-    `  p_fair = c(${MAIN_P_R.join(', ')}),`,
-    '  won = c(1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1)',
-    ')',
-    '# 逐手累加（Poisson-binomial 動態規劃）：pb_blue[m + 1]＝十二手裡剛好贏 m 手的機率',
-    pb('pb_blue', 'blue_hands$p_fair', 12),
-    pb('pb_main', 'main_hands$p_fair', 21),
   ].join('\n')
+/** 藍廳十二手與主賭廳舊帳：全部來自那晚攝影機前看得到的東西（潮、喊哪邊、當時會贏的張數、牌盒還剩幾張、輸贏、注碼）。 */
+export function blueR(r: Ch5Replay = ch5Replay()): string {
+  const out = [
+    r.origin === 'player'
+      ? '# 藍廳十二手：那晚的逐手紀錄'
+      : r.origin === 'demo-fallback'
+        ? '# 訓練牌局十二手（存檔裡沒有那晚的逐手紀錄；以下不是玩家那晚的牌，只供練習，不對那晚的牌或發牌員下任何結論）'
+        : '# 示範牌局（不是玩家那晚的紀錄）：藍廳十二手',
+    '# tide＝桌上的潮；call＝他喊哪邊（up 漲、down 退）；n_win＝當時還沒出現的牌裡，會讓他贏的有幾張；n_left＝牌盒還剩幾張',
+    r.origin === 'demo-fallback' ? '# won＝1 是贏；stake＝這一手的注碼；kept＝訓練牌局沒有留手的紀錄，全部是 FALSE' : '# won＝1 是贏；stake＝這一手的注碼；kept＝艾達那晚圈起來的那幾手',
+    '# 每一手照規矩發牌贏的機率加起來，就是他大概該贏幾手；差距與粗估起伏只決定值不值得調錄影，不能證明偏袒，也不能證明牌沒有問題',
+    handDf('blue_hands', handRows(r.data.blue), 'kept'),
+  ]
+  if (r.data.main.length > 0) out.push('# 主賭廳的舊帳（auto＝照常規下的手，不是艾達一手一手下的令；遇平潮算沒贏）', handDf('main_hands', handRows(r.data.main), 'auto'))
+  return out.join('\n')
 }
-export function finkR(withEv4: boolean, t: Sp5Truth = sp5()): string {
-  const cards = t.fink.cards.slice(0, withEv4 ? 4 : 3)
+/** 四點的會桌上那兩張卡（第 1、2 列＝第一格、第二格） */
+export function finkR(cards: EvCard[]): string {
   return [
-    '# 芬克的假說天平：H1＝林德已被對面吸收（事前三成）；H2＝羅許只是要一個真外勤當晚宴的活招牌',
-    '# p_h1＝H1 成立時看到這張卡的機率；p_h2＝H2 成立時看到這張卡的機率',
+    '# 兩個說法：H1＝說法一，他已經在替對面做事（芬克原本覺得有三成）；H2＝說法二，紅隼要拿他示範',
+    '# p_h1＝H1 成立時會看到這張卡的機率；p_h2＝H2 成立時會看到這張卡的機率',
+    '# 這兩欄與芬克原本覺得的三成都是她給的判斷值（審查假設，by 欄是出處），不是從資料算出來的；換一組假設，算完之後的機率跟著變',
+    '# 兩張卡出自不同的人，也只是「當作可以相乘」的假設，所以單張的數字照樣要看',
     'ev_fink <- data.frame(',
     `  id = c(${cards.map((c) => q(c.id)).join(', ')}),`,
+    `  what = c(${cards.map((c) => q(c.zh)).join(', ')}),`,
+    `  by = c(${cards.map((c) => q(c.by)).join(', ')}),`,
     `  p_h1 = c(${cards.map((c) => rNum(c.p_h1)).join(', ')}),`,
     `  p_h2 = c(${cards.map((c) => rNum(c.p_h2)).join(', ')})`,
     ')',
@@ -200,7 +363,7 @@ export function mimicR(t: Sp5Truth = sp5()): string {
   const c = t.mimic.coef
   const order = ['intercept', 'gv7_1', 'gv7_2', 'gv7_3p', 'trips_12m', 'oneway_ratio', 'pay_corp', 'lead_days', 'refund_rate', 'loyalty']
   return [
-    '# 仿製品：對 584 列中段分數的對數勝算做最小平方法（GV-7 一筆、兩筆、三筆以上各自一個加分）',
+    '# 複製品：對 584 列中段分數的對數勝算做最小平方法（GV-7 一筆、兩筆、三筆以上各自一個加分）',
     'mimic_coef <- c(',
     wrap(order.map((k) => `${k} = ${rNum(c[k])}`), 2, '  '),
     ')',
@@ -219,7 +382,7 @@ export function ch5Env(): Map<string, RVal> {
   }
   return new Map(ENV_CACHE)
 }
-const ENV_ORDER = ['kroll_scores', 'post_no1', 'post_all', 'lr_noor', 'tail_exact', 'ppv_reg', 'tab_reg', 'r2_gv7', 'mean_gv7', 'tab_gv7', 'val_mid', 'val']
+const ENV_ORDER = ['kroll_scores', 'post_one', 'post_two', 'exp_wins', 'act_wins', 'ppv_reg', 'tab_reg', 'r2_gv7', 'mean_gv7', 'tab_gv7', 'val_mid', 'val']
 export function describeCh5(env: Map<string, RVal>): string[] {
   const out: string[] = []
   const short = (v: number) => (Number.isInteger(v) ? String(v) : Math.abs(v) >= 10 ? v.toFixed(1) : Math.abs(v) < 0.01 ? v.toFixed(5) : v.toFixed(3))
@@ -238,7 +401,7 @@ export function describeCh5(env: Map<string, RVal>): string[] {
 }
 
 /* ----------------------------------------------------------------- sp5_session.R */
-export function buildSp5Script(chunks: LogChunk[], meta: { mode: RMode; when: string; overall?: string; line?: string }): string {
+export function buildSp5Script(chunks: LogChunk[], meta: { mode: RMode; when: string; overall?: string; line?: string; blueNote?: string; partial?: boolean }): string {
   const header = [
     '# =============================================================================',
     '# sp5_session.R ・ 《信賴區間》第五章《捷徑》：本局 R 腳本',
@@ -248,9 +411,16 @@ export function buildSp5Script(chunks: LogChunk[], meta: { mode: RMode; when: st
     '# 資料：全部是合成規則資料（紅隼驗證表 600 列、港區 GV-7 持有者 119 人、藍廳與主賭廳手牌），各段自帶本局實際數值',
     '# 變數對照（白話名／統計學名）：',
     '#   tab_gv7  ＝ 標籤與 GV-7 的交叉表          r2_gv7  ＝ 單一欄位迴歸的判定係數',
-    '#   ppv_reg  ＝ 被點名的人裡真的是我們的人   tail_exact ＝ Poisson-binomial 精確尾機率',
-    '#   lr_noor  ＝ 努兒模型對公平的概似比       post_all ＝ 假說一的事後機率（貝氏因子）',
-    '#   kroll_scores ＝ 克羅爾補登 0 到 3 筆 GV-7 的仿製分數',
+    '#   ppv_reg  ＝ 被點名的人裡真的是我們的人   exp_wins ＝ 照規矩發牌該贏的手數（每一手的機率加總）',
+    '#   swing    ＝ 該贏手數的粗估標準差         post_two ＝ 算完之後說法一的機率（貝氏因子，桌上兩張卡）',
+    '#   post_one ＝ 只留一張卡時說法一的機率（敏感度）   half／as_is／double ＝ 判斷值的分量看輕一半、照紀錄、看重一倍時，算完之後的機率',
+    '# 藍廳的說明：每一手照規矩發牌贏的機率，都是看過前面的牌、選好邊之後才知道的，所以 swing 只是粗估尺度；',
+    '#   這份腳本不宣稱整局的精確尾機率（那需要一套可重播的選邊策略，在公平發牌下重跑）。',
+    '#   差距再大也只寫「值得調錄影」；貼近該贏的手數寫「這份紀錄看不出異常」，不等於牌沒有問題。',
+    '# 芬克審查的說明：每張卡的 p_h1、p_h2 與芬克原本覺得的三成都是審查假設；兩張卡相乘也是假設。',
+    ...(meta.blueNote ? [`# 藍廳手牌來源：${meta.blueNote}`] : []),
+    ...(meta.partial ? ['# 注意：這次是從中途存檔接續，接續前的段落取自存檔，順序照當時完成的先後。'] : []),
+    '#   kroll_scores ＝ 克羅爾補登 0 到 3 筆 GV-7 時複製品打的分數',
     '# =============================================================================',
     '',
     'if (!interactive()) png("sp5_session_%02d.png", width = 960, height = 600, res = 110)',

@@ -3,8 +3,15 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from 'react'
 import { audio } from './audio/AudioManager'
 import type { Cand, Ev, Expression, ScriptLine, ScriptFile, TimeMode, Truth } from './data/types'
-import type { BlueRound, MainHand } from './chapters/ch3/core'
+import type { LeavePlan, TramQuery } from './logic/tram'
+import type { BlueRound, Kind, MainHand } from './chapters/ch3/core'
 import type { HarborResult, Sp4aPlan, Sp4aResult } from './chapters/ch4/core'
+import { initialDesk } from './chapters/ch2/desk'
+import type { DeskProgress } from './chapters/ch2/desk'
+import { initialK31 } from './chapters/ch2/k31'
+import type { K31State } from './chapters/ch2/k31'
+import type { State32 } from './chapters/ch2/n32'
+import type { AmbraState } from './chapters/ch2/ambra33'
 
 export type Phase =
   | 'START'
@@ -86,10 +93,18 @@ export interface Ch2State {
   partnerCard: { lying: number; nervous: number; gut: number } | null
   /** 本章 R 未通過次數（結算用；換章後由 RLab.fails 帶入） */
   rFails: number
+  /** 第一段（簡報桌、擴音、三張抄件、情報牆）的進度與已查過的東西；中途存檔也存這一份 */
+  desk: DeskProgress
+  /** Batch 3.1《十四份檔案》：初判、每週平均、盲查存根、標記、翻卷、回報處長與安布拉原單；中途存檔也存這一份 */
+  k31: K31State
+  /** Batch 3.2《兩個座位》：n32 狀態機（位置、做過的事、待播字幕、藍本頁碼）；還沒走到安布拉改口＝null。中途存檔也存這一份 */
+  n32: State32 | null
+  /** 回電決定（校準 CH2_069 之後）：刻度、打不打、走到哪一拍；還沒走到＝null。中途存檔也存這一份 */
+  ambra: AmbraState | null
 }
 export const initialCh2 = (): Ch2State => ({
   brief: null, follow: null, wall: false, mug: false, coffee: false,
-  reply: null, trap: false, green: false, ask: null, five: null, tie: null, partnerCard: null, rFails: 0,
+  reply: null, trap: false, green: false, ask: null, five: null, tie: null, partnerCard: null, rFails: 0, desk: initialDesk(), k31: initialK31(), n32: null, ambra: null,
 })
 
 /** CH3 章節狀態：與 CH1／CH2 欄位分開，換章 reset() 時一併歸零。 */
@@ -109,10 +124,19 @@ export interface Ch3State {
   blueRounds: BlueRound[]
   blueNet: number
   susp: number
-  flagged: boolean
-  /** 標記當下的累計尾機率（評價只認 < 0.05 時的標記） */
-  flagTail: number | null
-  flagRound: number | null
+  /** 藍廳：玩家按了「把這手留著」的回合（留給第五章的問題，不計分） */
+  kept: number[]
+  /** 主賭廳：玩家自己的那段 R（每手重跑）；null＝還沒寫 */
+  toolCode: string | null
+  /** 玩家下令的手：[程式算對的手數, 可比的手數] */
+  toolHits: [number, number]
+  /** 敲杯聽錯後有沒有自己把牌格更正回來（聽對＝true） */
+  ledgerClean: boolean
+  /** 敲杯那張牌在牌格上的狀態（讀檔後要和連續玩一模一樣）：WAIT＝開了牌還沒填；GHOST＝照聽到的記了、鏡頭還沒回來；
+   *  MISMATCH＝鏡頭回來發現對不上、等玩家更正；FIXED＝已更正。聽對或還沒到那一手＝null。actual＝桌上真正那張。 */
+  tapLedger: { phase: 'WAIT' | 'GHOST' | 'MISMATCH' | 'FIXED'; heard: number | null; actual: { r: number; s: string } | null } | null
+  /** 從中途存檔接續：工作站依存下來的逐手下注把牌桌重打回原位（用過即清） */
+  resume: boolean
   lady: 'A' | 'B' | 'C' | null
   askNoor: boolean
   askVdb: boolean
@@ -120,11 +144,25 @@ export interface Ch3State {
   r2: 'A' | 'B' | 'C' | null
   rFails: number
   deckMsg: boolean
+  /** 第二輪 CH3 全章（2026-12-17）新增；舊存檔沒有這些欄位，讀檔時由 ch3/start.ts 補預設值 */
+  /** 提奧多的卡片讀過了（讀過才播 CH3_005；之後收在螢幕邊） */
+  cardRead: boolean
+  /** 示範兩手玩家按了幾次「開牌」（0 到 4；4＝示範結束） */
+  demoFlips: number
+  /** 已經走過的拍（台詞播完、玩家動作做完就記一筆）：重新整理後回到同一拍，播過的不重播 */
+  beats: string[]
+  /** 第 4 手玩家報的數字（1 到 9；奧斯卡不評） */
+  conf4: number | null
+  /** 第 20 手押漲之後、等玩家指理由時的那一注（重新整理後不用重押） */
+  h20Bet: { kind: Kind; amt: number } | null
+  /** 藍廳門口選了「在手牌紀錄加註」 */
+  rocheNote: boolean
 }
 export const initialCh3 = (): Ch3State => ({
   tie: 'CRIMSON', partner: { lying: 4, nervous: 1.5, gut: 1 }, table: null, mainHands: [], bank: 5000, reached: false,
-  h8: null, oldman: null, tap: null, h20: null, roche: null, blueRounds: [], blueNet: 0, susp: 0, flagged: false,
-  flagTail: null, flagRound: null, lady: null, askNoor: false, askVdb: false, r2: null, rFails: 0, deckMsg: false,
+  h8: null, oldman: null, tap: null, h20: null, roche: null, blueRounds: [], blueNet: 0, susp: 0, kept: [], toolCode: null, toolHits: [0, 0], ledgerClean: true, tapLedger: null, resume: false,
+  lady: null, askNoor: false, askVdb: false, r2: null, rFails: 0, deckMsg: false,
+  cardRead: false, demoFlips: 0, beats: [], conf4: null, h20Bet: null, rocheNote: false,
 })
 
 /** CH4 章節狀態：與 CH1–CH3 欄位分開，換章 reset() 時一併歸零。 */
@@ -151,6 +189,8 @@ export interface Ch4State {
   r3: boolean
   p1: 'alley' | 'second' | 'side' | null
   p2: 'down' | 'up' | null
+  /** 船尾樓梯是誰決定的：選「讓奧斯卡自己選」是 oscar，其他是 ada（舊狀態沒有這一欄就當 ada） */
+  p2By: 'ada' | 'oscar'
   dropExtra: ('noise' | 'batt' | 'wifi')[]
   diag: 'bulkhead' | 'wait' | 'other' | null
   p3: 'casino' | 'alley' | null
@@ -185,7 +225,7 @@ export interface Ch4State {
 export const initialCh4 = (): Ch4State => ({
   tie: 'CRIMSON', vdbSusp: 2, rapportIn: 2, reached20k: false, blueNet: 0, miloAsked: [], doc15: false,
   plan: {}, b0: null, trend: false, wrapLine: 65, trendTold: false, footnote: false, sp4a: null,
-  r3: false, p1: null, p2: null, dropExtra: [], diag: null, p3: null, callout: null, p4: null, shipCams: [], combines: 0, kSpot: 0, dDelay: 0,
+  r3: false, p1: null, p2: null, p2By: 'ada', dropExtra: [], diag: null, p3: null, callout: null, p4: null, shipCams: [], combines: 0, kSpot: 0, dDelay: 0,
   d1: null, d2: null, d3: null, d4: null, d5: null, d6: null, rainAt: null, preWaits: 0, harborCams: 0, mcRuns: 0, rainSecondAdjust: false, harbor: null,
   order: null, rFails: 0, judg: {}, sp4aJ: null, casinoCam: false,
 })
@@ -224,6 +264,10 @@ export interface GS {
   pinStep: number
   remedyRemaining: number | null
   remedyTotal: number | null
+  /** CH1 開場：玩家叫奧斯卡幾點離開柱子（null＝還沒下令；舊流程與 QA 跳關視為留到 22:03:30） */
+  leavePlan: LeavePlan | null
+  /** CH1 開場：玩家最後一次查 tram_log 的條件與結果 */
+  tramQuery: TramQuery | null
   ch2: Ch2State
   ch3: Ch3State
   ch4: Ch4State
@@ -261,6 +305,8 @@ export const initialGS = (timeMode: TimeMode = 'standard'): GS => ({
   pinStep: 0,
   remedyRemaining: null,
   remedyTotal: null,
+  leavePlan: null,
+  tramQuery: null,
   ch2: initialCh2(),
   ch3: initialCh3(),
   ch4: initialCh4(),
@@ -280,7 +326,7 @@ export interface Choice {
 }
 
 /** 全螢幕動態漫畫（§6.3）：由左監視器原位展開；點擊或 Esc 原路縮回。 */
-export type ComicSceneId = 'platform_lock' | 'chip_flash' | 'lift_ok' | 'lift_wrong' | 'route_escape' | 'harbor_tail' | 'cafe' | 'ch2_dice' | 'ch2_tie' | 'ch3_eight_nine' | 'ch3_roche_door' | 'ch3_lady_chip' | 'ch3_deck_msg' | 'ch4_night_train' | 'ch4_aalto_gangway' | 'ch4_drawbridge' | 'ch4_funicular'
+export type ComicSceneId = 'platform_lock' | 'chip_flash' | 'lift_ok' | 'lift_wrong' | 'route_escape' | 'harbor_tail' | 'cafe' | 'ch2_dice' | 'ch2_tie' | 'ch3_eight_nine' | 'ch3_roche_door' | 'ch3_lady_chip' | 'ch3_deck_msg' | 'ch4_night_train' | 'ch4_pier_boarding' | 'ch4_aalto_gangway' | 'ch4_drawbridge' | 'ch4_funicular'
 export interface ComicState {
   id: ComicSceneId
   key: number
@@ -327,12 +373,18 @@ interface Engine {
   line: ScriptLine | null
   transcript: ScriptLine[]
   say: (id: string, opts?: SayOpts) => Promise<void>
+  /** 執行時加入台詞（帶玩家當下數字的句子）；同 id 後加的蓋掉先加的，不會蓋掉劇本檔裡的句子 */
+  registerLines: (lines: ScriptLine[]) => void
+  /** 只寫進對話紀錄、不上字幕：玩家從選項說出口的那句（選項只說一次） */
+  logLine: (id: string) => void
   /** 目前這句已說完、等待玩家點擊或按 Space 繼續 */
   awaiting: boolean
   speaking: boolean
   skipLine: () => void
   autoPlay: boolean
   setAutoPlay: (v: boolean) => void
+  /** 暫停自動播放（例如拿起照片細看時）：這段期間說完的句子停住等玩家；放開後若仍在自動播放就接著走。不改玩家的偏好設定。 */
+  holdAuto: (v: boolean) => void
   subEn: boolean
   setSubEn: (v: boolean) => void
   logOpen: boolean
@@ -358,9 +410,24 @@ interface Engine {
   dismissComic: (fade?: boolean) => void
   comicFade: boolean
   // ui
+  activeChapter: 0 | 1 | 2 | 3 | 4 | 5 | 6
   noteOpen: boolean
   setNoteOpen: (v: boolean | ((x: boolean) => boolean)) => void
+  notebookOpen: boolean
+  setNotebookOpen: (v: boolean | ((x: boolean) => boolean)) => void
+  notebookUnread: boolean
+  markNotebookRead: () => void
   qa: boolean
+}
+
+export function chapterOfPhase(phase: Phase): 0 | 1 | 2 | 3 | 4 | 5 | 6 {
+  if (phase === 'START') return 0
+  if (phase.startsWith('CH2_')) return 2
+  if (phase.startsWith('CH3_')) return 3
+  if (phase.startsWith('CH4_')) return 4
+  if (phase === 'CH5') return 5
+  if (phase === 'CH6') return 6
+  return 1
 }
 
 const EngineCtx = createContext<Engine | null>(null)
@@ -378,6 +445,7 @@ export function readingMs(line: ScriptLine): number {
 }
 
 export function EngineProvider({ truth, scriptFile, children }: { truth: Truth; scriptFile: ScriptFile; children: ReactNode }) {
+  const parent = useContext(EngineCtx)
   const script = useMemo(() => Object.fromEntries(scriptFile.lines.map((l) => [l.id, l])), [scriptFile])
   const [gs, setGs] = useState<GS>(() => initialGS())
   const gsRef = useRef(gs)
@@ -407,7 +475,12 @@ export function EngineProvider({ truth, scriptFile, children }: { truth: Truth; 
     setSubEnState(v)
     writePref(PREF_SUB_EN, v)
   }, [])
+  const holdRef = useRef(false)
   const awaitingRef = useRef(false)
+  const holdAuto = useCallback((v: boolean) => {
+    holdRef.current = v
+    if (!v && autoRef.current && awaitingRef.current) finishRef.current?.()
+  }, [])
   const setAwait = (v: boolean) => {
     awaitingRef.current = v
     setAwaiting(v)
@@ -422,15 +495,20 @@ export function EngineProvider({ truth, scriptFile, children }: { truth: Truth; 
     f?.()
   }, [])
 
+  const extraLines = useRef<Record<string, ScriptLine>>({})
+  const registerLines = useCallback((lines: ScriptLine[]) => {
+    lines.forEach((l) => (extraLines.current[l.id] = l))
+  }, [])
   const say = useCallback(
     (id: string, opts?: SayOpts) => {
-      const l = script[id]
+      const l = script[id] ?? extraLines.current[id]
       if (!l) return Promise.reject(new Error(`unknown line ${id}`))
       stopDialogue()
       setLine(l)
       setTranscript((t) => [...t.slice(-120), l])
       if (l.expression && l.speaker === 'OSCAR') patch({ expression: l.expression })
-      const auto = !!opts?.auto || autoRef.current
+      const forced = !!opts?.auto
+      const auto = forced || autoRef.current
       setSpeaking(true)
       setAwait(false)
       return new Promise<void>((resolve) => {
@@ -451,7 +529,7 @@ export function EngineProvider({ truth, scriptFile, children }: { truth: Truth; 
         const spoken = () => {
           if (done) return
           setSpeaking(false)
-          if (auto || autoRef.current) finish()
+          if (forced || (autoRef.current && !holdRef.current)) finish()
           else setAwait(true)
         }
         audio
@@ -581,7 +659,30 @@ export function EngineProvider({ truth, scriptFile, children }: { truth: Truth; 
     [dismissComic],
   )
 
-  const [noteOpen, setNoteOpen] = useState(false)
+  const [ownNoteOpen, setOwnNoteOpen] = useState(false)
+  const [ownNotebookOpen, setOwnNotebookOpen] = useState(false)
+  const [seenNbCh, setSeenNbCh] = useState(1)
+  const ownChapter = chapterOfPhase(gs.phase)
+  const activeChapter = parent ? parent.activeChapter : ownChapter
+  const noteOpen = parent ? parent.noteOpen : ownNoteOpen
+  const setNoteOpen = parent ? parent.setNoteOpen : setOwnNoteOpen
+  const notebookOpen = parent ? parent.notebookOpen : ownNotebookOpen
+  const setNotebookOpen = parent ? parent.setNotebookOpen : setOwnNotebookOpen
+  const ownMarkRead = useCallback(() => {
+    const cap = Math.min(chapterOfPhase(gsRef.current.phase), 5)
+    setSeenNbCh((prev) => Math.max(prev, cap))
+  }, [])
+  const markNotebookRead = parent ? parent.markNotebookRead : ownMarkRead
+  const notebookUnread = parent ? parent.notebookUnread : activeChapter >= 2 && Math.min(activeChapter, 5) > seenNbCh
+  // 回到首頁時關閉便條與筆記本
+  useEffect(() => {
+    if (parent) return
+    if (gs.phase === 'START') {
+      setOwnNoteOpen(false)
+      setOwnNotebookOpen(false)
+      setSeenNbCh(1)
+    }
+  }, [gs.phase, parent])
   const qa = useMemo(() => new URLSearchParams(window.location.search).has('qa'), [])
   // QA 模式（?qa=1）：暴露除錯掛鉤；按 ] 跳過目前台詞（焦點在輸入框時不搶按鍵）
   useEffect(() => {
@@ -599,13 +700,21 @@ export function EngineProvider({ truth, scriptFile, children }: { truth: Truth; 
     return () => window.removeEventListener('keydown', h)
   }, [qa, patch])
 
+  const logLine = useCallback(
+    (id: string) => {
+      const l = script[id] ?? extraLines.current[id]
+      if (l) setTranscript((t) => [...t.slice(-120), l])
+    },
+    [script],
+  )
+
   const value: Engine = {
     truth, script, gs, gsRef, patch, go, reset,
     line, transcript, say, awaiting, speaking, skipLine, replayLast, stopDialogue,
-    autoPlay, setAutoPlay, subEn, setSubEn, logOpen, setLogOpen,
+    autoPlay, setAutoPlay, holdAuto, subEn, setSubEn, logOpen, setLogOpen,
     choice, ask, clearChoice, clearLine,
     cinema, setCinema, comic, monitorRef, openComic, comicStep, endComic, dismissComic, comicFade,
-    noteOpen, setNoteOpen, qa,
+    activeChapter, noteOpen, setNoteOpen, notebookOpen, setNotebookOpen, notebookUnread, markNotebookRead, qa, registerLines, logLine,
   }
   return <EngineCtx.Provider value={value}>{children}</EngineCtx.Provider>
 }

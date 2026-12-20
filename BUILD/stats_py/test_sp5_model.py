@@ -1,5 +1,9 @@
 """SP5《捷徑》／CH5 Python 參考模型單元測試（正常、邊界與失敗案例）。
 
+狀態（2026-12-14，第二輪第一批之後；測試內容未改）：藍廳尾機率與概似比（test_blue_room_*、
+test_poisson_binomial_edge）以及芬克天平固定數字（fink.post_*）對應的題目已移出遊戲主線，
+留作歷史參考值的回歸測試；其餘測試對應的項目仍是現役。
+
 執行：python -m pytest BUILD/stats_py/test_sp5_model.py -q
 """
 import math
@@ -230,6 +234,42 @@ def test_partial_200_and_400(truth):
     assert p2["g1"] == 0 and p2["g2"] == 27 and p2["g3p"] == 173
     assert p4["neg"] == 112 and p4["neg_gv"] == 0
     assert round(p4["coef"]["intercept"], 3) == -4.603 and round(p4["mimic_ablation_auc"], 3) == 0.666
+
+
+# ---------------------------------------------------------------- 第二輪 R1、R2：照第四章抓到的列數
+CAPTURE_REF = {600: (0.948, 0.033, 300), 450: (0.947, 0.002, 157), 300: (0.849, 0.018, 17), 280: (0.734, 0.055, 1),
+               266: (0.671, 0.039, 0), 230: (0.488, 0.042, 0), 200: (0.325, 0.088, 0)}
+
+
+@pytest.mark.parametrize("n", sorted(CAPTURE_REF))
+def test_capture_r1_r2(truth, n):
+    c = truth["capture"][str(n)]
+    gv, trip, neg = CAPTURE_REF[n]
+    assert round(c["r2_gv7"], 3) == gv and round(c["r2_trip"], 3) == trip
+    assert c["neg"] == neg and c["neg_gv"] == 0 and c["used"] == n
+    assert c["neg"] + c["pos"] == n and c["pos_gv"] + c["pos_nogv"] == c["pos"]
+    assert c["r2_gv7"] > c["r2_trip"]
+
+
+def test_capture_full_matches_r1(truth):
+    c, r1 = truth["capture"]["600"], truth["r1"]
+    assert (c["neg_gv"], c["neg_nogv"], c["pos_gv"], c["pos_nogv"]) == (r1["neg_gv"], r1["neg_nogv"], r1["pos_gv"], r1["pos_nogv"])
+
+
+def test_capture_under_200_uses_200(rows):
+    a, b = m.capture_compare(rows, 120), m.capture_compare(rows, 200)
+    assert a["used"] == 200 and a["n"] == 120
+    assert a["r2_gv7"] == b["r2_gv7"] and a["r2_trip"] == b["r2_trip"]
+    # 不退回 200 列的話，150 列時 GV-7 反而解釋得比出差次數少（退路的理由）
+    ranked = sorted(rows, key=lambda r: int(r["rank"]))[:150]
+    s = np.array([float(r["kestrel_score"]) for r in ranked])
+    mid = (s > 0.01) & (s < 0.99)
+    ls = np.log(s[mid] / (1 - s[mid]))
+    def r2(x):
+        return m.ols(np.column_stack([np.ones(int(mid.sum())), x]), ls)[1]
+    g = np.minimum(np.array([int(r["gv7_n"]) for r in ranked])[mid], 3).astype(float)
+    tr = np.array([float(r["trips_12m"]) for r in ranked])[mid]
+    assert r2(g) < r2(tr)
 
 
 # ---------------------------------------------------------------- AUC 邊界

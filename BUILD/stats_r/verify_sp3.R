@@ -7,6 +7,13 @@
 # 並與 BUILD/stats_py/sp3_py_check.csv 逐列比對（通過門檻：max_abs_diff < 1e-12）。
 #
 # 用法：Rscript BUILD/stats_r/verify_sp3.R
+#
+# 狀態（2026-12-14，第二輪第一批之後；計算與通過門檻未改）：
+#   現役：兩副固定牌盒與重演、不放回條件機率、結算規則、注碼分級、凱利封閉解、藍廳 12 回合參考局。
+#   歷史：R1 固定題、R3 binom.test、R4 chisq.test、R5 lm／rstandard（table_audit.csv）、R6 累積概似比、
+#         藍廳 Poisson-binomial 尾機率與 F7 努兒模型。這些題目已移出遊戲主線，參考值留作紀錄，仍照常重算比對。
+#   不在本檔：第三章現役的「我的程式」與藍廳逐手紀錄 blue_hands（數字隨玩家牌局而變，以匯出的 sp3_session.R 重跑核對）。
+#   詳見 BUILD/stats_r/README_R.md。
 # =============================================================================
 
 options(warn = 2, digits = 17, stringsAsFactors = FALSE)
@@ -144,6 +151,35 @@ for (i in seq_along(main$hands)) {
 add("main", "final", main$final)
 add("main", "reached_hand", main$reached)
 stopifnot(main$final == 22930, main$reached == 21)
+
+# ---- 「我的程式」第三段（第 11 手）：押很多手以後，籌碼平均每手變成幾倍 ----------------
+# 玩家程式的寫法：向量的次方與 which.max，不用 log()。押退、押平潮同一套；^hands_left＝照這樣押到最後一手
+stake_tiers <- function(bank) sort(unique(sapply(c("min", "small", "mid", "big"), bet_amount, bank = bank)))
+h11 <- main$hands[[11]]
+bank <- main$hands[[10]]$bank
+tide <- h11$t
+stakes <- stake_tiers(bank)
+hands_left <- 25 - 11
+p_up <- h11$p[["up"]]; p_down <- h11$p[["dn"]]; p_tie <- h11$p[["tie"]]
+win_pay <- floor(stakes * (tide - 1) / (10 * (9 - tide))) * 10
+up_win  <- 1 + win_pay / bank
+up_half <- 1 - (stakes / 2) / bank
+up_lose <- 1 - stakes / bank
+up_times <- up_win^p_up * up_half^p_tie * up_lose^p_down
+best <- stakes[which.max(up_times)]
+down_pay <- floor(stakes * (9 - tide) / (10 * (tide - 1))) * 10
+down_times <- (1 + down_pay / bank)^p_down * (1 - (stakes / 2) / bank)^p_tie * (1 - stakes / bank)^p_up
+tie_times <- (1 + 10 * stakes / bank)^p_tie * (1 - stakes / bank)^(1 - p_tie)
+st <- list(up_net = p_up * win_pay - p_tie * stakes / 2 - p_down * stakes,
+           tie_net = p_tie * 10 * stakes - (1 - p_tie) * stakes,
+           up_times = up_times, down_times = down_times, tie_times = tie_times,
+           up_final = up_times^hands_left, down_final = down_times^hands_left, tie_final = tie_times^hands_left)
+for (i in seq_along(stakes)) for (f in names(st)) add("stake", sprintf("H11.s%d.%s", stakes[i], f), st[[f]][i])
+add("stake", "H11.best", best)
+stopifnot(tide == 6, bank == 4720, all(stakes == c(100, 200, 700, 1400)), best == 700,
+          all(round(st$up_final, 4) == c(1.0546, 1.1148, 1.2458, 1.0074)),
+          all(round(st$tie_final, 4) == c(1.0944, 1.1253, 0.7457, 0.1708)),
+          all(round(st$down_final, 4) == c(0.9297, 0.8609, 0.5494, 0.2374)))
 
 branches <- list(h8B = list("8" = list("DOWN", 300)), h8C = list("8" = list("DOWN", 1000)),
                  h20_skip = list("20" = list("DOWN", 100)), h20_oscar = list("20" = list("UP", 500)))

@@ -10,6 +10,12 @@
   R3 港區 PPV、B06 CRC32、R4 Poisson-binomial 與努兒概似比、R5 芬克貝氏天平與留一敏感度、
   R6 克羅爾補登 0 到 3 筆、PARTIAL 截斷（n = 266 / 200 / 400）。
 
+狀態（2026-12-14，第二輪第一批之後；本檔計算未改）：
+- 歷史：R4 的 Poisson-binomial 與努兒概似比（sp5_truth.json 的 blue）、R5 的芬克天平固定數字
+  （fink.post_*）已移出遊戲主線，留作紀錄。遊戲的 R4、R5 改用玩家自己的十二手紀錄即時計算，
+  只沿用 fink.cards 的判斷值。
+- 其餘項目仍是現役。
+
 執行本檔即產出：
   BUILD/game/public/data/sp5_truth.json、BUILD/stats_py/sp5_py_check.csv、
   BUILD/stats_r/sp5_val600.csv、BUILD/stats_r/sp5_region_gv7.csv
@@ -353,6 +359,39 @@ def fink() -> Dict[str, object]:
     return out
 
 
+# ============================================================================= 5b. 第二輪 R1、R2：照第四章抓到的列數算
+CAPTURE_NS = (600, 450, 300, 280, 266, 230, 200)
+CAPTURE_MIN_ROWS = 200
+
+
+def capture_compare(rows: List[Dict[str, object]], n: int) -> Dict[str, object]:
+    """第五章第二輪的 R1、R2 用玩家第四章抓到的那幾列（依分數名次的前 n 名）。
+    不到 200 列時用前 200 列算（CH5_ALL 第 7 節場一的退路：再少的話 R2 會算不出來或結論反過來）。
+    R1：label 與 gv7_n > 0 的四格、一般旅客裡用過 GV-7 的人數。
+    R2：分數嚴格在 0.01 到 0.99 之間的列，分數的對數勝算各對 GV-7 筆數（三筆以上記 3）、一年出差次數做單變數最小平方法的 R²。"""
+    used = max(int(n), CAPTURE_MIN_ROWS)
+    ranked = sorted(rows, key=lambda r: int(r["rank"]))[:used]  # type: ignore[arg-type]
+    lab = np.array([int(r["label"]) for r in ranked])  # type: ignore[arg-type]
+    g = np.array([int(r["gv7_n"]) for r in ranked])  # type: ignore[arg-type]
+    s = np.array([float(r["kestrel_score"]) for r in ranked])  # type: ignore[arg-type]
+    trips = np.array([float(r["trips_12m"]) for r in ranked])  # type: ignore[arg-type]
+    mid = (s > 0.01) & (s < 0.99)
+    ls = np.log(s[mid] / (1.0 - s[mid]))
+
+    def r2_of(x: np.ndarray) -> float:
+        return ols(np.column_stack([np.ones(int(mid.sum())), x]), ls)[1]
+
+    return {
+        "n": int(n), "used": used,
+        "neg": int((lab == 0).sum()), "pos": int((lab == 1).sum()),
+        "neg_gv": int(((lab == 0) & (g > 0)).sum()), "neg_nogv": int(((lab == 0) & (g == 0)).sum()),
+        "pos_gv": int(((lab == 1) & (g > 0)).sum()), "pos_nogv": int(((lab == 1) & (g == 0)).sum()),
+        "n_mid": int(mid.sum()),
+        "r2_gv7": r2_of(np.minimum(g[mid], 3).astype(float)),
+        "r2_trip": r2_of(trips[mid]),
+    }
+
+
 # ============================================================================= 6. 截斷擷取（PARTIAL）
 def partial(rows: List[Dict[str, object]], n: int) -> Dict[str, object]:
     c = cols(rows)
@@ -494,6 +533,7 @@ def build() -> Dict[str, object]:
         "blue": blue,
         "fink": fk,
         "partial": {"p266": p266, "p200": p200, "p400": p400, "cliff_weight": gw},
+        "capture": {str(k): capture_compare(rows, k) for k in CAPTURE_NS},
         "excerpt": list(EXCERPT_ROWS),
         "rows": [[int(r["row"]), int(r["gv7_n"]), int(r["trips_12m"]), float(r["oneway_ratio"]), int(r["pay_corp"]), int(r["lead_days"]),  # type: ignore[arg-type]
                   float(r["refund_rate"]), int(r["loyalty"]), int(r["label"]), float(r["kestrel_score"]), int(r["rank"]), str(r["label_src"])]  # type: ignore[arg-type]

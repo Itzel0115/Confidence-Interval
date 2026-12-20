@@ -1,0 +1,172 @@
+/* 手抄接送單（R2 第 7 節，排法照參考圖 B）。
+   手寫字：芫荽 Iansui v1.020（ButTaiwan，SIL OFL 1.1，無保留字型名稱），只取 fonts/chars.txt 列的字做子集（fonttools），授權全文 fonts/OFL.txt。
+   換抄件或鉛筆上的字時：把新字補進 chars.txt，再跑
+   py -3 -m fontTools.subset Iansui-Regular.ttf --text-file=chars.txt --flavor=woff --output-file=Iansui-subset.woff
+   （npm run check 會檢查所有手寫的字都在 chars.txt 裡）。 */
+@font-face {
+  font-family: 'Iansui Slip';
+  src: url('./fonts/Iansui-subset.woff') format('woff');
+  font-display: block;
+}
+
+/* 抄件容器都是 A87 的 3:4；字的大小跟著紙寬（cqw） */
+.sl {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+  color: #27365c;
+  font-family: 'Iansui Slip', 'DFKai-SB', 'KaiTi', serif;
+  text-align: left;
+  line-height: 1.15;
+}
+/* 簡報桌那張的欄位是 button，也要點得到 */
+.sl > *,
+.sl-route > * {
+  pointer-events: auto;
+}
+.sl-hotel,
+.sl-date,
+.sl-time,
+.sl-route,
+.sl-room,
+.sl-pencil {
+  position: absolute;
+  white-space: nowrap;
+}
+.sl-hotel {
+  left: 15%;
+  top: 12%;
+  font-size: 6.9cqw;
+  rotate: -2deg;
+}
+.sl-date {
+  left: 15.5%;
+  top: 24.5%;
+  font-size: 5.6cqw;
+  rotate: -1deg;
+}
+.sl-time {
+  left: 15%;
+  top: 33.5%;
+  font-size: 6.6cqw;
+  rotate: -1.5deg;
+}
+/* 路線那一行最大，而且被圈起來 */
+.sl-route {
+  left: 10.5%;
+  top: 44%;
+  padding: 2.4cqw 3cqw;
+  font-size: 8cqw;
+  rotate: -2.5deg;
+  display: flex;
+  align-items: baseline;
+  gap: 0.15em;
+}
+.sl-route::before,
+.sl-route::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.sl-route::before {
+  inset: -0.4cqw -0.8cqw;
+  border: 0.55cqw solid #2c3e6a;
+  border-left-width: 0.75cqw;
+  border-bottom-width: 0.45cqw;
+  rotate: -1.2deg;
+  opacity: 0.85;
+}
+/* 收筆時多畫出去的一小段 */
+.sl-route::after {
+  left: 4%;
+  right: 30%;
+  bottom: -1.6cqw;
+  height: 3.2cqw;
+  border-bottom: 0.45cqw solid #2c3e6a;
+  rotate: 3deg;
+  opacity: 0.7;
+}
+.sl-arrow {
+  font-size: 0.86em;
+}
+.sl-room {
+  left: 16%;
+  top: 63%;
+  font-size: 6.2cqw;
+  rotate: -1deg;
+}
+.sl .sl-w.lit {
+  color: #6b2a22;
+}
+
+/* 可點的那一張（簡報桌上的安布拉）：沒有框線，滑過時墨色加深、底下透一點暖色 */
+.sl button.sl-w {
+  position: absolute;
+  padding: 0.6cqw 1.2cqw;
+  margin: -0.6cqw -1.2cqw;
+  border: 0;
+  border-radius: 1.4cqw;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s, text-shadow 0.15s;
+}
+.sl-route button.sl-w {
+  position: relative;
+  font-size: inherit;
+}
+.sl button.sl-w.sl-time {
+  font-size: 6.6cqw;
+}
+.sl button.sl-w.sl-date {
+  font-size: 5.6cqw;
+}
+.sl button.sl-w.sl-room {
+  font-size: 6.2cqw;
+}
+.sl button.sl-w:hover,
+.sl button.sl-w:focus-visible {
+  outline: none;
+  background: rgba(214, 168, 96, 0.26);
+  text-shadow: 0 0 0.5px currentColor, 0 0 0.5px currentColor;
+  color: #172648;
+}
+.sl button.sl-w.lit:hover,
+.sl button.sl-w.lit:focus-visible {
+  color: #5a1f19;
+}
+
+/* 鉛筆：灰黑、細一點，和米洛的藍黑墨水看得出是另一支筆 */
+.sl-pencil {
+  display: flex;
+  flex-direction: column;
+  color: #5f5d58;
+  font-size: 5.2cqw;
+  line-height: 1.25;
+  opacity: 0.92;
+}
+.sl-pencil i {
+  font-style: normal;
+}
+.sl-pencil.top {
+  right: 12%;
+  top: 9.5%;
+  font-size: 5cqw;
+  align-items: flex-start;
+  rotate: -7deg;
+}
+.sl-pencil.foot {
+  left: 22%;
+  top: 73%;
+  font-size: 5.6cqw;
+  rotate: -3deg;
+}
+.sl-pencil.q {
+  right: 9%;
+  top: 60%;
+  font-size: 17cqw;
+  rotate: 8deg;
+}

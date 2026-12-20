@@ -3,20 +3,28 @@
 // v2.3：去術語牆——變數改用一看就懂的 prob／score／clue_*／risk（統計學名退居註解）；
 //       積木模式只顯示「當前那一格」的 2–3 個帶中文白話副標的選項；出站只親手寫 1 次與 R2 同款的向量 R。
 import type { Cand, Ev, Truth } from '../data/types'
-import { approxEq, dataFrame, near, numValue } from './rmini'
-import type { Interp, RVal } from './rmini'
+import { Interp, approxEq, dataFrame, numValue } from './rmini'
+import type { RVal } from './rmini'
+import { needText } from '../logic/tram'
+import type { TramQuery } from '../logic/tram'
 
 export type RMode = 'blocks' | 'cloze' | 'free'
 export const MODE_LABEL: Record<RMode, string> = { blocks: '積木', cloze: '挖空', free: '自由' }
 export const MODE_SUB: Record<RMode, string> = { blocks: '點選', cloze: '打字', free: '手寫' }
 
 export interface RChip { v: string; zh: string }
-export interface RBlank { id: string; answer: string; chips: RChip[] }
-export interface RBrief { title: string; lines: string[]; note?: string }
+/** unit＝這一格所有選項共用的單位（積木選單標一次，不逐項加註）；ordered＝選項照寫的順序排（數值由小到大），不打亂 */
+export interface RBlank { id: string; answer: string; chips: RChip[]; unit?: string; ordered?: boolean }
+/** fields＝資料欄位與單位（收進「查閱資料」時仍然列出來） */
+export interface RBrief { title: string; lines: string[]; note?: string; fields?: [string, string][] }
+/** 固定顯示在程式下方的「最新結果」摘要（由題目從這次執行的環境整理；沒有的題目顯示最後幾行輸出） */
+export interface RResultCard { title: string; cells: { label: string; value: string }[]; note?: string }
 export interface RTask {
   id: string
   goal: string
   logTitle: string
+  /** 編輯區顯示的檔名（預設 task.R） */
+  file?: string
   /** 艾達的資料簡報（1–2 行白話；分數來源收進 note） */
   brief?: RBrief
   setup?: string
@@ -35,15 +43,32 @@ export interface RTask {
   /** 自由模式的起始內容：乾淨目標註解＋可用變數（不含答案） */
   freeStart?: string
   runLabel?: string
-  check: (it: Interp) => true | string
-  /** 解出後自動執行的收尾（繪圖、狀態銜接），一併寫入 sp1_session.R */
-  after?: string
+  /** 玩家自己的工具：送出的程式之後會換輸入重跑。再次打開時從上一版接著改（initCode＝上一版全文；積木／挖空會試著反推回各格）。 */
+  initCode?: string
+  /** 這一題不是考題：不提供「填入解答」，通過條件只看程式跑不跑得動、有沒有留下該有的變數 */
+  tool?: boolean
+  /** 查詢型的題目：跑成功之後可以改條件再跑；每次成功的執行都立刻出圖（after），按「繼續」才往下走 */
+  rerunnable?: boolean
+  /** 通過後那顆按鈕上的字（預設「繼續」） */
+  continueLabel?: string
+  /** 這次執行成功後，整理成固定顯示的結果卡 */
+  resultCard?: (it: Interp, code: string) => RResultCard | null
+  /** 受控環境：有給的話，這一題只在「這些變數」組成的全新環境裡執行與檢查，不沿用先前任務或上一次執行留下的任何變數 */
+  freshVars?: [string, RVal][]
+  /** 進入這一題時先從環境拿掉的名字（上一次執行留下的輸出），試跑裡也看不到舊值 */
+  clearVars?: string[]
+  /** code＝這次送出的那一段（查詢型的題目要看程式實際怎麼比；固定答案題用不到） */
+  check: (it: Interp, code?: string) => true | string
+  /** 解出後自動執行的收尾（繪圖、狀態銜接），一併寫入 sp1_session.R。查詢型的題目可以給函式：照這次查詢的條件產生 */
+  after?: string | ((it: Interp, code: string) => string)
   /** （CH2 起）每次判題後回呼：讓章節偵測特定誤區（例如放反敏感度與誤報率）並觸發演出 */
   probe?: (it: Interp, verdict: true | string) => void
   /** （CH2 起）R 執行錯誤時的專屬偵探回饋；回傳 null 則用預設訊息 */
   explainError?: (err: string, code: string) => string | null
   /** 挖空／自由模式以近似小數通過時的提示（預設通用句；CH1 出站倍率用分數提示、CH2 用 qt／qnorm 提示） */
   approxNote?: string
+  /** 不寫進匯出腳本：這一題的輸入是局內推演，結算時由章節另外重建完整輸入再一起寫（CH2 3.1） */
+  noLog?: boolean
 }
 
 /** CH1 倍率皆為分數：近似小數通過時提醒改用分數 */
@@ -63,6 +88,9 @@ export const EV_NATURAL: Record<Ev, string> = {
 }
 /** 線索倍率在 R 裡的白話變數名（統計稱概似比 LR）。 */
 export const CLUE_VAR: Record<Ev, string> = { E1: 'clue_pocket', E2: 'clue_gate', E3: 'clue_shoes', E4: 'clue_chip' }
+
+/** 這一題這次執行的收尾程式（after 可能跟著查詢的條件變） */
+export const afterCode = (t: RTask, it: Interp, code: string): string => (typeof t.after === 'function' ? t.after(it, code) : t.after ?? '')
 
 export const isOneClick = (t: RTask, mode: RMode) => !!t.oneClick || !!t.oneClickIn?.includes(mode)
 
@@ -134,24 +162,171 @@ export function initialEnv(truth: Truth): Map<string, RVal> {
   return env
 }
 
-// ----------------------------------------------------------------- R 實作 1：sum() 數天數 vs mean() 算比例
-export function taskTram(truth: Truth): RTask {
-  const S = truth.tram_log.summary
-  const late = S.late_count
-  const rate = S.ontime_rate
-  const n = S.n
+// ----------------------------------------------------------------- R 實作 1：照自己的門檻查 90 天紀錄（可改門檻重跑）
+// 第二輪：不再是「誤點幾天、準點率多少」的固定題。門檻由玩家從現場的事實自己換算（秒 → 分鐘），
+// 這一題只看程式有沒有照「她自己的門檻」把天數和比例數對；營運上的兩分鐘誤點標準只是其中一個可以拿來比的門檻。
+const TRAM_OUTPUTS = ['need_min', 'hit', 'days', 'share']
+const opText = (strict: boolean) => (strict ? '>' : '≥')
+const opR = (strict: boolean) => (strict ? '>' : '>=')
+
+export type TramVerdict = { ok: true; q: TramQuery } | { ok: false; msg: string }
+
+/** 探針資料：兩份同樣 90 筆、圍著玩家門檻造的紀錄。剛好等於門檻、比門檻慢、比門檻快的天數兩份都不一樣，
+    四種數法（等於也算／超過才算，兩份各一）的天數互不相同，也都不是全體的一半。
+    拿玩家的程式換上探針再跑：只有真的拿 delay_min 跟 need_min 比、真的去數、比例真的跟著符合天數走的程式，
+    兩份都對得上同一種比法。手填的天數、寫死的比例、算到反邊的比例，最多碰巧對上其中一份。 */
+const PROBES = [
+  { tie: 10, above: 25 },
+  { tie: 7, above: 31 },
+]
+function probeDelays(need: number, n: number, p: { tie: number; above: number }): number[] {
+  const out: number[] = []
+  for (let k = 0; k < p.above; k++) out.push(need + 1e-6 * 1.8 ** k)
+  for (let k = 0; k < p.tie; k++) out.push(need)
+  for (let k = 0; out.length < n; k++) out.push(need - 1e-6 * 1.35 ** k)
+  // 打散順序（固定的排列）：跟第幾天無關
+  return out.map((v, i) => [v, (i * 37) % n] as const).sort((x, y) => x[1] - y[1]).map((x) => x[0])
+}
+const tramEnv = (delays: number[]): [string, RVal][] => [['tram_log', dataFrame([['day', delays.map((_, i) => i + 1)], ['delay_min', delays]])]]
+
+/** 一次執行留下的東西：門檻、天數、比例（不是單一個數就是 null；NaN、Inf 原樣留著讓後面檢查）與 hit */
+interface TramObs { need: number | null; days: number | null; share: number | null; hit: boolean[] | null }
+function observe(it: Interp, n: number): TramObs {
+  const one = (name: string) => {
+    const v = get(it, name)
+    return v && v.length === 1 ? v[0] : null
+  }
+  const h = it.env.get('hit')
+  const hit = h && (h.t === 'lgl' || h.t === 'num') && h.v.length === n ? (h.v as (boolean | number)[]).map((x) => !!x) : null
+  return { need: one('need_min'), days: one('days'), share: one('share'), hit }
+}
+const SHARE_TOL = 1e-9
+/** 這份紀錄照這個門檻、這種比法數出來，跟程式留下的天數、比例、逐日的 hit 是不是同一回事 */
+function fits(o: TramObs, delays: number[], need: number, strict: boolean): boolean {
+  const pick = (d: number) => (strict ? d > need : d >= need)
+  const k = delays.filter(pick).length
+  if (o.days !== k) return false
+  if (o.share === null || !(Math.abs(o.share - k / delays.length) < SHARE_TOL)) return false
+  return !o.hit || delays.every((d, i) => pick(d) === o.hit![i])
+}
+
+/** 這次查詢到底查了什麼：門檻、比法（> 或 >=）、天數、比例。結果卡、圖、下令、存讀檔、結算與匯出都讀這一份。
+    比法看的是程式實際的行為：原紀錄逐日對照，再換兩份探針紀錄重跑；不看字面，也不替玩家補一個運算子。
+    定出比法之後回到原紀錄照同一個符號重算，天數、比例、逐日的 hit 全部一致才算數。 */
+export function analyzeTram(truth: Truth, it: Interp, code: string): TramVerdict {
+  const delays = truth.tram_log.delay_min
+  const n = delays.length
+  const fail = (msg: string): TramVerdict => ({ ok: false, msg })
+  const o = observe(it, n)
+  // 0) 三個數先要是有效的單一數值，再談對不對
+  if (o.need === null) return fail('請把門檻存進 need_min（一個數字，單位是分鐘）。')
+  if (!Number.isFinite(o.need)) return fail(`need_min 算出 ${o.need}，不是一個有效的數字。門檻請寫成一個分鐘數，例如 30 / 60。`)
+  const need = o.need
+  if (o.days === null) return fail('請把符合門檻的天數存進 days（一個數字）。')
+  if (!Number.isFinite(o.days)) return fail(`days 算出 ${o.days}，不是一個有效的數字。天數要從紀錄裡數出來。`)
+  const days = o.days
+  const ge = delays.filter((d) => d >= need).length
+  const gt = delays.filter((d) => d > need).length
+  // 1) hit 有留下來：逐日對照，她宣告的門檻跟實際拿來比的條件要是同一個
+  const all = (f: (d: number) => boolean) => !!o.hit && delays.every((d, i) => f(d) === o.hit![i])
+  const hitN = o.hit ? o.hit.filter(Boolean).length : null
+  if (o.hit && !all((d) => d >= need) && !all((d) => d > need)) {
+    if (all((d) => d < need) || all((d) => d <= need)) return fail(`hit 標出來的是比 need_min 快的日子（方向反了）。要找慢到門檻的日子，用 >= 或 > 去比。`)
+    return fail(`hit 標出的 ${hitN} 天，跟拿 need_min（${needText(need)} 分鐘）去比 delay_min 選到的不是同一批。門檻寫在 need_min，比較時就用 need_min。`)
+  }
+  const want = hitN !== null ? [hitN] : [ge, gt]
+  if (!want.includes(days)) {
+    if (days === n) return fail(`days 算出 ${n}：length() 數的是全部 ${n} 天，不管符不符合。要數符合的有幾天，把 TRUE 加起來。`)
+    if ([ge, gt, ...want].some((c) => Math.abs(days - c / n) < 1e-9)) return fail(`days 算出 ${days.toFixed(3)}，這是比例，不是天數。mean() 取的是平均；sum() 才會把 TRUE 當 1 加成天數。`)
+    if (!Number.isInteger(days) || days < 0 || days > n) return fail(`days 算出 ${days}。天數要是 0 到 ${n} 之間的整數。`)
+    return fail(`days 算出 ${days}，跟「慢到 ${needText(need)} 分鐘」數出來的天數對不上。`)
+  }
+  if (o.share === null) return fail('請把符合的比例存進 share（一個介於 0 和 1 的數字）。')
+  if (!Number.isFinite(o.share)) return fail(`share 算出 ${o.share}，不是一個有效的數字。比例是符合的天數除以 ${n}。`)
+  const share = o.share
+  if (!(Math.abs(share - days / n) < SHARE_TOL)) {
+    if (share === days && days > 1) return fail(`share 算出 ${share}，這是天數。要「佔幾成」用 mean()，等於 ${days} / ${n}。`)
+    if (share === n) return fail(`share 算出 ${n}：length() 只回答總共幾天，不是比例。`)
+    if (share < 0 || share > 1) return fail(`share 算出 ${share}。比例要落在 0 和 1 之間，是符合的天數除以 ${n}。`)
+    if (Math.abs(share - days / n) < 0.006) return fail(`share 存的是四捨五入過的 ${share}。share 請留完整的比例（${days} / ${n}），要四捨五入等最後印出來那一行再做，例如 round(share, 3)。`)
+    return fail(`share 算出 ${share}；比例應該是符合天數除以 ${n}。`)
+  }
+  // 2) 換兩份探針紀錄重跑：天數、比例、hit 要一起跟著紀錄走，而且兩份都對得上同一種比法
+  if (!code.trim()) return fail('看不出 days 是怎麼從 need_min 比出來的。請直接拿 tram_log$delay_min 跟 need_min 比（>= 或 >），再數 TRUE 有幾個。')
+  const probes = PROBES.map((p) => {
+    const d = probeDelays(need, n, p)
+    const sb = new Interp(new Map(tramEnv(d)))
+    return sb.run(code) ? { d, o: observe(sb, n) } : null
+  })
+  if (probes.some((p) => !p)) return fail('這段程式換一份紀錄就跑不完，看不出它是怎麼數的。請直接拿 tram_log$delay_min 跟 need_min 比（>= 或 >），再數 TRUE 有幾個。')
+  const ps = probes as { d: number[]; o: TramObs }[]
+  if (ps.some((p) => p.o.need !== need)) return fail('need_min 會跟著紀錄變。門檻請寫成一個固定的分鐘數（可以是算式，例如 30 / 60），再拿它去比 delay_min。')
+  const works = ([false, true] as const).filter((strict) => fits(o, delays, need, strict) && ps.every((p) => fits(p.o, p.d, need, strict)))
+  if (works.length === 1) return { ok: true, q: { need, strict: works[0], days, n, share } }
+  // 3) 對不上：說清楚是哪一個數沒有跟著紀錄走
+  const count = (d: number[], f: (x: number) => boolean) => d.filter(f).length
+  const daysOp = ([false, true] as const).filter((strict) => ps.every((p) => p.o.days === count(p.d, (x) => (strict ? x > need : x >= need))))
+  if (daysOp.length === 0) {
+    if (ps.every((p) => p.o.days === days)) return fail(`days 沒有跟著紀錄走：換一份紀錄，它還是 ${days}。天數要從 tram_log 數出來（拿 delay_min 跟 need_min 比，再數 TRUE 有幾個），不要直接填數字。`)
+    if (ps.every((p) => p.o.days === count(p.d, (x) => x < need)) || ps.every((p) => p.o.days === count(p.d, (x) => x <= need)))
+      return fail('days 數到的是比 need_min 快的日子（方向反了）。要數慢到門檻的日子，用 >= 或 > 去比。')
+    return fail('days 不是拿 tram_log$delay_min 跟 need_min 比出來的：換一份紀錄，它數出來的天數不會跟著門檻走。門檻寫在 need_min，比較時就用 need_min。')
+  }
+  const shareOk = (p: { d: number[]; o: TramObs }) => p.o.share !== null && p.o.days !== null && Math.abs(p.o.share - p.o.days / n) < SHARE_TOL
+  if (!ps.every(shareOk)) {
+    if (ps.every((p) => p.o.share !== null && p.o.days !== null && Math.abs(p.o.share - (1 - p.o.days / n)) < SHARE_TOL))
+      return fail(`share 算到的是「不符合」那一邊的比例。這份紀錄兩邊剛好都是 ${days} 天，數字才會一樣；換一份紀錄就對不上了。比例請算符合的那一邊，例如 mean(hit) 或 days / ${n}。`)
+    if (ps.every((p) => p.o.share === share)) return fail(`share 沒有跟著紀錄走：換一份紀錄，天數變了，它還是 ${share}。比例要從符合的天數算出來，例如 mean(hit) 或 days / ${n}，不要直接填數字。`)
+    return fail(`share 沒有跟著符合的天數走：換一份紀錄，它就不等於 days / ${n} 了。比例請用 mean(hit) 或 days / ${n}。`)
+  }
+  if (ps.some((p) => p.o.hit && !([false, true] as const).some((strict) => p.d.every((x, i) => (strict ? x > need : x >= need) === p.o.hit![i]))))
+    return fail('hit 不是拿 tram_log$delay_min 跟 need_min 比出來的：換一份紀錄，它標出來的日子就對不上了。門檻寫在 need_min，比較時就用 need_min。')
+  return fail('看不出這段程式是「等於門檻也算」還是「超過才算」：days、share 和 hit 用的不是同一種比法。請直接寫 tram_log$delay_min >= need_min 或 > need_min，再用同一個結果去數。')
+}
+
+/** 一段查詢程式單獨跑（只有 tram_log 的乾淨環境，跟遊戲裡送出時一樣）：下令、存讀檔都用這個把查詢重新讀出來 */
+export function runTramQuery(truth: Truth, code: string): TramVerdict {
+  const it = new Interp(new Map(tramEnv(truth.tram_log.delay_min)))
+  if (!code.trim() || !it.run(code)) return { ok: false, msg: 'R 沒跑完。' }
+  return analyzeTram(truth, it, code)
+}
+
+export function taskTram(truth: Truth, initCode?: string): RTask {
+  const delays = truth.tram_log.delay_min
+  const n = delays.length
+  const maxDelay = truth.tram_log.summary.max_delay
   return {
     id: 'tram',
-    goal: '回答奧斯卡：過去 90 天，七號車誤點幾天？準點率多少？',
-    logTitle: 'R 實作 1｜七號車過去 90 天準點紀錄',
+    goal: '多留半分鐘，過去九十天有幾天來得及站好？',
+    logTitle: 'R 實作 1｜七號車過去 90 天：照門檻數天數',
+    file: 'tram_log.R',
     brief: {
-      title: '基本統計量 ・ R 實作 1',
-      lines: [`tram_log＝七號車過去 ${n} 天誤點紀錄（晚 2 分鐘以上算誤點；最大延誤 ${S.max_delay} 分鐘）。`, '用 R 最常用的基本統計函式，算出「誤點幾天」和「準點率」。'],
-      note: '想先看看資料？切到上方「自由試跑」打 summary(tram_log$delay_min) 或 head(tram_log$delay_min >= 2)：比較運算會把每天變成 TRUE（誤點）或 FALSE（準點）。',
+      title: '七號車進站紀錄',
+      lines: [`tram_log：七號車過去 ${n} 天，每天一班。day 是日期序號，delay_min 是比表定晚幾分鐘進站（最慢的一天 ${maxDelay} 分鐘）。`, '門檻妳自己訂：左邊現場的時間是秒，紀錄是分鐘。可以改門檻再查。'],
+      note: '這份紀錄只有日期序號和延誤，沒有記天氣。它回答的是「過去九十天裡有幾天」，今晚這一班不在裡面。營運單位把晚 2 分鐘以上才記成誤點，那是另一個門檻。',
+      fields: [
+        ['day', '日期序號 1–' + n],
+        ['delay_min', '比表定晚幾分鐘'],
+      ],
     },
     template:
-      '# 哪個函式數「有幾天」？哪個算「佔幾成」？\nlate_days <- ⟦cnt⟧(tram_log$delay_min >= 2)\nontime    <- ⟦rate⟧(tram_log$delay_min < 2)\nc("誤點天數" = late_days, "準點率" = round(ontime, 3))',
+      '# 七號車進站紀錄 / delay_min 的單位是分鐘\nneed_min <- ⟦need⟧\nhit      <- tram_log$delay_min ⟦op⟧ need_min\ndays     <- ⟦cnt⟧(hit)\nshare    <- ⟦rate⟧(hit)\nc("天數" = days, "總天數" = length(hit), "比例" = round(share, 3))',
     blanks: [
+      {
+        id: 'need',
+        answer: '0.5',
+        unit: '分鐘',
+        ordered: true,
+        chips: ['0', '0.5', '1', '2', '30'].map((v) => ({ v, zh: '' })),
+      },
+      {
+        id: 'op',
+        answer: '>=',
+        chips: [
+          { v: '>=', zh: '剛好等於門檻也算' },
+          { v: '>', zh: '要超過門檻才算' },
+        ],
+      },
       {
         id: 'cnt',
         answer: 'sum',
@@ -172,32 +347,67 @@ export function taskTram(truth: Truth): RTask {
       },
     ],
     freeStart:
-      '# 目標：late_days ＝ 晚 2 分鐘以上（>= 2）的天數；ontime ＝ 準點（< 2）天數佔全部的比例\n# 可用：tram_log$delay_min（90 個數字）\n# 提示：比較運算會得到 TRUE/FALSE；試試 table()、summary() 探索\n',
-    concept: '比較運算得到一串 TRUE / FALSE。把 TRUE 當 1、FALSE 當 0：全部加起來就是「幾天」，取平均就是「比例」。',
-    syntax: '一格用加總函式、一格用平均函式；length() 只會回答「總共幾天」。',
-    check: (it) => {
-      const ld = get(it, 'late_days')
-      const ot = get(it, 'ontime')
-      const okL = !!ld && ld.length === 1 && near(ld[0], late)
-      const okO = !!ot && ot.length === 1 && near(ot[0], rate)
-      if (okL && okO) return true
-      if (ld && ld.length === 1 && !okL) {
-        if (ld[0] === n) return `late_days 算出 ${n}——length() 數的是向量總長度（全部 ${n} 天），不管 TRUE 還是 FALSE。要數 TRUE 有幾個，用 sum()。`
-        if (Math.abs(ld[0] - late / n) < 1e-9) return `late_days 算出 ${ld[0].toFixed(3)}，這是「比例」不是「天數」——mean() 是平均；sum() 才會把 TRUE 當 1 加總成天數。`
-        if (ld[0] === 1) return 'max() 只告訴你「至少有一天是 TRUE」；要數「有幾天」得把 TRUE 全部加起來。'
-        return `late_days 算出 ${ld[0]}，和紀錄不符——門檻是 delay_min >= 2。`
-      }
-      if (ot && ot.length === 1 && !okO) {
-        if (Math.abs(ot[0] - (n - late)) < 1e-9) return `ontime 算出 ${n - late}，這是準點的「天數」——要「比例」用 mean()（等於 ${n - late} / ${n}）。`
-        if (ot[0] === n) return `ontime 算出 ${n}——length() 只回答總共幾天，不是準點的比例。`
-        if (ot[0] === 1) return 'max() 只說「有準點的日子」；準點率要用 mean() 取 TRUE 的比例。'
-        return `ontime 算出 ${ot[0]}；準點率應該介於 0 與 1 之間。`
-      }
-      return '請把結果存進 late_days（天數）與 ontime（比例）。'
+      '# 可用：tram_log$delay_min（過去 90 天，每天晚幾分鐘）\n# 留下三個數：need_min（妳的門檻，分鐘）、days（符合的天數）、share（佔全部的比例）\n',
+    concept: '照他想走的時間出發，到販賣機時比表定進站晚幾秒？把秒數除以 60。剛好一起到的那幾天，妳算進去了嗎？',
+    syntax: '例：車要慢 30 秒，就寫 need_min <- 30 / 60。hit <- tram_log$delay_min >= need_min 會得到一串 TRUE／FALSE；sum(hit) 把 TRUE 加成天數，mean(hit) 是佔幾成。length() 只會回答總共幾天。',
+    initCode,
+    rerunnable: true,
+    tool: true,
+    runLabel: '執行',
+    continueLabel: '回覆奧斯卡',
+    freshVars: tramEnv(delays),
+    clearVars: TRAM_OUTPUTS,
+    check: (it, code = '') => {
+      const r = analyzeTram(truth, it, code)
+      return r.ok ? true : r.msg
     },
-    after:
-      '# 畫出 90 天誤點分布：酒紅＝晚 2 分鐘以上\nplot(tram_log$day, tram_log$delay_min, pch = 19, ylim = c(0, 5),\n     col = ifelse(tram_log$delay_min >= 2, "#6B2F2C", "#8A9095"),\n     main = sprintf("準點率 %.1f%%", 100 * mean(tram_log$delay_min < 2)), xlab = "day", ylab = "delay_min")\nabline(h = 2, lty = 2, col = "#6B2F2C")',
+    resultCard: (it, code) => {
+      const r = analyzeTram(truth, it, code)
+      if (!r.ok) return null
+      const q = r.q
+      return {
+        title: '',
+        cells: [
+          { label: '條件', value: `慢 ${opText(q.strict)} ${needText(q.need)} 分鐘` },
+          { label: '符合', value: `${q.days} 天` },
+          { label: '紀錄天數', value: `${q.n} 天` },
+          { label: '比例', value: `${(q.share * 100).toFixed(1)}%` },
+        ],
+        note: q.need > maxDelay ? `紀錄裡最慢的一天是 ${maxDelay} 分鐘。` : `只統計過去 ${q.n} 天，紀錄裡沒有天氣資料。`,
+      }
+    },
+    after: (it, code) => {
+      const r = analyzeTram(truth, it, code)
+      return tramPlotCode(r.ok ? r.q.strict : false)
+    },
   }
+}
+
+/** 90 天延誤分布：著色用的比較符號跟這次查詢同一個 */
+export function tramPlotCode(strict: boolean): string {
+  const op = opR(strict)
+  return [
+    `# 90 天延誤分布：酒紅＝這次查到的日子（delay_min ${op} need_min），虛線＝門檻`,
+    'plot(tram_log$day, tram_log$delay_min, pch = 19, ylim = c(0, 5),',
+    `     col = ifelse(tram_log$delay_min ${op} need_min, "#6B2F2C", "#8A9095"),`,
+    `     main = sprintf("慢 ${op} %.2f 分鐘：%.0f / %.0f 天", need_min, days, length(tram_log$delay_min)), xlab = "day", ylab = "delay_min")`,
+    'abline(h = need_min, lty = 2, col = "#6B2F2C")',
+  ].join('\n')
+}
+
+/** 七號車進站那一刻寫進主控台與匯出腳本的對帳：今晚慢多少、有沒有落在她查的條件裡 */
+export function arrivalCode(tramLabel: string, lateS: number, q: TramQuery | null): string {
+  return [
+    `# 今晚：七號車 ${tramLabel} 進站，比表定慢 ${lateS} 秒。這是今晚的一班，不在那 90 天的紀錄裡`,
+    `tonight_min <- ${lateS} / 60`,
+    ...(q
+      ? [
+          'c("今晚慢(分)" = tonight_min, "妳查的門檻(分)" = need_min)',
+          `tonight_min ${opR(q.strict)} need_min   # 今晚有沒有落在妳查的條件裡（慢 ${opText(q.strict)} ${needText(q.need)} 分鐘）`,
+          '# 這跟他有沒有站定是兩件事：站定看的是指令那一段的 need_in_place，同時到也算',
+        ]
+      : ['tonight_min']),
+  ].join('\n')
 }
 
 // ----------------------------------------------------------------- R 實作 2：基本向量評分（貝氏更新）
@@ -526,7 +736,7 @@ export function exitUpdateCode(truth: Truth, title: string, classes: ('N' | 'R')
 }
 
 // ----------------------------------------------------------------- 環境變數條（精簡換行，最多 5 個核心變數）
-const ENV_PRIORITY = ['risk', 'path', 'prob', 'base', 'clue_both', 'clue_chip', 'clue_shoes', 'clue_gate', 'late_days', 'ontime', 'tram_log']
+const ENV_PRIORITY = ['risk', 'path', 'prob', 'base', 'clue_both', 'clue_chip', 'clue_shoes', 'clue_gate', 'need_min', 'days', 'share', 'tram_log']
 export function describeEnv(env: Map<string, RVal>): string[] {
   const out: string[] = []
   const pct = (v: number) => `${Math.round(v * 1000) / 10}%`
@@ -564,6 +774,7 @@ export function buildSessionScript(truth: Truth, chunks: LogChunk[], meta: { mod
     '#   prob  ＝ 目前機率（先驗 prior／後驗 posterior）    score ＝ 乘完倍率、還沒正規化的分數',
     '#   clue_ ＝ 線索倍率（概似比 likelihood ratio, LR）  clue_both ＝ 相依線索的合併倍率（聯合 LR）',
     '#   risk  ＝ c(被跟, 沒被跟) 的機率                  path  ＝ 每次回報後的被跟機率',
+    '#   need_min ＝ 妳訂的延誤門檻（分鐘）   days／share ＝ 過去 90 天達到門檻的天數與比例（今晚這一班不在裡面）',
     '# =============================================================================',
     '',
     'if (!interactive()) png("sp1_session_%02d.png", width = 960, height = 600, res = 110)',

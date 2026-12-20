@@ -9,6 +9,13 @@
   第 12 筆「藍廳(今晚・努兒)」殘差 +3.9314、標準化殘差 +2.818、rstandard +3.074。
 - binom.test／chisq.test 參考數值（與 R 4.3.1 交叉驗證，最大誤差 < 1e-12）。
 
+狀態（2026-12-14，第二輪第一批之後；本檔計算未改）：
+- 現役：兩副固定牌盒、條件機率、結算規則、注碼分級、Kelly 封閉解、藍廳參考局與懷疑值。
+- 歷史：R1 固定題、R3 binom.test、R4 chisq.test、R5 table_audit 迴歸殘差、R6 累積概似比、
+  Poisson-binomial 尾機率與努兒模型 q_i。這些題目已移出遊戲主線；sp3_truth.json 的
+  r_tasks.r3 到 r6 與 table_audit 留作紀錄，遊戲不再出題。
+- 不在本檔：第三章現役的「我的程式」與藍廳逐手紀錄（數字隨玩家牌局而變）。
+
 只用標準庫（fractions / math / csv / json）。執行本檔即產出：
   BUILD/game/public/data/sp3_truth.json、BUILD/stats_py/sp3_py_check.csv、
   BUILD/stats_r/table_audit.csv、BUILD/stats_r/blue12_ref.csv
@@ -172,6 +179,53 @@ def settle(kind: str, t: int, card: int, stake: int) -> int:
     if won:
         return int((F(stake) * mult(kind, t)).__floor__() // 10 * 10)
     return -stake
+
+
+def stake_tiers(bank: int) -> List[int]:
+    """桌上押得下去的幾檔注額：四疊籌碼（最低、小、中、大）的金額，去掉重複、由小到大（core.ts 的 stakeTiers）。"""
+    return sorted({bet_amount(tr, bank) for tr in ("min", "small", "mid", "big")})
+
+
+def hands_left(hand: int) -> int:
+    """連這一手在內，到第 24 手還有幾手（第 11 手是 14）。"""
+    return max(1, 25 - hand)
+
+
+def staking(t: int, counts: Sequence[int], bank: int, stakes: Sequence[int], n_left: int) -> Dict[str, object]:
+    """「我的程式」第三段：每一檔注額押很多手以後，籌碼平均每手變成原來的幾倍，以及照這樣押到最後一手變成幾倍。
+
+    押漲：押中 1 + win_pay / bank、平潮 1 - (stake / 2) / bank、沒中 1 - stake / bank，各取機率次方再相乘（幾何平均）。
+    押退同一套；押平潮：押中 1 + 10 * stake / bank、沒中 1 - stake / bank。不用 log()。
+    平均淨利是每一檔押一次的期望淨利（元），押漲與押平潮各一列。
+    """
+    pu, pd, pt = probs(t, counts)
+    out: Dict[str, List[object]] = {k: [] for k in ("up_net", "tie_net", "up_times", "down_times", "tie_times", "up_final", "down_final", "tie_final")}
+    for s in stakes:
+        win = settle("UP", t, 9, s)
+        dwin = settle("DOWN", t, 1, s)
+        half = F(s, 2)
+        out["up_net"].append(pu * win - pt * half - pd * s)
+        out["tie_net"].append(pt * 10 * s - (1 - pt) * s)
+        up = (1 + win / bank) ** float(pu) * (1 - float(half) / bank) ** float(pt) * (1 - s / bank) ** float(pd)
+        dn = (1 + dwin / bank) ** float(pd) * (1 - float(half) / bank) ** float(pt) * (1 - s / bank) ** float(pu)
+        ti = (1 + 10 * s / bank) ** float(pt) * (1 - s / bank) ** float(1 - pt)
+        out["up_times"].append(up)
+        out["down_times"].append(dn)
+        out["tie_times"].append(ti)
+        out["up_final"].append(up ** n_left)
+        out["down_final"].append(dn ** n_left)
+        out["tie_final"].append(ti ** n_left)
+    ups = out["up_times"]
+    best = list(stakes)[max(range(len(ups)), key=lambda i: ups[i])]  # type: ignore[arg-type]
+    return {**out, "stakes": list(stakes), "best": best}
+
+
+def h11_staking() -> Dict[str, object]:
+    """參考局第 11 手（潮 6、籌碼 4,720、剩 14 手）的第三段數字：實作單第 8 節的參考表。"""
+    hs = run_main()["hands"]  # type: ignore[index]
+    h = hs[10]
+    bank = hs[9]["bank"]
+    return {"bank": bank, "tide": h["tide"], "counts": h["counts"], **staking(h["tide"], h["counts"], bank, stake_tiers(bank), hands_left(11))}
 
 
 def outcome(t: int, card: int) -> str:
@@ -560,6 +614,12 @@ def py_check_rows() -> List[Tuple[str, str, float, str]]:
         add("main", f"{k}.net", h["net"])
         add("main", f"{k}.bank", h["bank"])
     add("main", "final", R["main"]["final"])  # type: ignore[index]
+    st = h11_staking()
+    for i, s in enumerate(st["stakes"]):  # type: ignore[arg-type]
+        for f in ("up_net", "tie_net", "up_times", "down_times", "tie_times", "up_final", "down_final", "tie_final"):
+            v = st[f][i]  # type: ignore[index]
+            add("stake", f"H11.s{s}.{f}", v)
+    add("stake", "H11.best", st["best"])
     add("main", "reached_hand", R["main"]["reached_hand"])  # type: ignore[index]
     for label, ov in (("h8B", {8: ("DOWN", 300)}), ("h8C", {8: ("DOWN", 1000)}), ("h20_skip", {20: ("DOWN", 100)}), ("h20_oscar", {20: ("UP", 500)})):
         m = run_main(ov)

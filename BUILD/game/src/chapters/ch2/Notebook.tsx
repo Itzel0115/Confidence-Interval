@@ -2,9 +2,10 @@
 // 第 1–2 頁＝40 筆判讀（可依類型分組）；第 3 頁＝三張「一眼懂比例條對比卡」（原始 2×2 收進每卡小展開鈕）；
 // 判讀卡＝R6 鎖定後的行動速查牌（倍率＋白話規則＋已鎖定印章；完整森林圖只留在中欄圖紙）。
 import { AnimatePresence, motion } from 'framer-motion'
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { READ_LEVELS, sp2 } from './data'
+import { CARD_SUB, CARD_TITLE, cardRow } from './ambra33'
 import type { Calib, ReadType } from './data'
 
 const NB_BLUE = '#22364A'
@@ -268,78 +269,96 @@ function RatioBar({ label, n, d, v, color }: { label: string; n: number; d: numb
   )
 }
 
-// ----------------------------------------------------------------- 搭檔判讀卡（R6 後鎖定；全劇沿用）：行動速查牌
-/** 每句話的白話規則：區間整段在 1 右邊才拿來行動（完整 95% 森林圖只留在中欄圖紙，這裡不重複畫） */
-const CARD_RULE: Record<Calib['key'], { rule: string; verdict: string; tone: string }> = {
-  lying: { rule: '把勝算乘四，可以據此行動', verdict: '可行動', tone: WINE },
-  nervous: { rule: '只當參考，別單憑這句推機率', verdict: '僅供參考', tone: '#8A5A2B' },
-  gut: { rule: '沒有資訊，請他再多看一眼', verdict: '證據不足', tone: '#55606A' },
-}
+// ----------------------------------------------------------------- 搭檔判讀卡（R6 後鎖定；全劇沿用）
+// R2：卡上只有三樣東西：說法、倍數、一句白話；數字都從 sp2().calibration 算。下半頁（今晚這一題）平常摺在後面，
+// 回電決定時才翻出來，由 tonight 傳進來（Callback33 的 CardTonight）；一道鉛筆線把「他在說謊」那一行連到下半頁。
+const CARD_INK: Record<Calib['key'], string> = { lying: WINE, nervous: '#6E4A28', gut: '#4E5861' }
 
-export function PartnerCard({ locked }: { locked: boolean }) {
+export function PartnerCard({ locked, tonight }: { locked: boolean; tonight?: ReactNode }) {
   const cal = sp2().calibration
+  const root = useRef<HTMLDivElement>(null)
+  const lyingRef = useRef<HTMLDivElement>(null)
+  const [link, setLink] = useState<{ y0: number; y1: number; h: number } | null>(null)
+  // 鉛筆線的兩端：「他在說謊」那一行的中間 → 下半頁第一行
+  useLayoutEffect(() => {
+    const el = root.current
+    if (!el || !tonight) {
+      setLink(null)
+      return
+    }
+    const measure = () => {
+      const r = el.getBoundingClientRect()
+      const a = lyingRef.current?.getBoundingClientRect()
+      const b = el.querySelector('[data-tonight-q]')?.getBoundingClientRect()
+      if (!a || !b) return
+      setLink({ y0: a.top - r.top + a.height * 0.32, y1: b.top - r.top + b.height / 2, h: r.height })
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [tonight])
   return (
     <motion.div
+      ref={root}
       initial={{ opacity: 0, y: 14, rotate: -0.6 }}
       animate={{ opacity: 1, y: 0, rotate: 0 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="paper-sheet relative flex min-h-0 flex-1 flex-col px-4 py-3 shadow-[0_14px_30px_rgba(0,0,0,0.6)]"
-      style={{ backgroundColor: '#E8E0CF', color: INK }}
+      className="relative flex shrink-0 flex-col"
+      style={{ color: INK }}
       data-testid="partner-card"
+      data-locked={locked}
     >
-      <div className="flex shrink-0 items-baseline justify-between gap-2 pb-1.5" style={{ boxShadow: 'inset 0 -1px 0 rgba(29,37,45,0.18)' }}>
-        <span className="whitespace-nowrap font-serif-tc text-[14px] font-bold tracking-[0.24em]">搭檔判讀卡・奧斯卡</span>
-        <span className="truncate whitespace-nowrap text-[10px] text-[#5B473C]">四年 40 筆・95% 信賴區間</span>
-      </div>
-      <div className="flex min-h-0 flex-1 flex-col justify-center">
-        {cal.map((c, i) => {
-          const r = CARD_RULE[c.key]
-          return (
-            <motion.div
-              key={c.key}
-              initial={{ opacity: 0, x: -6 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.15 + i * 0.12 }}
-              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 py-[clamp(8px,2.2vh,18px)]"
-              style={{ boxShadow: i < 2 ? 'inset 0 -1px 0 rgba(29,37,45,0.1)' : undefined }}
-              data-card={c.key}
-            >
-              <div className="min-w-0">
-                <div className="flex items-baseline gap-2">
-                  <span className="whitespace-nowrap font-serif-tc text-[15.5px] font-bold" style={{ color: TYPE_INK[c.label] }}>
-                    {c.phrase}
-                  </span>
-                  <span className="whitespace-nowrap px-1 font-serif-tc text-[10px] tracking-[0.12em]" style={{ color: r.tone, background: `${r.tone}14` }}>
-                    {r.verdict}
-                  </span>
+      <div className="paper-sheet relative flex flex-col px-[clamp(20px,2.8vh,30px)] pb-[clamp(16px,2.2vh,24px)] pt-[clamp(14px,1.95vh,21px)] shadow-[0_14px_30px_rgba(0,0,0,0.6)]" style={{ backgroundColor: '#E8E0CF' }}>
+        <div className="font-serif-tc text-[clamp(21px,2.95vh,32px)] font-bold leading-tight tracking-[0.12em]" data-testid="partner-title">
+          {CARD_TITLE}
+        </div>
+        <div className="mt-1 font-serif-tc text-[clamp(14px,1.95vh,21px)] leading-tight text-[#4A4038]">{CARD_SUB}</div>
+        <div className="mt-2 flex flex-col">
+          {cal.map((c, i) => {
+            const r = cardRow(c)
+            const top = c.key === 'lying'
+            return (
+              <motion.div
+                key={c.key}
+                ref={top ? lyingRef : undefined}
+                initial={{ opacity: 0, x: -6 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.15 + i * 0.12 }}
+                className={`grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-3 ${top ? 'py-[clamp(10px,1.4vh,15px)]' : 'py-[clamp(8px,1.1vh,12px)]'}`}
+                data-card={c.key}
+              >
+                <div className="min-w-0">
+                  <div className={`whitespace-nowrap font-serif-tc leading-tight ${top ? 'text-[clamp(25px,3.5vh,38px)] font-black' : 'text-[clamp(21px,2.95vh,32px)] font-bold'}`} style={{ color: CARD_INK[c.key] }} data-card-saying>
+                    {r.saying}
+                  </div>
+                  <div className={`mt-0.5 whitespace-nowrap font-serif-tc leading-snug ${top ? 'text-[clamp(15.5px,2.15vh,23px)] font-semibold text-[#2A2622]' : 'text-[clamp(15px,2.1vh,22px)] text-[#3A3631]'}`} data-card-plain>
+                    {r.plain}
+                  </div>
                 </div>
-                <div className="mt-1 truncate font-serif-tc text-[13px] text-[#2B3740]">{r.rule}</div>
-                <div className="mt-0.5 font-mono text-[10.5px] text-[#5B6670]">
-                  95% 區間 {c.ci95_lo.toFixed(2)} 到 {c.ci95_hi.toFixed(2)}
+                <div className={`whitespace-nowrap text-right font-serif-tc font-bold leading-none ${top ? 'text-[clamp(38px,5.3vh,57px)]' : 'text-[clamp(29px,4vh,43px)]'}`} style={{ color: CARD_INK[c.key] }} data-card-times>
+                  {r.times.replace(' 倍', '')}
+                  <span className={top ? 'ml-1 text-[clamp(19px,2.65vh,28px)]' : 'ml-1 text-[clamp(16px,2.2vh,24px)]'}>倍</span>
                 </div>
-              </div>
-              <div className="whitespace-nowrap text-right font-serif-tc leading-none" style={{ color: r.tone }}>
-                <span className="text-[14px]">×</span>
-                <span className="text-[34px] font-bold">{c.lr_pos.toFixed(1)}</span>
-              </div>
-            </motion.div>
-          )
-        })}
+              </motion.div>
+            )
+          })}
+        </div>
       </div>
-      <div className="shrink-0 pt-1 text-[10px] leading-snug text-[#4F5A62]" data-testid="partner-plain">
-        整條 95% 區間都在 1 的右邊，才拿來推機率。
-      </div>
-      {locked && (
-        <motion.span
-          className="pointer-events-none absolute bottom-3 right-4 inline-block whitespace-nowrap border-2 px-2 py-0.5 font-serif-tc text-[14px] font-bold tracking-[0.32em]"
-          style={{ color: WINE, borderColor: WINE, opacity: 0.82, maskImage: 'radial-gradient(circle at 30% 35%, #000 55%, rgba(0,0,0,.66) 85%)', WebkitMaskImage: 'radial-gradient(circle at 30% 35%, #000 55%, rgba(0,0,0,.66) 85%)' }}
-          initial={{ scale: 1.6, opacity: 0, rotate: -14 }}
-          animate={{ scale: 1, opacity: 0.82, rotate: -7 }}
-          transition={{ type: 'spring', stiffness: 380, damping: 18, delay: 0.5 }}
-          data-testid="partner-locked"
-        >
-          已鎖定
-        </motion.span>
+      {tonight}
+      {link && (
+        <svg className="pointer-events-none absolute left-0 top-0 z-[3] overflow-visible" width="24" height={link.h} aria-hidden data-testid="card-link">
+          <motion.path
+            d={`M 17 ${link.y0} C 4 ${link.y0 + 18}, 9 ${(link.y0 + link.y1) / 2}, 7 ${link.y1 - 16} S 12 ${link.y1}, 21 ${link.y1}`}
+            fill="none"
+            stroke="#6a6762"
+            strokeWidth={1.5}
+            strokeLinecap="round"
+            initial={{ pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 0.7, delay: 0.25 }}
+          />
+        </svg>
       )}
     </motion.div>
   )

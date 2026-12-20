@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1170" viewBox="0 0 1200 1170" font-family="Microsoft JhengHei, PingFang TC, Noto Sans CJK TC, sans-serif">
+<title>從章節提案到可玩版本</title><defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#1d303b"/></pattern><marker id="a0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8abbb8"/></marker><marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#df8e80"/></marker></defs>
+<rect width="100%" height="100%" fill="#101d27"/><rect width="100%" height="100%" fill="url(#grid)"/><path d="M48 134H1152" stroke="#59727a"/><text x="48" y="46" font-size="17" font-weight="500" text-anchor="start" fill="#e5bd7d">C O N F I D E N C E    I N T E R V A L     /     01    •    PRODUCTION</text>
+<text x="48" y="102" font-size="37" font-weight="700" text-anchor="start" fill="#f1e9d6">從章節提案到可玩版本</text>
+<text x="1152" y="98" font-size="19" font-weight="500" text-anchor="end" fill="#8abbb8">製作流程  /  人工決策與 AI 協作</text>
+<rect x="385" y="162" width="430" height="92" rx="5" fill="#342f27" stroke="#e5bd7d" stroke-width="1.7"/><text x="600" y="198" font-size="23" font-weight="700" text-anchor="middle" fill="#e5bd7d">製作人  ·  任務提案</text>
+<text x="600" y="231" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">故事目標、玩家能看到的情報與限制</text>
+<path d="M600 254V296" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="385" y="298" width="430" height="92" rx="5" fill="#192f3d" stroke="#8abbb8" stroke-width="1.7"/><text x="600" y="334" font-size="23" font-weight="700" text-anchor="middle" fill="#8abbb8">章節試稿  ·  ChatGPT</text>
+<text x="600" y="367" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">場景節拍、玩家操作與分支草案</text>
+<path d="M815 344H922V208H818" fill="none" stroke="#df8e80" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1)"/>
+<text x="941" y="282" font-size="18" font-weight="500" text-anchor="start" fill="#df8e80">退回改稿</text>
+<text x="48" y="200" font-size="19" font-weight="500" text-anchor="start" fill="#e5bd7d">■   製作人決策</text>
+<text x="48" y="237" font-size="19" font-weight="500" text-anchor="start" fill="#8abbb8">■   開發工作</text>
+<text x="48" y="274" font-size="19" font-weight="500" text-anchor="start" fill="#96cfab">●   驗收</text>
+<text x="48" y="311" font-size="19" font-weight="500" text-anchor="start" fill="#df8e80">┄   返回修訂</text>
+<path d="M600 390V438" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="385" y="440" width="430" height="92" rx="5" fill="#342f27" stroke="#e5bd7d" stroke-width="1.7"/><text x="600" y="476" font-size="23" font-weight="700" text-anchor="middle" fill="#e5bd7d">製作人  ·  試讀與定案</text>
+<text x="600" y="509" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">確認角色動機、資料假設與決策後果</text>
+<path d="M600 532V566H177V603" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="55" y="606" width="244" height="92" rx="5" fill="#192f3d" stroke="#8abbb8" stroke-width="1.7"/><text x="177" y="642" font-size="23" font-weight="700" text-anchor="middle" fill="#8abbb8">劇本與對話</text>
+<text x="177" y="675" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">台詞、條件分支</text>
+<path d="M177 698V745" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="61" y="748" width="232" height="92" rx="42" fill="#16332f" stroke="#96cfab" stroke-width="1.7"/><text x="177" y="784" font-size="23" font-weight="700" text-anchor="middle" fill="#96cfab">試讀</text>
+<text x="177" y="817" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">人物語氣與時序</text>
+<path d="M293 794h20V651H301" fill="none" stroke="#df8e80" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1)"/>
+<path d="M177 840V880H600" fill="none" stroke="#8abbb8" stroke-width="2"/><path d="M600 532V566H459V603" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="337" y="606" width="244" height="92" rx="5" fill="#192f3d" stroke="#8abbb8" stroke-width="1.7"/><text x="459" y="642" font-size="23" font-weight="700" text-anchor="middle" fill="#8abbb8">統計模型</text>
+<text x="459" y="675" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">Python、Base R</text>
+<path d="M459 698V745" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="343" y="748" width="232" height="92" rx="42" fill="#16332f" stroke="#96cfab" stroke-width="1.7"/><text x="459" y="784" font-size="23" font-weight="700" text-anchor="middle" fill="#96cfab">交叉驗算</text>
+<text x="459" y="817" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">逐列比對參考值</text>
+<path d="M575 794h20V651H583" fill="none" stroke="#df8e80" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1)"/>
+<path d="M459 840V880H600" fill="none" stroke="#8abbb8" stroke-width="2"/><path d="M600 532V566H741V603" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="619" y="606" width="244" height="92" rx="5" fill="#192f3d" stroke="#8abbb8" stroke-width="1.7"/><text x="741" y="642" font-size="23" font-weight="700" text-anchor="middle" fill="#8abbb8">角色與場景</text>
+<text x="741" y="675" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">設定圖、分層素材</text>
+<path d="M741 698V745" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="625" y="748" width="232" height="92" rx="42" fill="#16332f" stroke="#96cfab" stroke-width="1.7"/><text x="741" y="784" font-size="23" font-weight="700" text-anchor="middle" fill="#96cfab">美術審查</text>
+<text x="741" y="817" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">視線、比例與光源</text>
+<path d="M857 794h20V651H865" fill="none" stroke="#df8e80" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1)"/>
+<path d="M741 840V880H600" fill="none" stroke="#8abbb8" stroke-width="2"/><path d="M600 532V566H1023V603" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="901" y="606" width="244" height="92" rx="5" fill="#192f3d" stroke="#8abbb8" stroke-width="1.7"/><text x="1023" y="642" font-size="23" font-weight="700" text-anchor="middle" fill="#8abbb8">互動與音效</text>
+<text x="1023" y="675" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">React、Web Audio</text>
+<path d="M1023 698V745" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="907" y="748" width="232" height="92" rx="42" fill="#16332f" stroke="#96cfab" stroke-width="1.7"/><text x="1023" y="784" font-size="23" font-weight="700" text-anchor="middle" fill="#96cfab">程式測試</text>
+<text x="1023" y="817" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">操作與狀態轉移</text>
+<path d="M1139 794h20V651H1147" fill="none" stroke="#df8e80" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1)"/>
+<path d="M1023 840V880H600" fill="none" stroke="#8abbb8" stroke-width="2"/><path d="M600 880V915" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="436" y="918" width="328" height="92" rx="5" fill="#342f27" stroke="#e5bd7d" stroke-width="1.7"/><text x="600" y="954" font-size="23" font-weight="700" text-anchor="middle" fill="#e5bd7d">整合試玩  ·  製作人</text>
+<text x="600" y="987" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">跨章存檔、畫面與操作節奏</text>
+<path d="M764 964H826" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
+<rect x="829" y="918" width="330" height="92" rx="42" fill="#16332f" stroke="#96cfab" stroke-width="1.7"/><text x="994" y="954" font-size="23" font-weight="700" text-anchor="middle" fill="#96cfab">回歸檢查與發行</text>
+<text x="994" y="987" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">建置、資料比對與版本封存</text>
+<path d="M436 964H30V486H382" fill="none" stroke="#df8e80" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1)"/>
+<text x="237" y="945" font-size="18" font-weight="500" text-anchor="middle" fill="#df8e80">玩法不清楚，重排章節</text>
+<path d="M994 1010V1052H600V1013" fill="none" stroke="#df8e80" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1)"/>
+<text x="797" y="1081" font-size="18" font-weight="500" text-anchor="middle" fill="#df8e80">修復後重新試玩</text>
+<text x="48" y="1132" font-size="19" font-weight="500" text-anchor="start" fill="#f1e9d6">四條製作線依章節需要交錯進行。試讀、美術審查與整合試玩由製作人決定是否通過。</text>
+</svg>

@@ -293,7 +293,23 @@ def r2_values() -> Dict[str, float]:
     sched_sd = math.sqrt(sd_seg ** 2 + sd_taxi ** 2)
     return {"d_bar": d_bar, "lib_mean": lib_mean, "sd_lib": sd_lib, "p_2205": p_2205,
             "sched_mean": sched_mean, "sched_sd": sched_sd, "p_2205_sched": pnorm(22 * 60 + 5, sched_mean, sched_sd),
-            "sd_lib_no_n": math.sqrt(sd_seg ** 2 + sd_seg ** 2 + sd_taxi ** 2), "sd_lib_no_taxi": math.sqrt(sd_seg ** 2 + sd_seg ** 2 / 3)}
+            "sd_lib_no_n": math.sqrt(sd_seg ** 2 + sd_seg ** 2 + sd_taxi ** 2), "sd_lib_no_taxi": math.sqrt(sd_seg ** 2 + sd_seg ** 2 / 3),
+            **r2_game_values()}
+
+
+def r2_game_values() -> Dict[str, float]:
+    """第二輪 R2（製作人 12/18 選甲，CH4_spec 場二頁尾）：時間寫成 21:00 之後幾分鐘，pnorm 問散會前趕到的機率、qnorm 問最早幾點到登船口。"""
+    back = [5.0, 11.0, 10.0]
+    back_mean = sum(back) / len(back)
+    arrive = 30 + 26 - back_mean
+    gang, lib = arrive + 13, arrive + 16
+    sd_all = math.sqrt(5 ** 2 + 5 ** 2 / 3 + 3 ** 2)
+    # 照過去的紀錄：最後一段只追回 4 分鐘，平均沒有不確定
+    old_gang = 30 + 26 - 4 + 13
+    old_sd = math.sqrt(5 ** 2 + 3 ** 2)
+    return {"back_mean": back_mean, "arrive": arrive, "gang": gang, "lib": lib, "sd_all": sd_all,
+            "p_before": pnorm(65, lib, sd_all), "earliest": gang - Z95 * sd_all,
+            "old_p_before": pnorm(65, old_gang + 3, old_sd), "old_earliest": old_gang - Z95 * old_sd}
 
 
 # ============================================================================= 3. 保險情境（R1／R3）
@@ -304,8 +320,11 @@ def r1_values() -> Dict[str, float]:
     n, a, cl = INS["n_neg"], INS["alpha"], INS["claim"]
     p_upper = 1 - a ** (1 / n)
     n_need = math.ceil(math.log(a) / math.log(1 - cl))
+    # 第二輪 R1（CH4_spec 場二頁尾）：三個誤報率下 300 人都沒被誤報的機會；1 到 2000 人一整排，第一個夠的人數
+    n_which = next(k for k in range(1, 2001) if (1 - cl) ** k <= a)
     return {"p_upper": p_upper, "n_need": n_need, "n_need_raw": math.log(a) / math.log(1 - cl), "rule_of_three": 3 / n,
-            "cp_upper_two_sided": 1 - 0.025 ** (1 / n)}
+            "cp_upper_two_sided": 1 - 0.025 ** (1 / n),
+            "try_002": (1 - 0.002) ** n, "try_005": (1 - 0.005) ** n, "try_010": (1 - 0.01) ** n, "n_need_which": n_which}
 
 
 def r3_values() -> Dict[str, float]:
@@ -1216,6 +1235,7 @@ def sp4a_run(plan: Optional[Dict[str, object]] = None) -> Dict[str, object]:
     qa: 'interrupt'|'vdb_first'|'let_finish'（ask='wait' 時）；late_ask: 秒（V12）
     b9: A|B|C；b9_go: bool（C 的微即時改選 A）；dask_reply: curve|agree|timeout；exit_dir: left|bookwall|timeout
     force_D: int（D05 測試）
+    line: 秒（「最晚離開」那條線，21:00 起算）；told: bool（場二有沒有告訴奧斯卡）。沒有 line 時照舊的算法（離席＝自然講完）
     """
     p: Dict[str, object] = {"B1": (1, 1, 1), "B2": "grace", "roc": "press", "B4": (2, 1, 1), "B5": "you", "B6": (1, 1, 1),
                             "B7": (1, 1, 1), "mangle_b7": "better", "ask": "B7", "b9": "A", "B10": (1, 1, 1), "exit_dir": "left"}
@@ -1369,30 +1389,42 @@ def sp4a_run(plan: Optional[Dict[str, object]] = None) -> Dict[str, object]:
             b9 = "A"
     tb = int(st.block_end)  # type: ignore[arg-type]
     wrap: Optional[int]
+    ask_b10 = True
     if vdb_start is not None:
         wrap = max(tb, vdb_start + 180)
-        _b10(st, p)
     elif tb < T_ARRIVAL:
         wrap = tb + 180
-        _b10(st, p)
     else:
         if b9 == "A":
             wrap = max(tb, T_ARRIVAL) + 180
-            _b10(st, p)
         elif b9 == "B":
             st.add(0, -10)
             wrap = max(tb, T_ARRIVAL) + 180 + 180
-            _b10(st, p)
         else:
             wrap = max(tb, T_ARRIVAL)
-            b10_counted = False
+            ask_b10 = False
+    # 第二輪場四「最晚離開照線走」（製作人選甲）：告訴過奧斯卡，線一到就走；沒告訴，晚 2 分鐘才走得了。
+    # 擷取進行中不打斷（不早於擷取結束），也不晚於自然講完。夫人的問題（自然講完前 3 分鐘開始）還沒問就到線：跳過提詞，照「直接收尾」計分。
+    depart, depart_by = wrap, "done"
+    if p.get("line") is not None:
+        line = int(p["line"]) + (0 if p.get("told") else 120)  # type: ignore[arg-type]
+        if line < wrap:
+            cap_end = int(st.open_t) + int(st.cap_sec)  # type: ignore[arg-type]
+            depart = min(wrap, max(line, cap_end))
+            depart_by = "line" if depart < wrap else "done"
+            if ask_b10 and depart <= wrap - 180:
+                ask_b10 = False
+    if ask_b10:
+        _b10(st, p)
+    else:
+        b10_counted = False
     if p.get("force_D") is not None:
         st.D = int(p["force_D"])  # type: ignore[arg-type]
-    if wrap is None or wrap > T_GANG:
+    if depart > T_GANG:
         margin = 0
-    elif wrap <= _sec(21, 50):
+    elif depart <= _sec(21, 50):
         margin = 2
-    elif wrap <= _sec(21, 55):
+    elif depart <= _sec(21, 55):
         margin = 1
     else:
         margin = 0
@@ -1403,7 +1435,8 @@ def sp4a_run(plan: Optional[Dict[str, object]] = None) -> Dict[str, object]:
     return {"S": st.S, "D": st.D, "E": st.E, "open": hhmmss(st.open_t) if st.open_t is not None else None, "open_sec": st.open_t,
             "H": st.H, "capture": st.capture, "rows": st.rows, "wrap": hhmmss(wrap) if wrap is not None else None, "wrap_sec": wrap,
             "margin": margin, "precise": prec, "windows": n_win, "wrong": st.wrong, "log": st.log, "cap_sec": st.cap_sec,
-            "S_open": st.snap[0], "D_open": st.snap[1], "E_open": st.snap[2]}
+            "S_open": st.snap[0], "D_open": st.snap[1], "E_open": st.snap[2],
+            "depart": hhmmss(depart), "depart_sec": depart, "depart_by": depart_by}
 
 
 def _b10(st: SP4AState, p: Dict[str, object]) -> None:
@@ -1441,6 +1474,19 @@ SP4A_CASES: Dict[str, Dict[str, object]] = {
     "D05_bookwall": {"force_D": 85, "exit_dir": "bookwall"},
     "D05_left": {"force_D": 85, "exit_dir": "left"},
     "D05_timeout": {"force_D": 85, "exit_dir": "timeout"},
+    # 第二輪場四「最晚離開」：同一組輸入加上那條線（21:00 起算秒）和有沒有告訴奧斯卡
+    "L01": {"line": _sec(21, 45), "told": True},
+    "L02": {"ask": "wait", "qa": "let_finish", "line": _sec(21, 50), "told": True},
+    "L03": {"ask": "wait", "qa": "let_finish", "line": _sec(21, 50), "told": False},
+    "L04": {"b9": "B", "line": _sec(21, 50), "told": True},
+    "L05": {"b9": "B", "line": _sec(21, 50), "told": False},
+    "L06": {"ask": "wait", "qa": "interrupt", "line": _sec(21, 55), "told": True},
+    "L07": {"ask": "wait", "qa": "interrupt", "line": _sec(21, 50), "told": False},
+    "L08": {"ask": "wait", "qa": "vdb_first", "line": _sec(21, 50), "told": True},
+    "L09": {"ask": "wait", "qa": "vdb_first", "late_ask": _sec(21, 55, 45), "line": _sec(22, 5), "told": True},
+    "L10": {"b9": "C", "line": _sec(21, 45), "told": True},
+    "L11": {"ask": "B5", "line": _sec(21, 45), "told": True},
+    "L12": {"ask": "wait", "qa": "let_finish", "line": _sec(21, 55), "told": False},
 }
 
 

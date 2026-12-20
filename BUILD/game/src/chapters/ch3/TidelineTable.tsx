@@ -1,11 +1,18 @@
 // CH3 主賭廳舞台：極簡高質感歐陸諜報桌面（少字、重層次、懸停即懂）。
 // 無 R 任務時展開為 56:44 寬屏（左：16:9 完整實景＋潮牌與簡潔結算｜右：剩餘牌格＋三列精算表，懸停下注鈕即時點亮對應贏牌）；
 // 寫 R1／R2 時收合為左欄精簡版，把中欄讓給 R 分析終端，且隱藏精算數值保留手算樂趣。
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { KIND_ZH, SUITS, fmtMoney, mult } from './core'
-import type { Card, Kind, Probs } from './core'
-import { Ch3Plate, TideCard } from './Plates'
+import { KIND_ZH, SUITS, fmtMoney, mult, net100 } from './core'
+import { blockNums } from './betrow'
+import type { Card, Kind } from './core'
+import { TideCard } from './Plates'
+import type { FeltState } from './felt'
+import { TableStage, Tweed } from './TableFelt'
+import type { CamZoom } from './TableFelt'
+import { CARD_LINES, CARD_TITLE } from './TheoCard'
+import type { ToolView } from './tool'
 
 export type MainTab = 'live' | 'grid' | 'docs'
 export type DocId = 'doc10' | 'doc11' | 'doc12'
@@ -23,8 +30,10 @@ export interface TrackerView {
   tide: Card | null
   counts: number[]
   gone: Set<string>
-  p: Probs | null
-  ev: Record<Kind, number> | null
+  /** 玩家自己的程式這一手算出來的東西（分析欄只顯示這個） */
+  tool: ToolView
+  /** 程式最近一次是用第幾手的牌跑的 */
+  toolHand: number | null
   bank: number
   hand: number
   last: LastMainFlip | null
@@ -33,22 +42,35 @@ export interface TrackerView {
   flash: string | null
   spot: number | null
   montage: boolean
+  /** 敲杯記下的點數跟攝影機後來拍到的不一樣：牌格照玩家記的顯示，等玩家自己更正 */
+  mismatch: { heard: number; actual: Card } | null
+  /** 下令面板上正在疊的注（還在奧斯卡手邊） */
+  stack: { kind: Kind; amt: number } | null
+  /** 通訊鍵按下：這一注推出去了（id 每次遞增，觸發推注演出） */
+  push: { kind: Kind; amt: number; id: number } | null
+  /** 桌上實際的牌（袖扣鏡頭畫面）。沒有就只畫空桌 */
+  felt?: FeltState
+  /** 開牌後的收付演出（輸＝收走、贏＝賠過來再收回） */
+  settle?: 'lose' | 'win' | null
+  /** 第 6 手多推過來的那一枚 */
+  extra?: 'out' | 'back' | null
+  /** 鏡頭推近（第 8 手） */
+  zoom?: CamZoom | null
+  /** 敲杯：每敲一次（含重播）加一，粗花呢上浮出「叮」 */
+  dings?: number
 }
 
 const keyOf = (c: Card) => `${c.r}${c.s}`
 
-/** 極簡零歧義倍率標示：「×3」「×0.33」「×10」 */
+/** 押一百押中了實際淨賺多少（賠付以十元為單位捨去）：「+30」「+300」「+1,000」 */
+export const netShort = (kind: Kind, t: number) => `+${fmtMoney(net100(kind, t))}`
+
+/** 絨布上印的理論倍率（規則卡用）：「×3」「×0.33」「×10」 */
 export function multShort(kind: Kind, t: number): string {
   if (kind === 'TIE') return '×10'
   const m = mult(kind, t)
   if (Math.abs(m - Math.round(m)) < 1e-6) return `×${Math.round(m)}`
   return `×${m.toFixed(2)}`
-}
-
-const fmtEv = (ev: number) => {
-  const val = ev * 100
-  if (Math.abs(val) < 0.05) return '0.0'
-  return `${val > 0 ? '+' : ''}${val.toFixed(1)}`
 }
 
 const OUTCOME_ZH: Record<'UP' | 'DOWN' | 'TIE', string> = { UP: '漲', DOWN: '退', TIE: '平' }
@@ -59,24 +81,36 @@ export function TidelineTable({
   v,
   doc,
   onDoc,
-  calc = true,
   wide = false,
+  onFixLedger,
   hoverKind = null,
   tableName = '五號桌',
   briefOpen = false,
   onBriefDone,
+  camOverlay,
+  onPickNine,
+  betRow,
+  camIntro = false,
 }: {
   tab: MainTab
   onTab: (t: MainTab) => void
   v: TrackerView
   doc: DocId
   onDoc: (d: DocId) => void
-  calc?: boolean
   wide?: boolean
+  onFixLedger?: () => void
   hoverKind?: Kind | null
   tableName?: string
   briefOpen?: boolean
   onBriefDone?: () => void
+  /** 疊在袖扣鏡頭畫面上的東西（示範的「開牌」、第 4 手的 1 到 9） */
+  camOverlay?: ReactNode
+  /** 第 20 手：牌格裡剩下的 9 可以點 */
+  onPickNine?: () => void
+  /** 看桌時貼在鏡頭正下方的下注列 */
+  betRow?: ReactNode
+  /** 第一段寫完第一次回到看桌：鏡頭從角落推到最大 */
+  camIntro?: boolean
 }) {
   return (
     <div className="relative flex min-h-0 flex-1 flex-col gap-2" data-testid="tideline-table">
@@ -117,21 +151,28 @@ export function TidelineTable({
             <span className={v.bank >= 20000 ? 'text-[#9fc3a9]' : 'text-[#F0E9DC]'}>{fmtMoney(v.bank)}</span>
             {wide && <span className="ml-1 text-[11px] text-[#6E7D87]">/ 20,000</span>}
           </span>
-          <span className="text-[#8E9BA3]">H{Math.max(1, v.hand)} / 24</span>
+          <span className="font-serif-tc text-[#8E9BA3]" data-testid="tracker-hand">
+            第 {Math.max(1, v.hand)} 手，共 24 手
+          </span>
         </div>
       </div>
 
       {wide ? (
-        <div className="grid min-h-0 flex-1 grid-cols-[56fr_44fr] gap-3 overflow-hidden" data-testid="tideline-wide">
-          <LiveView v={v} tableName={tableName} wide />
-          {tab === 'docs' ? <Docs doc={doc} onDoc={onDoc} /> : <GridView v={v} calc={calc} wide hoverKind={hoverKind} />}
-        </div>
+        <StageFit row={betRow} intro={camIntro}>
+          {tab === 'docs' ? (
+            <div className="absolute inset-0 flex flex-col">
+              <Docs doc={doc} onDoc={onDoc} />
+            </div>
+          ) : (
+            <LiveCam v={v} tableName={tableName} overlay={camOverlay} />
+          )}
+        </StageFit>
       ) : (
         <div className="relative min-h-0 flex-1 overflow-hidden">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={tab} className="absolute inset-0 flex flex-col" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
-              {tab === 'live' && <LiveView v={v} tableName={tableName} />}
-              {tab === 'grid' && <GridView v={v} calc={calc} hoverKind={hoverKind} />}
+              {tab === 'live' && <LiveView v={v} tableName={tableName} overlay={camOverlay} />}
+              {tab === 'grid' && <GridView v={v} hoverKind={hoverKind} onFixLedger={onFixLedger} onPickNine={onPickNine} />}
               {tab === 'docs' && <Docs doc={doc} onDoc={onDoc} />}
             </motion.div>
           </AnimatePresence>
@@ -139,14 +180,14 @@ export function TidelineTable({
       )}
 
       <AnimatePresence>
-        {briefOpen && onBriefDone && <MainRuleCard onDone={onBriefDone} />}
+        {briefOpen && onBriefDone && <MainRuleCard tableName={tableName} onDone={onBriefDone} />}
       </AnimatePresence>
     </div>
   )
 }
 
 /** 進主賭廳坐下時的極簡桌卡：一張圖解＋三行短句，清爽不囉唆。 */
-function MainRuleCard({ onDone }: { onDone: () => void }) {
+function MainRuleCard({ tableName, onDone }: { tableName: string; onDone: () => void }) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -164,7 +205,7 @@ function MainRuleCard({ onDone }: { onDone: () => void }) {
       >
         <div className="flex items-baseline justify-between pb-2" style={{ boxShadow: '0 1px 0 rgba(34,43,51,0.2)' }}>
           <span className="font-serif-tc text-[15px] font-bold tracking-[0.28em]">潮線・桌規速讀</span>
-          <span className="font-mono text-[11px] text-[#7A2926]">五號桌</span>
+          <span className="font-serif-tc text-[11px] text-[#7A2926]" data-testid="rule-card-table">{tableName}</span>
         </div>
 
         <div className="mt-3.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 bg-[#16202A] px-3.5 py-2.5 text-center text-[#E4DFD4]">
@@ -186,11 +227,12 @@ function MainRuleCard({ onDone }: { onDone: () => void }) {
           <li>
             <strong className="text-[#7A2926]">看大小：</strong>猜下一張比「潮」大（漲）、小（退）或同點（平潮）；1／9 死潮重翻。
           </li>
+          <li data-testid="rule-card-tie">押漲或押退時開出平潮，只輸一半</li>
           <li>
-            <strong className="text-[#7A2926]">看綠點：</strong>右側精算表亮綠代表這手有利可加注；全暗時押最低 100 過場。
+            <strong className="text-[#7A2926]">看牌格：</strong>右側的牌格記著每個點數還剩幾張。勝算要妳自己算，下面三塊的數字一開始是空的。
           </li>
           <li>
-            <strong className="text-[#7A2926]">破門檻：</strong>24 手內從 5,000 贏到 <strong>20,000</strong> 進藍廳（滑鼠移到下注鈕會點亮對應牌格）。
+            <strong className="text-[#7A2926]">破門檻：</strong>24 手內從 5,000 贏到 <strong>20,000</strong> 進藍廳。押多少由妳定，按通訊鍵奧斯卡才會推注。
           </li>
         </ul>
 
@@ -233,74 +275,70 @@ function LastFlipStrip({ last, compact = false }: { last: LastMainFlip; compact?
   )
 }
 
-function Tweed() {
+/** 看桌時的鏡頭與下注列：鏡頭維持 16:9，寬度取「欄寬」和「扣掉下注列之後的高度」兩者能放下的最大值，下注列跟鏡頭同寬 */
+export const BET_ROW_H = 92
+export function StageFit({ row, intro = false, children }: { row?: ReactNode; intro?: boolean; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [w, setW] = useState<number | null>(null)
+  const reduced = useReducedMotion()
+  const hasRow = !!row
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const fit = () => setW(Math.floor(Math.min(el.clientWidth, ((el.clientHeight - (hasRow ? BET_ROW_H + 8 : 0)) * 16) / 9)))
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [hasRow])
   return (
-    <div
-      className="absolute inset-0 z-10 flex items-end justify-center pb-4"
-      style={{
-        background: 'repeating-linear-gradient(45deg, #4A3F35 0 6px, #5A4D40 6px 12px), repeating-linear-gradient(-45deg, rgba(0,0,0,0.25) 0 6px, transparent 6px 12px)',
-        backgroundBlendMode: 'multiply',
-      }}
-      data-testid="cam-blocked"
-    >
-      <span className="bg-[#0D141A]/80 px-2 py-0.5 font-serif-tc text-[12px] tracking-[0.2em] text-[#E4DFD4]">畫面被西裝擋住</span>
+    <div ref={ref} className="flex min-h-0 flex-1 flex-col items-center gap-2" data-testid="tideline-wide">
+      <motion.div
+        className="relative shrink-0 overflow-hidden bg-[#0B1410]"
+        style={{ width: w ?? '100%', aspectRatio: '16 / 9', transformOrigin: '0% 0%' }}
+        initial={intro && !reduced ? { scale: 0.42, opacity: 0.55 } : false}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        data-testid="cam-box"
+      >
+        {children}
+      </motion.div>
+      {row && (
+        <div className="relative z-[5] shrink-0" style={{ width: w ?? '100%', height: BET_ROW_H }} data-testid="bet-row-box">
+          {row}
+        </div>
+      )}
     </div>
   )
 }
 
-function LiveView({ v, tableName, wide = false }: { v: TrackerView; tableName: string; wide?: boolean }) {
-  const pct = Math.min(100, Math.round((v.bank / 20000) * 100))
-  if (wide) {
-    return (
-      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden" data-testid="live-view">
-        <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-[#0B1410]">
-          <Ch3Plate id="il_sp3_01_main_hall" kenBurns={0.025} className="absolute inset-0 h-full w-full" />
-          <div className="pointer-events-none absolute inset-0" style={{ boxShadow: 'inset 0 0 80px 18px rgba(8,12,10,0.65)' }} />
-          <div className="absolute left-2.5 top-2 flex items-center gap-1.5 bg-[#0D141A]/80 px-2 py-0.5 text-[11px] tracking-[0.18em] text-[#D6CEBE]">
-            <motion.span className="inline-block h-1.5 w-1.5 rounded-full bg-[#9B3430]" animate={{ opacity: [1, 0.25, 1] }} transition={{ repeat: Infinity, duration: 1.4 }} />
-            袖扣攝影機・{tableName}
-          </div>
-          {v.blocked && <Tweed />}
-        </div>
-
-        <div className="flex min-h-0 flex-1 flex-col justify-center bg-[#0F171E]/86 px-3.5 py-2.5">
-          <div className="flex items-center gap-4">
-            <div className="flex shrink-0 flex-col items-center gap-1">
-              <span className="text-[10px] tracking-[0.28em] text-[#C8A679]">當前潮</span>
-              {v.tide ? (
-                <TideCard key={keyOf(v.tide)} r={v.tide.r} s={v.tide.s} size="md" testid="live-tide" />
-              ) : v.tapGhost ? (
-                <TideCard r={v.tapGhost} size="md" glow testid="live-tide" />
-              ) : (
-                <TideCard hidden size="md" testid="live-tide" />
-              )}
-            </div>
-            <div className="min-w-0 flex-1 space-y-2.5">
-              {v.last ? (
-                <LastFlipStrip last={v.last} />
-              ) : (
-                <div className="bg-[#0D141A]/75 px-3 py-1.5 font-serif-tc text-[12px] text-[#8E9BA3]">等待開牌</div>
-              )}
-              <div className="space-y-1">
-                <div className="flex items-baseline justify-between text-[11px]">
-                  <span className="font-serif-tc tracking-[0.12em] text-[#8E9BA3]">藍廳門檻</span>
-                  <span className="font-mono text-[#D6CEBE]">{fmtMoney(v.bank)} / 20,000</span>
-                </div>
-                <div className="h-[5px] w-full bg-[#1A2530]">
-                  <motion.div className="h-full bg-[#C89A5B]" initial={false} animate={{ width: `${pct}%` }} transition={{ duration: 0.45 }} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+/** 看桌時的袖扣鏡頭（放大版；當前潮、上局、籌碼都收到右邊那一塊） */
+function LiveCam({ v, tableName, overlay }: { v: TrackerView; tableName: string; overlay?: ReactNode }) {
+  const chips = { stack: v.stack, push: v.push, settle: v.settle, extra: v.extra }
+  return (
+    <div className="absolute inset-0 overflow-hidden" data-testid="live-view">
+      {/* 袖扣攝影機戴在他推注的那隻手上：推出去的瞬間整個畫面（底圖、牌、籌碼、手）跟著往前一頓 */}
+      <TableStage felt={v.felt} tide={v.tide} chips={chips} kenBurns={0.025} zoom={v.zoom} />
+      <div className="pointer-events-none absolute inset-0" style={{ boxShadow: 'inset 0 0 90px 20px rgba(8,12,10,0.6)' }} />
+      <div className="absolute left-2.5 top-2 flex items-center gap-1.5 bg-[#0D141A]/80 px-2 py-0.5 text-[12px] tracking-[0.18em] text-[#D6CEBE]">
+        <motion.span className="inline-block h-1.5 w-1.5 rounded-full bg-[#9B3430]" animate={{ opacity: [1, 0.25, 1] }} transition={{ repeat: Infinity, duration: 1.4 }} />
+        袖扣攝影機・{tableName}
       </div>
-    )
-  }
+      {(v.felt ? v.felt.camOff : v.blocked) && <Tweed className="z-10" dings={v.dings} />}
+      {overlay}
+    </div>
+  )
+}
 
+function LiveView({ v, tableName, overlay }: { v: TrackerView; tableName: string; overlay?: ReactNode }) {
+  const chips = { stack: v.stack, push: v.push, settle: v.settle, extra: v.extra }
   return (
     <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-[#0B1410]" data-testid="live-view">
-      <Ch3Plate id="il_sp3_01_main_hall" kenBurns={0.03} className="absolute inset-0 h-full w-full" />
+      <TableStage felt={v.felt} tide={v.tide} chips={chips} kenBurns={0.03} narrow zoom={v.zoom} />
       <div className="pointer-events-none absolute inset-0" style={{ boxShadow: 'inset 0 0 120px 30px rgba(8,12,10,0.75)' }} />
+      {/* 窄版的粗花呢在資訊列下面：被擋住時資訊列照樣看得到（上面本來就不會有真正的牌） */}
+      {(v.felt ? v.felt.camOff : v.blocked) && <Tweed dings={v.dings} />}
+      {overlay}
       <div className="absolute left-2.5 top-2 flex items-center gap-1.5 bg-[#0D141A]/75 px-2 py-0.5 text-[11px] tracking-[0.18em] text-[#D6CEBE]">
         <motion.span className="inline-block h-1.5 w-1.5 rounded-full bg-[#9B3430]" animate={{ opacity: [1, 0.25, 1] }} transition={{ repeat: Infinity, duration: 1.4 }} />
         袖扣攝影機・{tableName}
@@ -329,129 +367,195 @@ function LiveView({ v, tableName, wide = false }: { v: TrackerView; tableName: s
         </div>
         {v.last && <LastFlipStrip last={v.last} compact />}
       </div>
-      {v.blocked && <Tweed />}
     </div>
   )
 }
 
-function GridView({ v, calc, wide = false, hoverKind = null }: { v: TrackerView; calc: boolean; wide?: boolean; hoverKind?: Kind | null }) {
+export function GridView({
+  v,
+  wide = false,
+  slim = false,
+  hoverKind = null,
+  onFixLedger,
+  onPickNine,
+}: {
+  v: TrackerView
+  wide?: boolean
+  /** 看桌時右邊那一塊：只放牌格（上局、程式另外排） */
+  slim?: boolean
+  hoverKind?: Kind | null
+  onFixLedger?: () => void
+  onPickNine?: () => void
+}) {
   const t = v.tide?.r ?? v.tapGhost ?? null
   const validTide = !!t && t > 1 && t < 9
   const leftRemain = v.counts.reduce((a, b) => a + b, 0)
-  const nDn = validTide ? v.counts.slice(0, t! - 1).reduce((a, b) => a + b, 0) : 0
-  const nUp = validTide ? v.counts.slice(t!).reduce((a, b) => a + b, 0) : 0
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-3 bg-[#0F171E]/86 px-3.5 py-3" data-testid="grid-view">
+    <div className={`flex flex-col bg-[#0F171E]/86 ${slim ? 'shrink-0 gap-2 px-3 py-2' : 'min-h-0 flex-1 gap-3 px-3.5 py-3'}`} data-testid="grid-view">
       {/* 頂部極簡狀態列：剩牌數＋左右退漲視覺方向 */}
-      <div className="flex shrink-0 items-center justify-between text-[11px]" data-testid="tide-split-bar">
+      <div className="flex shrink-0 items-center justify-between text-[12px]" data-testid="tide-split-bar">
         <span className="font-serif-tc tracking-[0.14em] text-[#8E9BA3]">
           牌盒餘 <span className="font-mono text-[#E4DFD4]">{leftRemain}</span> 張
           {v.blocked && <span className="ml-2 text-[#E7A39B]">未拍到</span>}
           {v.tapGhost && !v.tide && <span className="ml-2 text-[#C8A679]">敲杯 {v.tapGhost}</span>}
         </span>
         {validTide ? (
-          <div className="flex items-center gap-2 font-mono text-[11px]">
-            <span className={`transition-colors ${hoverKind === 'DOWN' ? 'text-[#DCEAF4]' : 'text-[#7F95A6]'}`}>← 退 {nDn}</span>
+          <div className="flex items-center gap-2 font-mono text-[12px]">
+            <span className={`transition-colors ${hoverKind === 'DOWN' ? 'text-[#DCEAF4]' : 'text-[#7F95A6]'}`}>← 退</span>
             <span className="bg-[#C89A5B]/20 px-1.5 py-0.5 text-[#E9D9B4]">潮 {t}</span>
-            <span className={`transition-colors ${hoverKind === 'UP' ? 'text-[#BFE3CB]' : 'text-[#7FA390]'}`}>漲 {nUp} →</span>
+            <span className={`transition-colors ${hoverKind === 'UP' ? 'text-[#BFE3CB]' : 'text-[#7FA390]'}`}>漲 →</span>
           </div>
         ) : (
           <span className="font-serif-tc text-[#C8A679]">{t === 1 || t === 9 ? `死潮 ${t}` : '待開牌'}</span>
         )}
       </div>
 
-      {/* 九欄 × 四花色 剩牌矩陣（懸停右側下注按鈕即時亮出贏牌區） */}
+      {v.mismatch && (
+        <div className="flex shrink-0 items-center justify-between gap-2 bg-[#1C1616] px-2.5 py-1.5 text-[12px]" data-testid="ledger-mismatch">
+          <span className="font-serif-tc text-[#E4DFD4]">
+            牌格上記的是 <span className="font-mono text-[#E9D9B4]">{v.mismatch.heard}</span>，鏡頭補拍到桌上那張是{' '}
+            <span className="font-mono text-[#E9D9B4]">
+              {v.mismatch.actual.s}
+              {v.mismatch.actual.r}
+            </span>
+          </span>
+          {onFixLedger && (
+            <button className="btn whitespace-nowrap !px-2 !py-0.5 !text-[12px]" onClick={onFixLedger} data-testid="ledger-fix">
+              更正牌格
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* 九欄 × 四花色 剩牌矩陣（懸停下注列某一塊即時亮出她的程式算進去的牌） */}
       <div className="grid shrink-0 grid-cols-[20px_repeat(9,1fr)] gap-x-1 gap-y-1">
         <span />
         {Array.from({ length: 9 }, (_, i) => {
           const rank = i + 1
           const isT = t === rank
           const empty = v.counts[i] === 0
-          const litCol = validTide && ((hoverKind === 'UP' && rank > t!) || (hoverKind === 'DOWN' && rank < t!) || (hoverKind === 'TIE' && rank === t!))
+          const litCol = (hoverKind === 'UP' && !!v.tool.up?.[i]) || (hoverKind === 'DOWN' && !!v.tool.down?.[i]) || (hoverKind === 'TIE' && validTide && rank === t!)
           return (
             <div
               key={i}
               className={`pb-0.5 text-center font-mono text-[12.5px] transition-colors ${
                 isT ? 'bg-[#C89A5B] font-bold text-[#131B22]' : litCol ? 'text-[#F4EFE4]' : empty ? 'text-[#42505A]' : 'text-[#8E9BA3]'
               }`}
+              style={{ boxShadow: v.tool.up?.[i] ? 'inset 0 -3px 0 #72A88B' : v.tool.down?.[i] ? 'inset 0 -3px 0 #7BA0BA' : undefined }}
+              data-tool-mark={v.tool.up?.[i] ? 'up' : v.tool.down?.[i] ? 'down' : undefined}
             >
               {rank}
             </div>
           )
         })}
         {SUITS.map((s) => (
-          <Row key={s} suit={s} v={v} t={t} validTide={validTide} wide={wide} hoverKind={hoverKind} />
+          <Row key={s} suit={s} v={v} t={t} validTide={validTide} wide={wide && !slim} hoverKind={hoverKind} onPickNine={onPickNine} />
         ))}
         <span />
         {v.counts.map((c, i) => (
-          <div key={i} className={`pt-0.5 text-center font-mono text-[11.5px] tabular ${c === 0 ? 'text-[#3C4A54]' : 'text-[#C8D0D6]'}`} data-testid={`remain-${i + 1}`}>
+          <div key={i} className={`pt-0.5 text-center font-mono text-[12px] tabular ${c === 0 ? 'text-[#3C4A54]' : 'text-[#C8D0D6]'}`} data-testid={`remain-${i + 1}`}>
             {c === 0 ? '·' : c}
           </div>
         ))}
       </div>
 
-      {/* 極簡三列精算表：方向 ｜ 命中率 ｜ 倍率 ｜ 每百期望（亮綠＝有利，暗灰＝不利） */}
-      {!calc ? (
-        <div className="shrink-0 bg-[#141F28] py-3 text-center font-serif-tc text-[12px] tracking-[0.12em] text-[#C8A679]" data-testid="calc-hidden">
-          精算數值已收起，請在右側 R 終端手算
+      {!slim && v.last && <LastFlipStrip last={v.last} compact />}
+
+      {!slim && (
+        <div className="mt-auto flex shrink-0 items-center justify-between gap-2 text-[12px] text-[#6E7D87]">
+          <span className="min-w-0 truncate">
+            {v.montage ? '快轉：奧斯卡照妳的程式押' : v.tool.up ? (
+              <>
+                <span className="mr-1 inline-block h-[3px] w-3 align-middle" style={{ background: '#72A88B' }} />
+                程式圈作漲的點數
+                {v.tool.down && (
+                  <>
+                    <span className="ml-2 mr-1 inline-block h-[3px] w-3 align-middle" style={{ background: '#7BA0BA' }} />
+                    圈作退的
+                  </>
+                )}
+              </>
+            ) : '最下面一列＝各點數還剩幾張'}
+          </span>
+          <span className="shrink-0">花色無關輸贏</span>
         </div>
-      ) : v.p && validTide ? (
-        <div className="shrink-0 space-y-1.5 border-t border-white/10 pt-2.5" data-testid="prob-bars">
-          <div className="grid grid-cols-[34px_1fr_44px_42px_58px] items-center gap-2 text-[10px] tracking-[0.12em] text-[#6E7D87]">
-            <span>方向</span>
-            <span>命中</span>
-            <span className="text-right">機率</span>
-            <span className="text-right">倍率</span>
-            <span className="text-right">每百期望</span>
-          </div>
-          {(
-            [
-              ['UP', '漲', v.p.up, v.ev?.UP ?? -1],
-              ['DOWN', '退', v.p.dn, v.ev?.DOWN ?? -1],
-              ['TIE', '平潮', v.p.tie, v.ev?.TIE ?? -1],
-            ] as [Kind, string, number, number][]
-          ).map(([k, label, p, ev]) => {
-            const pos = ev > 0.0005
-            const hovered = hoverKind === k
-            return (
-              <div
-                key={k}
-                className={`grid grid-cols-[34px_1fr_44px_42px_58px] items-center gap-2 px-1 py-1 text-[12px] transition-colors ${
-                  hovered ? 'bg-[#1D2C38]' : pos ? 'bg-[#152521]/85' : ''
-                }`}
-                data-testid={pos ? `ev-pos-${k}` : undefined}
-              >
-                <span className={`font-serif-tc ${pos || hovered ? 'text-[#F0E9DC]' : 'text-[#8E9BA3]'}`}>{label}</span>
-                <div className="h-[7px] bg-[#1B2630]">
-                  <motion.div
-                    className="h-full"
-                    style={{ background: pos ? '#72A88B' : hovered ? '#9AAAB6' : '#586975' }}
-                    initial={false}
-                    animate={{ width: `${(p * 100).toFixed(1)}%` }}
-                    transition={{ duration: 0.35 }}
-                  />
-                </div>
-                <span className={`text-right font-mono tabular ${pos || hovered ? 'text-[#EFE9DC]' : 'text-[#8E9BA3]'}`}>{(p * 100).toFixed(1)}%</span>
-                <span className={`text-right font-mono tabular text-[11.5px] ${pos ? 'text-[#E9D9B4]' : 'text-[#7F8E98]'}`}>{multShort(k, t!)}</span>
-                <span className={`flex items-center justify-end gap-1 font-mono tabular ${pos ? 'font-semibold text-[#9fc3a9]' : 'text-[#6E7D87]'}`} data-testid={`ev-${k}`}>
-                  {fmtEv(ev)}
-                  {pos && <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#7FD1A1]" aria-label="有利" />}
-                </span>
-              </div>
-            )
-          })}
-        </div>
-      ) : (
-        <div className="shrink-0 py-3 text-center font-serif-tc text-[12px] text-[#8E9BA3]">{t === 1 || t === 9 ? '死潮重翻' : '等待開牌'}</div>
       )}
+    </div>
+  )
+}
 
-      {!wide && v.last && <LastFlipStrip last={v.last} compact />}
+const MINUS = '\u2212'
+const signed = (x: number) => (x > 0 ? `+${fmtMoney(x)}` : x < 0 ? `${MINUS}${fmtMoney(-x)}` : '0')
 
-      <div className="mt-auto flex shrink-0 items-center justify-between text-[10.5px] text-[#6E7D87]">
-        <span>{v.montage ? '示範／常規進行中' : '綠點＝有利可加注 · 全暗＝押 100 過場'}</span>
-        <span>花色無關輸贏</span>
-      </div>
+/**
+ * 下注列的一塊（押退、押平潮、押漲）。三行：名稱和中的機率｜中了拿多少、沒中賠多少｜平均賺賠。
+ * 機率和平均只來自她的程式（沒算就空著）；中了和沒中只來自 settle（桌規）。不標哪一塊比較好。
+ */
+export function BetBlock({
+  k,
+  v,
+  amt,
+  blank = false,
+  on = false,
+  hovered = false,
+  win,
+}: {
+  k: Kind
+  v: TrackerView
+  /** 這一塊照多少錢算（選了或滑到哪一疊籌碼；都沒有＝100） */
+  amt: number
+  /** 示範兩手：不顯示字 */
+  blank?: boolean
+  on?: boolean
+  hovered?: boolean
+  /** 第 20 手：「中了」換成可以點的理由 */
+  win?: (text: string) => ReactNode
+}) {
+  const tool = v.tool
+  const t = v.tide?.r ?? v.tapGhost ?? null
+  const fresh = tool.state === 'ok'
+  // 三行的數字全部走 blockNums（機率、平均＝她的程式；中了、沒中＝settle）
+  const { p, gain, loss, avg } = blockNums(k, v.tool, t, amt)
+  const winText = gain === null ? '' : `中了 ${signed(gain)}`
+  return (
+    <div
+      className={`relative flex h-full min-w-0 flex-col justify-center gap-0.5 px-2.5 py-1.5 transition-colors ${on ? 'bg-[#1F2B33]' : hovered ? 'bg-[#18232B]' : 'bg-[#0F171E]/92'}`}
+      style={{ boxShadow: on ? 'inset 0 0 0 1.5px #C89A5B' : 'inset 0 0 0 1px rgba(214,206,190,0.12)' }}
+      data-testid={`bet-block-${k}`}
+    >
+      {!blank && (
+        <>
+          <div className="flex items-baseline justify-between gap-2 whitespace-nowrap">
+            <span className={`font-serif-tc text-[15px] tracking-[0.06em] ${on || hovered ? 'text-[#F0E9DC]' : 'text-[#D6CEBE]'}`}>押{KIND_ZH[k]}</span>
+            <span className="text-[15px] tabular-nums text-[#E9D9B4]" data-testid={`bet-p-${k}`}>
+              {p === undefined ? '' : `${(p * 100).toFixed(1)}%`}
+            </span>
+          </div>
+          <div className="flex items-baseline justify-between gap-1.5 whitespace-nowrap text-[12px] tabular-nums" data-testid={`bet-pay-${k}`}>
+            {gain === null ? <span>&nbsp;</span> : win ? win(winText) : <span className="text-[#9fc3a9]">{winText}</span>}
+            {loss !== null && <span className="text-[#E7A39B]">沒中 {signed(loss)}</span>}
+          </div>
+          <div className="whitespace-nowrap text-[12px] tabular-nums text-[#C8D0D6]" data-testid={`bet-ev-${k}`}>
+            {avg === undefined ? '\u00a0' : `平均 ${Math.abs(avg) < 0.5 ? '0' : signed(Math.round(avg))}`}
+          </div>
+        </>
+      )}
+      {!blank && hovered && fresh && tool.stakes && tool.fin?.[k] && <FinalRow fin={tool.fin[k]!} stakes={tool.stakes} amt={amt} />}
+    </div>
+  )
+}
+
+/** 第三段寫完以後：滑鼠停在某一塊時，從那一塊的上緣往上長出來的第 4 行，跟著選的籌碼疊換（還沒選用押一百） */
+function FinalRow({ fin, stakes, amt }: { fin: number[]; stakes: number[]; amt: number }) {
+  const i = stakes.indexOf(amt)
+  if (i < 0) return null
+  return (
+    <div
+      className="pointer-events-none absolute bottom-full left-0 mb-1 whitespace-nowrap bg-[#0D141A]/92 px-2.5 py-1 font-serif-tc text-[12px] text-[#D6CEBE] shadow-[0_6px_14px_rgba(0,0,0,0.5)]"
+      data-testid="tool-final"
+    >
+      照這樣押到最後一手：<span className="font-mono tabular text-[#EFE9DC]">× {fin[i].toFixed(2)}</span>
     </div>
   )
 }
@@ -463,6 +567,7 @@ function Row({
   validTide,
   wide,
   hoverKind,
+  onPickNine,
 }: {
   suit: string
   v: TrackerView
@@ -470,21 +575,23 @@ function Row({
   validTide: boolean
   wide: boolean
   hoverKind: Kind | null
+  onPickNine?: () => void
 }) {
   return (
     <>
-      <span className="self-center font-serif-tc text-[11px] text-[#7D8A92]">{suit}</span>
+      <span className="self-center font-serif-tc text-[12px] text-[#7D8A92]">{suit}</span>
       {Array.from({ length: 9 }, (_, i) => {
         const rank = i + 1
         const k = `${rank}${suit}`
         const gone = v.gone.has(k)
         const isTide = !!v.tide && v.tide.r === rank && v.tide.s === suit
         const spot = v.spot === rank && !gone
-        const matchesHover =
-          !gone &&
-          validTide &&
-          ((hoverKind === 'UP' && rank > t!) || (hoverKind === 'DOWN' && rank < t!) || (hoverKind === 'TIE' && rank === t!))
-        const dimmedByHover = !gone && !!hoverKind && validTide && !matchesHover && !isTide
+        // 牌格的底色只跟著玩家自己的程式走：程式把哪些點數算作漲／退，那幾欄才上色。程式寫錯，顏色就跟著錯。
+        const markUp = !!v.tool.up?.[i]
+        const markDown = !!v.tool.down?.[i]
+        const matchesHover = !gone && ((hoverKind === 'UP' && markUp) || (hoverKind === 'DOWN' && markDown) || (hoverKind === 'TIE' && validTide && rank === t!))
+        const anyMark = hoverKind === 'UP' ? !!v.tool.up : hoverKind === 'DOWN' ? !!v.tool.down : hoverKind === 'TIE'
+        const dimmedByHover = !gone && !!hoverKind && anyMark && !matchesHover && !isTide
         const bg = isTide
           ? '#C89A5B'
           : gone
@@ -497,15 +604,21 @@ function Row({
                   : hoverKind === 'DOWN'
                     ? '#7BA0BA'
                     : '#D4B07A'
-                : validTide && rank > t!
+                : markUp
                   ? '#445C56'
-                  : validTide && rank < t!
+                  : markDown
                     ? '#435563'
-                    : '#5D5A52'
+                    : '#4B5258'
+        const pickable = !!onPickNine && rank === 9 && !gone
         return (
           <motion.div
             key={k}
-            className={wide ? 'h-[26px]' : 'h-[22px]'}
+            className={`${wide ? 'h-[26px]' : 'h-[22px]'} ${pickable ? 'cursor-pointer hover:outline hover:outline-2 hover:outline-[#E9D9B4]' : ''}`}
+            role={pickable ? 'button' : undefined}
+            tabIndex={pickable ? 0 : undefined}
+            onClick={pickable ? onPickNine : undefined}
+            onKeyDown={pickable ? (e) => e.key === 'Enter' && onPickNine!() : undefined}
+            data-pick-nine={pickable ? 1 : undefined}
             style={{
               background: bg,
               opacity: gone && !isTide ? 0.45 : dimmedByHover ? 0.38 : 1,
@@ -542,9 +655,9 @@ function Docs({ doc, onDoc }: { doc: DocId; onDoc: (d: DocId) => void }) {
       <div className="flex shrink-0 flex-wrap gap-1.5">
         {(
           [
-            ['doc10', 'DOC-10 規則'],
-            ['doc11', 'DOC-11 倍率表'],
-            ['doc12', 'DOC-12 牌桌上的 O.'],
+            ['doc10', '本桌規則'],
+            ['doc11', '倍率表'],
+            ['doc12', '提奧多的卡片'],
           ] as [DocId, string][]
         ).map(([k, label]) => (
           <button key={k} className={`btn !px-2 !py-0.5 !text-[11.5px] ${doc === k ? 'btn-on' : ''}`} onClick={() => onDoc(k)} data-testid={`doc-${k}`}>
@@ -558,7 +671,7 @@ function Docs({ doc, onDoc }: { doc: DocId; onDoc: (d: DocId) => void }) {
             <li>一、牌盒 36 張：1 到 9 各四張，花色不影響輸贏。</li>
             <li>二、翻開的基準牌叫「潮」：下一張比它大是漲、小是退、同點是平潮。</li>
             <li>三、開出的牌成為新潮；1 或 9 算死潮直接重翻。</li>
-            <li>四、每手最低 100，上限 5,000；押漲／退遇平潮輸一半。</li>
+            <li>四、每手最低 100，上限 5,000。押漲或押退時開出平潮，只輸一半。</li>
           </ol>
         </Sheet>
       )}
@@ -572,16 +685,15 @@ function Docs({ doc, onDoc }: { doc: DocId; onDoc: (d: DocId) => void }) {
               <Frag key={t} t={t} />
             ))}
           </div>
-          <div className="mt-2.5 text-[12px] text-[#4F5A62]">平潮另押：×10。新牌時每格皆負期望，須靠算剩牌找亮綠機會。</div>
+          <div className="mt-2.5 text-[12px] text-[#4F5A62]">平潮另押：×10。賠率印死在絨布上，牌盒裡剩什麼牌要自己數。實際付款以十元為單位捨去：押一百、×0.33，桌上只付 30。</div>
         </Sheet>
       )}
       {doc === 'doc12' && (
-        <Sheet title="牌桌上的 O.（提奧多的索引卡）" tag="DOC-12">
-          <ul className="space-y-1.5">
-            <li>他給小費會比該給的多一點。別攔，那是他在記人。</li>
-            <li>他說「我有感覺」的時候，請他報一個數字。</li>
-            <li>他輸了會微笑，贏了會道歉。贏太多的晚上要特別注意他。</li>
-            <li>他記得每一個發牌員的名字。發牌員也會記得他。</li>
+        <Sheet title={CARD_TITLE} tag="DOC-12">
+          <ul className="space-y-1.5" data-testid="theo-card-doc">
+            {CARD_LINES.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
           </ul>
           <div className="mt-3 text-right text-[12px] italic text-[#5B473C]">提奧多，鉛筆字</div>
         </Sheet>

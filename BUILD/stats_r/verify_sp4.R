@@ -179,6 +179,18 @@ add("r2", "sched_mean", sched_mean); add("r2", "sched_sd", sched_sd)
 add("r2", "p_2205_sched", pnorm(22 * 60 + 5, sched_mean, sched_sd))
 add("r2", "sd_lib_no_n", sqrt(sd_seg^2 + sd_seg^2 + sd_taxi^2))
 add("r2", "sd_lib_no_taxi", sqrt(sd_seg^2 + sd_seg^2 / 3))
+# 第二輪 R2（場二頁尾，製作人選甲）：時間寫成 21:00 之後幾分鐘
+back <- c(5, 11, 10)
+arrive <- 30 + 26 - mean(back)
+gang <- arrive + 13
+lib <- arrive + 16
+sd_all <- sqrt(5^2 + 5^2 / 3 + 3^2)
+p_before <- pnorm(65, mean = lib, sd = sd_all)
+earliest <- qnorm(0.05, mean = gang, sd = sd_all)
+old_gang <- 30 + 26 - 4 + 13; old_sd <- sqrt(5^2 + 3^2)
+add("r2", "back_mean", mean(back)); add("r2", "arrive", arrive); add("r2", "gang", gang); add("r2", "lib", lib)
+add("r2", "sd_all", sd_all); add("r2", "p_before", p_before); add("r2", "earliest", earliest)
+add("r2", "old_p_before", pnorm(65, mean = old_gang + 3, sd = old_sd)); add("r2", "old_earliest", qnorm(0.05, mean = old_gang, sd = old_sd))
 
 # ---- R1／R3：保險情境 -----------------------------------------------------------
 N <- num("ins", "N"); pi_ <- num("ins", "pi"); sens05 <- num("ins", "sens05"); sens08 <- num("ins", "sens08")
@@ -188,6 +200,13 @@ p_upper <- 1 - alpha^(1 / n_neg)
 n_need  <- ceiling(log(alpha) / log(1 - claim))
 add("r1", "p_upper", p_upper); add("r1", "n_need", n_need); add("r1", "n_need_raw", log(alpha) / log(1 - claim))
 add("r1", "rule_of_three", 3 / n_neg); add("r1", "cp_upper_two_sided", 1 - 0.025^(1 / n_neg))
+# 第二輪 R1（場二頁尾）：三個誤報率試算；1 到 2000 人一整排，which 挑第一個夠的
+p_try <- c(0.002, 0.005, 0.01)
+tries <- (1 - p_try)^n_neg
+add("r1", "try_002", tries[1]); add("r1", "try_005", tries[2]); add("r1", "try_010", tries[3])
+n_grid <- 1:2000
+enough <- (1 - claim)^n_grid <= alpha
+add("r1", "n_need_which", which(enough)[1])
 pos_n <- N * pi_; neg_n <- N * (1 - pi_)
 tp05 <- pos_n * sens05; tp08 <- pos_n * sens08; fn05 <- pos_n - tp05; fn08 <- pos_n - tp08
 diff_fn <- (fn08 - fn05) * c_fn

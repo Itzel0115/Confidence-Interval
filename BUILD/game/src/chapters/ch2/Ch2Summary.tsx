@@ -5,11 +5,15 @@ import { audio } from '../../audio/AudioManager'
 import { Icon } from '../../components/TopBar'
 import { useEngine, useSequence } from '../../engine'
 import type { Ch2State } from '../../engine'
+import type { Decision } from './k31'
+import { k31Tiles } from './k31'
+import { ambraTile } from './ambra33'
 import { useRLab } from '../../rlab/RLab'
 import { buildSp2Script, sp2 } from './data'
 import { useStartCh2 } from './start'
 import { hasSp3 } from '../ch3/data'
 import { useStartCh3 } from '../ch3/start'
+import { subtitleText } from '../../logic/subtitle'
 
 export type Ch2Grade = 'A' | 'B' | 'C'
 /** 結算一句話一律由劇本播放（ch2_script.json：CH2_084A／B／C） */
@@ -40,7 +44,8 @@ export interface Ch2Result {
  * 公平性：放反成電話簿那一次已算在「未通過」裡，不再重複扣分；翻綠色筆記本、電話簿都只記成彩蛋，不懲罰探索。
  */
 export function gradeCh2(ch2: Ch2State, fails: number): Ch2Result {
-  const replyPts = ch2.reply === 'C' ? 2 : ch2.reply === 'A' ? 1 : 0
+  // 3.1 起沒有舊 R2 的一句話：走完《十四份檔案》（三條路最後都問到「拿多少普通旅客測過」）視同把名單和前提一起報上去
+  const replyPts = ch2.reply ? (ch2.reply === 'C' ? 2 : ch2.reply === 'A' ? 1 : 0) : k31Ended(ch2) ? 2 : 0
   const rPts = fails <= 1 ? 2 : fails <= 4 ? 1 : 0
   const score = replyPts + rPts
   const g3 = (p: number): Ch2Grade => (p >= 2 ? 'A' : p === 1 ? 'B' : 'C')
@@ -49,6 +54,23 @@ export function gradeCh2(ch2: Ch2State, fails: number): Ch2Result {
     reply: g3(replyPts),
     analysis: g3(rPts),
     score,
+  }
+}
+
+const DECISION_TEXT: Record<Decision, string> = { withdraw: '先撤回七個人', doubt: '先查那個千分之二', another: '換一批旅客再試', probe: '先問測過多少人' }
+function k31Ended(ch2: Ch2State) {
+  const d = ch2.k31?.rounds.at(-1)?.decision
+  return d === 'withdraw' || d === 'probe'
+}
+/** 3.1 的建議：第一次與最後一次（中間改口的次數另計） */
+function k31Advice(ch2: Ch2State) {
+  const ds = (ch2.k31?.rounds ?? []).map((r) => r.decision).filter((d): d is Decision => !!d)
+  if (!ds.length) return null
+  const weeks = new Set(ch2.k31.rounds.map((r) => r.week)).size
+  const stress = ch2.k31.rounds.some((r) => r.fpr !== 0.002)
+  return {
+    text: ds.length === 1 ? DECISION_TEXT[ds[0]] : `${DECISION_TEXT[ds[0]]} → ${DECISION_TEXT[ds[ds.length - 1]]}`,
+    why: `推演 ${weeks} 週${stress ? '，加試過百分之一' : ''}；第五頁的千分之二，簡報沒寫拿多少普通旅客測過`,
   }
 }
 
@@ -82,10 +104,13 @@ export function Ch2Summary() {
   const [busy, setBusy] = useState(false)
 
   const lineId = LINE_FOR[result.overall]
-  const oscarLine = lines[lineId]?.zh ?? ''
+  // 跟字幕同一條規則：最後一個句號不顯示（劇本檔不改）
+  const oscarLine = subtitleText(lines[lineId]?.zh ?? '')
   useSequence(async (s) => {
     audio.setRain('indoor')
-    await s.wait(700)
+    await s.wait(420)
+    audio.stampThud()
+    await s.wait(280)
     await s.say(lineId)
   }, [])
 
@@ -99,8 +124,8 @@ export function Ch2Summary() {
   }, [ch2.tie, ch2.partnerCard])
 
   const lineDesc = [
-    `給處長：${ch2.reply === 'C' ? '名單＋前提' : ch2.reply === 'A' ? '名單' : '覆蓋'}`,
-    `電話簿：${ch2.trap ? '放反過一次' : '未觸發'}`,
+    ch2.reply ? `給處長：${ch2.reply === 'C' ? '名單＋前提' : ch2.reply === 'A' ? '名單' : '覆蓋'}` : `給處長：${k31Advice(ch2)?.text ?? '—'}`,
+    `電話簿：${ch2.trap || ch2.k31?.heard.includes('backwards') ? '放反過一次' : '未觸發'}`,
     `5 倍：${ch2.five === 'B' ? '先看現場有多少騙子' : ch2.five === 'A' ? '先當 5 倍用' : '—'}`,
     `綠色筆記本：${ch2.green ? '翻過' : '沒翻'}`,
     `領帶：${ch2.tie ? TIE_TEXT[ch2.tie] : '未選'}`,
@@ -139,10 +164,16 @@ export function Ch2Summary() {
   const T = sp2()
   const B = T.grid_scenarios.baseline_7_02_93
   const L = T.travel_weeks.list_size_summary
+  // 舊檔有 ch2.reply：沿用原本的兩格
+  const k31 = ch2.reply || !ch2.k31 ? null : k31Tiles(ch2.k31)
   const cal = T.calibration
+  // 第三格：回電決定的紀錄（原本懷疑 → 更新後、打或不打）；沒有 ambra 的舊存檔維持原本的 30% → 63.2%
+  const ambra = ambraTile(ch2.ambra, cal[0])
   const cols: [string, Ch2Grade | null, string, string][] = [
-    ['給處長的一句話', result.reply, ch2.reply ? REPLY_TEXT[ch2.reply] : '—', ch2.reply === 'C' ? '名單和前提一起往上報' : ch2.reply === 'A' ? '講了名單，沒講它可能吹牛' : '講了九成覆蓋，處長差點把七個人叫回來'],
-    ['R 分析', result.analysis, `送出未通過 ${fails} 次`, ch2.trap ? '放反過一次，名單變電話簿——已算在未通過次數裡' : '沒有把兩個比例放反'],
+    ch2.reply || !k31Advice(ch2)
+      ? ['給處長的一句話', result.reply, ch2.reply ? REPLY_TEXT[ch2.reply] : '—', ch2.reply === 'C' ? '名單和前提一起往上報' : ch2.reply === 'A' ? '講了名單，沒講它可能吹牛' : '講了九成覆蓋，處長差點把七個人叫回來']
+      : ['給處長的建議', result.reply, k31Advice(ch2)!.text, k31Advice(ch2)!.why],
+    ['R 分析', result.analysis, `送出未通過 ${fails} 次`, ch2.trap || ch2.k31?.heard.includes('backwards') ? '放反過一次，名單變電話簿——已算在未通過次數裡' : '沒有把兩個比例放反'],
     ['彩蛋', null, ch2.green ? '翻了綠色那本' : '只拿了藍色那本', ch2.green ? '提奧多的報稅草稿：「醫療費用今年會很多」。米洛當場抓包。' : '綠色那本還立在第三格，提奧多的祕密保住了。'],
     ['領帶', null, ch2.tie ? TIE_TEXT[ch2.tie] : '—', ch2.tie ? TIE_WHY[ch2.tie] : '—'],
   ]
@@ -179,39 +210,63 @@ export function Ch2Summary() {
 
         {/* 本章關鍵數字 */}
         <div className="mt-4 grid grid-cols-3 gap-2.5 text-[12.5px]" data-testid="ch2-key-numbers">
-          <div className="bg-[#111A22] px-3 py-2">
-            <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">紅隼名單：我們的人佔比</div>
-            <div className="mt-0.5 font-mono text-[20px] text-[#E7A39B]">{(B.ppv * 100).toFixed(1)}%</div>
-            <div className="text-[11px] text-[#8FA1AB]">
-              每週約 {B.list_len.toFixed(1)} 人・
-              {ch2.reply === 'C'
-                ? '妳加了前提「如果它沒吹牛」'
-                : ch2.reply === 'A'
-                  ? '前提「沒吹牛」當時沒講'
-                  : ch2.reply === 'B'
-                    ? '當時只報了九成覆蓋'
-                    : '「如果它沒吹牛」'}
+          {k31 ? (
+            k31.map((t) => (
+              <div key={t.label} className="bg-[#111A22] px-3 py-2" data-testid="ch2-k31-tile">
+                <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">{t.label}</div>
+                <div className="mt-0.5 text-[20px] text-[#E7A39B]">
+                  <span className="mr-1.5 font-serif-tc text-[13px] text-[#C9C2B3]">查到己方</span>
+                  <span className="font-mono">{t.found}／7</span>
+                </div>
+                <div className="text-[11px] leading-snug text-[#8FA1AB]">{t.sub}</div>
+              </div>
+            ))
+          ) : (
+            <>
+            <div className="bg-[#111A22] px-3 py-2">
+              <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">紅隼名單：我們的人佔比</div>
+              <div className="mt-0.5 font-mono text-[20px] text-[#E7A39B]">{(B.ppv * 100).toFixed(1)}%</div>
+              <div className="text-[11px] text-[#8FA1AB]">
+                每週約 {B.list_len.toFixed(1)} 人・
+                {ch2.reply === 'C'
+                  ? '妳加了前提「如果它沒吹牛」'
+                  : ch2.reply === 'A'
+                    ? '前提「沒吹牛」當時沒講'
+                    : ch2.reply === 'B'
+                      ? '當時只報了九成覆蓋'
+                      : '「如果它沒吹牛」'}
+              </div>
             </div>
-          </div>
-          <div className="bg-[#111A22] px-3 py-2">
-            <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">每週平均名單長度 95% 信賴區間</div>
-            <div className="mt-0.5 font-mono text-[20px] text-[#E4DFD4]">
-              {L.ci95_lo.toFixed(1)}–{L.ci95_hi.toFixed(1)}
+            <div className="bg-[#111A22] px-3 py-2">
+              <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">每週平均名單長度 95% 信賴區間</div>
+              <div className="mt-0.5 font-mono text-[20px] text-[#E4DFD4]">
+                {L.ci95_lo.toFixed(1)}–{L.ci95_hi.toFixed(1)}
+              </div>
+              <div className="text-[11px] text-[#8FA1AB]">12 週樣本・Student t（df = {L.df}）</div>
             </div>
-            <div className="text-[11px] text-[#8FA1AB]">12 週樣本・Student t（df = {L.df}）</div>
-          </div>
-          <div className="bg-[#111A22] px-3 py-2">
-            <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">「他在說謊」：事前三成之後</div>
-            <div className="mt-0.5 font-mono text-[20px] text-[#E4DFD4]">{(cal[0].p030_point * 100).toFixed(1)}%</div>
-            <div className="text-[11px] text-[#8FA1AB]">
-              95% 區間 {(cal[0].p030_ci_lo * 100).toFixed(1)}%–{(cal[0].p030_ci_hi * 100).toFixed(1)}%
+            </>
+          )}
+          {ambra ? (
+            <div className="bg-[#111A22] px-3 py-2" data-testid="ch2-ambra-tile">
+              <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">奧斯卡說「他在說謊」</div>
+              <div className="mt-0.5 text-[20px] text-[#E4DFD4]" data-testid="ch2-ambra-main">
+                {ambra.main}
+              </div>
+              <div className="text-[11px] text-[#8FA1AB]" data-testid="ch2-ambra-sub">
+                {ambra.sub}
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="bg-[#111A22] px-3 py-2">
+              <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">奧斯卡說「他在說謊」</div>
+              <div className="mt-0.5 font-mono text-[20px] text-[#E4DFD4]">30% → {(cal[0].p030_point * 100).toFixed(1)}%</div>
+              <div className="text-[11px] text-[#8FA1AB]">
+                95% 區間 {(cal[0].p030_ci_lo * 100).toFixed(1)}%–{(cal[0].p030_ci_hi * 100).toFixed(1)}%
+              </div>
+            </div>
+          )}
         </div>
-        <div className="mt-2.5 font-serif-tc text-[13px] leading-relaxed text-[#C9C2B3]" data-testid="ch2-title-callback">
-          紅隼的名單、奧斯卡的一句話——今晚都只能信到它們的<span className="text-[#E7A39B]">信賴區間</span>為止。
-        </div>
-        <div className="mt-1.5 flex flex-wrap gap-x-4 text-[12px] text-[#8FA1AB]" data-testid="ch2-partner-line">
+        <div className="mt-2.5 flex flex-wrap gap-x-4 text-[12px] text-[#8FA1AB]" data-testid="ch2-partner-line">
           <span className="text-[#C8A679]">搭檔判讀卡</span>
           {cal.map((c) => (
             <span key={c.key}>
@@ -276,7 +331,7 @@ export function Ch2Summary() {
             }}
             data-testid="ch2-replay"
           >
-            重玩本章（換一句話試試） ▸
+            重玩本章 ▸
           </button>
           {hasSp3() && (
             <button

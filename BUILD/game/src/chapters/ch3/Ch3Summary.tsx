@@ -1,4 +1,4 @@
-// CH3 行動報告卡：實體檔案紙＋大字奧斯卡一句話（CH3_095A／B／C）；三格關鍵數字；三欄評價（行動結果／判斷品質／分析品質，V2 SP3 §4）；
+// CH3 行動報告卡：實體檔案紙＋大字奧斯卡下船前那句話（CH3_087，不依成績另編評語）；三格關鍵數字；三欄評價（行動結果／判斷品質／分析品質，V2 SP3 §4）；
 // 匯出 sp3_session.R；寫入 ci_ch3_flags 供後續章節承接。
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useMemo, useState } from 'react'
@@ -6,13 +6,15 @@ import { audio } from '../../audio/AudioManager'
 import { Icon } from '../../components/TopBar'
 import { useEngine, useSequence } from '../../engine'
 import { useRLab } from '../../rlab/RLab'
-import { SUSP_FACE, fmtMoney, gradeCh3, referenceBlue, referenceMain, suspFlag } from './core'
+import { ROCHE_NOTE, SUSP_FACE, fmtMoney, gradeCh3, referenceBlue, referenceMain, suspFlag } from './core'
 import type { Grade } from './core'
+import { part3SessionR } from './tool'
 import { blueDeck, buildSp3Script, mainDeck, sp3 } from './data'
-import { saveCh3Flags, useStartCh3 } from './start'
+import { logOfBlue } from './replay'
+import { clearCh3Checkpoint, saveCh3Flags, useStartCh3 } from './start'
 import { useChapterEntry } from '../entries'
+import { subtitleText } from '../../logic/subtitle'
 
-const LINE_FOR: Record<Grade, string> = { A: 'CH3_095A', B: 'CH3_095B', C: 'CH3_095C' }
 const STAMP_INK: Record<Grade, string> = { A: '#9fc3a9', B: '#C89A5B', C: '#D0837B' }
 const STAMP_MASK = 'radial-gradient(circle at 30% 35%, #000 55%, rgba(0,0,0,.72) 80%)'
 
@@ -51,21 +53,29 @@ export function Ch3Summary() {
   const lastBlue = blueRounds[blueRounds.length - 1]
   const susp = ch3.blueRounds.length ? ch3.susp : lastBlue.susp
   const blueNet = ch3.blueRounds.length ? ch3.blueNet : lastBlue.cum
+  const kept = ch3.kept
+  const blueWins = blueRounds.filter((r) => r.win).length
+  const tapNote = ch3.tap === null ? '敲杯：－' : ch3.tap === 2 ? '敲杯聽對了' : ch3.ledgerClean ? `敲杯聽成 ${ch3.tap}，後來自己更正` : `敲杯聽成 ${ch3.tap}，牌格沒改回來`
   const result = useMemo(
-    () => gradeCh3({ mainHands, reached, h8: ch3.h8, tap: ch3.tap, h20: ch3.h20, blueRounds, susp, flagged: ch3.flagged, flagTail: ch3.flagTail }),
-    [mainHands, reached, ch3.h8, ch3.tap, ch3.h20, blueRounds, susp, ch3.flagged, ch3.flagTail],
+    () => gradeCh3({ mainHands, reached, h8: ch3.h8, tap: ch3.tap, h20: ch3.h20, blueRounds, susp, ledgerClean: ch3.ledgerClean, toolHit: ch3.toolHits[1] ? ch3.toolHits[0] / ch3.toolHits[1] : null }),
+    [mainHands, reached, ch3.h8, ch3.tap, ch3.h20, blueRounds, susp, ch3.ledgerClean, ch3.toolHits],
   )
-  const lineId = LINE_FOR[result.overall]
-  const oscarLine = lines[lineId]?.zh ?? ''
+  // 結算不再配一句「依成績編的評語」：那種句子會替玩家編出她沒下過的注。最後一句話就是奧斯卡下船前說的那句，這裡只印字、不重播。
+  // 跟字幕同一條規則：最後一個句號不顯示（劇本檔不改）
+  const oscarLine = subtitleText(lines['CH3_087']?.zh ?? '')
   useSequence(async (s) => {
     audio.setRain('indoor')
-    await s.wait(700)
-    await s.say(lineId)
+    await s.wait(420)
+    audio.stampThud()
   }, [])
+  // 她圈起來的那幾手（只列這幾手；沒圈就不列）
+  const keptRounds = blueRounds.filter((r) => kept.includes(r.round))
 
   useEffect(() => {
-    saveCh3Flags({ reached20k: reached, flaggedLuck: ch3.flagged, vdbSuspicion: suspFlag(susp), rapport: 2, blueNet })
-  }, [reached, ch3.flagged, susp, blueNet])
+    saveCh3Flags({ reached20k: reached, flaggedLuck: kept.length > 0, keptHands: kept, vdbSuspicion: suspFlag(susp), rapport: 2, blueNet, askedNoor: !!ch3.askNoor })
+    // 章節結束：中途存檔用不到了（逐手紀錄 ci_ch3_replay 留著給第五章）
+    clearCh3Checkpoint()
+  }, [reached, kept, susp, blueNet])
 
   const T = sp3()
   const ref = T.main_ref
@@ -77,11 +87,11 @@ export function Ch3Summary() {
     `主賭廳 ${fmtMoney(bank)}`,
     `藍廳淨額 ${blueNet >= 0 ? '+' : ''}${fmtMoney(blueNet)}`,
     `夫人 ${SUSP_FACE[suspFlag(susp)]}`,
-    `標記 ${ch3.flagged ? '有' : '無'}`,
+    `留著 ${kept.length ? `第 ${kept.join('、')} 手` : '無'}`,
   ].join(' ・ ')
   const script = useMemo(
-    () => buildSp3Script(lab.log, { mode: lab.mode, when: new Date().toLocaleString('zh-TW', { hour12: false }), overall: result.overall, line: lineDesc }),
-    [lab.log, lab.mode, result.overall, lineDesc],
+    () => buildSp3Script(lab.log, { mode: lab.mode, when: new Date().toLocaleString('zh-TW', { hour12: false }), overall: result.overall, line: lineDesc }, blueRounds.map((r) => logOfBlue(r, kept.includes(r.round))), ch3.rocheNote ? ROCHE_NOTE : undefined, part3SessionR(ch3.toolCode ?? '', ch3.mainHands.filter((h) => h.hand >= 11))),
+    [lab.log, lab.mode, result.overall, lineDesc, blueRounds, kept, ch3.rocheNote, ch3.toolCode, ch3.mainHands],
   )
   ;(window as unknown as { __sessionR?: string }).__sessionR = script
 
@@ -110,14 +120,6 @@ export function Ch3Summary() {
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
-  const R5 = T.r_tasks.r5
-  const k = R5.outlier_idx - 1
-  const lr = lastBlue.cumLr
-  const flagWhy = ch3.flagged
-    ? result.flagCounts
-      ? `第 ${ch3.flagRound} 回合標記：當時公平發牌的尾機率已低於 5%，判斷加一級`
-      : `第 ${ch3.flagRound} 回合標記：當時證據還不夠，不加級`
-    : '沒有標記勝率異常'
   const cols: [string, Grade, string, string][] = [
     [
       '行動結果',
@@ -128,10 +130,10 @@ export function Ch3Summary() {
     [
       '判斷品質',
       result.judgment,
-      `可操作手跟最佳注 ${result.follow.ok}/${result.follow.total} ・ 藍廳弱邊 ${result.weakCalls} 次`,
-      `H8 ${result.keys.h8 ? '沒讓「緊張」推著押' : '讓「緊張」推著押了'}；H20 ${result.keys.h20 ? '押了八上面的漲' : '沒押八上面的漲'}；勝率低於兩成的喊注 ${result.absurd} 次。${flagWhy}`,
+      `可操作手跟最佳注 ${result.follow.ok}/${result.follow.total} ・ 藍廳照說明卡喊 ${result.weakCalls} 次`,
+      `第 8 手${result.keys.h8 ? '沒讓「緊張」推著押' : '讓「緊張」推著押了'}；第 20 手${result.keys.h20 ? '押了八上面的漲' : '沒押八上面的漲'}；勝率低於兩成的喊注 ${result.absurd} 次。留不留手不計分`,
     ],
-    ['分析品質', result.analysis, `敲杯 ${ch3.tap === 2 ? '聽對了' : ch3.tap ? `聽成 ${ch3.tap}` : '－'} ・ ${ch3.flagged ? '標記了勝率異常' : '沒標記'}`, `R 送出未通過 ${Math.max(ch3.rFails, lab.fails)} 次（只記錄，不扣分）`],
+    ['分析品質', result.analysis, `${tapNote} ・ 程式${result.toolOk ? '跟得上牌' : ch3.toolHits[1] ? '有幾手跟牌格對不上' : '沒有可比的手'}`, `自己下令的手裡程式對得上 ${ch3.toolHits[0]}/${ch3.toolHits[1]}；R 送出未通過 ${Math.max(ch3.rFails, lab.fails)} 次（只記錄，不扣分）`],
   ]
 
   return (
@@ -145,7 +147,7 @@ export function Ch3Summary() {
       >
         <div className="flex items-center gap-3 pb-2" style={{ boxShadow: '0 1px 0 #2F404B' }}>
           <span className="font-serif-tc text-[14px] font-bold tracking-[0.35em] text-[#D6CEBE]">行動報告・第三章</span>
-          <span className="text-[12px] tracking-[0.25em] text-[#8FA1AB]">潮線 ・ 期望值、風險與異常偵測</span>
+          <span className="text-[12px] tracking-[0.25em] text-[#8FA1AB]">潮線 ・ 機率、期望值與下注</span>
           <span className="ml-auto px-1.5 text-[10.5px] tracking-[0.3em] text-[#D0837B]" style={{ boxShadow: 'inset 0 0 0 1px #6B2F2C' }}>
             機密
           </span>
@@ -164,6 +166,17 @@ export function Ch3Summary() {
           </div>
         </div>
 
+        {keptRounds.length > 0 && (
+          <div className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 bg-[#111A22] px-3 py-2 text-[12px] text-[#C8D0D6]" data-testid="ch3-kept-hands">
+            <span className="font-serif-tc text-[11px] tracking-[0.15em] text-[#8FA1AB]">妳圈起來的手</span>
+            {keptRounds.map((r) => (
+              <span key={r.round} className="whitespace-nowrap font-mono tabular">
+                第 {r.round} 手 潮 {r.tide} 喊{r.call === 'UP' ? '漲' : '退'} 開 {r.card} {r.win ? '贏' : '輸'}
+              </span>
+            ))}
+          </div>
+        )}
+
         <div className="mt-4 grid grid-cols-3 gap-2.5 text-[12.5px]" data-testid="ch3-key-numbers">
           <div className="bg-[#111A22] px-3 py-2">
             <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">主賭廳最終籌碼</div>
@@ -174,24 +187,20 @@ export function Ch3Summary() {
             </div>
           </div>
           <div className="bg-[#111A22] px-3 py-2">
-            <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">藍廳：公平發牌贏這麼多次的機率</div>
-            <div className="mt-0.5 font-mono text-[20px] text-[#E7A39B]">{(lastBlue.tail * 100).toFixed(2)}%</div>
-            <div className="text-[11px] text-[#8FA1AB]">
-              預期 {lastBlue.expWins.toFixed(2)} 勝，實際 {lastBlue.wins} 勝
+            <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">藍廳十二手</div>
+            <div className="mt-0.5 font-mono text-[20px] text-[#E4DFD4]">
+              贏 {blueWins} 手・{blueNet >= 0 ? '+' : ''}
+              {fmtMoney(blueNet)}
             </div>
+            <div className="text-[11px] text-[#8FA1AB]">{kept.length ? `圈起來 ${kept.length} 手，之後再問` : '一手都沒圈，十二手照樣存在檔案裡'}</div>
           </div>
           <div className="bg-[#111A22] px-3 py-2">
-            <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">努兒偷看頂兩張：證據倍數</div>
-            <div className="mt-0.5 font-mono text-[20px] text-[#E4DFD4]">{lr.toFixed(2)} 倍</div>
-            <div className="text-[11px] text-[#8FA1AB]">
-              12 場總帳：藍廳殘差 {R5.residuals[k] >= 0 ? '+' : ''}
-              {R5.residuals[k].toFixed(2)}・標準化 {R5.rstandard[k].toFixed(2)}
-            </div>
+            <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">我的程式</div>
+            <div className="mt-0.5 font-mono text-[20px] text-[#E4DFD4]">{ch3.toolHits[1] ? `${ch3.toolHits[0]} / ${ch3.toolHits[1]} 手` : '－'}</div>
+            <div className="text-[11px] text-[#8FA1AB]">自己下令的手裡，程式的數字跟牌盒對得上的手數・{tapNote}</div>
           </div>
         </div>
-        <div className="mt-2.5 font-serif-tc text-[13px] leading-relaxed text-[#C9C2B3]">
-          主賭廳的牌照樣公平，藍廳的牌太聽話。這張邀請卡不是贏來的，是有人<span className="text-[#E7A39B]">放</span>進來的。
-        </div>
+        <div className="mt-2.5 font-serif-tc text-[13px] leading-relaxed text-[#C9C2B3]">邀請卡是船東送來的，藍廳那十二手都存著，該問的還沒問。</div>
 
         <button className="btn mt-4" onClick={() => setExpanded((v) => !v)} data-testid="ch3-expand">
           {expanded ? '收合評價' : '展開完整評價'}
@@ -217,7 +226,7 @@ export function Ch3Summary() {
 
         <div className="mt-4 bg-[#111A22] px-3 py-2.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-[12px] text-[#729684]"># 本局 R 腳本：{lab.log.length} 段，內嵌 rem_h3／rem_h11／blue8／blue12／main21／pb_blue／table_audit，可直接用 Rscript 或 RStudio 執行</span>
+            <span className="font-mono text-[12px] text-[#729684]"># 本局 R 腳本：{lab.log.length} 段，內嵌妳自己的程式、每次重跑用的 tide／remain 與藍廳十二手紀錄，可直接用 Rscript 或 RStudio 執行</span>
             <span className="ml-auto flex gap-1.5">
               <button className="btn" onClick={copyScript} data-testid="ch3-copy-r">
                 <Icon name={copied ? 'check' : 'copy'} /> {copied ? '已複製' : '複製本局 R 腳本'}
@@ -260,7 +269,7 @@ export function Ch3Summary() {
               onClick={async () => {
                 setBusy(true)
                 const f = { reached20k: reached, vdbSuspicion: suspFlag(susp), rapport: 2, blueNet }
-                saveCh3Flags({ ...f, flaggedLuck: ch3.flagged })
+                saveCh3Flags({ ...f, flaggedLuck: kept.length > 0, keptHands: kept, askedNoor: !!ch3.askNoor })
                 if (!(await ch4Entry.start(f, ch3.tie))) setBusy(false)
               }}
               data-testid="ch3-next-ch4"

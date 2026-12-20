@@ -230,8 +230,8 @@ export function SidePortrait({ who, compact }: { who: Ch5Who; compact: boolean }
         />
       </motion.div>
       <div className="mt-1.5 flex items-baseline justify-between px-1">
-        <span className="font-serif-tc text-[11px] font-bold tracking-[0.28em] text-[#262E36]">{w.name}</span>
-        <span className="font-serif-tc text-[10px] tracking-[0.16em] text-[#665C50]">{w.role}</span>
+        <span className="font-serif-tc text-[12px] font-bold tracking-[0.28em] text-[#262E36]">{w.name}</span>
+        <span className="font-serif-tc text-[12px] tracking-[0.16em] text-[#665C50]">{w.role}</span>
       </div>
     </motion.div>
   )

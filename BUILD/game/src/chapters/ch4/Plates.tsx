@@ -195,11 +195,48 @@ export function Ch4Plate({ id, className = '', crop, kenBurns = 0.04, rain = 'no
 
 // ----------------------------------------------------------------- 肖像 A44–A46
 export type Ch4PortraitId = 'sabine' | 'dask' | 'pell' | 'vanderbilt'
-const MONO: Record<Ch4PortraitId, { name: string; role: string; ink: string; bg: string }> = {
-  sabine: { name: '薩賓娜', role: '羅許首席分析師', ink: '#3E4A58', bg: '#131B24' },
-  dask: { name: '達斯克少校', role: '技術評估副官', ink: '#3A4238', bg: '#121A16' },
-  pell: { name: '佩爾', role: '新創情報公司執行長', ink: '#4A4036', bg: '#1A1712' },
-  vanderbilt: { name: '范德堡夫人', role: '北海承保人協會', ink: '#4A4856', bg: '#151822' },
+// 名牌上的名字和身分（第二輪場二「名牌和畫面上的字」，製作人 12/18）：進圖書室的介紹卡、工作站右欄都用這裡的字
+const MONO: Record<Ch4PortraitId, { name: string; full: string; role: string; tag: string; tagCol: string; memo: string; ink: string; bg: string }> = {
+  sabine: {
+    name: '薩賓娜',
+    full: '薩賓娜・海爾',
+    role: '羅許的首席分析師，以前是精算師',
+    tag: '主講人・紅隼開發者',
+    tagCol: '#A6845E',
+    memo: '簡報對手：讓她覺得遇到內行，才會放出 600 列原表。',
+    ink: '#3E4A58',
+    bg: '#131B24',
+  },
+  dask: {
+    name: '達斯克少校',
+    full: '達斯克少校',
+    role: '塞爾溫上校的副官',
+    tag: '敵方・上校副官',
+    tagCol: '#BF7A76',
+    memo: '緊盯博士真偽，一旦起疑會立刻聯絡登船口核對。',
+    ink: '#3A4238',
+    bg: '#121A16',
+  },
+  pell: {
+    name: '佩爾',
+    full: '佩爾先生',
+    role: '情報公司的老闆，買家',
+    tag: '中立・船方代表',
+    tagCol: '#7F99AD',
+    memo: '在意 22:05 準時散會與各方顏面，離席太晚會攔住奧斯卡。',
+    ink: '#4A4036',
+    bg: '#1A1712',
+  },
+  vanderbilt: {
+    name: '范德堡夫人',
+    full: '范德堡夫人',
+    role: '北海承保人協會，買家',
+    tag: '買家・付錢驗貨',
+    tagCol: '#B59E78',
+    memo: '付錢請阿爾托博士把關，只聽真話，對推銷話術零耐性。',
+    ink: '#4A4856',
+    bg: '#151822',
+  },
 }
 export function Ch4Portrait({ id, className = '' }: { id: Ch4PortraitId; className?: string }) {
   const m = MONO[id]
@@ -222,3 +259,13 @@ export function Ch4Portrait({ id, className = '' }: { id: Ch4PortraitId; classNa
   )
 }
 export const PORTRAIT_ROLE = (id: Ch4PortraitId) => MONO[id].role
+export const PORTRAIT_NAME = (id: Ch4PortraitId) => MONO[id].full
+export const PORTRAIT_SHORT = (id: Ch4PortraitId) => MONO[id].name
+export const PORTRAIT_META = (id: Ch4PortraitId) => ({
+  name: MONO[id].full,
+  short: MONO[id].name,
+  role: MONO[id].role,
+  tag: MONO[id].tag,
+  tagCol: MONO[id].tagCol,
+  memo: MONO[id].memo,
+})

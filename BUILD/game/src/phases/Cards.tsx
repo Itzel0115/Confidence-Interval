@@ -1,6 +1,6 @@
 // 開始畫面、4 格非對稱動態漫畫序幕（v2.3 §6.2，取代黑底白字冷開場＋銜接章節卡）、章節卡、標題卡。
 import { AnimatePresence, motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { audio } from '../audio/AudioManager'
 import { Subtitles } from '../components/Comms'
@@ -9,8 +9,9 @@ import { ASSET, Placeholder, hasMedia } from '../components/Media'
 import { useEngine, useSequence } from '../engine'
 import type { TimeMode } from '../data/types'
 import { useRLab } from '../rlab/RLab'
-import { useStartCh2 } from '../chapters/ch2/start'
-import { useStartCh3 } from '../chapters/ch3/start'
+import { describeCh2Checkpoint, loadCh2Checkpoint, useStartCh2 } from '../chapters/ch2/start'
+import { describeCh3Checkpoint, loadCh3Checkpoint, useStartCh3 } from '../chapters/ch3/start'
+import { clearCh1Checkpoint, describeCh1Checkpoint, loadCh1Checkpoint, useResumeCh1 } from './ch1save'
 import { useChapterEntry } from '../chapters/entries'
 import { MODE_LABEL, MODE_SUB } from '../rlab/tasks'
 import type { RMode } from '../rlab/tasks'
@@ -47,7 +48,7 @@ const CHAPTERS: ChapterMeta[] = [
     status: 'playable',
     stamp: '已啟封',
     rTopic: 'mean / sd / quantile ・ t.test 與 qt 95% 信賴區間 ・ tapply 分組摘要 ・ 對數概似比區間森林圖',
-    brief: '籌碼牌裡的記憶卡沒有加密：一份《紅隼》簡報、一張沒有價格的價目表。艾達有 20 分鐘向處長判斷它危不危險；在奧斯卡今晚 21:10 登上子午線號前，她還得先整理好他四年的觀察紀錄。',
+    brief: '籌碼牌裡的記憶卡沒有加密：一份《紅隼》簡報，還有一張價目表。艾達有 20 分鐘向處長判斷它危不危險；在奧斯卡今晚 21:10 登上子午線號前，她還得先整理好他四年的觀察紀錄。',
   },
   {
     num: '參',
@@ -56,8 +57,8 @@ const CHAPTERS: ChapterMeta[] = [
     place: '子午線號・大賭廳與藍廳',
     status: 'playable',
     stamp: '已啟封',
-    rTopic: '條件機率與期望值 ・ 凱利風險控管 ・ binom.test / chisq.test 檢定 ・ lm() 迴歸與殘差異常偵測 ・ 累積概似比',
-    brief: '奧斯卡登上停泊在九號碼頭的子午線號。前半夜在大賭廳用算牌把五千翻成兩萬；後半夜進藍廳只想體面地輸給老夫人換取晚宴入場券，牌局卻怎麼喊都停不下連勝。',
+    rTopic: '向量與邏輯索引 ・ 條件機率與期望值 ・ 可重跑的分析腳本 ・ 凱利風險控管 ・ 逐手紀錄 data.frame',
+    brief: '奧斯卡登上停泊在九號碼頭的子午線號。前半夜在大賭廳用算牌把五千翻成兩萬；後半夜進藍廳只想體面地輸給老夫人換取晚宴入場券，牌卻不照他喊的走。',
   },
   {
     num: '肆',
@@ -67,7 +68,7 @@ const CHAPTERS: ChapterMeta[] = [
     status: 'playable',
     stamp: '已啟封',
     rTopic: '三的法則與樣本數 ・ 夜車常態後驗預測 ・ 基率 PPV 與期望成本 ・ 斷訊貝氏診斷 ・ 對數常態開橋機率 ・ 驗證表斷崖檢視',
-    brief: '范德堡夫人雇來的專家被困在誤點夜車上，奧斯卡戴上耳機替他坐進《紅隼》技術說明會。艾達一邊替他寫台詞、算穿行銷數字，一邊盯著越跑越快的火車，準備在真博士踏上舷梯前帶他逃出郵輪與雨夜港區。',
+    brief: '范德堡夫人雇來的專家被困在誤點夜車上，奧斯卡戴上耳機替他坐進《紅隼》技術說明會。艾達一邊替他寫台詞、算穿行銷數字，一邊盯著越跑越快的火車，準備在真博士抵達登船口前帶他逃出郵輪與雨夜港區。',
   },
   {
     num: '伍',
@@ -76,7 +77,7 @@ const CHAPTERS: ChapterMeta[] = [
     place: '2304 室・白鴿洗衣店',
     status: 'playable',
     stamp: '已啟封',
-    rTopic: '交叉表與消融重要度 ・ 港區真實基率 PPV ・ 藍廳精確尾機率與概似比 ・ 芬克貝氏天平與循環標籤 ・ 仿製模型反下毒',
+    rTopic: '交叉表與消融重要度 ・ 港區真實基率 PPV ・ 藍廳逐手公平勝率與累積期望 ・ 芬克貝氏天平與循環標籤 ・ 仿製模型反下毒',
     brief: '週日凌晨一點半，艾達拆開 600 列驗證表的斷崖，揭開紅隼真正仰賴的捷徑與循環標籤；白鴿洗衣店樓下停著一輛不動的車，審查官芬克坐上簡報桌，天亮前必須算出反制方案。',
   },
   {
@@ -110,40 +111,58 @@ export function StartScreen() {
     return () => window.removeEventListener('keydown', onKey)
   }, [modal])
 
-  const launchCh1 = async () => {
+  const resumeCh1 = useResumeCh1()
+  const launchCh1 = async (resume = false) => {
     if (busy) return
     setBusy(true)
     await audio.unlock()
+    audio.headsetClick()
+    if (resume) {
+      if (!(await resumeCh1())) setBusy(false)
+      return
+    }
+    // 重新接手：上一次的月台存檔作廢
+    clearCh1Checkpoint()
     go('COLD_OPEN')
   }
   const startCh2 = useStartCh2()
-  const launchCh2 = async () => {
+  const launchCh2 = async (resume = false) => {
     if (busy) return
     setBusy(true)
-    if (!(await startCh2())) setBusy(false)
+    await audio.unlock()
+    audio.headsetClick()
+    if (!(await startCh2(undefined, { resume }))) setBusy(false)
   }
   const startCh3 = useStartCh3()
-  const launchCh3 = async () => {
+  const launchCh3 = async (resume = false) => {
     if (busy) return
     setBusy(true)
-    if (!(await startCh3())) setBusy(false)
+    await audio.unlock()
+    audio.headsetClick()
+    if (!(await startCh3(undefined, { resume }))) setBusy(false)
   }
   const startCh4 = useChapterEntry<() => Promise<boolean>>(4).start
   const launchCh4 = async () => {
     if (busy) return
     setBusy(true)
+    await audio.unlock()
+    audio.headsetClick()
     if (!(await startCh4())) setBusy(false)
   }
   const startCh5 = useChapterEntry<() => Promise<boolean>>(5).start
   const launchCh5 = async () => {
     if (busy) return
     setBusy(true)
+    await audio.unlock()
+    audio.headsetClick()
     if (!(await startCh5())) setBusy(false)
   }
   const startCh6 = useChapterEntry<() => Promise<boolean>>(6).start
   const launchCh6 = async () => {
     if (busy) return
     setBusy(true)
+    await audio.unlock()
+    audio.headsetClick()
     if (!(await startCh6())) setBusy(false)
   }
 
@@ -204,16 +223,23 @@ export function StartScreen() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.9, delay: 0.28 }}
         >
-          <LampMenuItem label="開始值班" whisper="二十二時零四分・接上耳機" primary disabled={busy} testid="start-btn" onClick={launchCh1} />
-          <LampMenuItem label="檔案室" whisper="翻閱六起實體卷宗" testid="chapters-btn" onClick={() => setModal('archive')} />
+          <LampMenuItem label="開始值班" whisper="接上耳機" primary disabled={busy} testid="start-btn" onClick={() => void launchCh1()} />
+          <LampMenuItem
+            label="檔案室"
+            whisper="翻閱六起實體卷宗"
+            testid="chapters-btn"
+            onClick={() => {
+              void audio.unlock().then(() => audio.folderOpen())
+              setModal('archive')
+            }}
+          />
           <LampMenuItem label="設定" whisper="時間節奏與終端難度" testid="title-settings-btn" onClick={() => setModal('settings')} />
         </motion.nav>
-
-        <div className="pl-2 font-serif-tc text-[12px] tracking-[0.3em] text-[#98A4AC]/55">建議佩戴耳機</div>
+        <div aria-hidden />
       </div>
 
       {/* 實體泛黃牛皮紙 6 章節捲宗檔案室 */}
-      <AnimatePresence>{modal === 'archive' && <PhysicalArchive onClose={() => setModal('none')} onLaunch={(i) => void (i === 5 ? launchCh6() : i === 4 ? launchCh5() : i === 3 ? launchCh4() : i === 2 ? launchCh3() : i === 1 ? launchCh2() : launchCh1())} busy={busy} />}</AnimatePresence>
+      <AnimatePresence>{modal === 'archive' && <PhysicalArchive onClose={() => setModal('none')} onLaunch={(i, resume) => void (i === 5 ? launchCh6() : i === 4 ? launchCh5() : i === 3 ? launchCh4() : i === 2 ? launchCh3(!!resume) : i === 1 ? launchCh2(!!resume) : launchCh1(!!resume))} busy={busy} />}</AnimatePresence>
 
       {/* 極簡暗紙設定彈窗 */}
       <AnimatePresence>{modal === 'settings' && <MinimalTitleSettings onClose={() => setModal('none')} />}</AnimatePresence>
@@ -222,24 +248,27 @@ export function StartScreen() {
 }
 
 /** 高反差粗獷歐陸諜報電影排印 LOGO：修長特粗刻字＋乾刷斑駁版畫濾鏡＋不規則暗紅油墨刷痕＋濃縮電影英文副標。 */
-function NoirTitleLogo({ className = '' }: { className?: string }) {
+export function NoirTitleLogo({ className = '', idPrefix = 'noir' }: { className?: string; idPrefix?: string }) {
+  const carveId = `${idPrefix}-carve`
+  const brushId = `${idPrefix}-brush`
+  const ivoryId = `${idPrefix}-ivory`
   return (
     <div className={`relative select-none ${className}`} aria-label="信賴區間 Confidence Interval">
       <svg viewBox="0 0 460 228" className="h-auto w-full overflow-visible" role="img" aria-label="信賴區間">
         <defs>
           {/* 版畫／粗獷手刷油墨邊緣濾鏡：消除電腦網頁字體的斯文平滑感 */}
-          <filter id="noir-carve" x="-8%" y="-10%" width="116%" height="125%">
+          <filter id={carveId} x="-8%" y="-10%" width="116%" height="125%">
             <feTurbulence type="fractalNoise" baseFrequency="0.042 0.085" numOctaves="3" seed="7" result="noise" />
             <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="rough" />
             <feDropShadow dx="3" dy="7" stdDeviation="4" floodColor="#04070B" floodOpacity="0.92" />
           </filter>
           {/* 乾刷斑駁紅墨濾鏡 */}
-          <filter id="crimson-brush" x="-10%" y="-15%" width="120%" height="130%">
+          <filter id={brushId} x="-10%" y="-15%" width="120%" height="130%">
             <feTurbulence type="fractalNoise" baseFrequency="0.03 0.14" numOctaves="3" seed="19" result="n" />
             <feDisplacementMap in="SourceGraphic" in2="n" scale="6.5" xChannelSelector="R" yChannelSelector="G" />
           </filter>
           {/* 象牙墨白微泛陳舊紙光漸層 */}
-          <linearGradient id="logo-ivory" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={ivoryId} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#FAF5EA" />
             <stop offset="68%" stopColor="#EAE1CF" />
             <stop offset="100%" stopColor="#CFC4B0" />
@@ -265,18 +294,18 @@ function NoirTitleLogo({ className = '' }: { className?: string }) {
           d="M 190 80 L 428 56 L 444 142 L 170 164 Z"
           fill="#7D2320"
           opacity="0.72"
-          filter="url(#crimson-brush)"
+          filter={`url(#${brushId})`}
         />
         {/* 細碎紅墨飛白點綴 */}
         <path
           d="M 10 162 L 154 156 L 146 163 L 14 168 Z"
           fill="#8E2A26"
           opacity="0.55"
-          filter="url(#crimson-brush)"
+          filter={`url(#${brushId})`}
         />
 
         {/* 主片名：修長高反差特粗刻字（刻意做字體大小與基線高低張力，非機械排排坐；零左側直線！） */}
-        <g filter="url(#noir-carve)" fill="url(#logo-ivory)" fontFamily='"Noto Serif TC","Songti TC","PMingLiU",serif' fontWeight="900">
+        <g filter={`url(#${carveId})`} fill={`url(#${ivoryId})`} fontFamily='"Noto Serif TC","Songti TC","PMingLiU",serif' fontWeight="900">
           <g transform="translate(8, 30) scale(0.86, 1.28)">
             <text x="0" y="96" fontSize="96">信</text>
             <text x="108" y="103" fontSize="84">賴</text>
@@ -286,7 +315,7 @@ function NoirTitleLogo({ className = '' }: { className?: string }) {
         </g>
 
         {/* 高濃縮冷戰海報英文副標：緊扣中文字底，單點朱紅焦點 */}
-        <g filter="url(#noir-carve)" fontFamily='"Oswald","Impact","Arial Narrow",sans-serif' fontWeight="700" fontSize="20" letterSpacing="9">
+        <g filter={`url(#${carveId})`} fontFamily='"Oswald","Impact","Arial Narrow",sans-serif' fontWeight="700" fontSize="20" letterSpacing="9">
           <text x="12" y="210" fill="#E6DEC9" opacity="0.92">
             CONFIDENCE <tspan fill="#C2413B">I</tspan>NTERVAL
           </text>
@@ -356,7 +385,10 @@ function LampMenuItem({
   )
 }
 
-function PhysicalArchive({ onClose, onLaunch, busy }: { onClose: () => void; onLaunch: (index: number) => void; busy: boolean }) {
+function PhysicalArchive({ onClose, onLaunch, busy }: { onClose: () => void; onLaunch: (index: number, resume?: boolean) => void; busy: boolean }) {
+  const ch3Save = useMemo(() => loadCh3Checkpoint(), [])
+  const ch1Save = useMemo(() => loadCh1Checkpoint(), [])
+  const ch2Save = useMemo(() => loadCh2Checkpoint(), [])
   const [sel, setSel] = useState(0)
   const ch = CHAPTERS[sel]
   const open = ch.status === 'playable'
@@ -388,7 +420,7 @@ function PhysicalArchive({ onClose, onLaunch, busy }: { onClose: () => void; onL
                 key={d.roman}
                 onClick={() => {
                   setSel(i)
-                  audio.uiTick()
+                  audio.paperFlip()
                 }}
                 className="relative px-4 pb-2 pt-2.5 text-left transition-transform"
                 style={{
@@ -456,7 +488,38 @@ function PhysicalArchive({ onClose, onLaunch, busy }: { onClose: () => void; onL
                   <span>接手此案</span>
                   <span className="transition-transform group-hover:translate-x-1">▸</span>
                 </button>
-              ) : (
+              ) : null}
+              {open && sel === 0 && ch1Save ? (
+                <button
+                  disabled={busy}
+                  onClick={() => onLaunch(sel, true)}
+                  data-testid="dossier-resume"
+                  className="ml-3 mr-auto inline-flex items-center gap-2 bg-[#D8CEB9] px-4 py-2.5 font-serif-tc text-[14px] tracking-[0.14em] text-[#1E2730] shadow-md transition-colors hover:bg-[#C9BDA4] disabled:opacity-50"
+                >
+                  接著上次的月台（{describeCh1Checkpoint(ch1Save)}）
+                </button>
+              ) : null}
+              {open && sel === 1 && ch2Save ? (
+                <button
+                  disabled={busy}
+                  onClick={() => onLaunch(sel, true)}
+                  data-testid="dossier-resume"
+                  className="ml-3 mr-auto inline-flex items-center gap-2 bg-[#D8CEB9] px-4 py-2.5 font-serif-tc text-[14px] tracking-[0.14em] text-[#1E2730] shadow-md transition-colors hover:bg-[#C9BDA4] disabled:opacity-50"
+                >
+                  接著上次的簡報桌（{describeCh2Checkpoint(ch2Save)}）
+                </button>
+              ) : null}
+              {open && sel === 2 && ch3Save ? (
+                <button
+                  disabled={busy}
+                  onClick={() => onLaunch(sel, true)}
+                  data-testid="dossier-resume"
+                  className="ml-3 mr-auto inline-flex items-center gap-2 bg-[#D8CEB9] px-4 py-2.5 font-serif-tc text-[14px] tracking-[0.14em] text-[#1E2730] shadow-md transition-colors hover:bg-[#C9BDA4] disabled:opacity-50"
+                >
+                  接著上次的牌桌（{describeCh3Checkpoint(ch3Save)}）
+                </button>
+              ) : null}
+              {open ? null : (
                 <div className="font-serif-tc text-[14px] italic tracking-[0.15em] text-[#5F594F]">檔案仍待總部解密，目前開放卷宗第壹號《換座》、第貳號《紅隼名單》、第參號《潮線》與第肆號《兩位阿爾托博士》。</div>
               )}
               <div className="font-mono text-[11px] tracking-[0.2em] text-[#665C50]/70">NO. 2304-{ch.roman}</div>
@@ -569,6 +632,7 @@ export function ColdOpen() {
         return
       }
       setStep(4)
+      audio.sceneSwell()
       await s.wait(CHAPTER_IN + CHAPTER_HOLD + 500)
       go('HUB_ARRIVE')
     },

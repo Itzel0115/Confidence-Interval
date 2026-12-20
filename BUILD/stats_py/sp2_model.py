@@ -38,7 +38,7 @@ OSCAR_LOG: List[Dict[str, object]] = [
     {"read_id": 3,  "year": 1, "op": "燈籠", "read_type": "說謊", "subject": "碼頭領班：「沒見過照片上的人。」", "verified": True,  "verify_by": "監視器"},
     {"read_id": 4,  "year": 1, "op": "白楊", "read_type": "直覺", "subject": "「他今晚會來。」", "verified": False, "verify_by": "沒來（他請了我一頓午餐。）"},
     {"read_id": 5,  "year": 1, "op": "白楊", "read_type": "說謊", "subject": "銀行經理：「帳戶上個月關了。」", "verified": False, "verify_by": "帳戶確實關了"},
-    {"read_id": 6,  "year": 1, "op": "白楊", "read_type": "緊張", "subject": "女侍一直摸圍裙口袋", "verified": False, "verify_by": "口袋裡是男朋友的信（他到現在還不信。）"},
+    {"read_id": 6,  "year": 1, "op": "白楊", "read_type": "緊張", "subject": "女侍一直摸圍裙口袋", "verified": False, "verify_by": "音樂學院的信。還沒拆。"},
     {"read_id": 7,  "year": 1, "op": "白楊", "read_type": "說謊", "subject": "包車司機：「那天沒載客。」", "verified": True,  "verify_by": "行車紀錄"},
     {"read_id": 8,  "year": 2, "op": "鹽罐", "read_type": "說謊", "subject": "旅館夜班：「房客已經退房。」", "verified": True,  "verify_by": "房卡紀錄"},
     {"read_id": 9,  "year": 2, "op": "鹽罐", "read_type": "直覺", "subject": "「後門會開。」", "verified": True,  "verify_by": "開了"},

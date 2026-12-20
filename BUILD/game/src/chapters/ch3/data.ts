@@ -1,8 +1,11 @@
 // CH3 潮線・SP3《潮線賭桌》資料層：sp3_truth.json 型別、固定牌盒、R 初始環境、環境條摘要、sp3_session.R 匯出。
-import type { RDf, RVal } from '../../rlab/rmini'
+import type { RVal } from '../../rlab/rmini'
 import { MODE_LABEL } from '../../rlab/tasks'
 import type { LogChunk, RMode } from '../../rlab/tasks'
 import type { BlueRound, Card, MainHand } from './core'
+import { fairCount } from './replay'
+import { TOOL_PRELUDE_R } from './tool'
+import type { HandLog } from './replay'
 
 export interface AuditRow {
   table: string
@@ -35,35 +38,19 @@ export const mainDeck = (): Card[] => sp3().decks.main.map(([r, s]) => ({ r, s }
 export const blueDeck = (): Card[] => sp3().decks.blue.map(([r, s]) => ({ r, s }))
 
 // ----------------------------------------------------------------- R 初始環境
-const numCol = (v: number[]): RVal => ({ t: 'num', v })
 const intCol = (v: number[]): RVal => ({ t: 'num', v, int: true })
-const chrCol = (v: string[]): RVal => ({ t: 'chr', v })
-function df(cols: [string, RVal][], n: number): RDf {
-  return { t: 'df', cols, nrow: n, rows: Array.from({ length: n }, (_, i) => i + 1) }
-}
 
-/** 本章一開始就在環境裡的資料：子午線號近五晚 12 場牌局總帳（R5 用；與 stats_r/table_audit.csv 逐值一致） */
-export function ch3Env(t: Sp3Truth = sp3()): Map<string, RVal> {
+/** 換章防呆用的記號：R 環境裡有這個名字＝已經是第三章的環境 */
+export const CH3_ENV_MARK = '.tideline'
+/** 本章一開始就在環境裡的東西：只有點數 1 到 9。牌局資料都由玩家那一手的 tide／remain 帶進來，沒有預先算好的總帳。 */
+export function ch3Env(): Map<string, RVal> {
   const env = new Map<string, RVal>()
-  const rows = t.r_tasks.r5.rows
-  env.set(
-    'table_audit',
-    df(
-      [
-        ['table', chrCol(rows.map((r) => r.table))],
-        ['rounds', intCol(rows.map((r) => r.rounds))],
-        ['exp_wins', numCol(rows.map((r) => r.exp_wins))],
-        ['obs_wins', intCol(rows.map((r) => r.obs_wins))],
-      ],
-      rows.length,
-    ),
-  )
   env.set('ranks', intCol([1, 2, 3, 4, 5, 6, 7, 8, 9]))
+  env.set(CH3_ENV_MARK, intCol([3]))
   return env
 }
 
-/** 最新算出的變數優先（環境條最多 5 項） */
-const ENV_ORDER = ['total_lr', 'cum_lr', 'outlier_idx', 'fit', 'p_pb', 'ct_main', 'bt8', 'p_bar8', 'f_tie', 'ev_tie', 'f_up11', 'ev_up', 'p_up', 'blue12', 'blue8', 'main21', 'rem_h11', 'rem_h3', 'table_audit']
+const ENV_ORDER = ['tide', 'remain', 'p_up', 'ev_up', 'best11', 'ev11', 'grow11', 'stake11', 'p_down', 'p_tie', 'ev_down', 'total_lr', 'cum_lr', 'outlier_idx', 'fit', 'p_pb', 'ct_main', 'bt8', 'p_bar8', 'f_tie', 'ev_tie', 'blue12', 'blue8', 'main21', 'rem_h11', 'rem_h3']
 export function describeCh3(env: Map<string, RVal>): string[] {
   const out: string[] = []
   const short = (v: number) => (Number.isInteger(v) ? String(v) : Math.abs(v) >= 10 ? v.toFixed(1) : Math.abs(v) < 0.01 ? v.toFixed(5) : v.toFixed(3))
@@ -113,40 +100,52 @@ export function mainDfR(hs: MainHand[]): string {
   ].join('\n')
 }
 
-export function tableAuditR(t: Sp3Truth = sp3()): string {
-  const rows = t.r_tasks.r5.rows
+/** 藍廳十二手（玩家自己的紀錄）：只含當時看得到的東西。n_win／n_left＝喊的那一邊當時還有幾張會贏、牌盒還剩幾張。 */
+export function blueHandsR(hands: HandLog[]): string {
+  const col = (name: string, vals: (string | number)[]) => `  ${name} = c(${vals.join(', ')})`
+  const fc = hands.map((h) => fairCount(h))
   return [
-    '# 子午線號近五晚 12 場牌局：公平發牌下的預期勝場，與實際勝場（第 12 筆＝今晚努兒的藍廳）',
-    'table_audit <- data.frame(',
-    `  table    = c(\n${wrapVec(rows.map((r) => rStr(r.table)), 4, '    ')}\n  ),`,
-    `  rounds   = c(${rows.map((r) => r.rounds).join(', ')}),`,
-    `  exp_wins = c(${rows.map((r) => r.exp_wins.toFixed(2)).join(', ')}),`,
-    `  obs_wins = c(${rows.map((r) => r.obs_wins).join(', ')})`,
+    'blue_hands <- data.frame(',
+    [
+      col('hand', hands.map((h) => h.n)),
+      col('tide', hands.map((h) => h.tide)),
+      col('call', hands.map((h) => `"${h.call === 'UP' ? 'up' : 'down'}"`)),
+      col('n_win', fc.map((c) => c.win)),
+      col('n_left', fc.map((c) => c.left)),
+      col('card', hands.map((h) => h.card)),
+      col('won', hands.map((h) => (h.result === 'W' ? 1 : 0))),
+      col('stake', hands.map((h) => h.stake)),
+      col('kept', hands.map((h) => (h.kept ? 'TRUE' : 'FALSE'))),
+    ].join(',\n'),
     ')',
-    'ranks <- 1:9',
   ].join('\n')
 }
 
-export function buildSp3Script(chunks: LogChunk[], meta: { mode: RMode; when: string; overall?: string; line?: string }): string {
+export function buildSp3Script(chunks: LogChunk[], meta: { mode: RMode; when: string; overall?: string; line?: string }, blue: HandLog[] = [], blueNote?: string, part3 = ''): string {
   const header = [
     '# =============================================================================',
     '# sp3_session.R ・ 《信賴區間》第三章《潮線》・潮線賭桌：本局 R 腳本',
     `# 匯出時間：${meta.when} ・ R 終端難度：${MODE_LABEL[meta.mode]}${meta.overall ? ` ・ 綜合評價：${meta.overall}` : ''}`,
     ...(meta.line ? [`# 本局路線：${meta.line}`] : []),
     '# 用法：Rscript sp3_session.R（圖存成 sp3_session_01.png …），或在 RStudio 中按 Source with Echo 逐段看輸出',
-    '# 資料：主賭廳與藍廳都是固定牌盒（種子 22773、116281）；本局每一手與每一回合的實際紀錄內嵌於各段',
-    '# 變數對照（白話名／統計學名）：',
-    '#   rem_   ＝ 牌盒裡還剩的 1–9 張數        p_up ／ p_down ／ p_tie ＝ 下一張漲／退／平潮的機率',
-    '#   ev_    ＝ 每押 1 的平均輸贏（期望值）  f_   ＝ 凱利比例（長期成長最快的下注比例）',
-    '#   p_call ＝ 公平發牌時喊的那一邊會贏的機率   q_noor ＝ 努兒偷看頂兩張時那一邊會贏的機率',
-    '#   lr     ＝ 兩種解釋的證據倍數（概似比）',
+    '# 資料：主賭廳與藍廳都是固定牌盒（種子 22773、116281）；妳自己的程式與每次重跑用的 tide／remain 內嵌於各段',
+    '# 變數對照：',
+    '#   tide   ＝ 現在的潮      remain ＝ 1 到 9 各還剩幾張（牌格上記的）',
+    '#   p_up ／ p_down ／ p_tie ＝ 下一張漲／退／平潮的機率      ev_ ＝ 每百元平均淨利（元，照桌上實付）',
+    '#   net_up ／ net_down ＝ 押一百、押中了，桌上實付的淨利（以十元為單位捨去）',
+    '#   stake11 ／ ev11 ／ grow11 ／ best11 ＝ 第十一手押得下去的幾檔注額、各檔平均淨利、各檔籌碼平均對數成長、成長最快的那一檔',
+    '#   f_cont11 ＝ 把賠率當成連續、注額可任意時的凱利比例（只是近似，供對照）',
+    '#   blue_hands ＝ 藍廳十二手的紀錄：n_win ／ n_left ＝ 喊的那一邊當時還有幾張會贏 ／ 牌盒還剩幾張；kept ＝ 妳留著的手',
     '# =============================================================================',
     '',
     'if (!interactive()) png("sp3_session_%02d.png", width = 960, height = 600, res = 110)',
     '',
-    tableAuditR(),
+    '# 桌上的東西：點數 1 到 9，和押一百、押中時桌上實付的淨利（絨布賠率乘一百後以十元為單位捨去）',
+    TOOL_PRELUDE_R,
   ].join('\n')
-  const body = chunks.map((c) => `\n# ---- ${c.title} ----\n${c.code}`).join('\n')
+  const tail = blue.length ? `\n\n# ---- 藍廳十二手：先存著，還沒下結論 ----\n${blueNote ? `# ${blueNote}\n` : ''}${blueHandsR(blue)}\nblue_hands` : ''
+  const mine = part3 ? `\n\n# ---- 我的程式第三段：每一手換上當時的 tide、remain、bank、stakes、hands_left 重跑 ----\n${part3}` : ''
+  const body = chunks.map((c) => `\n# ---- ${c.title} ----\n${c.code}`).join('\n') + mine + tail
   const footer = '\n\nif (!interactive()) invisible(dev.off())\ncat("sp3_session.R 執行完畢\\n")\n'
   return `${header}\n${body}${footer}`
 }

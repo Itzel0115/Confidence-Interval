@@ -13,7 +13,7 @@ import { StatsDetail } from '../components/Analysis'
 import { CctvFeed, STAIRS_CROP } from '../components/Comic'
 import { PlatformClock, RemedyClock, SceneClock } from '../components/Comms'
 import { ASSET } from '../components/Media'
-import { CandidateStrip, DualCams, MotionPanel, PlatformLive, PlatformMap, RouteMap } from '../components/Field'
+import { CandidateStrip, DualCams, MotionPanel, PlatformArrivalView, PlatformLive, PlatformMap, PlatformPlanView, RouteMap, TramFacts, preloadArrival } from '../components/Field'
 import type { PickConfirm } from '../components/Field'
 import { WorkstationShell } from '../components/WorkstationShell'
 import type { DossierStep, WorkstationFocus } from '../components/WorkstationShell'
@@ -21,23 +21,30 @@ import { Seq, useEngine, useSequence } from '../engine'
 import type { GS } from '../engine'
 import type { Cand, Ev } from '../data/types'
 import { CANDS, CAND_LABEL, CAND_SPOKEN, GT_COURIER, canRequest, clockLabel, evKey, followSequence, pct, posteriorFor, speakProb } from '../logic/sp1'
+import { LEAVE_AT, TRAM_PLAN, arrivalFor, needText, queryText } from '../logic/tram'
+import type { LeavePlan, TramQuery } from '../logic/tram'
+import { saveCh1Checkpoint } from './ch1save'
 import { useRLab } from '../rlab/RLab'
+import type { RSpot } from '../rlab/RLab'
 import {
-  BASELINE_BRIEF, EV_NATURAL, EXIT_FRAC, exitUpdateCode, lrText, platformBaseline, remedyChipNote, remedyNote, taskDependent, taskExitRisk, taskFirstUpdate, taskOneClick, taskTram,
+  BASELINE_BRIEF, EV_NATURAL, arrivalCode, EXIT_FRAC, exitUpdateCode, lrText, platformBaseline, remedyChipNote, remedyNote, runTramQuery, taskDependent, taskExitRisk, taskFirstUpdate, taskOneClick, taskTram,
 } from '../rlab/tasks'
 import type { RTask } from '../rlab/tasks'
+
+/** 這一局奧斯卡離開柱子的時間＝月台查證的截止（第二輪起由玩家下令；沒下過令的舊流程與 QA 跳關用 truth 的 22:03:30） */
+const deadlineOf = (g: Pick<GS, 'leavePlan'>, fallback: number) => (g.leavePlan ? LEAVE_AT[g.leavePlan] : fallback)
 
 const PLATFORM_PHASES = ['WORKSTATION_BOOT', 'FIRST_CONTACT', 'PLATFORM_ASSESS', 'LIFT_OK', 'LIFT_WRONG', 'REMEDY_RT']
 const EXIT_PHASES = ['EXIT_SEG1', 'ROUTE_DECISION', 'EXIT_ARCADE', 'EXIT_HARBOR']
 
 const REQUEST_CARDS: { ev: Ev; who: string; cost: string; desc: ReactNode }[] = [
-  { ev: 'E2', who: '米洛', cost: '1:00', desc: '調港區側進站畫面——判斷他們是不是從賭場那頭下班過來的' },
-  { ev: 'E3', who: '奧斯卡', cost: '1:00', desc: '近看三人的鞋款——站整晚的軟底黑鞋，同樣指向賭場一帶的從業人員' },
-  { ev: 'E4', who: '奧斯卡', cost: '1:30', desc: '假裝在三人中間掉一枚籌碼——職業習慣會讓發牌員本能看過去（須靠得很近）' },
+  { ev: 'E2', who: '米洛', cost: '1:00', desc: '調港區側進站畫面：判斷他們是不是從賭場那頭下班過來的' },
+  { ev: 'E3', who: '奧斯卡', cost: '1:00', desc: '近看三人的鞋款：站整晚的軟底黑鞋，同樣指向賭場一帶的從業人員' },
+  { ev: 'E4', who: '奧斯卡', cost: '1:30', desc: '假裝在三人中間掉一枚籌碼：職業習慣會讓發牌員本能看過去（須靠得很近）' },
 ]
 
 const MEMO = [
-  ['目標', '賭場交貨人（暗號：拿摺三折的報紙——但月台有三人拿著）'],
+  ['目標', '賭場交貨人（暗號：拿摺三折的報紙，但月台有三人拿著）'],
   ['時限', '22:04 七號車進站，車門只開 40 秒'],
   ['出站', '被跟的機率過五成，就繞路'],
 ]
@@ -93,6 +100,11 @@ export function Workstation() {
   const [platView, setPlatView] = useState<'live' | 'blueprint'>('live')
   const [exitStage, setExitStage] = useState<null | 'transition' | 'rules' | 'cams' | 'judge'>(null)
   const [escape, setEscape] = useState<EscapeCard | null>(null)
+  /** 開場：0＝只有實景；1＝標出上車處與步行時間；2＝現場備忘與時間軸也出來 */
+  const [planStage, setPlanStage] = useState(0)
+  /** 七號車進站那一刻的實景（同一個到站事件，奧斯卡走到哪裡跟著指令不同） */
+  const [arriveView, setArriveView] = useState<{ walked: number; caption: string; glow: boolean; art: boolean; inPlace: boolean } | null>(null)
+  const deadline = deadlineOf(gs, truth.platform.deadline_s)
   const memoDone = useRef<(() => void) | null>(null)
   const exitPick = useRef<((v: string) => void) | null>(null)
   const escapeNext = useRef<(() => void) | null>(null)
@@ -158,15 +170,45 @@ export function Workstation() {
           return
         }
         case 'FIRST_CONTACT': {
-          patch({ bootStage: 4 })
-          await s.say('CH1_013', 'CH1_014', 'CH1_015', 'CH1_015b')
-          await runTask(s, taskTram(truth)) // R 實作 1
-          await s.ask([{ id: 'reply', label: '回覆奧斯卡 ▸', sub: `誤點 ${truth.tram_log.summary.late_count} 次・準點率 ${pct(truth.tram_log.summary.ontime_rate, 1)}`, accent: true }], '看完圖了嗎？')
-          await s.say('CH1_016', 'CH1_017', 'CH1_018')
+          patch({ bootStage: 4, leavePlan: null, tramQuery: null })
+          setPlanStage(0)
+          setArriveView(null)
+          await s.say('CH1_013', 'CH1_014', 'CH1_015')
+          // 先有現場的麻煩：他躲的柱子看得到三個人的手，可是車只停在販賣機那頭
+          patch({ panel: 'plan' })
+          await s.say('CH1_015R')
+          setPlanStage(1)
+          await s.say('CH1_015S')
+          setPlanStage(2)
+          await s.say('CH1_015T', 'CH1_015U')
+          // R 實作 1：門檻她自己訂、可以改了再查；查完由她下令，也可以回終端再查一次
+          let code: string | undefined
+          let plan: LeavePlan = 'late'
+          for (;;) {
+            code = await runTask(s, taskTram(truth, code))
+            const q = readTramQuery(code)
+            patch({ tramQuery: q })
+            const r = await s.ask(
+              [
+                { id: 'early', label: '「22:03 整離開柱子。」', sub: '查證到 22:03:00' },
+                { id: 'late', label: '「留到 22:03:30 再走。」', sub: '查證到 22:03:30' },
+                { id: 'again', label: '再查一次紀錄', sub: '回終端改門檻' },
+              ],
+              q ? `妳查到的是：${queryText(q)}。叫他幾點離開柱子？` : '叫他幾點離開柱子？',
+            )
+            if (r !== 'again') {
+              plan = r as LeavePlan
+              break
+            }
+          }
+          patch({ leavePlan: plan })
+          labRef.current.record('月台｜下令：幾點離開柱子', leaveOrderCode(plan))
+          await s.say(...(plan === 'early' ? ['CH1_016A', 'CH1_017A'] : ['CH1_016B', 'CH1_017B']))
+          setPlanStage(0)
           patch({ panel: 'il_sp1_01_platform' })
           // §6.3-1 首度鎖定三人：全月台展開，隨奧斯卡點名依序斜切彈出 3 個特寫小格
           await s.comic('platform_lock')
-          await s.say('CH1_019')
+          await s.say('CH1_019R')
           eng.comicStep(1)
           await s.say('CH1_020')
           await s.comicEnd()
@@ -174,21 +216,24 @@ export function Workstation() {
           labRef.current.clearView()
           labRef.current.setBrief(BASELINE_BRIEF)
           labRef.current.exec(platformBaseline(), 'R 實作 2｜月台起點：只看口袋')
-          await s.say('CH1_020b')
+          await s.say('CH1_020c')
+          saveCh1Checkpoint({ plan, query: eng.gsRef.current.tramQuery, code: code ?? '', rlog: labRef.current.log })
+          patch({ clockS: TRAM_PLAN.assessStartS })
           go('PLATFORM_ASSESS')
           return
         }
         case 'LIFT_OK': {
+          const arr = await arrivalBeat(s)
           patch({ panel: 'il_sp1_02_tram_lift' })
           await s.comic('lift_ok')
-          audio.tramArrive()
-          await s.wait(1800)
+          await s.wait(900)
           audio.doorPneumatic()
           await s.say('CH1_043')
           audio.doorBeeps()
           patch({ plaque: true })
           labRef.current.record('月台｜籌碼牌到手', '# 第一次就指定正確：籌碼牌到手\nround(prob, 3)')
           await s.say('CH1_044', 'CH1_045')
+          if (arr && !arr.inPlace) await s.say('CH1_045L')
           await s.comicEnd()
           await s.wait(400)
           go('EXIT_SEG1')
@@ -196,12 +241,12 @@ export function Workstation() {
         }
         case 'LIFT_WRONG': {
           const first = g().designation ?? 'C'
+          await arrivalBeat(s)
           patch({ panel: 'il_sp1_02_tram_lift', wrongFirst: true })
           await s.comic('lift_wrong')
-          audio.tramArrive()
-          await s.wait(1200)
+          await s.wait(600)
           audio.doorPneumatic()
-          await s.say(first === 'A' ? 'CH1_047' : 'CH1_046')
+          await s.say(first === 'A' ? 'CH1_047R' : 'CH1_046R')
           await s.comicEnd({ autoMs: 150 })
           patch({ excluded: [first], panel: 'il_sp1_01_platform' })
           labRef.current.clearView()
@@ -247,7 +292,7 @@ export function Workstation() {
               { id: 'harbor', label: '［照原路：港區閘口 — 海關路］', sub: `「${n}。照原路，快。」` },
               { id: 'oscar', label: '［交給奧斯卡決定］', sub: `「${n}。你決定。」` },
             ],
-            `被跟機率 ${pct(p, 1)}（警戒線 50%）——也可以直接點左邊路網`,
+            `被跟機率 ${pct(p, 1)}（警戒線 50%）。也可以直接點左邊路網`,
           )) as 'arcade' | 'harbor' | 'oscar'
           flashToast(`艾達：「${n}。${r === 'arcade' ? '走你的後門' : r === 'harbor' ? '照原路，快' : '你決定'}。」`)
           const route = r === 'arcade' ? 'arcade' : 'harbor'
@@ -270,14 +315,14 @@ export function Workstation() {
           await s.say('CH1_067')
           patch({ pinStep: 2, panel: 'il_sp1_03_arcade_escape' })
           await s.say('CH1_068')
-          await escapeStep(s, { title: '回報：拱廊——無人', classes: ['N'], points: [seq[1]] })
+          await escapeStep(s, { title: '回報：拱廊，無人', classes: ['N'], points: [seq[1]] })
           patch({ pinStep: 3 })
           for (let i = 0; i < 4; i++) {
             audio.footstep(true)
             await s.wait(380)
           }
           await s.say('CH1_069')
-          await escapeStep(s, { title: '回報：員工走廊——無人', classes: ['N'], points: [seq[2]] })
+          await escapeStep(s, { title: '回報：員工走廊，無人', classes: ['N'], points: [seq[2]] })
           await s.say('CH1_070', 'CH1_070b', 'CH1_070c')
           patch({ pinStep: 4, arrival: '22:14', panel: 'il_sp1_04_plaque_reveal' })
           audio.setRain('indoor')
@@ -295,14 +340,14 @@ export function Workstation() {
           await s.comic('harbor_tail')
           await s.say('CH1_075')
           await s.comicEnd({ autoMs: 300 })
-          await escapeStep(s, { title: '回報：海關路口——同一個大個子', classes: ['R'], points: [seq[1]], tag: '計畫外' })
+          await escapeStep(s, { title: '回報：海關路口，同一個大個子', classes: ['R'], points: [seq[1]], tag: '計畫外' })
           patch({ offPlan: true })
           await s.say('CH1_076', 'CH1_077')
           await s.ask([{ id: 'go', label: '［緊急指令：搭 11 號車，20 秒後下車］', accent: true }], '前面路口，十一號車。')
           patch({ pinStep: 3 })
           audio.tramArrive()
           await s.say('CH1_078')
-          await s.ask([{ id: 'now', label: '［現在！］', accent: true }], '他一腳在車上——等車門要關的那一刻。')
+          await s.ask([{ id: 'now', label: '［現在！］', accent: true }], '他一腳在車上。等車門要關的那一刻。')
           audio.doorBeeps()
           await s.say('CH1_079', 'CH1_080')
           setActiveCams([])
@@ -340,6 +385,90 @@ export function Workstation() {
     [phase],
   )
 
+  /** 她最後一次查詢留下的條件與結果：把送出的那一段在乾淨環境重跑一次讀出來，跟終端判題、結果卡、圖用的是同一份 */
+  function readTramQuery(code: string): TramQuery | null {
+    const r = runTramQuery(truth, code)
+    return r.ok ? r.q : null
+  }
+
+  /** 寫進匯出腳本的指令紀錄：把這道指令換算成「車至少要慢幾秒」，下載後可以跟她當時查的門檻對帳（遊戲中不顯示） */
+  function leaveOrderCode(plan: LeavePlan): string {
+    const leave = LEAVE_AT[plan]
+    return [
+      `# 指令：${clockLabel(leave)} 離開柱子（從 22:00:00 起算第 ${leave} 秒）`,
+      `leave_s <- ${leave}`,
+      `at_spot <- leave_s + ${TRAM_PLAN.walkS}   # 柱子走到上車處 ${TRAM_PLAN.walkS} 秒`,
+      `need_in_place <- at_spot - ${TRAM_PLAN.schedS}   # 表定 22:04:00 進站：要比車先站定，車至少得慢這麼多秒（0 以下＝準點也先到；同時到算先到）`,
+      `need_door     <- need_in_place - ${TRAM_PLAN.dwellS}   # 只求關門前趕到：車門停 ${TRAM_PLAN.dwellS} 秒`,
+      'c("先站定(秒)" = need_in_place, "先站定(分)" = need_in_place / 60, "關門前(秒)" = need_door)',
+    ].join('\n')
+  }
+
+  /** 進站那一刻中欄的對帳卡。上半：她最後一次有效的查詢跟今晚這一班比（符號、門檻、判定都跟著那次查詢）。
+      下半：她下的指令跟他實際到的時間。兩件事分開擺，R 的 TRUE／FALSE 不拿來當任務成敗。 */
+  function arrivalSpot(plan: LeavePlan, q: TramQuery | null): RSpot {
+    const a = arrivalFor(plan)
+    const lateS = TRAM_PLAN.tonightDelayS
+    const tonightMin = lateS / 60
+    const sections: RSpot['sections'] = [
+      {
+        head: '妳的查詢 ・ 今晚這一班',
+        lines: [
+          { text: `今晚慢 ${lateS} 秒（${needText(tonightMin)} 分鐘）`, tone: 'key' },
+          ...(q
+            ? [
+                { text: `妳查的是 ${q.strict ? '>' : '≥'} ${needText(q.need)} 分鐘，今晚${(q.strict ? tonightMin > q.need : tonightMin >= q.need) ? '符合' : '未符合'}`, tone: 'key' as const },
+                { text: `過去 ${q.n} 天有 ${q.days} 天符合（${pct(q.share, 1)}）。今晚這一班不在那 ${q.n} 天裡。`, tone: 'dim' as const },
+              ]
+            : []),
+        ],
+      },
+      {
+        head: '妳的指令 ・ 他到了沒',
+        lines: [
+          { text: `${clockLabel(LEAVE_AT[plan])} 離開柱子，${clockLabel(a.atSpotS)} 走到販賣機` },
+          { text: a.inPlace ? `車 ${clockLabel(a.tramS)} 進站，他早 ${a.leadS} 秒站定` : `車 ${clockLabel(a.tramS)} 進站，他還差 ${-a.leadS} 秒的路` },
+        ],
+      },
+    ]
+    return { title: `七號車進站 ・ ${clockLabel(a.tramS)}`, sections, foot: q ? 'R 印出的原始比較在「紀錄」，也會寫進匯出的腳本。' : undefined }
+  }
+
+  /** 七號車進站：兩道指令遇到同一個到站事件（今晚慢 18 秒），差別是那一刻奧斯卡走到哪裡。 */
+  async function arrivalBeat(s: Seq) {
+    const plan = eng.gsRef.current.leavePlan
+    if (!plan) {
+      audio.tramArrive()
+      return null
+    }
+    const a = arrivalFor(plan)
+    const lateS = TRAM_PLAN.tonightDelayS
+    labRef.current.clearView()
+    // 先預載到站那一張；車聲響起之前畫面留在原本的月台，不先露出電車、也不先顯示到站時間
+    const loading = preloadArrival(a.inPlace)
+    await s.wait(500)
+    const art = await s.until(loading)
+    const caption = a.inPlace ? `七號車進站時，奧斯卡已經等了 ${a.leadS} 秒。` : `車先到了。他還得走 ${-a.leadS} 秒，走到時只剩 ${a.doorLeftS} 秒。`
+    if (!art) {
+      // 新圖缺失或載入失敗：退回原圖與舊標記（先擺在出發前的位置，車聲響起再走到定位）
+      setArriveView({ walked: plan === 'early' ? 1 : 0.35, caption: '', glow: false, art: false, inPlace: a.inPlace })
+      patch({ panel: 'arrive' })
+      await s.wait(300)
+    }
+    audio.tramArrive()
+    setArriveView({ walked: a.walked, glow: true, caption, art, inPlace: a.inPlace })
+    patch({ panel: 'arrive' })
+    const q = labRef.current.hasVar('need_min') ? eng.gsRef.current.tramQuery : null
+    // 原始的 TRUE／FALSE 照樣印進「紀錄」與匯出；畫面上這一刻改看整理過的對帳卡（查詢歸查詢，行動歸行動）
+    labRef.current.exec(arrivalCode(clockLabel(a.tramS), lateS, q), '月台｜七號車進站', { keepResult: true })
+    labRef.current.setSpot(arrivalSpot(plan, q))
+    await s.wait(1500)
+    await s.say(a.inPlace ? 'CH1_042A' : 'CH1_042B')
+    // 離開進站畫面：對帳卡收掉，試跑編輯器、簡報與圖照常回來
+    labRef.current.setSpot(null)
+    return a
+  }
+
   /** 逃脫實況：玩家點擊推進；背景靜默把同款向量更新寫進 Console 與 sp1_session.R，風險折線／安全條同步跳動。 */
   async function escapeStep(s: Seq, c: { title: string; classes: ('N' | 'R')[]; points: number[]; tag?: string }) {
     const from = eng.gsRef.current.exitP ?? truth.exit.p0
@@ -357,9 +486,44 @@ export function Workstation() {
   const writingR = !!lab.task
   const fired = useRef({ r150: false, r180: false })
   const requestSeq = useRef<Seq | null>(null)
+  /** 最後一條線索查完時思考餘裕幾乎用完：至少留一小段真實時間讓她拿這個結果指認，不然那條線索等於白查。
+      這段時間裡時鐘停在截止前一格，過了才算逾時。standard 12 秒、relaxed 24 秒（真實時間）。 */
+  const graceUntil = useRef(0)
+  /** 保底期間還剩幾秒真實時間（向上取整）；null＝不在保底期間。到期只有一個時點：這裡歸零的同時把時鐘撥到截止 */
+  const [graceLeft, setGraceLeft] = useState<number | null>(null)
+  const graceOn = graceLeft !== null
+  const grantGrace = useCallback(() => {
+    const g = eng.gsRef.current
+    const scale = g.timeMode === 'standard' ? truth.platform.think_scale : g.timeMode === 'relaxed' ? truth.platform.think_scale / 2 : 0
+    if (scale === 0) return
+    const ms = g.timeMode === 'relaxed' ? 24000 : 12000
+    const leftMs = ((deadlineOf(g, truth.platform.deadline_s) - g.clockS) / scale) * 1000
+    if (leftMs >= ms) return
+    graceUntil.current = performance.now() + ms
+    setGraceLeft(Math.ceil(ms / 1000))
+  }, [eng.gsRef, truth])
+  useEffect(() => {
+    if (!graceOn) return
+    const iv = window.setInterval(() => {
+      const left = graceUntil.current - performance.now()
+      if (left > 0) {
+        setGraceLeft(Math.ceil(left / 1000))
+        return
+      }
+      window.clearInterval(iv)
+      graceUntil.current = 0
+      const g = eng.gsRef.current
+      // 到期：還沒指定就把時鐘撥到截止，逾時流程由下面那一個 effect 觸發（只會有一次）
+      if (!g.designation && !g.timedOut) patch({ clockS: deadlineOf(g, truth.platform.deadline_s) })
+      setGraceLeft(null)
+    }, 200)
+    return () => window.clearInterval(iv)
+  }, [graceOn, eng.gsRef, patch, truth])
   useEffect(() => {
     if (!assessing) return
     fired.current = { r150: false, r180: false }
+    graceUntil.current = 0
+    setGraceLeft(null)
     return () => requestSeq.current?.abort()
   }, [assessing])
 
@@ -374,7 +538,10 @@ export function Workstation() {
       const scale = g.timeMode === 'standard' ? truth.platform.think_scale : g.timeMode === 'relaxed' ? truth.platform.think_scale / 2 : 0
       // 寫 R 時暫停現場時鐘（§5-1）
       if (g.busy || g.designation || g.timedOut || scale === 0 || labRef.current.task) return
-      patch({ clockS: Math.min(truth.platform.deadline_s, g.clockS + dt * scale) })
+      const dl = deadlineOf(g, truth.platform.deadline_s)
+      // 保底時間內時鐘停在截止前一格
+      const cap = now < graceUntil.current ? Math.max(g.clockS, dl - 0.05) : dl
+      patch({ clockS: Math.min(cap, g.clockS + dt * scale) })
     }, 100)
     return () => window.clearInterval(iv)
   }, [assessing, eng.gsRef, patch, truth])
@@ -382,6 +549,10 @@ export function Workstation() {
   const designate = useCallback(
     async (c: Cand | null, phrase?: string) => {
       const g = eng.gsRef.current
+      // 已經指定或已經逾時就不再處理：保底到期與玩家最後一刻的點選只會有一個生效
+      if (g.designation || g.timedOut) return
+      graceUntil.current = 0
+      setGraceLeft(null)
       requestSeq.current?.abort()
       setPendingDes(null)
       setPickConfirm(null)
@@ -396,7 +567,7 @@ export function Workstation() {
         const s = new Seq(eng)
         requestSeq.current = s
         try {
-          await s.say('CH1_034')
+          await s.say(g.leavePlan === 'early' ? 'CH1_034A' : g.leavePlan === 'late' ? 'CH1_034B' : 'CH1_034')
           patch({ designation: null })
           go('LIFT_WRONG')
         } catch {
@@ -429,23 +600,24 @@ export function Workstation() {
 
   // 時間事件：22:02:30 提醒、22:03:00 黃燈＋廣播、22:03:30 逾時（寫 R 時不觸發；不計時模式不強制逾時）
   const untimed = gs.timeMode === 'untimed'
-  const atDeadline = gs.clockS >= truth.platform.deadline_s - 1e-6
+  const atDeadline = gs.clockS >= deadline - 1e-6
   useEffect(() => {
     if (!assessing || gs.busy || gs.designation || gs.timedOut || writingR) return
     if (atDeadline) {
-      if (!untimed) void designate(null)
+      if (!untimed && !graceOn) void designate(null)
       return
     }
-    if (gs.clockS >= 180 && !fired.current.r180) {
+    // 22:03:00 站務廣播（只有留到 22:03:30 的局聽得到；22:03 整離開的局這時已經動身）；離開柱子前一分鐘奧斯卡提醒一次
+    if (gs.clockS >= 180 && deadline > 180 && !fired.current.r180) {
       fired.current.r180 = true
       fired.current.r150 = true
       patch({ signal: 'yellow' })
       if (!eng.speaking && !eng.awaiting) void say('CH1_033', { auto: true }).catch(() => undefined)
-    } else if (gs.clockS >= 150 && !fired.current.r150) {
+    } else if (gs.clockS >= deadline - 60 && !fired.current.r150) {
       fired.current.r150 = true
-      if (!eng.speaking && !eng.awaiting) void say('CH1_032', { auto: true }).catch(() => undefined)
+      if (!eng.speaking && !eng.awaiting) void say(gs.leavePlan ? 'CH1_032R' : 'CH1_032', { auto: true }).catch(() => undefined)
     }
-  }, [assessing, gs.clockS, gs.busy, gs.designation, gs.timedOut, writingR, atDeadline, untimed, truth, designate, patch, say, eng.speaking, eng.awaiting])
+  }, [assessing, gs.clockS, gs.busy, gs.designation, gs.timedOut, gs.leavePlan, writingR, atDeadline, deadline, untimed, graceOn, truth, designate, patch, say, eng.speaking, eng.awaiting])
 
   const tweenClock = (s: Seq, add: number, ms = 1300) =>
     new Promise<void>((resolve, reject) => {
@@ -465,7 +637,7 @@ export function Workstation() {
   const preview = useCallback(
     (ev: Ev) => {
       const g = eng.gsRef.current
-      if (g.busy || g.designation || labRef.current.task || !canRequest(truth, ev, g.clockS, g.acquired)) return
+      if (g.busy || g.designation || labRef.current.task || !canRequest(truth, ev, g.clockS, g.acquired, deadlineOf(g, truth.platform.deadline_s))) return
       patch({ previewEv: g.previewEv === ev ? null : ev })
       audio.uiTick()
     },
@@ -475,7 +647,7 @@ export function Workstation() {
   const request = useCallback(
     async (ev: Ev) => {
       const g = eng.gsRef.current
-      if (g.busy || g.designation || labRef.current.task || !canRequest(truth, ev, g.clockS, g.acquired)) return
+      if (g.busy || g.designation || labRef.current.task || !canRequest(truth, ev, g.clockS, g.acquired, deadlineOf(g, truth.platform.deadline_s))) return
       setPendingDes(null)
       setPickConfirm(null)
       eng.clearChoice()
@@ -508,7 +680,7 @@ export function Workstation() {
           await s.comic('chip_flash')
           await s.say('CH1_030')
           await s.comicEnd({ autoMs: 250 })
-          await s.say('CH1_031')
+          await s.say('CH1_031R')
         }
         // 現場回報播完 → 才在 R 定義這條線索的倍率並更新（第一次 2–3 格；之後 which.max；閘口＋鞋子 → 相依陷阱）
         const acqNow = [...eng.gsRef.current.acquired]
@@ -523,12 +695,13 @@ export function Workstation() {
             : taskOneClick(truth, ev, key)
         patch({ busy: false })
         await s.until(labRef.current.request(task))
+        grantGrace()
         patch({ shownAcq: acqNow })
       } catch {
         patch({ busy: false })
       }
     },
-    [eng, patch, truth],
+    [eng, patch, truth, grantGrace],
   )
 
   /** 點月台上的人物：就地彈出精簡確認話術。 */
@@ -546,7 +719,7 @@ export function Workstation() {
     audio.uiTick()
     setPickConfirm({
       c,
-      title: `指定${name}（目前 ${pct(post[c], 1)}）——怎麼跟奧斯卡說？`,
+      title: `指定${name}（目前 ${pct(post[c], 1)}）：怎麼跟奧斯卡說？`,
       options: [
         { id: 'A', label: `〔只給結論〕「${phrases.A}」`, accent: true },
         { id: 'B', label: `〔給理由〕「${phrases.B}」` },
@@ -608,24 +781,34 @@ export function Workstation() {
       ? lab.task.goal
       : phase === 'WORKSTATION_BOOT'
         ? '工作站開機中'
+        : phase === 'FIRST_CONTACT'
+          ? gs.leavePlan
+            ? '聽現場回報'
+            : eng.choice
+            ? '告訴奧斯卡幾點離開柱子（右欄），或回終端再查一次'
+            : planStage >= 2
+              ? '奧斯卡在等：他最晚幾點得離開柱子？'
+              : '聽奧斯卡說他卡在哪裡'
         : phase === 'REMEDY_RT'
           ? '車門關上前：丟籌碼，或在左邊監視器直接點剩下的人下手'
           : pickConfirm
             ? '在左邊監視器選一句話告訴奧斯卡'
             : idleAssess
               ? atDeadline
-                ? '時間已到 22:03:30——請在左邊監視器點人物指定交貨人'
+                ? `${clockLabel(deadline)} 到了，他得走了：在左邊監視器點人物指定交貨人`
                 : gs.acquired.length <= 1
                   ? '還有時間：先挑一條線索請求（右欄），或直接在左邊監視器點人物指定'
                   : topP >= 0.85
                     ? '把握夠了：在左邊監視器點人物指定交貨人'
-                    : '再查一條線索，或在左邊監視器點人物指定（22:03:30 前）'
+                    : !(['E2', 'E3', 'E4'] as Ev[]).some((e) => canRequest(truth, e, gs.clockS, gs.acquired, deadline))
+                      ? `剩下的時間查不了別的了：在左邊監視器點人物指定（${clockLabel(deadline)} 前）`
+                    : `再查一條線索，或在左邊監視器點人物指定（${clockLabel(deadline)} 前）`
               : exitStage === 'rules'
                 ? '撤離階段：看懂規則後按「開始監控」'
                 : exitStage === 'judge'
                   ? '判讀左邊兩支監視器：同一個人連拍兩次，還是單次巧合？'
                   : phase === 'ROUTE_DECISION'
-                    ? '被跟機率過五成就繞——選一條路'
+                    ? '被跟機率過五成就繞：選一條路'
                     : escape && !escape.applied
                       ? '逃脫實況：看完回報，按「下一段」推進'
                       : phase === 'CAFE_REVEAL'
@@ -659,8 +842,21 @@ export function Workstation() {
   }, [isPlatform, isExit, shown.length, platformPost, gs.seg1Class, exitP])
 
   // ================================================================ 左欄內容（依階段）
+  /** 七號車進站那一刻（兩道指令、答對／指錯／逾時／續玩都走這裡）：依他有沒有站定選 A82 或 A83；新圖用不了就退回原圖與舊標記 */
+  const stamp = clockLabel(TRAM_PLAN.schedS + TRAM_PLAN.tonightDelayS)
+  const arriveNode = (
+    <div ref={monitorRef} className="relative min-h-0 flex-1">
+      {arriveView?.art ? (
+        <PlatformArrivalView inPlace={arriveView.inPlace} stamp={stamp} caption={arriveView.caption || undefined} onError={() => setArriveView((v) => (v ? { ...v, art: false } : v))} />
+      ) : (
+        <PlatformPlanView mode="arrive" walked={arriveView?.walked ?? 1} stamp={arriveView?.glow ? stamp : undefined} caption={arriveView?.caption || undefined} glow={!!arriveView?.glow} />
+      )}
+    </div>
+  )
   let left: ReactNode
-  if (phase === 'LIFT_OK' || phase === 'LIFT_WRONG' || phase === 'CAFE_REVEAL') {
+  if (gs.panel === 'arrive') {
+    left = arriveNode
+  } else if (phase === 'LIFT_OK' || phase === 'LIFT_WRONG' || phase === 'CAFE_REVEAL') {
     left = (
       <div ref={monitorRef} className="min-h-0 flex-1">
         <MotionPanel panel={gs.panel} />
@@ -716,6 +912,15 @@ export function Workstation() {
           )}
         </div>
         <EscapeLive card={escape} p={exitP} onNext={() => escapeNext.current?.()} />
+      </>
+    )
+  } else if (gs.panel === 'plan') {
+    left = (
+      <>
+        <div ref={monitorRef} className="relative min-h-0 flex-[7]">
+          <PlatformPlanView mode="plan" showSpot={planStage >= 1} />
+        </div>
+        {planStage >= 2 && <TramFacts picked={gs.leavePlan} />}
       </>
     )
   } else if (gs.panel === 'il_sp1_01_platform') {
@@ -793,8 +998,12 @@ export function Workstation() {
   const clockNode =
     phase === 'REMEDY_RT' && remedy.total !== null ? (
       <RemedyClock remaining={gs.remedyRemaining ?? remedy.total} total={remedy.total} untimed={gs.timeMode === 'untimed'} />
+    ) : gs.panel === 'arrive' && arriveView?.glow ? (
+      <SceneClock label={clockLabel(TRAM_PLAN.schedS + TRAM_PLAN.tonightDelayS)} sub="七號車進站" progress={1} />
+    ) : (phase === 'WORKSTATION_BOOT' || phase === 'FIRST_CONTACT') && !gs.leavePlan ? (
+      <SceneClock label="21:59" sub="七號車表定 22:04 進站" />
     ) : isPlatform ? (
-      <PlatformClock clockS={gs.clockS} deadline={truth.platform.deadline_s} preview={gs.previewEv ? truth.platform.evidence[gs.previewEv].cost_s : null} signal={gs.signal} />
+      <PlatformClock clockS={gs.clockS} deadline={deadline} preview={gs.previewEv ? truth.platform.evidence[gs.previewEv].cost_s : null} signal={gs.signal} grace={assessing && !gs.designation && !gs.timedOut ? graceLeft : null} />
     ) : (
       <SceneClock label={phase === 'CAFE_REVEAL' ? gs.arrival ?? '22:14' : '22:05'} sub={phase === 'CAFE_REVEAL' ? '抵達咖啡館' : '出站護送'} />
     )
@@ -808,7 +1017,7 @@ export function Workstation() {
           </div>
           {REQUEST_CARDS.map((c) => {
             const got = gs.acquired.includes(c.ev)
-            const ok = canRequest(truth, c.ev, gs.clockS, gs.acquired)
+            const ok = canRequest(truth, c.ev, gs.clockS, gs.acquired, deadline)
             const sel = gs.previewEv === c.ev
             const blocked = got || !ok || gs.busy || !!pendingDes || !!lab.task
             const paper = sel && !blocked
@@ -917,7 +1126,15 @@ export function Workstation() {
       gridData={gridData}
       clock={clockNode}
       portraitCompact={rightCompact}
-      statusNote={assessing && writingR ? <div className="shrink-0 font-serif-tc text-[11px] tracking-[0.12em] text-[#8E9BA3]">寫程式時，現場時鐘會暫停</div> : undefined}
+      statusNote={
+        assessing && writingR ? (
+          <div className="shrink-0 font-serif-tc text-[11px] tracking-[0.12em] text-[#8E9BA3]">寫程式時，現場時鐘會暫停</div>
+        ) : assessing && graceOn && !gs.designation && !gs.timedOut ? (
+          <div className="shrink-0 font-serif-tc text-[11.5px] tracking-[0.08em] text-[#D0837B]" data-testid="grace-note">現在指定，時間到就由奧斯卡選。</div>
+        ) : phase === 'REMEDY_RT' && gs.leavePlan === 'late' && !arrivalFor('late').inPlace ? (
+          <div className="shrink-0 font-serif-tc text-[11px] tracking-[0.08em] text-[#D0837B]" data-testid="remedy-late-note">他比車晚到 {-arrivalFor('late').leadS} 秒，車門開著的時間少了這一段</div>
+        ) : undefined
+      }
       toast={toast}
       rightActions={rightActions}
       dossierSteps={OP_STEPS}
@@ -947,7 +1164,7 @@ export function Workstation() {
 // CH1 行動進度步驟（供共用 WorkstationShell 的 TacticalDossier 呈現）
 // =============================================================================
 const OP_STEPS: DossierStep[] = [
-  { id: 0, code: '壹', label: '核對列車準點' },
+  { id: 0, code: '壹', label: '回覆奧斯卡的問題' },
   { id: 1, code: '貳', label: '月台鎖定交貨人' },
   { id: 2, code: '參', label: '出站反跟監撤離' },
   { id: 3, code: '肆', label: '咖啡館檢視樣本' },
@@ -1165,7 +1382,10 @@ function useRemedy(active: boolean) {
   useEffect(() => {
     if (!active) return
     const mode = eng.gsRef.current.timeMode
-    const tot = mode === 'relaxed' ? R.accessible_total_s : R.total_s
+    // 留到 22:03:30 才走、車又沒慢到半分鐘：他到上車處時車門已經開了一會兒，補救的時間少掉這一段
+    const plan = eng.gsRef.current.leavePlan
+    const lateBy = plan === 'late' ? Math.max(0, -arrivalFor('late').leadS) : 0
+    const tot = (mode === 'relaxed' ? R.accessible_total_s : R.total_s) - lateBy
     st.current = { remaining: tot, action: null, locked: false, done: false, started: true, untimed: mode === 'untimed' }
     setTotal(tot)
     patch({ remedyRemaining: tot, remedyTotal: tot })
@@ -1249,14 +1469,15 @@ function useRemedy(active: boolean) {
 // =============================================================================
 function QAPanel() {
   const { gs, patch } = useEngine()
-  const bump = (d: number) => patch((g: GS) => ({ clockS: Math.min(g.clockS + d, 210) }))
+  const cap = gs.leavePlan ? LEAVE_AT[gs.leavePlan] : 210
+  const bump = (d: number) => patch((g: GS) => ({ clockS: Math.min(g.clockS + d, cap) }))
   return (
     <div className="pointer-events-auto flex items-center gap-1 border border-[#4B616E] bg-[#17222C]/95 px-1.5 py-0.5 text-[10.5px]" data-testid="qa-panel">
       <span className="text-[#D6CEBE]">QA</span>
       <span className="font-mono">{gs.phase}</span>
       <button className="btn !py-0 !text-[10.5px]" onClick={() => bump(30)}>時鐘 +30s</button>
-      <button className="btn !py-0 !text-[10.5px]" onClick={() => patch({ clockS: 205 })}>→ 22:03:25</button>
-      <button className="btn !py-0 !text-[10.5px]" onClick={() => patch({ clockS: 145 })}>→ 22:02:25</button>
+      <button className="btn !py-0 !text-[10.5px]" onClick={() => patch({ clockS: cap - 5 })}>→ 截止前 5 秒</button>
+      <button className="btn !py-0 !text-[10.5px]" onClick={() => patch({ clockS: cap - 65 })}>→ 截止前 65 秒</button>
     </div>
   )
 }

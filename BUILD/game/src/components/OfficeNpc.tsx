@@ -47,6 +47,8 @@ export function OfficeNpc({ kind, stageW, onTalk }: { kind: NpcKind; stageW: num
         title={`和${spot.name}說話`}
         onClick={(e) => {
           e.stopPropagation()
+          // 點完就放掉焦點：接著的字幕要能用 Space 推（焦點留在按鈕上 Space 會被按鈕吃掉）
+          e.currentTarget.blur()
           onTalk()
         }}
         className="relative block cursor-pointer transition-[filter] duration-200 hover:brightness-110 focus:outline-none"

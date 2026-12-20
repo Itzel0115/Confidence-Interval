@@ -53,7 +53,7 @@ export function loadCh6Flags(): Ch6FlagsIn {
     : REF_HABIT
   const note: Ch5Note = c5?.note === '水' || c5?.note === '她也看得到' ? c5.note : '水。每一次。'
   const front = c5?.hasFrontDoorCode === true
-  const codes = ['七', '我的七', '燙平', ...(front ? ['前門'] : [])]
+  const codes = ['七', '我的七', ...(front ? ['前門'] : [])]
   const chaptersDone = [1, 2, 3, 4, 5].filter((n) => !!read(`ci_ch${n}_flags`))
   return {
     tie,

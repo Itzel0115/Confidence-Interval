@@ -86,6 +86,10 @@ export interface Sp4aPlan {
   force_D?: number
   /** 擷取中問「gv7_n 是什麼」（表格已開，只加 S） */
   gv7?: boolean
+  /** 第二輪場四「最晚離開」那條線（21:00 起算秒）；沒有就照舊的算法（離席＝自然講完） */
+  line?: number
+  /** 場二有沒有告訴奧斯卡那條線 */
+  told?: boolean
 }
 export const REFERENCE_PLAN: Required<Pick<Sp4aPlan, 'B1' | 'B2' | 'roc' | 'B4' | 'B5' | 'B6' | 'B7' | 'mangle_b7' | 'ask' | 'b9' | 'B10' | 'exit_dir'>> = {
   B1: [1, 1, 1], B2: 'grace', roc: 'press', B4: [2, 1, 1], B5: 'you', B6: [1, 1, 1], B7: [1, 1, 1], mangle_b7: 'better', ask: 'B7', b9: 'A', B10: [1, 1, 1], exit_dir: 'left',
@@ -118,6 +122,10 @@ export interface Sp4aResult {
   block_end: number | null
   vdb_start: number | null
   b10_counted: boolean
+  /** 真正的離席時間（第二輪場四）；舊存檔沒有這幾欄 */
+  depart?: string
+  depart_sec?: number
+  depart_by?: 'done' | 'line'
   /** B9 微即時是否會出現（表格在中央站到站之後才結束） */
   b9_needed: boolean
 }
@@ -208,11 +216,12 @@ export function sp4aRun(plan: Sp4aPlan = {}, stopAt?: 'B1' | 'B2' | 'B4' | 'B5' 
   let vdbStart: number | null = null
   let b10Counted = true
   let b9Needed = false
-  const snapshot = (at: string, wrap: number | null = null, margin: 0 | 1 | 2 = 0): Sp4aResult => ({
+  const snapshot = (at: string, wrap: number | null = null, margin: 0 | 1 | 2 = 0, dep: { sec: number; by: 'done' | 'line' } | null = null): Sp4aResult => ({
     S: st.S, D: st.D, E: st.E, open: st.open_t !== null ? hhmmss(st.open_t) : null, open_sec: st.open_t, H: st.H, capture: st.capture, rows: st.rows,
     wrap: wrap !== null ? hhmmss(wrap) : null, wrap_sec: wrap, margin, precise: st.precise, windows: b10Counted ? 7 : 6, wrong: st.wrong, log: [...st.log],
     cap_sec: st.cap_sec, S_open: st.snap[0], D_open: st.snap[1], E_open: st.snap[2], refused: st.refused, at, block_end: st.block_end, vdb_start: vdbStart,
     b10_counted: b10Counted, b9_needed: b9Needed,
+    ...(dep ? { depart: hhmmss(dep.sec), depart_sec: dep.sec, depart_by: dep.by } : {}),
   })
 
   const chipWindow = (win: 'B1' | 'B4' | 'B6' | 'B7') => {
@@ -367,30 +376,42 @@ export function sp4aRun(plan: Sp4aPlan = {}, stopAt?: 'B1' | 'B2' | 'B4' | 'B5' 
   if (p.gv7) st.add(15)
   const tb = st.block_end!
   let wrap: number
+  let askB10 = true
   if (vdbStart !== null) {
     wrap = Math.max(tb, vdbStart + 180)
-    b10(st, p)
   } else if (tb < T_ARRIVAL) {
     wrap = tb + 180
-    b10(st, p)
   } else {
     b9Needed = true
     if (b9 === 'A') {
       wrap = Math.max(tb, T_ARRIVAL) + 180
-      b10(st, p)
     } else if (b9 === 'B') {
       st.add(0, -10)
       wrap = Math.max(tb, T_ARRIVAL) + 360
-      b10(st, p)
     } else {
       wrap = Math.max(tb, T_ARRIVAL)
-      b10Counted = false
+      askB10 = false
     }
   }
+  // 第二輪場四「最晚離開照線走」（製作人選甲）：告訴過奧斯卡，線一到就走；沒告訴，晚 2 分鐘才走得了。
+  // 擷取進行中不打斷（不早於擷取結束），也不晚於自然講完。夫人的問題（自然講完前 3 分鐘開始）還沒問就到線：跳過提詞，照「直接收尾」計分。
+  let depart = wrap
+  let departBy: 'done' | 'line' = 'done'
+  if (p.line !== undefined) {
+    const line = p.line + (p.told ? 0 : 120)
+    if (line < wrap) {
+      const capEnd = st.open_t! + st.cap_sec!
+      depart = Math.min(wrap, Math.max(line, capEnd))
+      departBy = depart < wrap ? 'line' : 'done'
+      if (askB10 && depart <= wrap - 180) askB10 = false
+    }
+  }
+  if (askB10) b10(st, p)
+  else b10Counted = false
   if (p.force_D !== undefined) st.D = p.force_D
-  let margin: 0 | 1 | 2 = wrap > T_GANG ? 0 : wrap <= sec21(21, 50) ? 2 : wrap <= sec21(21, 55) ? 1 : 0
+  let margin: 0 | 1 | 2 = depart > T_GANG ? 0 : depart <= sec21(21, 50) ? 2 : depart <= sec21(21, 55) ? 1 : 0
   if (st.D >= 80 && p.exit_dir !== 'bookwall') margin = Math.max(0, margin - 1) as 0 | 1 | 2
-  return snapshot('end', wrap, margin)
+  return snapshot('end', wrap, margin, { sec: depart, by: departBy })
 }
 function b10(st: St, p: Sp4aPlan) {
   const v = p.B10 ?? [1, 1, 1]
@@ -411,7 +432,10 @@ export const postureOf = (E: number) => (E >= 4 ? '身體前傾' : E >= 2 ? '雙
 // ============================================================================ 2. 子午線號 HMM
 export const PURSUERS = ['ring', 'flat', 'scarf', 'glove'] as const
 export type Pursuer = (typeof PURSUERS)[number]
-export const PURSUER_ZH: Record<Pursuer, string> = { ring: '戒指', flat: '平頭', scarf: '圍巾', glove: '灰手套' }
+/** 上校的四個手下：畫面上的叫法（場五） */
+export const PURSUER_ZH: Record<Pursuer, string> = { ring: '戴戒指的', flat: '平頭的', scarf: '戴圍巾的', glove: '戴灰手套的' }
+/** 圖例那一行小字：奧斯卡第一次在哪裡看到他（場一 022） */
+export const PURSUER_SEEN: Record<Pursuer, string> = { ring: '跟在少校後面', flat: '登船口', scarf: '賭場門口', glove: '六層套房' }
 const W_LANE: Record<string, number> = { P: 1.0, X: 0.6, C: 0.3 }
 const DET_LANE: Record<string, number> = { P: 0.5, X: 0.8, C: 0.9 }
 export const NODES: string[] = (() => {
@@ -561,6 +585,32 @@ export function routeRisk(bs: Beliefs, route: string[]): Record<Pursuer | 'total
   return out
 }
 export const CAM_COVER = CAMS
+
+/** 船內四個決定加上斷訊診斷，累積的被看見次數（kSpot）與延誤（dDelay）。站太久另計。 */
+export interface ShipPicks {
+  p1: 'alley' | 'second' | 'side'
+  p2: 'down' | 'up'
+  diag: 'bulkhead' | 'wait' | 'other'
+  p4: 'supply' | 'gangway' | 'pilot'
+}
+export function shipTally(c: Partial<ShipPicks>): { spot: number; delay: number } {
+  const k = { spot: 0, delay: 0 }
+  if (c.p1 === 'side') {
+    k.spot += 1
+    k.delay += 1
+  }
+  if (c.p2 === 'up') k.delay += 3
+  if (c.diag === 'other') {
+    k.spot += 1
+    k.delay += 1
+  }
+  if (c.p4 === 'gangway') k.spot += 1
+  if (c.p4 === 'pilot') {
+    k.spot += 1
+    k.delay += 2
+  }
+  return k
+}
 
 // ============================================================================ 3. 港區追逐（固定種子）
 export const M_RAIN = 1.3

@@ -63,24 +63,36 @@ export function multText(kind: Kind, t: number) {
   return `${a / g} 賠 ${b / g}`
 }
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a)
+/** 押一百、押中了，桌上實際付的淨利（元）。漲退的賠付以十元為單位捨去，所以比絨布上的理論賠率少一點（潮 3 押漲：33.3 → 30）。 */
+export function net100(kind: Kind, t: number): number {
+  if (kind === 'TIE') return 1000
+  if (t <= 1 || t >= 9) return 0
+  const [num, den] = kind === 'UP' ? [t - 1, 9 - t] : [9 - t, t - 1]
+  return Math.floor((10 * num) / den) * 10
+}
+/** 每押 1 的期望淨利：一律照百元注碼的實際賠付算（分析欄、快轉常規、章評基準都用這一套，和玩家程式對得上帳） */
 export function evs(t: number, counts: number[]): Record<Kind, number> {
   const p = probs(t, counts)
   return {
-    UP: p.up * mult('UP', t) - p.dn - 0.5 * p.tie,
-    DOWN: p.dn * mult('DOWN', t) - p.up - 0.5 * p.tie,
+    UP: (p.up * net100('UP', t)) / 100 - p.dn - 0.5 * p.tie,
+    DOWN: (p.dn * net100('DOWN', t)) / 100 - p.up - 0.5 * p.tie,
     TIE: 11 * p.tie - 1,
   }
 }
 /** Kelly 比例 f*：平潮 (11P平−1)/10；漲退＝g'(f)=0 的二次方程在 (0,1) 的根（與三分搜尋一致） */
 export function kelly(kind: Kind, t: number, counts: number[]): number {
-  const p = probs(t, counts)
+  return kellyP(kind, t, probs(t, counts))
+}
+/** 同一條 Kelly 公式，機率由呼叫端給（快轉手用玩家自己程式算出的機率來定注碼級距） */
+export function kellyP(kind: Kind, t: number, p: { up: number; dn: number; tie: number }, odds?: number): number {
   if (kind === 'TIE') {
     const v = (11 * p.tie - 1) / 10
     return v > 0 ? v : 0
   }
   const pw = kind === 'UP' ? p.up : p.dn
   const pl = kind === 'UP' ? p.dn : p.up
-  const m = mult(kind, t)
+  // 賠率用百元注碼的實付（跟 evs 同一個基準）；注碼越大捨去的比例越小，所以這是略偏保守的近似
+  const m = odds ?? net100(kind, t) / 100
   const A = pw * m
   const B = p.tie / 2
   const C = pl
@@ -96,6 +108,11 @@ export const tierOf = (f: number): Tier => (f <= 0 ? 'min' : f < 0.1 ? 'small' :
 export function betAmount(tier: Tier, bank: number): { amt: number; raw: number } {
   const raw = tier === 'min' ? MIN_BET : Math.max(MIN_BET, Math.floor(Math.floor((bank * TIER_PCT[tier]) / 100) / 100) * 100)
   return { amt: Math.min(raw, TABLE_MAX, bank), raw: Math.min(raw, bank) }
+}
+/** 桌上押得下去的幾檔注額：四疊籌碼（最低、小、中、大）的金額，去掉重複、由小到大 */
+export function stakeTiers(bank: number): number[] {
+  const xs = (['min', 'small', 'mid', 'big'] as const).map((t) => betAmount(t, bank).amt)
+  return [...new Set(xs)].sort((x, y) => x - y)
 }
 export interface Rec {
   kind: Kind
@@ -179,6 +196,14 @@ export function tierForAmount(amt: number, bank: number): Tier {
   }
   return best
 }
+/** 第 8 手不跳選單：押哪邊、押多少就是聽不聽奧斯卡。A＝押漲或押平潮（不聽），B＝押退不到一千（聽一半），C＝押退一千以上（全聽）。值的意思跟第一輪三選一相同，gradeCh3 不用改。 */
+/** 押漲或押退、開出平潮（只輸一半） */
+export const tieHalf = (h: MainHand) => h.kind !== 'TIE' && h.card === h.tide
+/** 這一手是不是整晚第一次「押漲或押退、開出平潮」：只看逐手紀錄，讀檔後不會重播 027H */
+export const firstTieHalf = (hands: MainHand[], h: MainHand) => tieHalf(h) && hands.find(tieHalf)?.hand === h.hand
+export const h8Of = (kind: Kind, amt: number): 'A' | 'B' | 'C' => (kind !== 'DOWN' ? 'A' : amt < 1000 ? 'B' : 'C')
+/** 第 20 手不跳選單：押漲才問理由（A＝指牌格的 9、B＝指「中了拿多少」、C＝不解釋再按一次通訊鍵）；沒押漲＝SKIP。值的意思跟第一輪相同 */
+export const h20Of = (kind: Kind, reason: 'A' | 'B' | 'C' | null): 'A' | 'B' | 'C' | 'SKIP' | null => (kind === 'UP' ? reason : 'SKIP')
 export function followsRec(rec: Rec, kind: Kind, tier: Tier): boolean {
   if (rec.tier === 'min') return tier === 'min' || kind === rec.kind
   return kind === rec.kind && Math.abs(TIER_ORDER.indexOf(tier) - TIER_ORDER.indexOf(rec.tier)) <= 1
@@ -304,6 +329,45 @@ export function suspInc(w: number, n: number): number {
   return 25
 }
 export const suspFlag = (s: number): 0 | 1 | 2 | 3 => (s < 25 ? 0 : s < 50 ? 1 : s < 80 ? 2 : 3)
+
+/** 羅許門口選「在手牌紀錄加註」時，藍廳手牌紀錄最上面那一行（紀錄單、匯出的逐手紀錄也帶著） */
+export const ROCHE_NOTE = '22:45 羅許，藍廳門口'
+
+/**
+ * 藍廳第 i 回合（1 起算）打完後要播的台詞，照實作單第 10 節的表由上到下。
+ * 「只播一次」一律從回合紀錄判斷這一回合是不是第一次符合，不靠記憶體裡的集合：重整後接續、重跑都不會重播。
+ * 第 8 回合的轉籌碼漫畫（067、070 到 071）與第一次留著（069B、069C）由呼叫端另外接。
+ */
+export function blueLinesAfter(rounds: BlueRound[], i: number): string[] {
+  const rs = rounds.slice(0, i)
+  const rd = rs[i - 1]
+  if (!rd) return []
+  const first = (ok: (x: BlueRound, k: number) => boolean) => ok(rd, i - 1) && rs.findIndex(ok) === i - 1
+  const weakWin = (x: BlueRound) => x.win && x.intent === 'LOSE'
+  const out: string[] = []
+  if (i === 1) out.push(rd.win ? 'CH3_060' : 'CH3_060B')
+  if (first(weakWin)) out.push('CH3_060W')
+  if (first((x) => x.round >= 2 && !x.win && x.intent === 'LOSE')) out.push('CH3_061', 'CH3_061B')
+  if (first((x) => !x.timeout && x.pCall < 0.2)) out.push('CH3_062')
+  if (first((x) => suspFlag(x.susp) >= 2)) out.push('CH3_062S')
+  if (first((x) => suspFlag(x.susp) >= 3)) out.push('CH3_062T')
+  if (first((x, k) => x.round >= 5 && weakWin(x) && !!rs[k - 1]?.win)) out.push('CH3_065', 'CH3_065B', 'CH3_065C')
+  if (weakWin(rd) && rs.filter(weakWin).length === 3) out.push('CH3_068', 'CH3_069')
+  return out
+}
+/** 藍廳第 i 回合打完、第 8 回合的漫畫之後才播的（072、073） */
+export function blueLinesLate(rounds: BlueRound[], i: number): string[] {
+  const rs = rounds.slice(0, i)
+  const rd = rs[i - 1]
+  if (!rd) return []
+  const out: string[] = []
+  if (i === 9 && rd.win && suspFlag(rd.susp) >= 2) out.push('CH3_072')
+  const lost9 = (x: BlueRound) => x.round >= 9 && !x.win
+  if (lost9(rd) && rs.findIndex(lost9) === i - 1) out.push('CH3_073')
+  return out
+}
+/** 藍廳收局：淨輸贏贏、輸、打平各一句 */
+export const blueCloseLine = (net: number) => (net > 0 ? 'CH3_074' : net < 0 ? 'CH3_074B' : 'CH3_074E')
 export const SUSP_FACE = ['愉快', '好奇', '瞇眼', '看穿'] as const
 
 const inSide = (call: Call, t: number, x: number) => (call === 'UP' ? x > t : x < t)
@@ -502,8 +566,10 @@ export interface Ch3Inputs {
   h20: 'A' | 'B' | 'C' | 'SKIP' | null
   blueRounds: BlueRound[]
   susp: number
-  flagged: boolean
-  flagTail: number | null
+  /** 敲杯那張：聽對，或聽錯後自己把牌格更正回來 */
+  ledgerClean: boolean
+  /** 玩家自己下令的手裡，程式對下令方向算出的機率跟牌格對得上的比例（沒有可比的手＝null） */
+  toolHit: number | null
 }
 export interface Ch3Result {
   action: Grade
@@ -514,7 +580,7 @@ export interface Ch3Result {
   keys: { h8: boolean; tap: boolean; h20: boolean }
   weakCalls: number
   absurd: number
-  flagCounts: boolean
+  toolOk: boolean
   mainJ: Grade
   blueJ: Grade
 }
@@ -531,11 +597,11 @@ export function gradeCh3(x: Ch3Inputs): Ch3Result {
   const weakCalls = counted.filter((r) => r.intent === 'LOSE').length
   const absurd = counted.filter((r) => r.pCall < 0.2).length
   const blueJ: Grade = absurd === 0 && weakCalls >= 8 ? 'A' : absurd <= 2 ? 'B' : 'C'
-  const flagCounts = x.flagged && x.flagTail !== null && x.flagTail < 0.05
-  let judgment: Grade = gv(mainJ) < gv(blueJ) ? mainJ : blueJ
-  if (flagCounts) judgment = G(Math.min(2, gv(judgment) + 1))
-  const analysis = G((keys.tap ? 1 : 0) + (flagCounts ? 1 : 0))
+  // 第二輪：把哪幾手留著不計分（那是玩家留給第五章的問題，不是考題）。分析品質看兩件自己動手的事：牌格記得對不對、程式跟不跟得上牌。
+  const judgment: Grade = gv(mainJ) < gv(blueJ) ? mainJ : blueJ
+  const toolOk = x.toolHit !== null && x.toolHit >= 0.8
+  const analysis = G((x.ledgerClean ? 1 : 0) + (toolOk ? 1 : 0))
   const s = gv(action) + gv(judgment) + gv(analysis)
   const overall: Grade = s >= 5 ? 'A' : s >= 3 ? 'B' : 'C'
-  return { action, judgment, analysis, overall, follow: { ok, total: play.length, rate }, keys, weakCalls, absurd, flagCounts, mainJ, blueJ }
+  return { action, judgment, analysis, overall, follow: { ok, total: play.length, rate }, keys, weakCalls, absurd, toolOk, mainJ, blueJ }
 }

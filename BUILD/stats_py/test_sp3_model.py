@@ -1,4 +1,9 @@
-"""SP3《潮線賭桌》模型單元測試（pytest）。數值以 V2 SP3 §3.4／§3.8／§5 與 SP3_BUILD_SPEC 為準。"""
+"""SP3《潮線賭桌》模型單元測試（pytest）。數值以 V2 SP3 §3.4／§3.8／§5 與 SP3_BUILD_SPEC 為準。
+
+狀態（2026-12-14，第二輪第一批之後；測試內容未改）：test_poisson_binomial_tails、test_f7_noor_model_and_lr、
+test_fair_dealer_lr_is_one_without_cheat、test_r8_binom_test、test_main_fairness_chisq、test_table_audit_regression
+對應的題目已移出遊戲主線，留作歷史參考值的回歸測試；其餘測試對應的牌盒與桌規仍是現役。
+"""
 from __future__ import annotations
 
 import math
@@ -63,6 +68,38 @@ def test_h11_kelly_prefers_up_over_bigger_ev_tie(main_ref):
     assert round(float(h["ev_up"]), 3) == 0.225 and round(float(h["ev_tie"]), 3) == 0.435
     assert round(h["f_up"], 3) == 0.148 and round(h["f_tie"], 3) == 0.043
     assert h["rec_kind"] == "UP" and h["rec_tier"] == "mid" and h["bet_amt"] == 700
+
+
+def test_h11_staking_reference_table():
+    """實作單第 8 節的參考表：第 11 手潮 6、籌碼 4,720、四檔 100／200／700／1,400、押到第 24 手共 14 手。"""
+    st = m.h11_staking()
+    assert st["tide"] == 6 and st["counts"] == [2, 3, 2, 1, 2, 3, 2, 4, 4] and st["bank"] == 4720
+    assert st["stakes"] == [100, 200, 700, 1400] and m.hands_left(11) == 14
+    r2 = lambda xs: [round(float(x), 2) for x in xs]
+    r4 = lambda xs: [round(float(x), 4) for x in xs]
+    assert r2(st["up_net"]) == [19.57, 43.48, 154.35, 313.04]
+    assert r4(st["up_final"]) == [1.0546, 1.1148, 1.2458, 1.0074]
+    assert r2(st["tie_net"]) == [43.48, 86.96, 304.35, 608.70]
+    assert r4(st["tie_final"]) == [1.0944, 1.1253, 0.7457, 0.1708]
+    assert r4(st["down_final"]) == [0.9297, 0.8609, 0.5494, 0.2374]
+    assert st["best"] == 700
+
+
+def test_staking_biggest_average_is_not_longest_lasting():
+    """平均淨利最高的那一檔（押平潮 1,400）押到最後一手反而剩最少；押漲撐最久的是 700，不是平均最高的 1,400。"""
+    st = m.h11_staking()
+    nets = [float(x) for x in st["tie_net"]]
+    assert nets.index(max(nets)) == 3 and min(st["tie_final"]) == st["tie_final"][3]
+    ups = [float(x) for x in st["up_net"]]
+    assert ups.index(max(ups)) == 3 and st["best"] == 700
+
+
+def test_stake_inputs_follow_the_bank():
+    """stakes 每一手照當時的籌碼換：第 12 手不是第 11 手的那幾檔。"""
+    hs = m.run_main()["hands"]
+    assert m.stake_tiers(hs[9]["bank"]) == [100, 200, 700, 1400]
+    assert m.stake_tiers(hs[10]["bank"]) != m.stake_tiers(hs[9]["bank"])
+    assert m.hands_left(12) == 13 and m.hands_left(24) == 1
 
 
 def test_reference_bank_path(main_ref):

@@ -1,9 +1,11 @@
-// CH3 藍廳舞台：極簡高質感歐陸諜報寬屏（左：16:9 完整實景＋當前潮與上局結果｜右：剩餘牌格懸停聯動＋極簡異常監測條）。
-// 寫 R3–R6 時收合為左欄精簡版，把中欄讓給 R 分析終端。
+// CH3 藍廳舞台：看桌時跟主賭廳同一個骨架（左：16:9 鏡頭＋貼在正下方的喊注列｜右：小肖像與狀態、懷疑表、牌格、手牌紀錄，在 Ch3Workstation 組）。
+// 第二輪：不再即時算「照機率該贏幾手」，也沒有「標記異常」；玩家只決定把哪幾手留著，那是留給第五章的問題。
+import type { ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { SUITS, fmtMoney } from './core'
 import type { BlueRound, Call, Card } from './core'
 import { Ch3Plate, TideCard } from './Plates'
+import { StageFit } from './TidelineTable'
 
 export type BlueTab = 'live' | 'grid'
 
@@ -15,10 +17,36 @@ export interface BlueView {
   round: number
   stake: number
   flash: string | null
-  flagged: boolean
+  /** 玩家留著的回合 */
+  kept: number[]
   canAct: boolean
   askedNoor: boolean
   askedVdb: boolean
+  /** 手牌紀錄最上面的註記（羅許門口選加註才有） */
+  note?: string | null
+  /** 066 播的時候鏡頭切到努兒的拇指（A81） */
+  thumb?: boolean
+}
+
+/** 066：鏡頭切到努兒壓牌頂的拇指，播完切回 */
+function NoorThumb({ on }: { on: boolean }) {
+  return (
+    <AnimatePresence>
+      {on && (
+        <motion.img
+          key="thumb"
+          src="assets/ch3table/ch3_noor_thumb.png"
+          alt=""
+          className="absolute inset-0 z-[2] h-full w-full object-cover"
+          initial={{ opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.45 }}
+          data-testid="noor-thumb"
+        />
+      )}
+    </AnimatePresence>
+  )
 }
 
 export function BlueRoomTable({
@@ -29,8 +57,11 @@ export function BlueRoomTable({
   hoverCall = null,
   briefOpen = false,
   onBriefDone,
-  onFlag,
+  onKeep,
   onAsk,
+  betRow,
+  oddsOn = false,
+  onOdds,
 }: {
   tab: BlueTab
   onTab: (t: BlueTab) => void
@@ -39,66 +70,33 @@ export function BlueRoomTable({
   hoverCall?: Call | null
   briefOpen?: boolean
   onBriefDone?: () => void
-  onFlag: () => void
+  onKeep: (round: number) => void
   onAsk: (who: 'noor' | 'vdb') => void
+  /** 看桌時貼在鏡頭正下方的喊注列 */
+  betRow?: ReactNode
+  /** 玩家按過「查勝率」 */
+  oddsOn?: boolean
+  onOdds?: () => void
 }) {
   const last = v.rounds[v.rounds.length - 1]
-  const exp = last?.expWins ?? 0
-  const obs = last?.wins ?? 0
   const net = last?.cum ?? 0
-  const odd = !!last && last.tail < 0.05
-  const scale = Math.max(6, Math.ceil(Math.max(exp, obs) + 1))
 
   const livePane = wide ? (
-    <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden" data-testid="blue-live">
-      <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-[#0E1626]">
-        <Ch3Plate id="il_sp3_04_blue_room" kenBurns={0.02} className="absolute inset-0 h-full w-full" />
-        <div className="pointer-events-none absolute inset-0" style={{ boxShadow: 'inset 0 0 80px 18px rgba(8,12,20,0.65)' }} />
-        <div className="absolute left-2.5 top-2 flex items-center gap-1.5 bg-[#0D141A]/80 px-2 py-0.5 text-[11px] tracking-[0.18em] text-[#D6CEBE]">
-          <motion.span className="inline-block h-1.5 w-1.5 rounded-full bg-[#4E7A9E]" animate={{ opacity: [1, 0.35, 1] }} transition={{ repeat: Infinity, duration: 1.6 }} />
-          私人藍廳・努兒
-        </div>
-      </div>
-
-      <div className="flex min-h-0 flex-1 flex-col justify-center bg-[#0F171E]/86 px-3.5 py-2.5">
-        <div className="flex items-center gap-4">
-          <div className="flex shrink-0 flex-col items-center gap-1">
-            <span className="text-[10px] tracking-[0.28em] text-[#C8A679]">當前潮</span>
-            {v.tide ? <TideCard key={`${v.tide.r}${v.tide.s}`} r={v.tide.r} s={v.tide.s} size="md" testid="blue-tide" /> : <TideCard hidden size="md" />}
-          </div>
-          <div className="min-w-0 flex-1 space-y-2">
-            {last ? (
-              <LastBlueStrip r={last} />
-            ) : (
-              <div className="bg-[#0D141A]/75 px-3 py-1.5 font-serif-tc text-[12px] text-[#8E9BA3]">目標：禮貌輸給夫人，同時盯緊發牌異常</div>
-            )}
-            <div className="flex items-center gap-2 text-[11px] text-[#7F8E98]">
-              <span className="shrink-0">紀錄</span>
-              <div className="flex flex-wrap gap-1">
-                {v.rounds.length === 0 ? (
-                  <span className="text-[#56646E]">尚無</span>
-                ) : (
-                  v.rounds.slice(-8).map((r) => (
-                    <span
-                      key={r.round}
-                      className={`px-1.5 py-0.5 font-mono text-[10.5px] ${r.win ? 'bg-[#3C2224] text-[#E7A39B]' : 'bg-[#22332C] text-[#9fc3a9]'}`}
-                      title={r.win ? '你贏了' : '夫人贏'}
-                    >
-                      {r.call === 'UP' ? '漲' : '退'}
-                    </span>
-                  ))
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
+    <div className="absolute inset-0 overflow-hidden bg-[#0E1626]" data-testid="blue-live">
+      <Ch3Plate id="il_sp3_04_blue_room" kenBurns={0.02} className="absolute inset-0 h-full w-full" />
+      <NoorThumb on={!!v.thumb} />
+      <div className="pointer-events-none absolute inset-0 z-[3]" style={{ boxShadow: 'inset 0 0 90px 20px rgba(8,12,20,0.6)' }} />
+      <div className="absolute left-2.5 top-2 z-[4] flex items-center gap-1.5 bg-[#0D141A]/80 px-2 py-0.5 text-[12px] tracking-[0.18em] text-[#D6CEBE]">
+        <motion.span className="inline-block h-1.5 w-1.5 rounded-full bg-[#4E7A9E]" animate={{ opacity: [1, 0.35, 1] }} transition={{ repeat: Infinity, duration: 1.6 }} />
+        私人藍廳・努兒
       </div>
     </div>
   ) : (
     <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-[#0E1626]" data-testid="blue-live">
       <Ch3Plate id="il_sp3_04_blue_room" kenBurns={0.025} className="absolute inset-0 h-full w-full" />
-      <div className="pointer-events-none absolute inset-0" style={{ boxShadow: 'inset 0 0 120px 30px rgba(8,12,20,0.75)' }} />
-      <div className="absolute left-2.5 top-2 flex items-center gap-1.5 bg-[#0D141A]/75 px-2 py-0.5 text-[11px] tracking-[0.18em] text-[#D6CEBE]">
+      <NoorThumb on={!!v.thumb} />
+      <div className="pointer-events-none absolute inset-0 z-[3]" style={{ boxShadow: 'inset 0 0 120px 30px rgba(8,12,20,0.75)' }} />
+      <div className="absolute left-2.5 top-2 z-[4] flex items-center gap-1.5 bg-[#0D141A]/75 px-2 py-0.5 text-[11px] tracking-[0.18em] text-[#D6CEBE]">
         <motion.span className="inline-block h-1.5 w-1.5 rounded-full bg-[#4E7A9E]" animate={{ opacity: [1, 0.35, 1] }} transition={{ repeat: Infinity, duration: 1.6 }} />
         私人藍廳・努兒
       </div>
@@ -123,43 +121,56 @@ export function BlueRoomTable({
     </div>
   )
 
-  const anomalyBox = (
-    <div className="shrink-0 bg-[#0F171E]/88 px-3.5 py-2.5" data-testid="exp-obs">
+  // 手牌紀錄：每一手喊哪邊、誰贏。玩家覺得哪一手有話要問，就把它留著（留幾手、留不留都可以，不計分；第五章從留著的手開始翻）。
+  const keepBox = (
+    <div className="shrink-0 bg-[#0F171E]/88 px-3.5 py-2.5" data-testid="blue-record-narrow">
       <div className="mb-1.5 flex items-baseline justify-between text-[11.5px]">
-        <span className="font-serif-tc tracking-[0.14em] text-[#D6CEBE]">發牌異常監測</span>
-        <AnimatePresence>
-          {odd && (
-            <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="whitespace-nowrap font-serif-tc text-[11px] font-semibold text-[#E7A39B]" data-testid="odd-hint">
-              異常！請標記
-            </motion.span>
-          )}
-        </AnimatePresence>
+        <span className="font-serif-tc tracking-[0.14em] text-[#D6CEBE]">手牌紀錄</span>
+        <span className="font-serif-tc text-[11px] text-[#8E9BA3]" data-testid="kept-count">
+          {v.kept.length ? `留著 ${v.kept.length} 手` : '點任何一手可以留著'}
+        </span>
       </div>
-      {(
-        [
-          ['照機率該贏', exp, '#7A8C99'],
-          ['實際竟然贏', obs, '#A84844'],
-        ] as [string, number, string][]
-      ).map(([label, val, c]) => (
-        <div key={label} className="grid grid-cols-[66px_1fr_38px] items-center gap-2 py-0.5 text-[11.5px]">
-          <span className="text-[#8E9BA3]">{label}</span>
-          <div className="relative h-[8px] bg-[#1B2630]">
-            <motion.div className="h-full" style={{ background: c }} initial={false} animate={{ width: `${(val / scale) * 100}%` }} transition={{ duration: 0.45 }} />
-            {odd && label === '實際竟然贏' && <div className="absolute -top-[3px] h-[14px] w-px bg-[#E7A39B]" style={{ left: `${(exp / scale) * 100}%` }} />}
-          </div>
-          <span className={`text-right font-mono tabular ${label === '實際竟然贏' && odd ? 'text-[#E7A39B]' : 'text-[#E4DFD4]'}`}>
-            {label === '照機率該贏' ? val.toFixed(2) : val}
-          </span>
+      {v.note && (
+        <div className="mb-1 bg-[#131C24] px-2 py-0.5 font-serif-tc text-[11px] text-[#C8B79A]" data-testid="blue-roche-note">
+          {v.note}
         </div>
-      ))}
+      )}
+      <div className="grid grid-cols-6 gap-1">
+        {Array.from({ length: 12 }, (_, i) => {
+          const r = v.rounds[i]
+          const kept = v.kept.includes(i + 1)
+          if (!r)
+            return (
+              <div key={i} className="flex h-[26px] items-center justify-center bg-[#131C24] font-mono text-[10.5px] text-[#3F4C56]">
+                {i + 1}
+              </div>
+            )
+          return (
+            <button
+              key={i}
+              onClick={() => onKeep(r.round)}
+              className={`relative flex h-[26px] items-center justify-center gap-1 font-serif-tc text-[11px] transition-colors ${r.win ? 'bg-[#3C2224] text-[#E7A39B]' : 'bg-[#22332C] text-[#9fc3a9]'}`}
+              style={{ boxShadow: kept ? 'inset 0 0 0 2px #C89A5B' : undefined }}
+              aria-pressed={kept}
+              title={`第 ${r.round} 手：潮 ${r.tide}，喊${r.call === 'UP' ? '漲' : '退'}，開 ${r.card}，${r.win ? '奧斯卡贏' : '夫人贏'}${kept ? '（留著）' : ''}`}
+              data-keep={r.round}
+              data-kept={kept ? 1 : 0}
+            >
+              <span className="font-mono text-[9.5px] opacity-60">{r.round}</span>
+              {r.call === 'UP' ? '漲' : '退'}
+              {kept && <span className="absolute -right-0.5 -top-1 bg-[#C89A5B] px-[3px] text-[9px] leading-[1.25] text-[#131B22]">留</span>}
+            </button>
+          )
+        })}
+      </div>
       <div className="mt-2 flex flex-nowrap items-center gap-1.5">
         <button
-          className={`btn whitespace-nowrap !px-2.5 !py-0.5 !text-[11px] ${v.flagged ? 'btn-on' : ''} ${odd && !v.flagged ? 'hint-pulse' : ''}`}
-          disabled={v.flagged || !v.canAct || v.rounds.length === 0}
-          onClick={onFlag}
-          data-testid="flag-luck"
+          className={`btn whitespace-nowrap !px-2.5 !py-0.5 !text-[11px] ${last && v.kept.includes(last.round) ? 'btn-on' : ''}`}
+          disabled={!last}
+          onClick={() => last && onKeep(last.round)}
+          data-testid="keep-last"
         >
-          {v.flagged ? '已標記異常' : '標記：勝率異常'}
+          {last && v.kept.includes(last.round) ? '這手留著了' : '把這手留著'}
         </button>
         <button className="btn btn-ghost whitespace-nowrap !px-1.5 !py-0.5 !text-[11px]" disabled={!v.canAct || v.askedNoor} onClick={() => onAsk('noor')} data-testid="ask-noor">
           發牌員？
@@ -195,29 +206,25 @@ export function BlueRoomTable({
               {fmtMoney(net)}
             </span>
           )}
-          <span>R{Math.min(12, v.round + 1)} / 12</span>
+          <span className="font-serif-tc" data-testid="blue-hand">
+            第 {Math.min(12, v.round + 1)} 手，共 12 手
+          </span>
           <span className="text-[#8E9BA3]">注 {v.stake.toLocaleString('en-US')}</span>
         </div>
       </div>
 
       {wide ? (
-        <div className="grid min-h-0 flex-1 grid-cols-[56fr_44fr] gap-3 overflow-hidden" data-testid="blue-wide">
-          {livePane}
-          <div className="flex min-h-0 flex-col gap-2.5 overflow-hidden">
-            <BlueGrid v={v} wide hoverCall={hoverCall} />
-            {anomalyBox}
-          </div>
-        </div>
+        <StageFit row={betRow}>{livePane}</StageFit>
       ) : (
         <>
           <div className="relative min-h-0 flex-1 overflow-hidden">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={tab} className="absolute inset-0 flex flex-col" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
-                {tab === 'live' ? livePane : <BlueGrid v={v} hoverCall={hoverCall} />}
+                {tab === 'live' ? livePane : <BlueGrid v={v} hoverCall={hoverCall} oddsOn={oddsOn} onOdds={onOdds} />}
               </motion.div>
             </AnimatePresence>
           </div>
-          {anomalyBox}
+          {keepBox}
         </>
       )}
 
@@ -257,7 +264,7 @@ function BlueBriefCard({ onDone }: { onDone: () => void }) {
             <strong className="text-[#E9D9B4]">壓住懷疑：</strong>偶爾混一次<strong>〔掩護〕</strong>，別讓右側夫人懷疑度爆表。
           </li>
           <li>
-            <strong className="text-[#E9D9B4]">抓出異常：</strong>若一直想輸卻一直贏，馬上按<strong>「標記：勝率異常」</strong>。
+            <strong className="text-[#E9D9B4]">留下問題：</strong>哪一手妳有話想問，就按<strong>「把這手留著」</strong>。留幾手、留不留，都由妳。
           </li>
         </ul>
 
@@ -280,46 +287,62 @@ function BlueBriefCard({ onDone }: { onDone: () => void }) {
 function LastBlueStrip({ r }: { r: BlueRound }) {
   const outZh = r.card > r.tide ? '漲' : r.card < r.tide ? '退' : '平'
   const callZh = r.call === 'UP' ? '漲' : '退'
-  const eerie = r.win && r.intent === 'LOSE'
   return (
     <div className="flex items-center justify-between gap-2 bg-[#0D141A]/85 px-3 py-1.5 text-[12px]" data-testid="blue-last-strip">
       <span className="flex items-center gap-1.5 font-serif-tc text-[#D6CEBE]">
-        <span className="text-[#7F8E98]">R{r.round}</span>
+        <span className="text-[#7F8E98]">第 {r.round} 手</span>
         <span className="font-mono text-[#E9D9B4]">{r.tide}</span>
         <span className="text-[#6E7D87]">→</span>
         <span className="font-mono text-[#F0E9DC]">{r.card}</span>
-        <span className="bg-[#1B2732] px-1.5 py-0.5 text-[10.5px] text-[#C8D3DA]">{outZh}</span>
+        <span className="bg-[#1B2732] px-1.5 py-0.5 text-[12px] text-[#C8D3DA]">{outZh}</span>
       </span>
-      <span className={`font-mono tabular ${eerie ? 'text-[#E7A39B]' : r.win ? 'text-[#D6CEBE]' : 'text-[#9fc3a9]'}`}>
-        喊{callZh} · {eerie ? `竟贏 +${fmtMoney(r.net)}` : r.win ? `贏 +${fmtMoney(r.net)}` : `夫人贏`}
+      <span className={`font-mono tabular ${r.win ? 'text-[#E7A39B]' : 'text-[#9fc3a9]'}`}>
+        喊{callZh} · {r.win ? `贏 +${fmtMoney(r.net)}` : `夫人贏`}
       </span>
     </div>
   )
 }
 
-function BlueGrid({ v, wide = false, hoverCall = null }: { v: BlueView; wide?: boolean; hoverCall?: Call | null }) {
+export function BlueGrid({ v, wide = false, slim = false, hoverCall = null, oddsOn = false, onOdds }: { v: BlueView; wide?: boolean; slim?: boolean; hoverCall?: Call | null; oddsOn?: boolean; onOdds?: () => void }) {
   const t = v.tide?.r ?? null
   const validTide = !!t && t > 1 && t < 9
   const nDn = validTide ? v.counts.slice(0, t! - 1).reduce((a, b) => a + b, 0) : 0
   const nUp = validTide ? v.counts.slice(t!).reduce((a, b) => a + b, 0) : 0
   const leftRemain = v.counts.reduce((a, b) => a + b, 0)
+  // 勝率不印在喊注鈕上：想知道就自己在這裡查，查不查由玩家決定（看桌時查了以後勝率寫在喊注列那兩塊）
+  const showP = oddsOn
+  const pct = (n: number) => (leftRemain ? `${((n / leftRemain) * 100).toFixed(1)}%` : '－')
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-2.5 bg-[#0F171E]/86 px-3.5 py-2.5" data-testid="blue-grid">
-      <div className="flex shrink-0 items-center justify-between text-[11px]" data-testid="blue-split-bar">
+    <div className={`flex flex-col bg-[#0F171E]/86 ${slim ? 'shrink-0 gap-2 px-3 py-2' : 'min-h-0 flex-1 gap-2.5 px-3.5 py-2.5'}`} data-testid="blue-grid">
+      <div className="flex shrink-0 items-center justify-between text-[12px]" data-testid="blue-split-bar">
         <span className="font-serif-tc tracking-[0.12em] text-[#8E9BA3]">
           餘 <span className="font-mono text-[#E4DFD4]">{leftRemain}</span> 張
         </span>
         {validTide ? (
-          <div className="flex items-center gap-2 font-mono text-[11px]">
+          <div className="flex items-center gap-2 font-mono text-[12px]">
             <span className={`transition-colors ${hoverCall === 'DOWN' ? 'text-[#DCEAF4]' : 'text-[#7F95A6]'}`}>← 退 {nDn}</span>
             <span className="bg-[#C89A5B]/20 px-1.5 py-0.5 text-[#E9D9B4]">潮 {t}</span>
             <span className={`transition-colors ${hoverCall === 'UP' ? 'text-[#BFE3CB]' : 'text-[#7FA390]'}`}>漲 {nUp} →</span>
+            <button className="btn btn-ghost !px-1.5 !py-0 !text-[12px]" onClick={onOdds} data-testid="blue-odds-toggle">
+              {showP ? '收起勝率' : '查勝率'}
+            </button>
           </div>
         ) : (
           <span className="font-serif-tc text-[#8E9BA3]">剩牌矩陣</span>
         )}
       </div>
+
+      {showP && validTide && !slim && (
+        <div className="flex shrink-0 items-center justify-between bg-[#0B1218] px-2 py-1 font-mono text-[12px] tabular text-[#C8D0D6]" data-testid="blue-odds">
+          <span>
+            喊退 {nDn}/{leftRemain}・{pct(nDn)}
+          </span>
+          <span>
+            喊漲 {nUp}/{leftRemain}・{pct(nUp)}
+          </span>
+        </div>
+      )}
 
       <div className="grid shrink-0 grid-cols-[20px_repeat(9,1fr)] gap-x-1 gap-y-1">
         <span />
@@ -340,17 +363,17 @@ function BlueGrid({ v, wide = false, hoverCall = null }: { v: BlueView; wide?: b
           )
         })}
         {SUITS.map((s) => (
-          <Row key={s} suit={s} v={v} t={t} validTide={validTide} wide={wide} hoverCall={hoverCall} />
+          <Row key={s} suit={s} v={v} t={t} validTide={validTide} wide={wide && !slim} hoverCall={hoverCall} />
         ))}
         <span />
         {v.counts.map((c, i) => (
-          <div key={i} className={`pt-0.5 text-center font-mono text-[11.5px] tabular ${c === 0 ? 'text-[#3C4A54]' : 'text-[#C8D0D6]'}`}>
+          <div key={i} className={`pt-0.5 text-center font-mono text-[12px] tabular ${c === 0 ? 'text-[#3C4A54]' : 'text-[#C8D0D6]'}`}>
             {c === 0 ? '·' : c}
           </div>
         ))}
       </div>
 
-      <div className="mt-auto text-[10.5px] text-[#6E7D87]">剩越少張那側越容易輸 · 滑鼠移到喊注鈕可預覽</div>
+      {!slim && <div className="mt-auto text-[12px] text-[#6E7D87]">剩越少張那側越容易輸 · 滑鼠移到喊注鈕可預覽</div>}
     </div>
   )
 }
@@ -372,7 +395,7 @@ function Row({
 }) {
   return (
     <>
-      <span className="self-center font-serif-tc text-[11px] text-[#7D8A92]">{suit}</span>
+      <span className="self-center font-serif-tc text-[12px] text-[#7D8A92]">{suit}</span>
       {Array.from({ length: 9 }, (_, i) => {
         const rank = i + 1
         const k = `${rank}${suit}`
@@ -409,5 +432,80 @@ function Row({
         )
       })}
     </>
+  )
+}
+
+/** 看桌時右邊的手牌紀錄：門口加註那一行在最上面；點任何一手可以留著（留著的按鈕和問話在喊注列） */
+export function BlueRecord({ v, onKeep }: { v: BlueView; onKeep: (round: number) => void }) {
+  return (
+    <div className="flex min-h-0 flex-1 flex-col bg-[#0F171E]/88 px-3 py-2" data-testid="blue-record">
+      {v.note && (
+        <div className="mb-1.5 shrink-0 bg-[#131C24] px-2 py-0.5 font-serif-tc text-[12px] text-[#C8B79A]" data-testid="blue-roche-note">
+          {v.note}
+        </div>
+      )}
+      <div className="mb-1.5 flex shrink-0 items-baseline justify-between text-[12px]">
+        <span className="font-serif-tc tracking-[0.14em] text-[#D6CEBE]">手牌紀錄</span>
+        <span className="font-serif-tc text-[12px] text-[#8E9BA3]" data-testid="kept-count">
+          {v.kept.length ? `留著 ${v.kept.length} 手` : '點任何一手可以留著'}
+        </span>
+      </div>
+      <div className="grid shrink-0 grid-cols-6 gap-1">
+        {Array.from({ length: 12 }, (_, i) => {
+          const r = v.rounds[i]
+          const kept = v.kept.includes(i + 1)
+          if (!r)
+            return (
+              <div key={i} className="flex h-[26px] items-center justify-center bg-[#131C24] font-mono text-[12px] text-[#3F4C56]">
+                {i + 1}
+              </div>
+            )
+          return (
+            <button
+              key={i}
+              onClick={() => onKeep(r.round)}
+              className={`relative flex h-[26px] items-center justify-center gap-1 font-serif-tc text-[12px] transition-colors ${r.win ? 'bg-[#3C2224] text-[#E7A39B]' : 'bg-[#22332C] text-[#9fc3a9]'}`}
+              style={{ boxShadow: kept ? 'inset 0 0 0 2px #C89A5B' : undefined }}
+              aria-pressed={kept}
+              title={`第 ${r.round} 手：潮 ${r.tide}，喊${r.call === 'UP' ? '漲' : '退'}，開 ${r.card}，${r.win ? '奧斯卡贏' : '夫人贏'}${kept ? '（留著）' : ''}`}
+              data-keep={r.round}
+              data-kept={kept ? 1 : 0}
+            >
+              <span className="font-mono text-[12px] opacity-60">{r.round}</span>
+              {r.call === 'UP' ? '漲' : '退'}
+              {kept && <span className="absolute -right-0.5 -top-1 bg-[#C89A5B] px-[3px] text-[12px] leading-[1.1] text-[#131B22]">留</span>}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+/** 看桌時右邊的狀態：第幾手、當前潮、這一晚的淨額、上一手 */
+export function BlueStatus({ v, onCard }: { v: BlueView; onCard?: ReactNode }) {
+  const last = v.rounds[v.rounds.length - 1]
+  const net = last?.cum ?? 0
+  return (
+    <div className="flex min-w-0 flex-1 flex-col gap-1" data-testid="blue-status">
+      <div className="flex items-center gap-2.5">
+        {v.tide ? <TideCard key={`${v.tide.r}${v.tide.s}`} r={v.tide.r} s={v.tide.s} size="sm" testid="blue-tide" /> : <TideCard hidden size="sm" />}
+        <div className="min-w-0 leading-tight">
+          <div className="font-serif-tc text-[15px] tracking-[0.06em] text-[#F0E9DC]" data-testid="side-hand">
+            第 {Math.min(12, v.round + 1)} 手，共 12 手
+          </div>
+          <div className="font-serif-tc text-[12px] text-[#8E9BA3]">{v.tide ? `當前潮 ${v.tide.r}` : '當前潮'}</div>
+        </div>
+      </div>
+      <div className="flex items-baseline gap-1.5 whitespace-nowrap">
+        <span className="font-serif-tc text-[12px] text-[#8E9BA3]">今晚</span>
+        <span className={`font-mono text-[15px] tabular ${net > 0 ? 'text-[#E7A39B]' : 'text-[#9fc3a9]'}`} data-testid="blue-net">
+          {net >= 0 ? '+' : ''}
+          {fmtMoney(net)}
+        </span>
+      </div>
+      {last ? <LastBlueStrip r={last} /> : <div className="font-serif-tc text-[12px] text-[#8E9BA3]">目標：禮貌輸給夫人</div>}
+      {onCard}
+    </div>
   )
 }

@@ -1,5 +1,5 @@
 // CH6 子午線・純計算層（無 UI）：與 BUILD/stats_py/sp6_model.py、BUILD/stats_r/verify_sp6.R 同一套公式。
-// 6A 紅隼分數／配置精確枚舉、6B 示範與補救、6C 雙軌賽跑、6D 時移對齊、6E 習慣模型與極小化極大、各子段評價。
+// 6A 紅隼分數／存根排法精確枚舉、6B 示範與奧斯卡可以做的事、6C 撤單賽跑、6D 對好時間、6E 轉彎習慣與骰子、各子段評價。
 
 export type PlanGuest = 'K' | 'D' | 'P' | 'V' | 'R' | 'W'
 export type GuestId = 'O' | PlanGuest | 'S'
@@ -156,7 +156,7 @@ export function planEval(a: Alloc): PlanMetrics {
   rec(0, 1)
   return { crash, expDmg: ed, rout, nearMiss: near, expClean: clean }
 }
-/** 表上看得出不會跨線的代幣（侍酒師、需要三筆的人只放一兩筆） */
+/** 表上看得出過不了 0.80 的存根（侍酒師、需要三張的人只放一兩張） */
 export function wastedTokens(a: Alloc): number {
   return PLAN_GUESTS.reduce((s, g) => {
     const need = needFor(g, THR_MAIN)
@@ -209,7 +209,7 @@ const recompute = (s: DemoState): DemoState => {
   const f = demoFlags(s.k, s.thr)
   return { ...s, D: f.D + (s.i1 ? 1 : 0) + s.adj, m: f.m, fl: f.fl }
 }
-/** I1：至少一個荒謬指認出現後才計 +1；太早發送則浪費（本局不再計） */
+/** I1：至少有一個人被認錯以後才計 +1；太早說就浪費了（本局不再計） */
 export function applyI1(s: DemoState, absurdSeen: boolean): DemoState {
   if (s.i1 || s.i1Wasted) return s
   if (!absurdSeen) return { ...s, i1Wasted: true }
@@ -260,7 +260,7 @@ export interface Rec {
   g: PlanGuest
 }
 const recsFor = (g: PlanGuest, k: number[]): Rec[] => Array.from({ length: k[PLAN_GUESTS.indexOf(g)] }, (_, i) => ({ id: `${g}${i + 1}`, g }))
-/** 正解佇列：依她的開檔順序（最早期限優先）；夫人的紀錄她會自己作證，不必清除 */
+/** 正解佇列：依她翻的順序（最早期限優先）；夫人的紀錄她會自己作證，不用撤 */
 export const herQueue = (fl: PlanGuest[], k: number[]): Rec[] => auditOrder(fl).filter((g) => g !== 'V').flatMap((g) => recsFor(g, k))
 /** 米洛的預設佇列：依現在分數由高到低（同分依意外程度） */
 export function scoreQueue(fl: PlanGuest[], k: number[]): Rec[] {
@@ -270,7 +270,7 @@ export function scoreQueue(fl: PlanGuest[], k: number[]): Rec[] {
 export const KROLL_WIN: [number, number] = [100, 140]
 export const canStall = (t: number) => !(t >= KROLL_WIN[0] && t <= KROLL_WIN[1])
 
-/** 純函數版本的整局賽跑（與 Python race() 同規則）：queue＝回滾順序、order＝她的開檔順序 */
+/** 純函數版本的整局賽跑（與 Python race() 同規則）：queue＝米洛撤單的順序、order＝她翻的順序 */
 export function raceAll(queue: Rec[], order: PlanGuest[], d0: number, X: number[], S: number[], A: number[], stalls: number[]) {
   const done: Record<string, number> = {}
   let t = 10
@@ -304,7 +304,7 @@ export function raceAll(queue: Rec[], order: PlanGuest[], d0: number, X: number[
 }
 export const scaleA = (A120: number[], kroll: boolean) => A120.map((a) => (kroll ? a : Math.round(a * 0.75 * 10) / 10))
 
-// ----------------------------------------------------------------- 6D 時移對齊
+// ----------------------------------------------------------------- 6D 對好時間（奧斯卡晚了幾秒）
 export type DriveId = 'B' | 'C' | 'E' | 'F'
 export const DRIVES: DriveId[] = ['B', 'C', 'E', 'F']
 const units = (x: number) => Math.round(x * 20)
@@ -348,7 +348,7 @@ export const ROUTE_ZH: Record<string, string> = {
   '2A': '機艙旁的巷子往下，到二層',
   '2B': '員工樓梯，經過三層船員餐廳',
   '2C': '穿過五層大賭廳的人群',
-  '3A': '四層主舷梯（前門）',
+  '3A': '前門・四層登船口',
   '3B': '二層補給門',
   '3C': '六層右舷引水梯',
 }

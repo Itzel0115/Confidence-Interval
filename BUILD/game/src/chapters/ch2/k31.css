@@ -1,0 +1,901 @@
+/* CH2 3.1《十四份檔案》：桌面（1280×720 舞台，收在 .ch2d 底下）與工作站三螢幕。
+   版位照交接單：七張相背 x=230–800、y=74–178；左存根；右上 A88；中央展卷 x=370–910、y=195–555；y≥576 留字幕。 */
+
+/* ---------------------------------------------------------------- 上方七張相背 */
+.ch2d .f-row {
+  position: absolute;
+  left: 230px;
+  top: 74px;
+  width: 570px;
+  height: 104px;
+  z-index: 2;
+  cursor: default;
+}
+.ch2d .f-row.hot {
+  cursor: pointer;
+}
+.ch2d .f-row.hot .f-back {
+  filter: sepia(0.25) brightness(1.02) drop-shadow(0 0 7px #f2c48aa0);
+}
+.ch2d .f-slot {
+  position: absolute;
+  top: 0;
+  width: 70px;
+  height: 104px;
+}
+.ch2d .f-back {
+  position: absolute;
+  left: -17px;
+  top: 17px;
+  width: 104px;
+  height: 70px;
+  rotate: 90deg;
+  filter: sepia(0.25) brightness(0.86) drop-shadow(3px 5px 3px #050b1199);
+}
+/* 迴紋針：從 A85b 紙疊左上角的那一支裁出來（不另畫向量道具） */
+.ch2d .f-clip {
+  position: absolute;
+  left: 25px;
+  top: -4px;
+  width: 20px;
+  height: 42px;
+  background: url('/assets/ch2desk/ch2_kestrel_inner_stack_A85b.png') no-repeat;
+  background-size: 265px 353px;
+  background-position: -28px -12px;
+  filter: drop-shadow(1px 2px 1px #0008);
+  z-index: 0;
+}
+
+/* ---------------------------------------------------------------- 右上電話、右側簡報 */
+.ch2d .f-desk .d-phone {
+  cursor: default;
+}
+.ch2d .f-brief {
+  position: absolute;
+  left: 1086px;
+  top: 246px;
+  width: 132px;
+  height: 176px;
+  rotate: 7deg;
+  z-index: 3;
+  filter: drop-shadow(5px 8px 5px #070d13aa);
+  transition: filter 0.2s;
+}
+.ch2d .f-brief img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ch2d .f-brief span {
+  position: absolute;
+  left: 18%;
+  right: 16%;
+  top: 30%;
+  font: 700 15px var(--roman);
+  letter-spacing: 2px;
+  color: #3a2b20;
+  text-align: center;
+}
+.ch2d .f-brief small {
+  display: block;
+  font: 600 12px var(--ming);
+  letter-spacing: 4px;
+  margin-top: 4px;
+}
+.ch2d .f-brief:hover,
+.ch2d .f-brief.hot {
+  filter: brightness(1.12) drop-shadow(0 0 9px #f1ca87b0);
+}
+
+/* ---------------------------------------------------------------- 左邊的存根 */
+.ch2d .f-stub {
+  position: absolute;
+  left: 36px;
+  top: 196px;
+  width: 182px;
+  min-height: 250px;
+  padding: 12px 14px 10px;
+  background: #e6dcc6;
+  color: #2b2620;
+  rotate: -3deg;
+  z-index: 3;
+  box-shadow: 6px 10px 14px #050a0fb0;
+  background-image: linear-gradient(115deg, #f3e5c3 0%, #e6dcc6 34%, #d4cab4 100%);
+}
+.ch2d .f-stub h4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 700 14px var(--ming);
+  letter-spacing: 2px;
+  border-bottom: 3px double #4a3b2c;
+  padding-bottom: 4px;
+}
+.ch2d .f-stub h4 small {
+  font: 500 11px var(--sans);
+  letter-spacing: 0;
+  color: #5b4b3b;
+}
+.ch2d .f-stub .f-blind {
+  margin-top: 6px;
+  font: 12px var(--kai);
+  color: #4b3b30;
+}
+.ch2d .f-stub .f-blind small {
+  display: block;
+  font-size: 11px;
+  opacity: 0.8;
+}
+.ch2d .f-stub dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 3px;
+  margin-top: 6px;
+  font: 13px var(--sans);
+}
+.ch2d .f-stub dt {
+  color: #4b4036;
+}
+.ch2d .f-stub dd {
+  font: 700 15px var(--roman);
+  text-align: right;
+  color: #2a1f18;
+}
+.ch2d .f-stub dd i {
+  font-style: normal;
+  color: #8a7c6c;
+}
+.ch2d .f-tail {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #6e5d4b;
+  text-align: left;
+}
+.ch2d .f-tail span {
+  display: block;
+  height: 5px;
+  margin: 3px 0;
+  border-bottom: 1px solid #8d7b66;
+  opacity: 0.7;
+}
+.ch2d .f-tail em {
+  display: block;
+  margin-top: 4px;
+  font: 12px var(--sans);
+  font-style: normal;
+  color: #5b4b3b;
+}
+.ch2d .f-tail.hot em {
+  color: #7a2926;
+  text-decoration: underline dotted;
+}
+.ch2d .f-past {
+  margin-top: 8px;
+  padding-top: 5px;
+  border-top: 1px solid #8d7b6699;
+  font: 11px/1.5 var(--sans);
+  color: #574a3d;
+}
+
+/* ---------------------------------------------------------------- 兩疊 */
+.ch2d .f-pile {
+  position: absolute;
+  width: 118px;
+  height: 160px;
+  z-index: 3;
+}
+.ch2d .f-pile.ours {
+  left: 238px;
+  top: 360px;
+  transition: translate 0.9s cubic-bezier(0.5, 0, 0.6, 1), opacity 0.6s 0.5s;
+}
+.ch2d .f-pile.others {
+  left: 928px;
+  top: 360px;
+}
+.ch2d .f-pile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: sepia(0.18) drop-shadow(3px 5px 4px #050b11a0);
+}
+.ch2d .f-pile > span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -26px;
+  text-align: center;
+  font: 13px var(--sans);
+  color: #d9cfbb;
+  text-shadow: 1px 1px 2px #000;
+}
+.ch2d .f-pile > span.hot {
+  color: #f1ca87;
+}
+
+/* ---------------------------------------------------------------- 中央展卷 */
+.ch2d .f-center {
+  position: absolute;
+  left: 370px;
+  top: 195px;
+  width: 540px;
+  height: 360px;
+  z-index: 4;
+  perspective: 1400px;
+}
+.ch2d .f-stack {
+  position: absolute;
+  left: 135px;
+  top: 0;
+  width: 270px;
+  height: 360px;
+}
+.ch2d .f-stack img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: sepia(0.3) brightness(0.88) drop-shadow(4px 6px 5px #050b11aa);
+}
+.ch2d .f-top {
+  position: absolute;
+  left: 135px;
+  top: 0;
+  width: 270px;
+  height: 360px;
+}
+.ch2d .f-closed {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.ch2d .f-closed img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: sepia(0.45) saturate(1.2) brightness(0.92) drop-shadow(5px 8px 6px #050b11b0);
+}
+.ch2d .f-closed > span {
+  position: absolute;
+  left: 20%;
+  right: 18%;
+  top: 30%;
+  font: 700 22px var(--ming);
+  letter-spacing: 6px;
+  color: #3b2c20;
+  text-align: center;
+  border-top: 2px solid #4a3828;
+  border-bottom: 2px solid #4a3828;
+  padding: 10px 0;
+}
+.ch2d .f-closed small {
+  display: block;
+  margin-top: 6px;
+  font: 500 13px var(--sans);
+  letter-spacing: 2px;
+}
+.ch2d .f-top:hover .f-closed img {
+  filter: sepia(0.4) brightness(1.02) drop-shadow(0 0 10px #f1ca87a0);
+}
+.ch2d .f-open {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+.ch2d .f-spread {
+  position: absolute;
+  inset: 0;
+  color: #2a231c;
+}
+.ch2d .f-page {
+  position: absolute;
+  top: 0;
+  width: 270px;
+  height: 360px;
+  filter: drop-shadow(5px 8px 6px #050b11a8);
+}
+.ch2d .f-page.l {
+  left: 0;
+  transform: scaleX(-1);
+}
+.ch2d .f-page.r {
+  left: 270px;
+}
+.ch2d .f-left {
+  position: absolute;
+  left: 22px;
+  top: 34px;
+  width: 226px;
+  height: 290px;
+}
+/* R2：右頁的字全部落在紙面內（A85b 紙面約 x 296～500）。小字在上、內容在下，
+   不再左標籤右數值，只留編號底下那一條線 */
+.ch2d .f-right {
+  position: absolute;
+  left: 304px;
+  /* 讓開右頁左上角的迴紋針 */
+  top: 60px;
+  width: 188px;
+  height: 262px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.ch2d .f-no {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font: 500 12px var(--sans);
+  color: #6a5b4b;
+  border-bottom: 3px double #3c2f24;
+  padding-bottom: 3px;
+}
+.ch2d .f-no b {
+  font: 700 30px/1.1 var(--roman);
+  letter-spacing: 1px;
+  color: #2a231c;
+}
+.ch2d .f-line {
+  display: flex;
+  flex-direction: column;
+  font: 500 15px/1.35 var(--ming);
+  white-space: nowrap;
+}
+.ch2d .f-line em {
+  font: 11px/1.4 var(--sans);
+  font-style: normal;
+  color: #6a5b4b;
+}
+.ch2d .f-stamp {
+  margin-top: auto;
+  align-self: flex-end;
+  padding: 3px 12px;
+  border: 2.5px solid #3c5566;
+  color: #3c5566;
+  font: 700 18px var(--ming);
+  letter-spacing: 6px;
+  rotate: -7deg;
+  mix-blend-mode: multiply;
+}
+.ch2d .f-stamp.ours {
+  border-color: #8b2a24;
+  color: #8b2a24;
+}
+/* A94 開口文件夾：右頁夾一張打字紙，左頁放照片與收據（折線約在 x 270） */
+.ch2d .f-folder {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 540px;
+  height: 360px;
+  filter: drop-shadow(5px 8px 6px #050b11a8);
+}
+.ch2d .f-spread .f-page.r {
+  left: 284px;
+  top: 24px;
+  width: 232px;
+  height: 309px;
+  filter: drop-shadow(2px 3px 3px #1a120b80);
+}
+/* A96／A96b 旅客照：一格方圖等高放進框，左右置中裁 */
+.ch2d .f-face-crop {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #2b2b2b;
+}
+.ch2d .f-face .f-face-crop > img,
+.ch2d .f-face-crop > img {
+  position: absolute;
+  max-width: none;
+  rotate: 0deg;
+  filter: sepia(0.22) contrast(0.96);
+}
+.ch2d .f-face {
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  padding: 6px 6px 18px;
+  background: #e8e1cf;
+  box-shadow: 3px 5px 7px #0007;
+  rotate: -3deg;
+}
+.ch2d .f-face .f-clip {
+  position: absolute;
+  left: 48px;
+  top: -9px;
+}
+.ch2d .f-face .f-clip {
+  z-index: 1;
+}
+.ch2d .f-receipts.with-face .f-receipt {
+  left: 128px;
+  top: 74px;
+  width: 100px;
+}
+.ch2d .f-receipts.with-face .f-receipt + .f-receipt {
+  left: 16px;
+  top: 178px;
+  width: 146px;
+}
+.ch2d .f-receipts.with-face .f-letter {
+  left: 30px;
+  bottom: 4px;
+  white-space: nowrap;
+}
+/* 收據 */
+.ch2d .f-receipts {
+  position: absolute;
+  inset: 0;
+}
+.ch2d .f-receipt {
+  position: absolute;
+  left: 8px;
+  top: 14px;
+  width: 150px;
+  padding: 8px 10px;
+  background: #ece6d6;
+  box-shadow: 3px 4px 6px #0005;
+  font: 12px/1.5 'Courier New', monospace;
+  color: #3b3530;
+  display: flex;
+  flex-direction: column;
+}
+.ch2d .f-receipt b {
+  font: 700 13px var(--ming);
+  letter-spacing: 3px;
+  border-bottom: 1px dashed #7d7060;
+  margin-bottom: 3px;
+}
+.ch2d .f-letter {
+  position: absolute;
+  left: 40px;
+  bottom: 18px;
+  font: 15px var(--kai);
+  color: #4a3a2e;
+  rotate: -2deg;
+}
+/* 奧斯卡的人事照：A93 相紙＋A95（原比例 4:5） */
+.ch2d .f-old {
+  position: absolute;
+  left: 26px;
+  top: 6px;
+  width: 174px;
+  height: 236px;
+}
+.ch2d .f-old img {
+  position: absolute;
+  max-width: none;
+  left: -31px;
+  top: 31px;
+  width: 236px;
+  height: 174px;
+  rotate: 90deg;
+  filter: sepia(0.5) drop-shadow(3px 5px 4px #0007);
+}
+.ch2d .f-old img.f-old-face {
+  left: 16px;
+  top: 16px;
+  width: 142px;
+  height: 177.5px;
+  rotate: 0deg;
+  filter: sepia(0.32) contrast(0.9) brightness(0.96);
+  box-shadow: inset 0 0 0 1px #0003;
+}
+.ch2d .f-old span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  text-align: center;
+  font: 13px var(--kai);
+  color: #4a3a2e;
+}
+/* 米洛從燈下抽出的核對照：R2 先停在左頁外、艾達手邊，提示貼在照片上方跟著走 */
+.ch2d .f-ref {
+  position: absolute;
+  left: -152px;
+  top: 164px;
+  width: 104px;
+  height: 140px;
+  z-index: 6;
+  cursor: grab;
+  touch-action: none;
+}
+.ch2d .f-ref img {
+  position: absolute;
+  left: -18px;
+  top: 18px;
+  width: 140px;
+  height: 104px;
+  rotate: 90deg;
+  filter: sepia(0.3) drop-shadow(4px 7px 6px #050b11c0);
+}
+.ch2d .f-ref span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  text-align: center;
+  font: 12px var(--kai);
+  color: #4a3a2e;
+}
+.ch2d .f-ref .f-face {
+  left: 0;
+  top: 0;
+  rotate: 0deg;
+  padding: 6px 6px 25px;
+  filter: drop-shadow(4px 7px 6px #050b11c0);
+  box-shadow: none;
+}
+.ch2d .f-ref .f-face + span {
+  /* 字要落在相紙白邊上，掉到桌面就看不見 */
+  bottom: 10px;
+  line-height: 1;
+}
+.ch2d .f-ref.sel .f-face,
+.ch2d .f-ref.sel img,
+.ch2d .f-photo-hit.sel {
+  outline: 2px solid #f1ca87;
+}
+.ch2d .f-photo-hit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 270px;
+  height: 360px;
+  z-index: 1;
+}
+.ch2d .f-desk[data-phase='match'] .f-photo-hit {
+  /* 對照時只有照片和旁邊的空位可以點 */
+  left: 22px;
+  top: 34px;
+  width: 250px;
+  height: 164px;
+  cursor: pointer;
+  z-index: 5;
+}
+/* R2：檔案照片旁的空位，像相角貼紙留下的位置；手上有核對照時才出現 */
+.ch2d .f-slot-empty {
+  position: absolute;
+  left: 124px;
+  top: 4px;
+  width: 116px;
+  height: 154px;
+  z-index: 6;
+  rotate: 2deg;
+  background: #efe6d0;
+  box-shadow: inset 0 0 0 1px #9c8a6e55, 2px 3px 5px #0002;
+  cursor: pointer;
+  animation: k31-slot-in 0.4s ease-out both;
+}
+.ch2d .f-slot-empty i {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 9px solid transparent;
+}
+.ch2d .f-slot-empty i:nth-child(1) {
+  left: 3px;
+  top: 3px;
+  border-left-color: #5b4a39b0;
+  border-top-color: #5b4a39b0;
+}
+.ch2d .f-slot-empty i:nth-child(2) {
+  right: 3px;
+  top: 3px;
+  border-right-color: #5b4a39b0;
+  border-top-color: #5b4a39b0;
+}
+.ch2d .f-slot-empty i:nth-child(3) {
+  left: 3px;
+  bottom: 3px;
+  border-left-color: #5b4a39b0;
+  border-bottom-color: #5b4a39b0;
+}
+.ch2d .f-slot-empty i:nth-child(4) {
+  right: 3px;
+  bottom: 3px;
+  border-right-color: #5b4a39b0;
+  border-bottom-color: #5b4a39b0;
+}
+.ch2d .f-slot-empty:hover,
+.ch2d .f-slot-empty:focus-visible,
+.ch2d .f-photo-hit:hover + .f-spread .f-slot-empty {
+  background: #f8f0dc;
+  box-shadow: 0 0 0 2px #f1ca87, 0 0 14px #f1ca8790;
+}
+@keyframes k31-slot-in {
+  from {
+    opacity: 0;
+  }
+}
+/* 對照時收據挪到下半，讓出照片旁的空位 */
+.ch2d .f-left.matching .f-receipts.with-face .f-receipt {
+  left: 138px;
+  top: 178px;
+  width: 100px;
+}
+.ch2d .f-left.matching .f-receipts.with-face .f-receipt + .f-receipt {
+  left: 0;
+  top: 186px;
+  width: 136px;
+}
+.ch2d .f-ref .f-ref-hint {
+  /* 蓋過 .f-ref span（照片下的「核對照」小字）的位置與字型 */
+  left: 4px;
+  right: auto;
+  top: -44px;
+  bottom: auto;
+  text-align: left;
+  font: 600 15px var(--ming);
+  color: #f6d9a4;
+  pointer-events: none;
+}
+.ch2d .f-empty {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 160px;
+  text-align: center;
+  font: 18px var(--ming);
+  color: #d7cdb8;
+  letter-spacing: 4px;
+  text-shadow: 1px 1px 3px #000;
+}
+
+/* ---------------------------------------------------------------- 手 */
+.ch2d .f-ada {
+  width: 250px;
+  left: 300px;
+  top: 430px;
+  transform: translate(-200px, 340px) rotate(-10deg);
+  transition: transform 0.4s cubic-bezier(0.28, 0.68, 0.26, 1);
+  z-index: 5;
+}
+.ch2d .f-ada.on {
+  transform: translate(0, 0) rotate(-16deg);
+}
+.ch2d .f-milo {
+  width: 400px;
+  left: 900px;
+  top: 240px;
+  transform: translate(380px, 40px);
+  transition: transform 0.5s cubic-bezier(0.28, 0.68, 0.26, 1);
+  z-index: 6;
+}
+.ch2d .f-milo.on {
+  transform: translate(0, 0);
+}
+/* 處長翻那一疊、翻簡報：R2 拿掉處長的手，改成紙自己掀起一角再落下（0.55 秒） */
+.ch2d .f-pile.riffle img:last-of-type,
+.ch2d .f-brief.riffle {
+  transform-origin: 18% 100%;
+  animation: k31-lift 0.55s ease-in-out;
+}
+@keyframes k31-lift {
+  45% {
+    transform: rotate(-7deg) translateY(-10px) skewX(-3deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch2d .f-pile.riffle img:last-of-type,
+  .ch2d .f-brief.riffle {
+    animation: none;
+  }
+}
+/* 處長取走己方那疊 */
+.ch2d .f-desk[data-ending='gone'] .f-pile.ours,
+.ch2d .f-desk[data-ending='back'] .f-pile.ours {
+  translate: 0 -480px;
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------- 近讀 */
+.ch2d .f-near,
+.f-near {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: #060b10c4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 26px;
+}
+.f-near .f-p5 {
+  position: relative;
+  width: 405px;
+  height: 540px;
+  color: #261e17;
+}
+.f-near .f-p5 > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.f-near .f-p5 .d-print {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+}
+.f-near .f-list {
+  width: 380px;
+  max-height: 520px;
+  overflow: auto;
+  padding: 18px 22px;
+  background: #e6dcc6;
+  color: #2b2620;
+  box-shadow: 0 18px 40px #000a;
+  font: 14px/1.7 var(--sans);
+}
+.f-near .f-list h4 {
+  font: 700 16px var(--ming);
+  letter-spacing: 3px;
+  border-bottom: 3px double #4a3b2c;
+  margin-bottom: 6px;
+}
+.f-near .f-list li {
+  display: flex;
+  gap: 14px;
+}
+.f-near .f-list b {
+  font: 700 15px var(--roman);
+  min-width: 46px;
+}
+.ch2d .k31-p5-btn {
+  position: absolute;
+  right: 420px;
+  bottom: 124px;
+  z-index: 12;
+  padding: 6px 12px;
+  background: #0d141ae6;
+  color: #f1ca87;
+  font: 14px var(--sans);
+  letter-spacing: 1px;
+}
+
+/* ---------------------------------------------------------------- 工作站：左第五頁、右十二週／局內推演 */
+.k31-left {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 40% 30%, #2b3238, #141b21 75%);
+}
+.ch2d.k31-page {
+  position: relative;
+  left: auto;
+  /* .ch2d 底座的 top:50% 會把左螢幕的第五頁推到下半截 */
+  top: auto;
+  margin: 0;
+  width: 405px;
+  height: 540px;
+  background: none;
+  transform-origin: 50% 50%;
+  overflow: visible;
+  flex-shrink: 0;
+}
+.ch2d.k31-page > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ch2d.k31-page .d-print {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+  color: #261e17;
+}
+.k31-pencil {
+  position: absolute;
+  /* R2 簡報：寫在「一般旅客誤報率」底下、0.2% 圓環右邊，不壓到下面那行小字 */
+  left: 49%;
+  top: 59.5%;
+  font: 22px 'DFKai-SB', 'BiauKai', 'KaiTi', serif;
+  color: #5a1f1a;
+  rotate: -8deg;
+}
+.k31-right {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  background: #0f171d;
+  border: 1px solid #2c3a44;
+  color: #d8d2c4;
+  font: 12px/1.45 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  max-height: 44vh;
+  overflow: auto;
+}
+.k31-right h5 {
+  display: flex;
+  justify-content: space-between;
+  font: 700 12.5px 'Noto Serif TC', serif;
+  letter-spacing: 2px;
+  color: #e9c98e;
+  border-bottom: 1px solid #34434d;
+  padding-bottom: 3px;
+}
+.k31-right h5 small {
+  font: 11px sans-serif;
+  color: #8e9ba3;
+  letter-spacing: 0;
+}
+.k31-right table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.k31-right td {
+  padding: 0 4px;
+}
+.k31-right td:last-child {
+  text-align: right;
+}
+.k31-ids {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px 6px;
+  font: 12px 'Courier New', monospace;
+}
+.k31-ids .x {
+  text-decoration: line-through;
+  color: #8c8a80;
+}
+.k31-ids .o {
+  color: #f0b07a;
+  outline: 1px solid #c4733f;
+  border-radius: 40%;
+}
+.k31-ids .cut {
+  color: #6b747a;
+}
+.k31-note {
+  color: #8e9ba3;
+  font-size: 11px;
+}
+/* 推演紙：共幾人、含己方幾人（平均算完就攤開） */
+.k31-pop {
+  font: 600 14px 'Noto Serif TC', serif;
+  letter-spacing: 1px;
+  color: #e4dfd4;
+  font-variant-numeric: tabular-nums;
+}
+.k31-black {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #030507;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: #8e9ba3;
+  font: 13px 'Noto Sans TC', sans-serif;
+}
+.k31-black button {
+  padding: 8px 18px;
+  border: 1px solid #3b4a54;
+  color: #d8d2c4;
+  background: #0e151b;
+}
+.ch2d .f-delegate {
+  position: absolute;
+  left: 1000px;
+  top: 470px;
+  z-index: 11;
+}

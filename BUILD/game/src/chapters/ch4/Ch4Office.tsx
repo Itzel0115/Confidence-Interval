@@ -1,5 +1,6 @@
 // CH4 2304 室 2.5D：重用 CH1–CH3 視差底圖、雨絲與尋路。
-// brief（20:40）：米洛三題任選（袖扣耳機／投影機擷取／港區路況 DOC-19）、情報牆 DOC-15、工作站入座（必經）。
+// brief（第二輪場一，製作人 12/19）：進門只播 005，只有中間的簡報桌可以點；簡報桌上接通奧斯卡、夫人來電（Ch4BriefDesk），
+//   008 播完回到房間，工作站亮起來，玩家走過去坐下。情報牆的阿爾托資料和米洛的選單拿掉了（DOC-19 路況卡沒有入口，待審）。
 // epilogue（23:10 之後）：燈壓暗一半，米洛把耳機掛回脖子；艾達走到咖啡機按下按鈕 → 任務摘要卡。
 import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -7,29 +8,35 @@ import type { ReactNode } from 'react'
 import { audio } from '../../audio/AudioManager'
 import { Subtitles } from '../../components/Comms'
 import { DialogueStage } from '../../components/DialogueStage'
-import { ASSET, MediaImage } from '../../components/Media'
+import { ASSET, MediaImage, hasMedia } from '../../components/Media'
 import { NPC_SPOT, OfficeNpc } from '../../components/OfficeNpc'
 import { TopBar } from '../../components/TopBar'
 import { ABORT, Seq, useEngine } from '../../engine'
 import type { Ch4State } from '../../engine'
 import { CitySkyline, H, RainCanvas, RoomPlaceholder, VeraSprite, W, Y_BOTTOM, Y_TOP, dist, nearestWalkable, planPath, walkable } from '../../phases/Office25D'
 import type { P } from '../../phases/Office25D'
+import { AaltoFile, DOC15, FILE_SRC, PAPER } from './AaltoFile'
+import { Ch4BriefDesk, DeskSubtitles } from './Ch4BriefDesk'
+import { deskBeats, deskGoal } from './briefFlow'
+// 只在點工作站的時候讀，Ch4Workstation 也匯入這個檔，循環匯入在這裡沒有問題
+import { CLIFF_ROWS } from './Ch4Workstation'
 
 interface Hotspot {
-  id: 'milo' | 'wall' | 'desk' | 'coffee'
+  /** brief：簡報桌；desk：工作站 */
+  id: 'milo' | 'brief' | 'desk' | 'coffee'
   at: P
   approach: P
   label: string
   urgent?: boolean
 }
-type Card = 'doc15' | 'doc19' | null
+/** 進門的三段：走到簡報桌之前、在簡報桌上、008 之後去工作站 */
+type BriefBeat = 'enter' | 'desk' | 'seat'
 
 export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
   const eng = useEngine()
   const { go, patch, noteOpen, logOpen } = eng
   const engRef = useRef(eng)
   engRef.current = eng
-  const ch4 = eng.gs.ch4
   const setCh4 = useCallback((p: Partial<Ch4State>) => patch((g) => ({ ch4: { ...g.ch4, ...p } })), [patch])
 
   const [vera, setVera] = useState<P>(mode === 'brief' ? { x: 905, y: 528 } : { x: 508, y: 196 })
@@ -51,12 +58,12 @@ export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
     const t = window.setTimeout(() => setInfo(null), Math.min(7000, 2600 + info.length * 90))
     return () => window.clearTimeout(t)
   }, [info])
-  const [card, setCard] = useState<Card>(null)
+  const [beat, setBeat] = useState<BriefBeat>('enter')
+  const [desk, setDesk] = useState<{ open: boolean; connected: boolean; vdb: boolean; photos: 0 | 1 | 3 }>({ open: false, connected: false, vdb: false, photos: 0 })
   const modalRef = useRef(false)
-  modalRef.current = noteOpen || logOpen || !!card
+  modalRef.current = noteOpen || logOpen || desk.open
   const [leaving, setLeaving] = useState(false)
   const [zoom, setZoom] = useState(false)
-  const [entered, setEntered] = useState(mode === 'epilogue')
 
   const seqRef = useRef<Seq | null>(null)
   const run = useCallback((fn: (s: Seq) => Promise<void>) => {
@@ -79,29 +86,26 @@ export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
       audio.elevatorDing()
       run(async (s) => {
         await s.wait(700)
-        await s.say('CH4_005', 'CH4_006', 'CH4_007', 'CH4_008')
-        setEntered(true)
-        setInfo('情報牆在正中央，米洛在技術台。準備好就到工作站入座。')
+        await s.say('CH4_005')
       })
     } else setInfo('23:10 之後的 2304 室。咖啡機在西側。')
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const asked = ch4.miloAsked
   const hotspots: Hotspot[] = useMemo(
     () =>
       mode === 'brief'
-        ? [
-            { id: 'wall', at: { x: 490, y: 300 }, approach: { x: 490, y: 370 }, label: ch4.doc15 ? '情報牆：DOC-15（已看過）' : '情報牆：阿爾托博士資料表' },
-            { id: 'milo', at: { x: 822, y: 282 }, approach: NPC_SPOT.milo.approach, label: asked.length >= 3 ? '米洛（問完了）' : '米洛：裝備與路況' },
-            { id: 'desk', at: { x: 508, y: 156 }, approach: { x: 508, y: 186 }, label: '工作站：入座接線', urgent: entered },
-          ]
+        ? beat === 'seat'
+          ? [{ id: 'desk', at: { x: 508, y: 156 }, approach: { x: 508, y: 186 }, label: '工作站：卷宗在鍵盤上', urgent: true }]
+          : beat === 'enter'
+            ? [{ id: 'brief', at: { x: 486, y: 442 }, approach: { x: 486, y: 528 }, label: '簡報桌：擴音電話在閃', urgent: true }]
+            : []
         : [
             { id: 'coffee', at: { x: 96, y: 368 }, approach: { x: 146, y: 392 }, label: '咖啡機', urgent: true },
             { id: 'milo', at: { x: 822, y: 282 }, approach: NPC_SPOT.milo.approach, label: '米洛' },
             { id: 'desk', at: { x: 508, y: 156 }, approach: { x: 508, y: 186 }, label: '工作站螢幕：驗證表那一頁' },
           ],
-    [mode, ch4.doc15, asked.length, entered],
+    [mode, beat],
   )
   const nearest =
     hotspots
@@ -118,14 +122,16 @@ export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
       }
       if (mode === 'epilogue') {
         if (id === 'milo') return setInfo('米洛把耳機掛回脖子上，螢幕還停在驗證表那一頁。')
-        if (id === 'desk') return setInfo('第 279 列，0.613。下一列，0.136。中間什麼都沒有。')
+        // 工作站的提示跟 118_CLIFF／118_PARTIAL 對上：抓到 280 列以上才看得到斷層
+        if (id === 'desk')
+          return setInfo((engRef.current.gsRef.current.ch4.sp4a?.rows ?? 600) >= CLIFF_ROWS ? '第 279 列，0.613。下一列，0.136。中間什麼都沒有。' : '抓到的最後一列還在 0.6 以上，再下面就沒有了。')
         if (id === 'coffee') {
           lockRef.current = true
           run(async (s) => {
             audio.uiTick()
             await s.wait(300)
             audio.steamHiss()
-            await s.say('CH4_119_COFFEE')
+            await s.say('CH4_119_COFFEE', 'CH4_119_VERA')
             setLeaving(true)
             await s.wait(900)
             go('CH4_SUMMARY')
@@ -133,44 +139,41 @@ export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
         }
         return
       }
-      if (id === 'wall') {
+      if (id === 'brief') {
         audio.uiTick()
         setInfo(null)
-        setCard('doc15')
-        setCh4({ doc15: true })
-        return
-      }
-      if (id === 'milo') {
-        const left = (['gear', 'proj', 'traffic'] as const).filter((k) => !engRef.current.gsRef.current.ch4.miloAsked.includes(k))
-        if (!left.length) return setInfo('米洛：「該說的都說了。去坐好，他要上船了。」')
-        run(async (s) => {
-          const q = await s.ask(
-            [
-              ...(left.includes('gear') ? [{ id: 'gear', label: '問袖扣與耳機' }] : []),
-              ...(left.includes('proj') ? [{ id: 'proj', label: '問投影機擷取' }] : []),
-              ...(left.includes('traffic') ? [{ id: 'traffic', label: '問港區路況' }] : []),
-              { id: 'none', label: '先不用' },
-            ],
-            '米洛轉過椅子。',
-          )
-          if (q === 'none') return
-          const now = engRef.current.gsRef.current.ch4.miloAsked
-          setCh4({ miloAsked: [...now, q] })
-          await s.say(q === 'gear' ? 'CH4_009A' : q === 'proj' ? 'CH4_009B' : 'CH4_009C')
-          if (q === 'traffic') setCard('doc19')
-        })
+        setBeat('desk')
+        setDesk((d) => ({ ...d, open: true }))
         return
       }
       if (id === 'desk') {
-        if (!entered) return setInfo('等米洛說完。')
         lockRef.current = true
         setZoom(true)
         audio.uiTick()
         window.setTimeout(() => go('CH4_WS_BRIEFING'), 650)
       }
     },
-    [mode, entered, go, run, setCh4],
+    [mode, go, run],
   )
+  /** 簡報桌：按擴音鍵之後一路播到 008（briefFlow.deskBeats），再回到房間 */
+  const onPhone = useCallback(() => {
+    if (busyRef.current) return
+    audio.uiTick()
+    setDesk((d) => ({ ...d, connected: true }))
+    run(async (s) => {
+      await s.wait(500)
+      for (const b of deskBeats(engRef.current.gsRef.current.ch4.vdbSusp)) {
+        if (b.vdb) audio.uiTick()
+        setDesk((d) => ({ ...d, vdb: b.vdb, photos: b.photos }))
+        if (b.vdb || b.photos) await s.wait(b.photos === 3 && b.lines[0] === 'CH4_015' ? 450 : 260)
+        await s.say(...b.lines)
+      }
+      setCh4({ doc15: true })
+      await s.wait(500)
+      setDesk((d) => ({ ...d, open: false }))
+      setBeat('seat')
+    })
+  }, [run, setCh4])
   const interactRef = useRef(interact)
   interactRef.current = interact
 
@@ -184,10 +187,6 @@ export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && card) {
-        setCard(null)
-        return
-      }
       if (modalRef.current) return
       const el = e.target as HTMLElement | null
       if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) return
@@ -212,7 +211,7 @@ export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
       window.removeEventListener('keydown', down)
       window.removeEventListener('keyup', up)
     }
-  }, [hotspots, card])
+  }, [hotspots])
 
   useEffect(() => {
     if (modalRef.current) {
@@ -220,7 +219,7 @@ export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
       pathRef.current = []
       pendingRef.current = null
     }
-  }, [noteOpen, logOpen, card])
+  }, [noteOpen, logOpen, desk.open])
 
   useEffect(() => {
     let raf = 0
@@ -303,8 +302,9 @@ export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
   const parallax = (vera.x / W - 0.5) * -28
   const subActive = !!eng.line && (eng.speaking || eng.awaiting)
   const dim = mode === 'epilogue'
-  const goal = mode === 'brief' ? (entered ? '到工作站入座，接通奧斯卡' : '2304 室') : '去咖啡機那裡'
-  const clockLabel = mode === 'brief' ? '20:40' : '23:14'
+  // 簡報桌接通之後收掉（補修 3）；008 播完換成今晚的目標
+  const goal = mode === 'brief' ? deskGoal(beat, desk.connected) : { label: '當前目標', text: '去咖啡機那裡' }
+  const clockLabel = mode === 'brief' ? '20:32' : '23:14'
 
   return (
     <div className="fixed inset-0 overflow-hidden bg-[#0B1117] select-none" data-testid={`ch4-office-${mode}`}>
@@ -348,7 +348,8 @@ export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
             )
           })}
           <div style={{ opacity: dim ? 0.8 : 1 }}>
-            <OfficeNpc kind="milo" stageW={stageW} onTalk={() => walkTo(NPC_SPOT.milo.approach, 'milo')} />
+            {/* 進門那一段米洛不能點（只有簡報桌可以點）；23:10 之後照舊 */}
+            <OfficeNpc kind="milo" stageW={stageW} onTalk={() => mode === 'epilogue' && walkTo(NPC_SPOT.milo.approach, 'milo')} />
           </div>
           <div
             className="absolute"
@@ -364,22 +365,28 @@ export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
       </motion.div>
 
       <TopBar floating />
-      <div className="pointer-events-none absolute left-6 top-14 z-30 max-w-[44vw]">
-        <div className="flex items-baseline gap-3 font-serif-tc text-[11px] tracking-[0.35em] text-[#C8A679]/85" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.9)' }}>
-          <span>當前目標</span>
-          <span className="font-mono tracking-normal text-[#D6CEBE]/80">{clockLabel}</span>
-        </div>
-        <div className="font-serif-tc mt-0.5 text-[15.5px] text-[#F2ECE0]" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.95)' }} data-testid="office-goal">
-          {goal}
-        </div>
-      </div>
-      <DialogueStage placeOf={(sp) => (sp === 'MILO' ? '技術台' : sp === 'OSCAR' ? '白鴿洗衣店' : undefined)} />
+      <AnimatePresence>
+        {goal && (
+          <motion.div key={goal.label} className="pointer-events-none absolute left-6 top-14 z-40 max-w-[44vw]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
+            <div className="flex items-baseline gap-3 font-serif-tc text-[11px] tracking-[0.35em] text-[#C8A679]/85" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.9)' }}>
+              <span>{goal.label}</span>
+              <span className="font-mono tracking-normal text-[#D6CEBE]/80">{clockLabel}</span>
+            </div>
+            <div className="font-serif-tc mt-0.5 text-[15.5px] text-[#F2ECE0]" style={{ textShadow: '0 2px 12px rgba(0,0,0,0.95)' }} data-testid="office-goal">
+              {goal.text}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      {!desk.open && <DialogueStage placeOf={(sp) => (sp === 'MILO' ? '技術台' : sp === 'OSCAR' ? '白鴿洗衣店' : undefined)} />}
+      <AnimatePresence>{desk.open && <Ch4BriefDesk connected={desk.connected} vdb={desk.vdb} photos={desk.photos} onPhone={desk.connected ? undefined : onPhone} />}</AnimatePresence>
       <div className={`pointer-events-none absolute bottom-4 left-5 z-30 text-[11.5px] leading-snug text-[#8FA1AB] transition-opacity duration-500 ${subActive ? 'opacity-0' : hasWalked ? 'opacity-40' : 'opacity-90'}`} data-testid="office-hint">
         WASD／方向鍵移動 ・ 點地面自動走過去 ・ 靠近菱形標記按 <span className="font-mono text-[#D6CEBE]">E</span>
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-5 z-[55] flex justify-center px-4">
         <div className="pointer-events-auto w-[min(860px,90vw)]">
-          <Subtitles variant="overlay" />
+          {/* 簡報桌上那通電話：夫人的名字寫「范德堡夫人（電話）」（補修 2），其他照 2304 室那一份 */}
+          {desk.open ? <DeskSubtitles /> : <Subtitles variant="overlay" />}
         </div>
       </div>
       {eng.choice && (
@@ -393,7 +400,7 @@ export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
         </div>
       )}
       <AnimatePresence>
-        {info && !card && (
+        {info && !desk.open && (
           <motion.div
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -403,20 +410,6 @@ export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
             data-testid="office-info"
           >
             {info} <span className="ml-2 text-[11px] text-[#8FA1AB]">（點擊關閉）</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <AnimatePresence>
-        {card && (
-          <motion.div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C131A]/75 px-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setCard(null)} data-testid="wall-card">
-            <motion.div onClick={(e) => e.stopPropagation()} initial={{ y: 16, rotate: -1.5 }} animate={{ y: 0, rotate: -0.6 }}>
-              {card === 'doc15' ? <Doc15 /> : <Doc19 />}
-              <div className="mt-3 text-right">
-                <button className="btn" onClick={() => setCard(null)} data-testid="wall-card-close">
-                  {card === 'doc15' ? '放回牆上' : '收進資料夾'}
-                </button>
-              </div>
-            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -436,13 +429,15 @@ export function PaperDoc({ title, code, children, w = 460 }: { title: string; co
     </div>
   )
 }
-export function Doc15({ withAbstract = false }: { withAbstract?: boolean }) {
+/** DOC-15：A107 卷宗載得到就用卷宗（width／stack 見 AaltoFile），載不到退回紙卡（簡歷三行加論文摘要）。字都來自 AaltoFile 的 DOC15、PAPER。 */
+export function Doc15({ width, stack = false }: { width?: number; stack?: boolean }) {
+  if (hasMedia(FILE_SRC) && width) return <AaltoFile width={width} stack={stack} />
   return (
-    <PaperDoc title="彼得・阿爾托博士" code="DOC-15">
-      <div>1974 年生，52 歲。不搭飛機，只坐火車和船。</div>
-      <div>專長：存活分析。代表作：北海船殼理賠的存活分析（1998 到 2018 年）。</div>
-      <div>顧問費 40,000，范德堡夫人已付。</div>
-      {withAbstract && <div className="mt-2 text-[12px] text-[#4F5A62]">論文摘要：資料裡有百分之十四被截尾，也就是觀察結束時還沒出事的船。</div>}
+    <PaperDoc title={DOC15.title} code={DOC15.code}>
+      {DOC15.lines.map((l) => (
+        <div key={l}>{l}</div>
+      ))}
+      <div className="mt-2 text-[12px] text-[#4F5A62]">{PAPER.zh.abstract}</div>
     </PaperDoc>
   )
 }

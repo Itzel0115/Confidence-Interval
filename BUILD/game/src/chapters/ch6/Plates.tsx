@@ -53,7 +53,7 @@ const Rain = () => (
   </g>
 )
 
-/** A62 九號碼頭雨夜舷梯：舷梯燈下的大衣剪影 */
+/** A62 九號碼頭雨夜登船口：燈下的大衣剪影 */
 function PierSvg() {
   return (
     <Svg bg="#0C1318">
@@ -119,7 +119,7 @@ function KrollDoorSvg() {
     </Svg>
   )
 }
-/** A65 晚宴潰散：有人起身離席，主位的人摺起餐巾 */
+/** A65 拍賣垮了：有人起身離席，主位的人摺起餐巾 */
 function CollapseSvg() {
   return (
     <Svg bg="#15110F">
@@ -139,7 +139,7 @@ function CollapseSvg() {
     </Svg>
   )
 }
-/** A66 機架 R-2：六格抽取盒的微小綠燈 */
+/** A66 機櫃 R-2：六顆硬碟的微小綠燈 */
 function RackSvg() {
   return (
     <Svg bg="#0B1013">
@@ -176,7 +176,7 @@ function SabineRadioSvg() {
     </Svg>
   )
 }
-/** A68 主舷梯收起、距碼頭半公尺，大衣剪影踏上雨夜碼頭 */
+/** A68 登船口的跳板收起、距碼頭半公尺，大衣剪影踏上雨夜碼頭 */
 function GangwayExitSvg() {
   return (
     <Svg bg="#0C1318">
@@ -240,7 +240,7 @@ export function Ch6PlateFallback({ id, rain = 'none' }: { id: Ch6PlateId; rain?:
     <div className="absolute inset-0 overflow-hidden" data-plate-fallback={id}>
       {FALLBACK[id]()}
       {rain !== 'none' && <NoirAtmosphereCanvas intensity={rain === 'heavy' ? 'heavy' : rain === 'light' ? 'light' : 'normal'} layer="all" />}
-      <div className="pointer-events-none absolute bottom-1.5 right-2 font-mono text-[9.5px] text-[#8FA1AB]/45">待入庫 {id}.png</div>
+      <div className="pointer-events-none absolute bottom-1.5 right-2 font-mono text-[12px] text-[#8FA1AB]/45">待入庫 {id}.png</div>
     </div>
   )
 }
@@ -264,7 +264,7 @@ export function Ch6Plate({ id, className = '', kenBurns = 0.04, rain = 'none', c
 }
 
 // ----------------------------------------------------------------- 肖像
-export type Ch6PortraitId = 'selwyn' | 'kroll' | 'roche' | 'vanderbilt' | 'dask' | 'pell' | 'milo' | 'rainer' | 'fink' | 'teodor_phone' | 'sabine'
+export type Ch6PortraitId = 'selwyn' | 'kroll' | 'roche' | 'vanderbilt' | 'dask' | 'pell' | 'andre' | 'milo' | 'rainer' | 'fink' | 'teodor_phone' | 'sabine'
 const MONO: Record<Ch6PortraitId, { name: string; role: string; ink: string; bg: string }> = {
   selwyn: { name: '塞爾溫上校', role: '資深買家', ink: '#3E4448', bg: '#14191D' },
   kroll: { name: '克羅爾', role: '子午線號保全主管', ink: '#3A3A38', bg: '#151614' },
@@ -272,11 +272,12 @@ const MONO: Record<Ch6PortraitId, { name: string; role: string; ink: string; bg:
   vanderbilt: { name: '范德堡夫人', role: '北海承保人協會', ink: '#4A4856', bg: '#151822' },
   dask: { name: '達斯克少校', role: '軍方買家', ink: '#3A4238', bg: '#121A16' },
   pell: { name: '佩爾', role: '新創情報公司執行長', ink: '#4A4036', bg: '#1A1712' },
+  andre: { name: '安德烈', role: '侍酒師', ink: '#463E3A', bg: '#161412' },
   milo: { name: '米洛', role: '技術支援', ink: '#3E4A52', bg: '#121A20' },
   rainer: { name: '賴納', role: '第四處處長', ink: '#40464E', bg: '#131920' },
   fink: { name: '芬克', role: '內部審查', ink: '#45403A', bg: '#171512' },
   teodor_phone: { name: '提奧多', role: '前任搭檔', ink: '#3E4650', bg: '#121820' },
-  sabine: { name: '薩賓娜', role: '羅許首席分析師', ink: '#3E4A58', bg: '#131B24' },
+  sabine: { name: '海爾', role: '羅許的首席分析師', ink: '#3E4A58', bg: '#131B24' },
 }
 export function Ch6Portrait({ id, className = '' }: { id: Ch6PortraitId; className?: string }) {
   const m = MONO[id]
@@ -300,7 +301,7 @@ export function Ch6Portrait({ id, className = '' }: { id: Ch6PortraitId; classNa
 export const portraitName = (id: Ch6PortraitId) => MONO[id].name
 export const portraitRole = (id: Ch6PortraitId) => MONO[id].role
 
-/** 6E 薩賓娜切入頻道：冷灰細框＋空白名牌，不畫任何入侵特效 */
+/** 6E 海爾切入頻道：冷灰細框＋空白名牌，不畫任何入侵特效 */
 export function SabineBlankFrame({ compact = false, speaking = false }: { compact?: boolean; speaking?: boolean }) {
   return (
     <motion.div
@@ -315,7 +316,7 @@ export function SabineBlankFrame({ compact = false, speaking = false }: { compac
       </motion.div>
       <div className="mt-1.5 flex items-baseline justify-between px-1">
         <span className="inline-block h-3 w-20 bg-[#2C343B]" aria-label="空白名牌" />
-        <span className="font-mono text-[10px] tracking-[0.2em] text-[#8A9095]/70">{speaking ? '頻道開啟' : ''}</span>
+        <span className="font-mono text-[12px] tracking-[0.2em] text-[#8A9095]/70">{speaking ? '頻道開啟' : ''}</span>
       </div>
     </motion.div>
   )
@@ -329,8 +330,8 @@ export function SpeakerCard({ id, compact = false, note }: { id: Ch6PortraitId; 
         <Ch6Portrait id={id} className="absolute inset-0 h-full w-full" />
       </motion.div>
       <div className="mt-1.5 flex items-baseline justify-between px-1">
-        <span className="font-serif-tc text-[11px] font-bold tracking-[0.28em] text-[#262E36]">{portraitName(id)}</span>
-        <span className="font-serif-tc text-[10px] tracking-[0.16em] text-[#665C50]">{note ?? portraitRole(id)}</span>
+        <span className="font-serif-tc text-[12px] font-bold tracking-[0.28em] text-[#262E36]">{portraitName(id)}</span>
+        <span className="font-serif-tc text-[12px] tracking-[0.16em] text-[#665C50]">{note ?? portraitRole(id)}</span>
       </div>
     </div>
   )

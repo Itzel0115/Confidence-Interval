@@ -1,6 +1,7 @@
-/* CH5《捷徑》自包含根元件：掛載時載入 sp5_truth.json 與 ch5_script.json，
-   以巢狀 EngineProvider（同一份 truth、合併後的本章劇本）讓 useEngine() 在本章子樹內說得出 CH5 台詞，不必改動任何共用檔；
-   內部狀態機 OPENING → HUB_OPEN → WS_MAIN → HUB_EPILOGUE → SUMMARY。RLab 沿用外層 Provider（三拍節奏與 Space 確認照舊）。 */
+/* CH5《捷徑》自包含根元件：掛載時載入 sp5_truth.json、ch5_script.json 與玩家第三章的逐手紀錄（沒有就用標明的示範牌局），
+   以巢狀 EngineProvider（同一份 truth、合併並依本局數字填字後的本章劇本）讓 useEngine() 在本章子樹內說得出 CH5 台詞，不必改動任何共用檔；
+   內部狀態機 OPENING → HUB_OPEN → WS_MAIN → HUB_EPILOGUE → SUMMARY。RLab 沿用外層 Provider（三拍節奏與 Space 確認照舊）。
+   中途存檔：工作站每一幕開始寫 ci_ch5_checkpoint；再進本章時先問要不要接續。開發跳轉：?qa&stage=WS_MAIN&act=2|3|4（可加 demo=1|2|3）。 */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DialogueLog } from '../../components/Comms'
 import { EngineProvider, useEngine } from '../../engine'
@@ -9,10 +10,17 @@ import { Ch5Office } from './Ch5Office'
 import { Ch5Opening } from './Ch5Opening'
 import { Ch5Summary } from './Ch5Summary'
 import { Ch5Workstation } from './Ch5Workstation'
-import { ch5Env, ch5Script, describeCh5, hasSp5, loadSp5 } from './data'
+import type { Ch5Start } from './Ch5Workstation'
+import { ACT_ZH, clearCheckpoint, loadCheckpoint, setPriorChunks } from './checkpoint'
+import type { Ch5Checkpoint } from './checkpoint'
+import { ch5Env, ch5Replay, ch5Script, describeCh5, loadSp5, qaParams } from './data'
 import { loadCh5Inputs } from './flags'
 import type { Ch5Flags } from './flags'
+import { emptyRun } from './grade'
 import type { Ch5Run } from './grade'
+import { blueFacts, evidenceCards, tableOutcome } from './investigation'
+import type { Ch5Replay, Claim } from './investigation'
+import { sp5 } from './data'
 import { mergeCh5Script } from './lines'
 
 export type Ch5Stage = 'OPENING' | 'HUB_OPEN' | 'WS_MAIN' | 'HUB_EPILOGUE' | 'SUMMARY'
@@ -27,10 +35,10 @@ export interface Ch5ChapterProps {
 
 export function Ch5Chapter(props: Ch5ChapterProps) {
   const outer = useEngine()
-  const [ready, setReady] = useState(hasSp5())
+  /* 每次進章都重讀一次：玩家可能剛重打過第三章，逐手紀錄換了 */
+  const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
   useEffect(() => {
-    if (ready) return
     let alive = true
     loadSp5().then((ok) => {
       if (!alive) return
@@ -40,10 +48,11 @@ export function Ch5Chapter(props: Ch5ChapterProps) {
     return () => {
       alive = false
     }
-  }, [ready])
-  const scriptFile = useMemo(() => (ready ? mergeCh5Script(ch5Script()) : null), [ready])
+  }, [])
+  const replay = useMemo(() => (ready ? ch5Replay() : null), [ready])
+  const scriptFile = useMemo(() => (replay ? mergeCh5Script(ch5Script()) : null), [replay])
 
-  if (!scriptFile)
+  if (!scriptFile || !replay)
     return (
       <div className="flex h-screen w-screen items-center justify-center bg-[#0D141A]" data-testid="ch5-loading">
         <div className="text-center font-serif-tc text-[14px] tracking-[0.3em] text-[#8FA1AB]">
@@ -62,22 +71,50 @@ export function Ch5Chapter(props: Ch5ChapterProps) {
     )
   return (
     <EngineProvider truth={outer.truth} scriptFile={scriptFile}>
-      <Ch5Inner {...props} timeMode={outer.gs.timeMode} />
+      <Ch5Inner {...props} replay={replay} timeMode={outer.gs.timeMode} />
     </EngineProvider>
   )
 }
 
-function Ch5Inner({ onExitArchive, onContinueCh6, startAt = 'OPENING', timeMode }: Ch5ChapterProps & { timeMode: 'standard' | 'relaxed' | 'untimed' }) {
+/** 開發跳轉用的本局紀錄：前面幾幕當作照最穩的走法走完（藍廳照實回答、桌上放兩個不同來源的證據） */
+function qaRun(act: number, replay: Ch5Replay, withEv4: boolean): Ch5Run {
+  const r: Ch5Run = { ...emptyRun(), ev4: withEv4 }
+  if (act >= 3) {
+    r.intel = ['cam', 'log']
+    r.classify = 'GUARD'
+    r.carOutcome = 'STAY'
+    r.hashMisses = 1
+  }
+  if (act >= 4) {
+    const f = blueFacts(replay.data.blue)
+    /* 最穩的說法：差距再大也只說還看不出來；貼近參考值才說看不出偏袒。沒有那晚的紀錄時這一題留白。 */
+    const claim: Claim | null = replay.origin === 'demo-fallback' ? null : f.strength === 'strong' || f.strength === 'weak' ? 'unsure' : 'fair'
+    r.blue = { exp: f.exp, wins: f.wins, sd: f.sd, strength: f.strength, claim, origin: replay.origin }
+    const cards = evidenceCards(sp5(), f.strength, withEv4, replay.origin === 'demo-fallback')
+    const out = tableOutcome(cards.find((c) => c.id === 'EV-2')!, cards.find((c) => c.id === 'EV-3')!)
+    r.b09 = 'indep'
+    r.table = { slots: ['EV-2', 'EV-3'], flipped: out.flipped.id, same: false, postTwo: out.postTwo, postOne: out.postOne }
+  }
+  return r
+}
+
+function Ch5Inner({ onExitArchive, onContinueCh6, startAt = 'OPENING', timeMode, replay }: Ch5ChapterProps & { timeMode: 'standard' | 'relaxed' | 'untimed'; replay: Ch5Replay }) {
   const eng = useEngine()
   const lab = useRLab()
-  const [stage, setStage] = useState<Ch5Stage>(startAt)
-  const [run, setRun] = useState<Ch5Run | null>(null)
   const inputs = useMemo(() => loadCh5Inputs(), [])
+  const qa = useMemo(() => qaParams(), [])
+  const qaAct = startAt === 'WS_MAIN' && qa.act ? (qa.act as 2 | 3 | 4) : null
+  /* 中途存檔：只在正常從頭進章時詢問（開發跳轉不問） */
+  const [saved, setSaved] = useState<Ch5Checkpoint | null>(() => (startAt === 'OPENING' ? loadCheckpoint(replay) : null))
+  const [stage, setStage] = useState<Ch5Stage>(startAt)
+  const [start, setStart] = useState<Ch5Start | undefined>(() => (qaAct ? { act: qaAct, run: qaRun(qaAct, replay, !inputs.reached20k), tell: qaAct >= 3 ? 'armed' : 'hidden' } : undefined))
+  const [run, setRun] = useState<Ch5Run | null>(null)
   const booted = useRef(false)
 
   useEffect(() => {
     if (booted.current) return
     booted.current = true
+    setPriorChunks([])
     eng.patch({ timeMode })
     lab.resetEnv(ch5Env(), { describe: describeCh5 })
     /* eslint-disable-next-line react-hooks/exhaustive-deps */
@@ -102,43 +139,62 @@ function Ch5Inner({ onExitArchive, onContinueCh6, startAt = 'OPENING', timeMode 
     return () => window.removeEventListener('keydown', h)
   }, [])
 
+  if (saved)
+    return (
+      <div className="flex h-screen w-screen items-center justify-center bg-[#0D141A]" data-testid="ch5-resume">
+        <div className="w-[min(520px,92vw)] bg-[#111A22] px-7 py-6 shadow-[inset_0_0_0_1px_rgba(200,154,91,0.22)]">
+          <div className="font-serif-tc text-[15px] font-bold tracking-[0.3em] text-[#E4DFD4]">第五章・捷徑</div>
+          <div className="mt-3 font-serif-tc text-[13.5px] leading-relaxed text-[#C9D0D4]">
+            上次停在「{ACT_ZH[saved.act]}」開始的地方（{new Date(saved.savedAt).toLocaleString('zh-TW', { hour12: false })}）。前面幾幕的決定與寫過的 R 都還在。
+          </div>
+          <div className="mt-5 flex justify-end gap-2">
+            <button
+              className="choice !w-auto px-5"
+              onClick={() => {
+                clearCheckpoint(replay)
+                setSaved(null)
+              }}
+              data-testid="ch5-resume-restart"
+            >
+              從頭開始這一章
+            </button>
+            <button
+              className="choice choice-accent !w-auto px-5"
+              onClick={() => {
+                setPriorChunks(saved.chunks)
+                setStart({ act: saved.act, run: saved.run, tell: saved.tell })
+                setStage('WS_MAIN')
+                setSaved(null)
+              }}
+              data-testid="ch5-resume-continue"
+            >
+              接續上次進度 ▸
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+
   return (
-    <div className="relative" data-testid="ch5-root" data-stage={stage}>
-      {stage === 'OPENING' && <Ch5Opening onDone={() => setStage('HUB_OPEN')} />}
-      {stage === 'HUB_OPEN' && <Ch5Office mode="open" partial={inputs.capture === 'PARTIAL'} onDone={() => setStage('WS_MAIN')} />}
+    <div className="relative" data-testid="ch5-root" data-stage={stage} data-blue-origin={replay.origin}>
+      {stage === 'OPENING' && <Ch5Opening noLog={replay.origin === 'demo-fallback'} onDone={() => setStage('HUB_OPEN')} />}
+      {stage === 'HUB_OPEN' && <Ch5Office mode="open" rows={inputs.capturedRows} tier={inputs.capture} onDone={() => setStage('WS_MAIN')} />}
       {stage === 'WS_MAIN' && (
         <Ch5Workstation
           inputs={inputs}
+          replay={replay}
+          start={start}
+          onExitArchive={onExitArchive}
           onDone={(r) => {
             setRun(r)
+            clearCheckpoint(replay)
             setStage('HUB_EPILOGUE')
           }}
         />
       )}
-      {stage === 'HUB_EPILOGUE' && <Ch5Office mode="epilogue" partial={inputs.capture === 'PARTIAL'} onDone={() => setStage('SUMMARY')} />}
-      {stage === 'SUMMARY' && <Ch5Summary run={run ?? fallbackRun()} inputs={inputs} onExitArchive={onExitArchive} onContinueCh6={onContinueCh6} />}
+      {stage === 'HUB_EPILOGUE' && <Ch5Office mode="epilogue" rows={inputs.capturedRows} tier={inputs.capture} onDone={() => setStage('SUMMARY')} />}
+      {stage === 'SUMMARY' && <Ch5Summary run={run ?? qaRun(4, replay, !inputs.reached20k)} inputs={inputs} replay={replay} onExitArchive={onExitArchive} onContinueCh6={onContinueCh6} />}
       <DialogueLog />
     </div>
   )
-}
-
-/* QA 直跳結算時的參考局 */
-function fallbackRun(): Ch5Run {
-  return {
-    circularEarly: false,
-    circularAt: 'B09',
-    intel: ['cam', 'log'],
-    classify: 'GUARD',
-    carOutcome: 'STAY',
-    micro1Timeout: false,
-    micro2: 'PICK',
-    b05: 'good',
-    b09: 'worst',
-    hashMisses: 1,
-    hashAuto: false,
-    rFails: {},
-    note: '水。每一次。',
-    b14: 'C',
-    ev4: false,
-  }
 }

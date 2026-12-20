@@ -1,0 +1,193 @@
+/* CH2 回電決定：判讀卡翻出來的下半頁、中欄的擴音電話與接送單（A88、A87 原畫，字由程式排） */
+.cb33-tray,
+.cb33-tonight {
+  --ming: 'Noto Serif TC', 'Source Han Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --kai: 'DFKai-SB', 'BiauKai', 'KaiTi', serif;
+}
+
+/* ---------------------------------------------------------------- 判讀卡的下半頁（今晚這一題）：鉛筆，跟上半頁的印刷字是兩種 */
+.cb33-tonight {
+  position: relative;
+  padding: clamp(14px, 1.95vh, 21px) clamp(20px, 2.8vh, 30px) clamp(16px, 2.2vh, 24px) clamp(30px, 4.2vh, 45px);
+  background-color: #e4dccb;
+  color: #4a4843;
+  font-family: 'Iansui Slip', var(--kai);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), inset 0 10px 10px -8px rgba(40, 30, 20, 0.28);
+  backface-visibility: hidden;
+}
+/* 摺線 */
+.cb33-tonight::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  border-top: 1px solid rgba(60, 48, 36, 0.22);
+}
+.cb33-tonight-q {
+  font-size: clamp(21px, 2.95vh, 32px);
+  line-height: 1.3;
+  letter-spacing: 1px;
+  rotate: -0.8deg;
+}
+.cb33-tonight-prior {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin-top: clamp(6px, 0.8vh, 9px);
+  font-size: clamp(20px, 2.8vh, 30px);
+  rotate: -0.5deg;
+}
+.cb33-tonight-prior > span {
+  margin-right: 6px;
+}
+.cb33-pick {
+  position: relative;
+  padding: 1px 8px;
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(21px, 2.95vh, 32px);
+  background: transparent;
+  transition: background-color 0.15s, color 0.15s;
+}
+.cb33-pick:disabled {
+  cursor: default;
+}
+.cb33-pick:not(:disabled) {
+  cursor: pointer;
+}
+/* 滑過與鍵盤停住：底色加深，不畫框 */
+.cb33-pick.hover,
+.cb33-pick:not(:disabled):hover,
+.cb33-pick:not(:disabled):focus-visible {
+  outline: none;
+  background: rgba(120, 100, 70, 0.16);
+  color: #2c2a27;
+}
+/* 選定：鉛筆圈起來 */
+.cb33-pick.on {
+  color: #2c2a27;
+}
+.cb33-pick.on::before,
+.cb33-pick.on::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.cb33-pick.on::before {
+  inset: -3px -3px -2px -4px;
+  border: 1.6px solid #55524c;
+  border-left-width: 2px;
+  rotate: -6deg;
+}
+.cb33-pick.on::after {
+  left: 2px;
+  right: 30%;
+  top: -5px;
+  height: 9px;
+  border-top: 1.4px solid #55524c;
+  rotate: 10deg;
+  opacity: 0.8;
+}
+.cb33-tonight-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: clamp(112px, 15.6vh, 168px);
+  margin-top: clamp(10px, 1.4vh, 15px);
+  font-size: clamp(18px, 2.5vh, 27px);
+  line-height: 1.35;
+  rotate: -0.8deg;
+}
+.cb33-tonight-lines.preview {
+  opacity: 0.42;
+}
+.cb33-tonight-lines .now {
+  font-size: clamp(34px, 4.7vh, 51px);
+  line-height: 1.2;
+  color: #2c2a27;
+}
+
+/* ---------------------------------------------------------------- 中欄：擴音電話與接送單 */
+.cb33-tray {
+  position: relative;
+  flex-shrink: 0;
+  height: clamp(178px, 30vh, 260px);
+  overflow: visible;
+}
+.cb33-phone {
+  position: absolute;
+  left: 2%;
+  bottom: 4%;
+  width: 46%;
+  aspect-ratio: 191 / 143.25;
+  filter: drop-shadow(6px 9px 5px #07111ba3);
+  transform: rotate(3deg);
+  background: transparent;
+}
+.cb33-phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* 線路燈：奧斯卡一直在線上 */
+.cb33-phone i {
+  position: absolute;
+  left: 54.85%;
+  top: 77.7%;
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  transform: translate(-50%, -50%);
+  background: #ffe1a0;
+  box-shadow: 0 0 4px 2px #fc9f32, 0 0 12px 4px #f1954277;
+}
+.cb33-slip {
+  position: absolute;
+  right: 6%;
+  top: 0;
+  height: 100%;
+  aspect-ratio: 200 / 266;
+  color: #263442;
+  text-align: left;
+  background: transparent;
+  container-type: inline-size;
+}
+.cb33-slip > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(7px 9px 6px #060f1a99);
+}
+.cb33-phone.hot,
+.cb33-slip.hot {
+  cursor: pointer;
+}
+.cb33-phone.hot:hover,
+.cb33-phone.hot:focus-visible {
+  outline: none;
+  filter: drop-shadow(6px 9px 5px #07111ba3) drop-shadow(0 0 9px rgba(241, 202, 135, 0.55));
+}
+.cb33-slip.hot:hover,
+.cb33-slip.hot:focus-visible {
+  outline: none;
+}
+.cb33-slip.hot:hover > img,
+.cb33-slip.hot:focus-visible > img {
+  filter: drop-shadow(7px 9px 6px #060f1a99) drop-shadow(0 0 9px rgba(241, 202, 135, 0.55));
+}
+.cb33-phone:disabled,
+.cb33-slip:disabled {
+  cursor: default;
+}
+.cb33-verb {
+  --ming: 'Noto Serif TC', 'Source Han Serif TC', 'Songti TC', 'PMingLiU', serif;
+  left: 50%;
+  top: -14px;
+  translate: -50% 0;
+  font-style: normal;
+  pointer-events: none;
+}

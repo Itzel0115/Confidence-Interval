@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { audio } from './audio/AudioManager'
 import { setMediaManifest } from './components/Media'
 import { FullscreenComicStage } from './components/Comic'
+import { AdaNotebook } from './components/AdaNotebook'
 import { TheoNote } from './components/TheoNote'
 import { CH2_WS_PHASES, CH3_WS_PHASES, CH4_WS_PHASES, EngineProvider, WORKSTATION_PHASES, useEngine } from './engine'
 import { Ch2Office, Ch2Opening, Ch2Summary, Ch2Workstation, registerCh2Comics, setSp2Truth } from './chapters/ch2'
@@ -105,6 +106,7 @@ export default function App() {
         <Router />
         <FullscreenComicStage />
         <TheoNote />
+        <AdaNotebook />
         <DialogueLog />
         <GlobalKeys />
       </RLabProvider>
@@ -178,7 +180,7 @@ function Router() {
 }
 
 function GlobalKeys() {
-  const { setNoteOpen, setLogOpen, skipLine, awaiting, speaking, comic, dismissComic, gs } = useEngine()
+  const { activeChapter, setNoteOpen, setNotebookOpen, setLogOpen, skipLine, awaiting, speaking, comic, dismissComic, gs } = useEngine()
   const { solvedPending, confirmSolved } = useRLab()
   // 離開工作站（例如咖啡館終幕 → 標題卡）時，全螢幕動態漫畫直接淡出
   useEffect(() => {
@@ -195,12 +197,18 @@ function GlobalKeys() {
         if (!e.repeat) confirmSolved()
         return
       }
-      if (e.key === 'Tab' && !typing) {
+      if (e.key === 'Tab' && !typing && (activeChapter === 1 || activeChapter === 2)) {
         e.preventDefault()
+        audio.paperFlip()
         setNoteOpen((v) => !v)
+      } else if ((e.key === 'n' || e.key === 'N') && !typing && !e.ctrlKey && !e.metaKey && !e.altKey && activeChapter >= 1 && !e.repeat) {
+        e.preventDefault()
+        audio.folderOpen()
+        setNotebookOpen((v) => !v)
       } else if (e.key === 'Escape') {
         if (comic) dismissComic()
         setNoteOpen(false)
+        setNotebookOpen(false)
         setLogOpen(false)
       } else if ((e.key === ' ' || e.code === 'Space') && !typing && el?.tagName !== 'BUTTON' && !e.repeat) {
         if (el?.tagName === 'INPUT') el.blur()
@@ -216,6 +224,6 @@ function GlobalKeys() {
     }
     window.addEventListener('keydown', h)
     return () => window.removeEventListener('keydown', h)
-  }, [setNoteOpen, setLogOpen, skipLine, awaiting, speaking, comic, dismissComic, solvedPending, confirmSolved])
+  }, [activeChapter, setNoteOpen, setNotebookOpen, setLogOpen, skipLine, awaiting, speaking, comic, dismissComic, solvedPending, confirmSolved])
   return null
 }

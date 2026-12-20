@@ -17,7 +17,7 @@
   },
   "lines": [
     {
-      "id": "CH3_001", "scene": "SC3-00_OPENING", "branch": "main", "speaker": "VERA",
+      "id": "CH3_001", "scene": "SC3-00_OPENING", "branch": "retired_round2", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp2_04_tie_crimson",
       "zh": "晚上八點四十五分，奧斯卡繫好領帶離開了白鴿洗衣店。我們剛校準完他四年的判讀紀錄，現在要換他上場。",
       "en_draft": "At 20:45, Oscar knotted his tie and left the White Dove Laundry. We just finished calibrating four years of his reads. Now it is his turn on the floor.",
@@ -27,7 +27,7 @@
     {
       "id": "CH3_002", "scene": "SC3-00_OPENING", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp2_01_meridian_ship",
-      "zh": "九號碼頭的雨剛停。三支煙囪的子午線號停在霧裡，船上星期天晚上有一場不印價錢的拍賣，入場券只給藍廳的客人。",
+      "zh": "星期天晚上的船長晚宴上有人要賣紅隼，沒有邀請卡進不去。",
       "en_draft": "The rain at Pier Nine just stopped. The Meridian waits in the mist with its three funnels. Sunday night holds an auction with no prices printed, and the invitation goes only to guests of the Blue Room.",
       "en_final": "The rain at Pier Nine has just stopped. The Meridian sits in the mist with its three funnels. Sunday night brings an auction with no listed prices, and invitations go only to the Blue Room.",
       "voice_direction": "Atmospheric, deliberate noir pacing"
@@ -35,7 +35,7 @@
     {
       "id": "CH3_003", "scene": "SC3-00_OPENING", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp3_01_main_hall",
-      "zh": "五層大賭廳裡，他得先靠五千籌碼在潮線桌上贏到兩萬，才能踏進藍廳，接近我們唯一的線人目標：七十一歲的范德堡夫人。",
+      "zh": "奧斯卡得先在大賭廳把五千籌碼贏到兩萬，藍廳才會請他進去，能帶他進晚宴的人都在那裡。",
       "en_draft": "Up in the Deck Five main hall, he has to turn five thousand chips into twenty thousand at the Tideline table just to earn a seat in the Blue Room, and reach our sole bridge to the dinner: seventy-one-year-old Countess Vanderbilt.",
       "en_final": "In the Deck Five main hall, he has to turn five thousand chips into twenty thousand at Tideline just to reach the Blue Room, and meet our bridge to the dinner: seventy-one-year-old Countess Vanderbilt.",
       "voice_direction": "Crisp operational stakes"
@@ -43,7 +43,7 @@
     {
       "id": "CH3_004", "scene": "SC3-00_OPENING", "branch": "main", "speaker": "MILO",
       "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp2_02_briefing_desk",
-      "zh": "艾達，剛才藍色筆記本封底滑出一張卡片，是提奧多寫的「牌桌上的奧斯卡」。另外袖扣攝影機接通了，我昨晚餵它認完一整副潮線牌，錨跟鷗它都認得。",
+      "zh": "艾達，提奧多的藍色筆記本裡掉出一張卡片。",
       "en_draft": "Ada, an index card just slipped out of the back of Teodor's blue notebook: 'Oscar at the Table.' Also, the cufflink camera is live. I trained it on a full Tideline deck last night; it knows anchors from gulls.",
       "en_final": "Ada, a card just slipped out of Teodor's blue notebook: 'Oscar at the Table.' And the cufflink camera is live. I trained it on a full Tideline deck last night. Knows anchors from gulls.",
       "voice_direction": "Earnest, slightly proud late-night tech energy"
@@ -52,7 +52,7 @@
     {
       "id": "CH3_005", "scene": "SC3-01_BOARD", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
-      "zh": "2304 室，我登船了。舷梯口的門房以前在安布拉大飯店跟我共事過。",
+      "zh": "2304 室，我上船了。登船口的行李員以前在安布拉飯店跟我共事過。",
       "en_draft": "Room 2304, I am aboard. The steward at the gangway used to work with me at the Grand Hotel Ambra.",
       "en_final": "Room 2304, I am aboard. The steward at the gangway used to work under me at the Ambra.",
       "voice_direction": "Warm, poised murmur over covert radio with distant jazz band tuning"
@@ -68,7 +68,7 @@
     {
       "id": "CH3_007", "scene": "SC3-01_BOARD", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
-      "zh": "他認出我給小費的手法。順口提了一句，今晚藍廳的發牌員叫努兒。",
+      "zh": "他認出我給小費的手法，還順口告訴我，今晚藍廳發牌的小姐叫努兒。",
       "en_draft": "He recognized how I palm a tip. Mentioned in passing that tonight's Blue Room dealer is named Noor.",
       "en_final": "He recognized how I fold a tip. Mentioned in passing that tonight's Blue Room dealer is named Noor.",
       "voice_direction": "Amused understatement"
@@ -84,7 +84,7 @@
     {
       "id": "CH3_009", "scene": "SC3-01_BOARD", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp2_01_meridian_ship",
-      "zh": "沒有人。所以他是個懂規矩的飯店人。",
+      "zh": "沒人問啊，所以我才說他是個懂規矩的行李員。",
       "en_draft": "Nobody. Which is why he is a proper hotel man.",
       "en_final": "Nobody. That is what makes a proper hotel man.",
       "voice_direction": "Faint proud smile"
@@ -92,7 +92,7 @@
     {
       "id": "CH3_010", "scene": "SC3-01_BOARD", "branch": "main", "speaker": "MILO",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "畫面進來了，辨識軟體已經就位。它昨晚學了一整晚，比我還用功。",
+      "zh": "袖扣攝影機的畫面進來了！我昨晚讓辨識軟體認了一整副潮線牌，它比我還用功。",
       "en_draft": "Feed is in, card tracker is armed. It studied all night, harder than I ever did.",
       "en_final": "Feed is clean, card tracker is armed. Studied all night, harder than I ever did.",
       "voice_direction": "Bright, light joke"
@@ -100,7 +100,7 @@
     {
       "id": "CH3_011", "scene": "SC3-01_BOARD", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_01_main_hall",
-      "zh": "進大賭廳了。一號、三號、五號桌有空位。等等，三號桌那個發牌員，綠圍巾。",
+      "zh": "我進大賭廳了，一號、三號、五號桌有空位……等一下，三號桌的發牌員是月台上圍綠圍巾的那位。",
       "en_draft": "Inside the main hall. Seats open at Tables One, Three, and Five. Hold on. The dealer at Table Three. Green scarf.",
       "en_final": "Inside the main hall. Open seats at Tables One, Three, and Five. Wait. The dealer at Table Three. Green scarf.",
       "voice_direction": "Dropping half a tone, alert"
@@ -108,7 +108,7 @@
     {
       "id": "CH3_012", "scene": "SC3-01_BOARD", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_01_main_hall",
-      "zh": "喬里・法爾克。",
+      "zh": "原來喬里・法爾克在這裡發牌。",
       "en_draft": "Jori Falk.",
       "en_final": "Jori Falk.",
       "voice_direction": "Instant recognition"
@@ -116,7 +116,7 @@
     {
       "id": "CH3_013", "scene": "SC3-01_BOARD", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "他昨天在月台上掉了一樣東西，我不想幫他想起是誰撿的。艾達，選哪一桌？",
+      "zh": "他昨晚掉了東西，我可不想讓他想起是誰撿走的。妳說，我坐哪一桌？",
       "en_draft": "He dropped something on the platform last night. I would rather not remind him who picked it up. Ada, which table?",
       "en_final": "He lost something on the platform last night. I would rather not jog his memory. Ada, which table?",
       "voice_direction": "Wry, calm inquiry"
@@ -124,7 +124,7 @@
     {
       "id": "CH3_014A", "scene": "SC3-01_BOARD", "branch": "table_5", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "五號桌，剛洗好的牌，見習發牌員。新人的桌子小費要給多一點，我坐下了。",
+      "zh": "新人的桌子，小費得給多一點，我就坐這裡了。",
       "en_draft": "Table Five, fresh shoe, apprentice dealer. You tip a little extra at a rookie's table. Taking my seat.",
       "en_final": "Table Five, fresh shoe, apprentice dealer. You tip a little extra at a rookie's table. Sitting down.",
       "voice_direction": "Smooth, courteous"
@@ -140,7 +140,7 @@
     {
       "id": "CH3_015B", "scene": "SC3-01_BOARD", "branch": "table_1", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "前面二十七張我們都沒看見，沒看見的牌跟還在盒子裡一樣。等她洗好新牌，我們再從第一張開始記。",
+      "zh": "前面發掉的牌我們一張都沒看見，沒看見的牌跟還在盒子裡一樣。等她洗好新牌，我們再從第一張開始記。",
       "en_draft": "We did not see the first twenty-seven cards, and unseen cards count the same as cards still in the shoe. Wait for the fresh shuffle, then we count from card one.",
       "en_final": "We missed the first twenty-seven cards, and unseen cards are as good as still in the shoe. Wait for the fresh shuffle, then we track from card one.",
       "voice_direction": "Crisp statistical clarity"
@@ -148,7 +148,7 @@
     {
       "id": "CH3_016B", "scene": "SC3-01_BOARD", "branch": "table_1", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "洗好牌了，剛好換班，五號桌那位見習發牌員走過來接手了。看來緣分躲不掉，我入座。",
+      "zh": "牌洗好了，剛好換班，接手的是五號桌那位見習發牌員。看來是躲不掉了，我坐下了。",
       "en_draft": "Fresh shoe, and a shift change. The apprentice dealer from Table Five just stepped in. Fate insists. Taking my seat.",
       "en_final": "Fresh shoe, and a shift change. The apprentice from Table Five just rotated over. Fate insists. Sitting down.",
       "voice_direction": "Light wry humour"
@@ -156,7 +156,7 @@
     {
       "id": "CH3_014C", "scene": "SC3-01_BOARD", "branch": "table_3", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "艾達，他絕對會記得。容我強烈建議五號桌，剛洗好的牌，我已經走過去了。",
+      "zh": "艾達，他一定會記得我。容我建議五號桌，我已經在往那邊走了。",
       "en_draft": "Ada, he will definitely remember. Permit me to strongly recommend Table Five, fresh shoe. I am already walking over.",
       "en_final": "Ada, he will remember. Permit me to strongly recommend Table Five, fresh shoe. I am already walking over.",
       "voice_direction": "Polite firm veto with dry humour"
@@ -165,7 +165,7 @@
     {
       "id": "CH3_017", "scene": "SC3-02_RULES", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "規則很簡單：莊家翻開一張牌當作潮，下一張比它大是漲、比它小是退、一樣大是平潮。坐這張桌每一手都要下，最低一百，她喊潮定手就得離開籌碼。",
+      "zh": "坐這張桌子，每一手都得下注，最低一百。發牌員喊「潮定」以後，手就不能再碰籌碼。",
       "en_draft": "Simple rules: the dealer flips a card as the tide. Next card higher is rise, lower is fall, same rank is tie. Sit here and you bet every hand, minimum one hundred, hands off once she calls tide set.",
       "en_final": "Simple rules: the dealer turns a card for the tide. Higher is rise, lower is fall, same is tie. Bet every hand, minimum a hundred, hands off at tide set.",
       "voice_direction": "Veteran salon briefing"
@@ -173,7 +173,7 @@
     {
       "id": "CH3_018", "scene": "SC3-02_RULES", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "換我。三十六張牌，一到九各四張。新牌的時候每一格期望值都是負的，押一百平均輸四塊三。",
+      "zh": "新牌的時候押哪一格都划不來，押一百平均要輸四塊三。",
       "en_draft": "My turn. Thirty-six cards, four of each rank one to nine. On a fresh shoe every single box is negative: bet a hundred, lose four dollars thirty on average.",
       "en_final": "My turn. Thirty-six cards, four each from one to nine. On a fresh shoe every bet is negative: put down a hundred, lose four thirty on average.",
       "voice_direction": "Clear, matter-of-fact analyst tone"
@@ -181,7 +181,7 @@
     {
       "id": "CH3_019", "scene": "SC3-02_RULES", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "那為什麼還有人玩？",
+      "zh": "那這一桌的人都是來做善事的嗎？",
       "en_draft": "Then why does anyone play?",
       "en_final": "Then why does anyone play?",
       "voice_direction": "Genuine playful curiosity"
@@ -189,7 +189,7 @@
     {
       "id": "CH3_020", "scene": "SC3-02_RULES", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "因為賠率表印死在絨布上不會動，但牌盒裡剩下的牌會變。",
+      "zh": "賠率表印在絨布上，一整晚都不會變，可是牌盒裡剩下的牌會變。",
       "en_draft": "Because the payout table is printed on the felt and never moves. The remaining cards do.",
       "en_final": "Because the payout table is printed on the felt. It never moves. The remaining cards do.",
       "voice_direction": "Quiet, sharp edge"
@@ -197,7 +197,7 @@
     {
       "id": "CH3_021", "scene": "SC3-02_RULES", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "前兩手我付座位費，一百押漲，妳專心看格子。平潮那一格賠十倍，那是觀光客的格子。",
+      "zh": "前兩手我自己出座位費，各押一百在漲，妳專心看格子就好。",
       "en_draft": "I will pay seat rent on the first two hands, a hundred on rise. You watch the grid. Tie pays ten to one; that is the tourist box.",
       "en_final": "I will pay seat rent on the first two hands, a hundred on rise. You watch the grid. Tie pays ten to one. That is the tourist box.",
       "voice_direction": "Smooth chip slide"
@@ -205,35 +205,67 @@
     {
       "id": "CH3_022", "scene": "SC3-02_RULES", "branch": "main", "speaker": "DEALER",
       "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp3_01_main_hall",
-      "zh": "潮定。開四，漲贏。下一手開一，死潮重翻。再翻一，又是死潮。新潮是七。",
+      "zh": "鷗四，押漲的贏。",
       "en_draft": "Tide set. Four, rise wins. Next hand draws one, dead tide, redraw. Another one, dead tide again. New tide is seven.",
       "en_final": "Tide set. Four, rise wins. Next card is a one, dead tide, redraw. Another one, dead tide again. New tide is seven.",
       "voice_direction": "Crisp table calls, slight youthful hurry"
     },
     {
+      "id": "CH3_022a", "scene": "SC3-02_RULES", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
+      "zh": "贏了十塊，還不夠我給她的小費。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH3_022b", "scene": "SC3-02_RULES", "branch": "round2", "speaker": "DEALER",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp3_01_main_hall",
+      "zh": "鷗一，押退的贏。潮是一，死潮，重翻。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH3_022c", "scene": "SC3-02_RULES", "branch": "round2", "speaker": "DEALER",
+      "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp3_01_main_hall",
+      "zh": "又是一，死潮，再翻一次。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
       "id": "CH3_023", "scene": "SC3-02_RULES", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "連續兩張死潮，發牌員今晚要被請喝一杯了。賭場裡沒有人不迷信，除了妳。",
+      "zh": "連開兩張死潮，今晚會有人請這位發牌員喝一杯。賭場裡人人都迷信，除了妳吧。",
       "en_draft": "Two dead tides in a row; someone owes the dealer a drink tonight. Everybody in a casino is superstitious, except you.",
       "en_final": "Two dead tides in a row. Somebody owes the dealer a drink tonight. Everyone in a casino is superstitious, except you.",
       "voice_direction": "Amused aside"
     },
     {
-      "id": "CH3_024", "scene": "SC3-02_RULES", "branch": "main", "speaker": "VERA",
+      "id": "CH3_024", "scene": "SC3-02_RULES", "branch": "retired_round2", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "兩張一、一張二、一張四都走了，大牌一張也沒少。現在潮是七，我來用 R 算算這一手是不是第一次翻正。",
-      "en_draft": "Two ones, a two, and a four are gone, and not a single high card has left the shoe. Tide is seven. Let me run R and check if this is our first positive edge.",
-      "en_final": "Two ones, a two, and a four are gone, and not a single high card has left. Tide is seven. Let me check in R if this is our first positive edge.",
-      "voice_direction": "Locked in, fingers on keyboard"
+      "zh": "兩張一、一張二、一張四都走了，大牌一張也沒少。現在潮是七。先別押，等我數一下。",
+      "en_draft": "Two ones, a two and a four are gone, and not one high card has left. Tide is seven. Hold your bet. Let me count.",
+      "en_final": null,
+      "voice_direction": "Locked in, eyes on the grid"
     },
 
     {
-      "id": "CH3_025", "scene": "SC3-02_H3", "branch": "main", "speaker": "VERA",
-      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "翻正了，每押一百期望贏八塊一。八和九八張牌全還在，賠三倍，值得押一點。",
-      "en_draft": "It turned positive, plus eight point one per hundred. All eight eights and nines are still in the shoe at three to one. Worth a small stake.",
-      "en_final": "Positive edge, plus eight point one per hundred. All eight eights and nines are still left, paying three to one. Worth a small stake.",
-      "voice_direction": "Crisp certainty"
+      "id": "CH3_024B", "scene": "SC3-02_H3", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_01_main_hall",
+      "zh": "我等妳，不過發牌員的手已經放在牌盒上了。",
+      "en_draft": "Count. The dealer already has her hand on the shoe.",
+      "en_final": null,
+      "voice_direction": "Murmur into the cuff"
+    },
+    {
+      "id": "CH3_025", "scene": "SC3-02_H3", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_01_main_hall",
+      "zh": "看好了嗎？押哪一邊、押多少，妳說了算。",
+      "en_draft": "Done counting? Which side and how much. Your call.",
+      "en_final": null,
+      "voice_direction": "Low, lips barely moving, waiting"
     },
     {
       "id": "CH3_026", "scene": "SC3-02_H3", "branch": "main", "speaker": "OSCAR",
@@ -244,31 +276,72 @@
       "voice_direction": "Raised eyebrow, polite compliance"
     },
     {
+      "id": "CH3_026D", "scene": "SC3-02_H3", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_01_main_hall",
+      "zh": "押退啊……妳這是在幫我買公債吧。",
+      "en_draft": "Ebb under a seven. Safe as a government bond.",
+      "en_final": null,
+      "voice_direction": "Amused compliance"
+    },
+    {
+      "id": "CH3_026T", "scene": "SC3-02_H3", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_01_main_hall",
+      "zh": "押平潮？那可是觀光客才押的格子，好吧，聽妳的。",
+      "en_draft": "The tie? That is the tourists' square. Fine. Your call.",
+      "en_final": null,
+      "voice_direction": "Raised eyebrow"
+    },
+    {
       "id": "CH3_027", "scene": "SC3-02_H3", "branch": "loss_normal", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "開出鑰三，輸了。這就叫值得押一點？",
-      "en_draft": "Key three. Lost. So this is what 'worth a small stake' looks like.",
-      "en_final": "Key three. Lost. So that is what 'worth a small stake' looks like.",
-      "voice_direction": "Dry deadpan tease"
+      "zh": "這手輸了，沒關係，下一手還是照妳說的押。",
+      "en_draft": "Key three. We lose.",
+      "en_final": null,
+      "voice_direction": "Flat, no blame"
     },
     {
       "id": "CH3_027B", "scene": "SC3-02_H3", "branch": "loss_big", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp3_01_main_hall",
-      "zh": "開出鑰三。艾達，妳剛才那句「值得押一點」，學費有點貴。",
-      "en_draft": "Key three. Ada, your version of 'worth a small stake' was rather expensive.",
-      "en_final": "Key three. Ada, your version of 'worth a small stake' was rather pricey.",
-      "voice_direction": "Wry wince watching a tall stack swept away"
+      "zh": "這一注可不小啊，不過，下一手還是照妳說的押。",
+      "en_draft": "Key three. We lose, and that was not a small bet.",
+      "en_final": null,
+      "voice_direction": "Dry, no blame"
     },
     {
-      "id": "CH3_028", "scene": "SC3-02_H3", "branch": "main", "speaker": "VERA",
-      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "十次裡本來就輸七次的注，這只是那七次之一。下一手潮是三，漲，七成。",
-      "en_draft": "It loses seven times out of ten by design; this was one of the seven. Next tide is three. Rise, seventy percent.",
-      "en_final": "It loses seven times in ten by design. That was one of the seven. Next tide is three. Rise, seventy percent.",
-      "voice_direction": "Unfazed, moving straight to next card"
+      "id": "CH3_027D", "scene": "SC3-02_H3", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_01_main_hall",
+      "zh": "贏是贏了，不過贏得不多，剛好夠付剛才的座位費。",
+      "en_draft": "Key three. Ebb wins. It pays little. Enough to cover the seat fee.",
+      "en_final": null,
+      "voice_direction": "Pleasant"
     },
     {
-      "id": "CH3_029", "scene": "SC3-02_H4", "branch": "main", "speaker": "OSCAR",
+      "id": "CH3_027H", "scene": "SC3-02_H3", "branch": "first_tie_half", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
+      "zh": "平潮，我們押的這邊只被收走一半，這是這張桌子的規矩。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
+      "id": "CH3_028", "scene": "SC3-02_H4", "branch": "main", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_01_main_hall",
+      "zh": "欸，妳都沒碰鍵盤，桌上的數字自己換了耶。",
+      "en_draft": "New tide is three. Hey, you did not touch the keyboard and the numbers changed by themselves.",
+      "en_final": null,
+      "voice_direction": "Leaning in over her shoulder, mouth full"
+    },
+    {
+      "id": "CH3_028W", "scene": "SC3-02_H4", "branch": "tide_hardcoded", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_01_main_hall",
+      "zh": "欸，潮已經換了，可是妳的程式亮的還是剛才那幾張牌耶。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH3_029", "scene": "SC3-02_H4", "branch": "retired_round2", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_01_main_hall",
       "zh": "艾達，等一下。",
       "en_draft": "Ada. Hold on.",
@@ -276,7 +349,7 @@
       "voice_direction": "Low, gentle caution"
     },
     {
-      "id": "CH3_030", "scene": "SC3-02_H4", "branch": "main", "speaker": "VERA",
+      "id": "CH3_030", "scene": "SC3-02_H4", "branch": "retired_round2", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_01_main_hall",
       "zh": "怎麼了？",
       "en_draft": "What is it?",
@@ -284,7 +357,7 @@
       "voice_direction": "Quick check"
     },
     {
-      "id": "CH3_031", "scene": "SC3-02_H4", "branch": "main", "speaker": "OSCAR",
+      "id": "CH3_031", "scene": "SC3-02_H4", "branch": "retired_round2", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
       "zh": "在賭桌上不說「成」。萬一耳機漏音，「七成」這兩個字整個賭廳的保全都聽得懂。",
       "en_draft": "Never say 'percent' at a table. If an earpiece bleeds, every floor guard in this hall knows what 'seventy percent' means.",
@@ -292,7 +365,15 @@
       "voice_direction": "Smooth trade craft"
     },
     {
-      "id": "CH3_032", "scene": "SC3-02_H4", "branch": "main", "speaker": "VERA",
+      "id": "CH3_031N", "scene": "SC3-02_H4", "branch": "retired_round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_01_main_hall",
+      "zh": "以後跟我報把握，別說「幾成」。萬一耳機漏音，這兩個字整個賭廳的保全都聽得懂。",
+      "en_draft": "When you tell me how sure you are, never say \"percent\". If the earpiece leaks, every guard in this hall knows that word.",
+      "en_final": null,
+      "voice_direction": "Patient, teaching"
+    },
+    {
+      "id": "CH3_032", "scene": "SC3-02_H4", "branch": "retired_round2", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
       "zh": "那說什麼？",
       "en_draft": "Then what do I say?",
@@ -300,7 +381,7 @@
       "voice_direction": "Practical"
     },
     {
-      "id": "CH3_033", "scene": "SC3-02_H4", "branch": "main", "speaker": "OSCAR",
+      "id": "CH3_033", "scene": "SC3-02_H4", "branch": "retired_round2", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
       "zh": "報一個數字就好。",
       "en_draft": "Just give me a single digit.",
@@ -308,7 +389,7 @@
       "voice_direction": "Easy smile"
     },
     {
-      "id": "CH3_034", "scene": "SC3-02_H4", "branch": "main", "speaker": "VERA",
+      "id": "CH3_034", "scene": "SC3-02_H4", "branch": "retired_round2", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
       "zh": "好。漲，七。",
       "en_draft": "Right. Rise. Seven.",
@@ -316,7 +397,40 @@
       "voice_direction": "Crisp, adopting the new shorthand"
     },
     {
-      "id": "CH3_035", "scene": "SC3-02_M1", "branch": "main", "speaker": "OSCAR",
+      "id": "CH3_034N", "scene": "SC3-02_H4", "branch": "retired_round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
+      "zh": "好。只報數字。",
+      "en_draft": "Fine. Numbers only.",
+      "en_final": null,
+      "voice_direction": "Adopting it"
+    },
+    {
+      "id": "CH3_031R", "scene": "SC3-02_H4", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_01_main_hall",
+      "zh": "提奧多以前都要我報一個數字，換我問妳，這一手妳有幾成把握？",
+      "en_draft": "From now on, when I ask how sure you are, just give me a number.",
+      "en_final": null,
+      "voice_direction": "Low, almost offhand"
+    },
+    {
+      "id": "CH3_032R", "scene": "SC3-02_H4", "branch": "retired_round2", "speaker": "VERA",
+      "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
+      "zh": "怕人聽見？",
+      "en_draft": "Afraid someone will hear?",
+      "en_final": null,
+      "voice_direction": "Dry, a half-smile"
+    },
+    {
+      "id": "CH3_033R", "scene": "SC3-02_H4", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
+      "zh": "好，提奧多報數字從來沒這麼乾脆過。",
+      "en_draft": "Mm. The gentleman next to me was nodding along just now.",
+      "en_final": null,
+      "voice_direction": "Wry, under his breath"
+    },
+
+    {
+      "id": "CH3_035", "scene": "SC3-02_M1", "branch": "retired_round2", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
       "zh": "七。我喜歡這個數字，很有禮貌。接下來幾手照妳的常規走。",
       "en_draft": "Seven. I like that number, very polite. Next few hands on your rhythm.",
@@ -324,9 +438,25 @@
       "voice_direction": "Relaxed flow as montage hands play"
     },
     {
+      "id": "CH3_035N", "scene": "SC3-02_M1", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_01_main_hall",
+      "zh": "接下來幾手我就照妳程式算的押，妳先喘口氣吧。",
+      "en_draft": "Good. The next few hands, we follow your routine.",
+      "en_final": null,
+      "voice_direction": "Settling in"
+    },
+    {
+      "id": "CH3_035Q", "scene": "SC3-02_M1", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_01_main_hall",
+      "zh": "先問一句，桌上寫了中的機率，可是押一百平均能賺多少，那一格還空著。",
+      "en_draft": "Before the routine, one question. Your program tells me whether it rises. It does not tell me what a hundred earns on average.",
+      "en_final": null,
+      "voice_direction": "Practical"
+    },
+    {
       "id": "CH3_036", "scene": "SC3-02_M1", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "小姐，多推了一枚一百過來，還給妳。艾達，見習生剛剛算錯了一百，我退回去了。",
+      "zh": "小姐，妳多推了一枚給我。艾達，見習生剛才多賠了一百，我推回去了。",
       "en_draft": "Miss, one extra hundred chip here, back to you. Ada, the rookie overpaid by a hundred; I pushed it back.",
       "en_final": "Miss, one extra hundred chip here, back to you. Ada, the rookie overpaid by a hundred. I slid it back.",
       "voice_direction": "Gentle to dealer, quiet aside to Ada"
@@ -342,7 +472,7 @@
     {
       "id": "CH3_038", "scene": "SC3-02_M1", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "因為明天她會被扣薪水，而且她會記得是誰還的。我們籌碼正往對的方向走。",
+      "zh": "明天她會被扣薪水，而且她會記得是誰還的。",
       "en_draft": "Because they dock her pay tomorrow, and she will remember who gave it back. Our stack is heading the right way.",
       "en_final": "Because they dock her pay tomorrow, and she will remember who returned it. Our stack is moving the right way.",
       "voice_direction": "Quiet warmth, signature concierge grace"
@@ -351,7 +481,7 @@
     {
       "id": "CH3_039", "scene": "SC3-03_H8", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_01_main_hall",
-      "zh": "等等，第八手潮是五。艾達，這一手我想押退，押一千。",
+      "zh": "等一下，這一手我想押退，押一千。",
       "en_draft": "Wait, hand eight, tide is five. Ada, I want fall on this one, for a thousand.",
       "en_final": "Wait. Hand eight, tide is five. Ada, I want fall on this one, for a thousand.",
       "voice_direction": "Focused, leaning in"
@@ -359,7 +489,7 @@
     {
       "id": "CH3_040", "scene": "SC3-03_H8", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_01_main_hall",
-      "zh": "理由？我這邊顯示漲才是正期望值，退是負的。",
+      "zh": "為什麼？我這邊算出來，押退是虧的。",
       "en_draft": "Reason? My screen shows rise is positive and fall is negative.",
       "en_final": "Why? My screen shows rise is positive and fall is negative.",
       "voice_direction": "Crisp check"
@@ -367,7 +497,7 @@
     {
       "id": "CH3_041", "scene": "SC3-03_H8", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_01_main_hall",
-      "zh": "發牌員很緊張。樓面主管剛站到她身後，她的手一直在抖，她怕這把莊家賠大錢。",
+      "zh": "這位見習發牌員很緊張，樓面主管剛站到她後面，她的手一直在抖。",
       "en_draft": "The dealer is nervous. The floor boss just stepped behind her, her hands are shaking, she is afraid the house takes a big hit.",
       "en_final": "The dealer is nervous. The floor boss stepped right behind her, her hands are shaking. She is afraid the house takes a hit.",
       "voice_direction": "Confident field read, triggering CH2 Partner Card 'nervous = 1.5x'"
@@ -375,7 +505,7 @@
     {
       "id": "CH3_042A", "scene": "SC3-03_H8", "branch": "h8_A", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "她緊張是真的，判讀卡也承認你看得準。但牌是洗牌機排好的，她只是翻開，牌不知道她緊張。押漲八百。",
+      "zh": "她是真的緊張，可是牌是洗牌機排好的，她只負責翻。",
       "en_draft": "She is nervous, and the card backs your read. But the shuffler set the deck, she only turns it. The cards do not know she is nervous. Eight hundred on rise.",
       "en_final": "She is nervous, and your card backs the read. But the shuffler set the deck. She only flips it. The cards do not know she is nervous. Eight hundred on rise.",
       "voice_direction": "Firm, lucid reasoning"
@@ -383,7 +513,7 @@
     {
       "id": "CH3_043A", "scene": "SC3-03_H8", "branch": "h8_A", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp3_01_main_hall",
-      "zh": "開出鑰四，退贏了。八百沒了。緊張的發牌員。",
+      "zh": "妳看吧，我就說她很緊張。",
       "en_draft": "Key four, fall won. Eight hundred gone. Nervous dealer.",
       "en_final": "Key four, fall wins. Eight hundred gone. Nervous dealer.",
       "voice_direction": "Dry, pointed sigh"
@@ -391,7 +521,7 @@
     {
       "id": "CH3_044A", "scene": "SC3-03_H8", "branch": "h8_A", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "你看對了她，沒看對牌。這次結果剛好一樣，但好決定本來就不保證每一把都贏。",
+      "zh": "你看對了她，這我承認。",
       "en_draft": "You read her right, not the cards. Same outcome this once, but a sound decision never promises every single flip.",
       "en_final": "You read her, not the cards. Same outcome this once, but a sound decision never promises every flip.",
       "voice_direction": "Steady, unshaken"
@@ -399,7 +529,7 @@
     {
       "id": "CH3_042B", "scene": "SC3-03_H8", "branch": "h8_B", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "三百押退？妳好小氣，艾達。開出鑰四，贏了三百。我早就說了。",
+      "zh": "贏是贏了，可惜妳只讓我押那一點點。",
       "en_draft": "Three hundred on fall? Stingy, Ada. Key four, won three hundred. Told you.",
       "en_final": "Three hundred on fall? Stingy, Ada. Key four, won three hundred. Told you.",
       "voice_direction": "Playful triumph"
@@ -407,7 +537,7 @@
     {
       "id": "CH3_042C", "scene": "SC3-03_H8", "branch": "h8_C", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "一千押退，開出鑰四，贏了一千。艾達，偶爾聽我的也不錯吧？",
+      "zh": "艾達，偶爾聽我的也不錯吧？",
       "en_draft": "A thousand on fall, key four, won a thousand. Ada, listening to me now and then pays off, does it not?",
       "en_final": "A thousand on fall, key four, won a thousand. Ada, trusting me now and then pays off, does it not?",
       "voice_direction": "Smug, affectionate chuckle"
@@ -415,7 +545,7 @@
     {
       "id": "CH3_044BC", "scene": "SC3-03_H8", "branch": "h8_BC", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "我聽了，但我還是不同意。那是張四幫了你，不是她的手。",
+      "zh": "我還是不同意，是那張牌幫了你，不是她的手。",
       "en_draft": "I listened, and I still disagree. That four helped you, not her hands.",
       "en_final": "I listened, and I still disagree. The four helped you, not her hands.",
       "voice_direction": "Dry amusement"
@@ -424,13 +554,13 @@
     {
       "id": "CH3_045", "scene": "SC3-03_H11", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "第十一手潮是六。艾達，平潮那一格賠十倍，我左手邊剛坐下一位熟面孔老先生，以前每年十二月住安布拉 207 號房，波特酒不加冰。",
-      "en_draft": "Hand eleven, tide is six. Ada, tie pays ten to one. And a familiar older gentleman just sat on my left; used to stay in Room 207 at the Ambra every December, port with no ice.",
-      "en_final": "Hand eleven, tide is six. Ada, tie pays ten to one. And an old guest just sat on my left. Room 207 at the Ambra every December, port without ice.",
+      "zh": "艾達，我左手邊剛坐下一位老先生，以前每年十二月都住安布拉飯店。他把籌碼和一本小筆記本拿出來了，在等我押哪一邊。",
+      "en_draft": "Hand eleven, tide is six. Ada, a familiar older gentleman just sat down on my left; he used to stay in Room 207 at the Ambra every December, port with no ice. He has his chips out, waiting to see where mine go.",
+      "en_final": null,
       "voice_direction": "Warm nostalgic aside"
     },
     {
-      "id": "CH3_046", "scene": "SC3-03_H11", "branch": "main", "speaker": "VERA",
+      "id": "CH3_046", "scene": "SC3-03_H11", "branch": "retired_round2", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
       "zh": "等等，這一手漲和平潮的期望值都是正的，而且平潮期望值更高。但先別急著押平潮，我算一下凱利比例再決定。",
       "en_draft": "Hold on. Both rise and tie have positive expected value here, and tie is even higher. Do not jump on tie yet; let me compute the Kelly fraction first.",
@@ -438,9 +568,17 @@
       "voice_direction": "Sharp analytical pause"
     },
     {
+      "id": "CH3_046R", "scene": "SC3-03_H11", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_01_main_hall",
+      "zh": "他連我押多少都會照抄，這一手妳還要押那麼多嗎？",
+      "en_draft": "He copies even the size of my bets. Do you still want this much on it?",
+      "en_final": null,
+      "voice_direction": "Quiet, a real question"
+    },
+    {
       "id": "CH3_047", "scene": "SC3-03_H11", "branch": "main", "speaker": "OLDMAN",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "年輕人，你長得好面熟，還挺會贏的。這把押漲贏得真漂亮，下一把我也跟你押！",
+      "zh": "年輕人，你長得真面熟。以後你押哪一邊，我就跟著押哪一邊！",
       "en_draft": "Young man, you look remarkably familiar, and you play sharp. What a clean win on rise! Next hand I am riding with you!",
       "en_final": "Young man, you look awfully familiar, and you play sharp. Clean hit on rise! Next hand I am riding with you!",
       "voice_direction": "Hearty, jovial European elder"
@@ -448,7 +586,7 @@
     {
       "id": "CH3_048A", "scene": "SC3-03_H11", "branch": "oldman_A", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "他把退休金推在我左手邊，我在右手邊押局裡的錢。說實話，我比較緊張的是左邊。",
+      "zh": "他把退休金推在我左手邊，我在右手邊押局裡的錢，說實話，我比較擔心左邊那一疊。",
       "en_draft": "He is staking his pension on my left while I stake bureau money on my right. Frankly, the left side makes me far more nervous.",
       "en_final": "He is betting his pension on my left while I bet bureau money on my right. Frankly, the left worries me more.",
       "voice_direction": "Gentle comic tension"
@@ -456,7 +594,7 @@
     {
       "id": "CH3_048B", "scene": "SC3-03_H11", "branch": "oldman_B", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "我婉轉跟他說賭運借不得，他嘟囔著坐回隔壁四號桌了。說來奇怪，我竟然有點想念他。",
+      "zh": "我跟他說賭運是借不來的，他嘟囔了兩句，還是坐在我旁邊自己押。",
       "en_draft": "I gently told him luck cannot be borrowed. He grumbled off to Table Four. Oddly enough, I miss him already.",
       "en_final": "I told him luck cannot be borrowed. He grumbled over to Table Four. Oddly, I miss him already.",
       "voice_direction": "Soft affectionate smile"
@@ -464,15 +602,16 @@
     {
       "id": "CH3_048C", "scene": "SC3-03_H11", "branch": "oldman_C", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "他本子上記的是「漲、漲、退、漲」？他記的是漲退，我記的是剩下的牌。既然他每年都來，那他的系統大概是每年輸一點。",
+      "zh": "他記的是每一手開漲還是開退，我記的是牌盒裡還剩哪些牌。",
       "en_draft": "His notebook tracks rise, rise, fall, rise? He tracks directions; I track the remaining cards. If he comes back every year, his system loses a little every year.",
       "en_final": "His notebook logs rise, rise, fall, rise? He tracks directions. I track the cards. If he comes back every year, his system loses a little every year.",
       "voice_direction": "Crisp dry wit"
     },
+
     {
       "id": "CH3_049", "scene": "SC3-03_H13", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "第十三手開鑰八，又拿下一大筆！先生，請鬆手，我不是您的孫子。艾達，桌邊圍了一圈人，藍廳的接待在欄杆邊看我們了。",
+      "zh": "先生，請鬆手，我不是您孫子……艾達，桌邊圍了一圈人，藍廳的接待也在欄杆邊看我們。",
       "en_draft": "Hand thirteen, key eight, another big stack! Sir, please, I am not your grandson. Ada, we drew a crowd, and the Blue Room hostess is watching from the rail.",
       "en_final": "Hand thirteen, key eight, another big win! Sir, please, I am not your grandson. Ada, we drew a crowd, and the Blue Room hostess is watching.",
       "voice_direction": "Startled polite laughter, then quiet briefing"
@@ -481,7 +620,7 @@
     {
       "id": "CH3_050", "scene": "SC3-03_TAP", "branch": "main", "speaker": "MILO",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_01_main_hall",
-      "zh": "糟了，第十四手開牌那一秒老先生整個人探過來，袖扣鏡頭全被西裝遮住了！辨識軟體認得錨跟鷗，不認得粗花呢！",
+      "zh": "糟了，開牌那一秒老先生整個人探過來，鏡頭全被他的西裝擋住了！辨識軟體認得潮線牌，可不認得粗花呢！",
       "en_draft": "Uh oh, the old gentleman leaned right across the cufflink on hand fourteen! The tracker knows anchors and gulls, not tweed!",
       "en_final": "Uh oh, the old guy leaned right over the cufflink on hand fourteen! The tracker knows anchors and gulls, not tweed!",
       "voice_direction": "Flustered, funny urgency"
@@ -497,24 +636,32 @@
     {
       "id": "CH3_050C_OK", "scene": "SC3-03_TAP", "branch": "tap_ok", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "妳數對了，是二。我差點多敲一下，那杯香檳是真的不夠冰。",
+      "zh": "妳數對了，我剛才差點多敲一下，那杯香檳是真的不夠冰。",
       "en_draft": "You counted right, it is a two. I nearly tapped a third time; the champagne genuinely was warm.",
       "en_final": "You counted right, it is a two. I nearly tapped a third time. The champagne really was warm.",
       "voice_direction": "Amused whisper"
     },
     {
-      "id": "CH3_050C_ERR", "scene": "SC3-03_TAP", "branch": "tap_err", "speaker": "OSCAR",
+      "id": "CH3_050C_ERR", "scene": "SC3-03_TAP", "branch": "retired_round2", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
       "zh": "老先生坐回去了，鏡頭拍到桌上是二。艾達，我敲了兩下，妳回頭該檢查一下耳機，或是我的戒指。",
       "en_draft": "He sat back down, camera sees a two. Ada, I tapped twice. Check your headset later, or my ring.",
       "en_final": "He sat back down. Camera shows a two. Ada, I tapped twice. Check your headset later, or my ring.",
       "voice_direction": "Gentle teasing correction"
     },
+    {
+      "id": "CH3_050M", "scene": "SC3-03_TAP", "branch": "tap_wrong_cam_back", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_01_main_hall",
+      "zh": "鏡頭回來了！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
 
     {
-      "id": "CH3_051", "scene": "SC3-03_H20", "branch": "main", "speaker": "VERA",
-      "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_02_eight_nine",
-      "zh": "三跟四全出完了。第二十手潮是八，剩十四張牌裡，四張九一張都沒走。奧斯卡，在八上面押漲。",
+      "id": "CH3_051", "scene": "SC3-03_H20", "branch": "main", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_02_eight_nine",
+      "zh": "這一手桌邊的人全押退，老先生也是。",
       "en_draft": "Threes and fours are completely gone. Hand twenty, tide is eight. Fourteen cards left, and all four nines are still in the shoe. Oscar, bet rise on an eight.",
       "en_final": "Threes and fours are all gone. Hand twenty, tide is eight. Fourteen cards left, all four nines still in there. Oscar, bet rise on an eight.",
       "voice_direction": "Electric, tightly controlled adrenaline"
@@ -522,15 +669,47 @@
     {
       "id": "CH3_051B", "scene": "SC3-03_H20", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_02_eight_nine",
-      "zh": "在八上面押漲？韋斯特霍姆先生把籌碼縮回去了，整個桌邊都在看我。給個讓我點頭的理由。",
+      "zh": "在八上面押漲？整桌的人都在看我，給我一個點頭的理由吧。",
       "en_draft": "Bet rise on an eight? Mr. Westerholm just pulled his chips back, and the whole table is staring. Give me a reason to push them in.",
       "en_final": "Rise on an eight? Westerholm just pulled his chips back, and the whole table is staring. Give me a reason.",
       "voice_direction": "Hushed tension"
     },
     {
+      "id": "CH3_051P1", "scene": "SC3-03_H20", "branch": "point_nines", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_02_eight_nine",
+      "zh": "妳是說那幾張九都還在牌盒裡？好，我押。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH3_051P2", "scene": "SC3-03_H20", "branch": "point_payout", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_02_eight_nine",
+      "zh": "中了賠這麼多啊……好，我押。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH3_051P3", "scene": "SC3-03_H20", "branch": "no_reason", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_02_eight_nine",
+      "zh": "不解釋啊？那方向妳定，大小我來，就押五百。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH3_051Q", "scene": "SC3-03_H20", "branch": "round2", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_02_eight_nine",
+      "zh": "艾達，妳是不是緊張到不敢呼吸了？",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
       "id": "CH3_051C", "scene": "SC3-03_H20", "branch": "h20_win", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_02_eight_nine",
-      "zh": "鑰九！七倍進帳！小姐，這張現金給妳當小費，籌碼是局裡的，小費是我的。艾達，我記住了，三賠七是好東西。",
+      "zh": "小姐，這給妳當小費。",
       "en_draft": "Key nine! Seven to one! Miss, cash from my pocket for you; the chips belong to the bureau, the tip is mine. Ada, noted: three paying seven is a wonderful thing.",
       "en_final": "Key nine! Seven to one! Miss, cash from my pocket for you. Chips are the bureau's, tip is mine. Ada, noted: three paying seven is a fine thing.",
       "voice_direction": "Exhilarated relief masked by impeccable manners"
@@ -538,11 +717,12 @@
     {
       "id": "CH3_051D", "scene": "SC3-03_H20", "branch": "h20_skip", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp3_02_eight_nine",
-      "zh": "開出鑰九，老先生拿筆記本拍自己額頭。我們剛才跟他一樣，沒敢跟。",
+      "zh": "老先生拿筆記本拍了一下自己的額頭，我們剛才也跟他一樣沒敢押。",
       "en_draft": "Key nine. The old man just slapped his forehead with his notebook. We hesitated right alongside him.",
       "en_final": "Key nine. The old man just slapped his forehead with his notebook. We blinked right alongside him.",
       "voice_direction": "Wry rueful sigh"
     },
+
     {
       "id": "CH3_051E", "scene": "SC3-03_H21", "branch": "reached_20k", "speaker": "HOSTESS",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_01_main_hall",
@@ -571,7 +751,7 @@
     {
       "id": "CH3_052", "scene": "SC3-04_ROCHE", "branch": "main", "speaker": "ROCHE",
       "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_03_roche_door_crimson",
-      "zh": "等等。我們是不是在哪裡見過？",
+      "zh": "等一下，我們是不是在哪裡見過？",
       "en_draft": "Hold on. Have we met somewhere before?",
       "en_final": "One moment. Have we met somewhere before?",
       "voice_direction": "Velvet-cold, unhurried pause in a quiet carpeted corridor"
@@ -595,7 +775,7 @@
     {
       "id": "CH3_054", "scene": "SC3-04_ROCHE", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp3_03_roche_door_crimson",
-      "zh": "艾達，那就是卡西米爾・羅許。他以前在安布拉住過 412 號房，一住就是十一年。",
+      "zh": "艾達，剛才開門的那位就是羅許。",
       "en_draft": "Ada, that was Casimir Roche. He stayed in Room 412 at the Ambra for eleven years.",
       "en_final": "Ada, that was Casimir Roche. He kept Room 412 at the Ambra for eleven years.",
       "voice_direction": "Barely audible breath after stepping past him"
@@ -603,7 +783,7 @@
     {
       "id": "CH3_054A", "scene": "SC3-04_ROCHE", "branch": "roche_A", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_03_roche_door_crimson",
-      "zh": "他現在想不起來。這樣比較好。我進藍廳了。",
+      "zh": "他現在還想不起來，這樣比較好，我進藍廳了。",
       "en_draft": "He cannot place me yet. Better that way. Entering the Blue Room.",
       "en_final": "He cannot place me yet. Better that way. Entering the Blue Room.",
       "voice_direction": "Steadying himself"
@@ -611,7 +791,7 @@
     {
       "id": "CH3_054B", "scene": "SC3-04_ROCHE", "branch": "roche_B", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_03_roche_door_crimson",
-      "zh": "我把「22:45 羅許，藍廳門口」寫進今晚紀錄了。穩住呼吸，進去吧。",
+      "zh": "記下來了，你先穩住呼吸再進去吧。",
       "en_draft": "Logged '22:45 Roche, Blue Room door' in tonight's record. Steady breath. Go on in.",
       "en_final": "Logged '22:45 Roche, Blue Room door' into the record. Steady breath. Go on in.",
       "voice_direction": "Calm anchor over the wire"
@@ -619,7 +799,7 @@
     {
       "id": "CH3_054C", "scene": "SC3-04_ROCHE", "branch": "roche_C", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_03_roche_door_crimson",
-      "zh": "謝謝妳留這三秒讓我喘口氣。門關上了，我進來了。",
+      "zh": "謝謝妳讓我喘口氣，門關上了，我進來了。",
       "en_draft": "Thank you for the three seconds of quiet. Door is shut. I am in.",
       "en_final": "Thank you for the three seconds of quiet. Door is shut. I am in.",
       "voice_direction": "Deep, appreciative exhale"
@@ -628,7 +808,7 @@
     {
       "id": "CH3_055", "scene": "SC3-05_BLUE_INTRO", "branch": "main", "speaker": "VDB",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
-      "zh": "林德先生，卡西米爾說你今晚在外面贏得很熱鬧。請坐。",
+      "zh": "林德先生，卡西米爾說你今晚在外面贏得很熱鬧，請坐。",
       "en_draft": "Mr. Lind. Casimir tells me you won quite loudly out there tonight. Do sit down.",
       "en_final": "Mr. Lind. Casimir tells me you won rather loudly out there tonight. Please, sit.",
       "voice_direction": "Cultured, amused 71yo aristocrat"
@@ -636,7 +816,7 @@
     {
       "id": "CH3_055B", "scene": "SC3-05_BLUE_INTRO", "branch": "missed_20k", "speaker": "VDB",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
-      "zh": "林德先生，卡西米爾說你今晚在外面很有風度，特地請我見見你。請坐。",
+      "zh": "林德先生，卡西米爾說你今晚在外面很有風度，特地請我見見你，請坐。",
       "en_draft": "Mr. Lind. Casimir says you carried yourself with grace out there tonight and asked me to meet you. Please sit.",
       "en_final": "Mr. Lind. Casimir says you kept admirable poise out there and asked me to meet you. Please, sit.",
       "voice_direction": "Polite, assessing curiosity"
@@ -644,7 +824,7 @@
     {
       "id": "CH3_056A", "scene": "SC3-05_BLUE_INTRO", "branch": "tie_crimson", "speaker": "VDB",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
-      "zh": "酒紅絲質領帶。我丈夫以前只在決心要贏的晚上繫這個顏色。不過他很少贏。",
+      "zh": "酒紅色的絲質領帶啊，我丈夫以前只在決心要贏的晚上繫這個顏色，不過他很少贏。",
       "en_draft": "Burgundy silk tie. My husband only wore that colour on nights he meant to win. Though he rarely did.",
       "en_final": "Burgundy silk. My husband only wore that shade on nights he meant to win. Though he rarely did.",
       "voice_direction": "Dry, sparkling aristocratic wit"
@@ -652,7 +832,7 @@
     {
       "id": "CH3_056B", "scene": "SC3-05_BLUE_INTRO", "branch": "tie_navy", "speaker": "VDB",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
-      "zh": "深藍針織領帶。很少有人敢穿深藍進藍廳，會跟牆壁撞色。",
+      "zh": "深藍色的針織領帶啊，很少有人敢穿深藍色進藍廳，會跟牆壁撞色的。",
       "en_draft": "Navy knit tie. Few men dare wear deep blue into the Blue Room; you blend into the walls.",
       "en_final": "Navy knit. Few men dare wear deep blue into the Blue Room. You match the walls.",
       "voice_direction": "Amused observation"
@@ -668,7 +848,7 @@
     {
       "id": "CH3_057", "scene": "SC3-05_BLUE_INTRO", "branch": "main", "speaker": "VDB",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
-      "zh": "藍廳對潮規矩簡單：客人喊漲或退，主人接另一邊。每四手加一次注，一千、兩千、三千，這是我丈夫的規矩。他人在老家墓園裡，以前喊潮喊得很差。",
+      "zh": "藍廳的規矩很簡單，客人喊漲或退，我接另一邊，每四手加一次注，一千、兩千、三千。這是我丈夫定的，他以前喊潮喊得很差。",
       "en_draft": "Blue Room rules are simple: guest calls rise or fall, host takes the other side. Stakes climb every four hands: one thousand, two, three. My husband's rule. He rests in the family cemetery; he called terribly.",
       "en_final": "Blue Room rules are simple: guest calls rise or fall, host takes the other side. Stakes rise every four hands: one thousand, two, three. My husband's rule. He is in the cemetery back home; he called terribly.",
       "voice_direction": "Crisp, unapologetic humour"
@@ -676,7 +856,7 @@
     {
       "id": "CH3_058", "scene": "SC3-05_BLUE_INTRO", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_04_blue_room",
-      "zh": "艾達，我想輸。她是拍賣買家，買家能帶一位客人進船長晚宴。想讓她主動邀我，我得輸給她，而且要輸得像個紳士。",
+      "zh": "艾達，她很可能就是星期天的買家之一，買家可以帶一位客人進晚宴。要讓她開口邀我，我得輸給她，而且要輸得像個紳士。",
       "en_draft": "Ada, I want to lose. She is a buyer, and buyers can bring a guest to the Captain's Dinner. To earn her invite, I need to lose to her, and lose like a gentleman.",
       "en_final": "Ada, I want to lose. She is a buyer, and buyers get a guest at the Captain's Dinner. To earn that seat, I have to lose to her like a gentleman.",
       "voice_direction": "Quiet aside pretending to adjust his collar"
@@ -684,7 +864,7 @@
     {
       "id": "CH3_059", "scene": "SC3-05_BLUE_INTRO", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_04_blue_room",
-      "zh": "明白。喊勝率低的那一邊，但不能低得太離譜，她自己也在算牌。第一回合潮是五，兩邊機率一模一樣，你挑吧。",
+      "zh": "好，可是她自己也在算牌，你輸得太明顯，她會發現的。",
       "en_draft": "Understood. Call the weaker side, just not absurdly weak; she counts cards too. Round one tide is five, dead even both ways. Your pick.",
       "en_final": "Understood. Call the weaker side, just not absurdly weak. She counts cards too. Round one tide is five, dead even. Your pick.",
       "voice_direction": "Steady; fingers brushing the closed desk drawer with the crimson d20 without opening it"
@@ -707,6 +887,14 @@
       "voice_direction": "Pleasant smile"
     },
     {
+      "id": "CH3_060W", "scene": "SC3-05_BLUE_R14", "branch": "weak_call_won_first", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_04_blue_room",
+      "zh": "奇怪，我喊的是勝率低的那一邊，結果還是我贏了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
       "id": "CH3_061", "scene": "SC3-05_BLUE_R14", "branch": "first_intended_loss", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
       "zh": "真可惜，夫人。艾達，成功了！",
@@ -717,7 +905,7 @@
     {
       "id": "CH3_061B", "scene": "SC3-05_BLUE_R14", "branch": "first_intended_loss", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_04_blue_room",
-      "zh": "恭喜你順利輸了一千。",
+      "zh": "恭喜你，順利輸掉了。",
       "en_draft": "Congratulations on losing a thousand.",
       "en_final": "Congratulations on losing a thousand.",
       "voice_direction": "Deadpan warmth"
@@ -731,9 +919,26 @@
       "voice_direction": "Sharp arched eyebrow"
     },
     {
+      "id": "CH3_062S", "scene": "SC3-05_BLUE_R14", "branch": "susp_level2_first", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_04_blue_room",
+      "zh": "林德先生，你喊潮的方向，跟我那位喊得很差的丈夫一模一樣。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH3_062T", "scene": "SC3-05_BLUE_R14", "branch": "susp_level3_first", "speaker": "OSCAR",
+      "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_04_blue_room",
+      "zh": "艾達，她開始在看我的手了。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+
+    {
       "id": "CH3_063", "scene": "SC3-05_BLUE_R58", "branch": "main", "speaker": "VDB",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
-      "zh": "第五回合，注額升到兩千。年輕人，藍廳不等人。",
+      "zh": "從這一手起注額升到兩千，年輕人，藍廳可不等人。",
       "en_draft": "Round five, stakes up to two thousand. Young man, the Blue Room does not wait.",
       "en_final": "Round five, stakes up to two thousand. Young man, the Blue Room does not wait.",
       "voice_direction": "Crisp pace-setting"
@@ -741,7 +946,7 @@
     {
       "id": "CH3_064", "scene": "SC3-05_BLUE_R58", "branch": "timeout", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_04_blue_room",
-      "zh": "艾達？時間到了，我只好照客人習慣喊了勝率高那邊。",
+      "zh": "艾達？時間到了，我只好照習慣喊了勝率高的那一邊。",
       "en_draft": "Ada? Clock ran out, so I called the sensible side out of habit.",
       "en_final": "Ada? Clock ran out, so I called the strong side out of habit.",
       "voice_direction": "Quick quiet apology"
@@ -749,7 +954,7 @@
     {
       "id": "CH3_065", "scene": "SC3-05_BLUE_R58", "branch": "win_streak", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp3_04_blue_room",
-      "zh": "又贏了。艾達，我想輸。",
+      "zh": "又贏了……艾達，我是真的想輸啊。",
       "en_draft": "Won again. Ada, I want to lose.",
       "en_final": "Won again. Ada, I want to lose.",
       "voice_direction": "Comic despair whispered through a polite smile"
@@ -789,15 +994,16 @@
     {
       "id": "CH3_066C", "scene": "SC3-05_BLUE_R58", "branch": "ask_vdb", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_04_blue_room",
-      "zh": "判讀卡上寫著，你的「我就是知道」沒有資訊。而且她不用看牌，她在腦子裡算。",
+      "zh": "判讀卡上寫著，你說「我就是知道」的時候跟用猜的差不多。而且她不用看牌，她在腦子裡算。",
       "en_draft": "Your card says 'I just know' carries zero information. Besides, she does not need to watch the deck; she counts in her head.",
       "en_final": "Your card says 'I just know' carries zero information. Besides, she counts in her head.",
       "voice_direction": "Affectionate deadpan"
     },
+
     {
       "id": "CH3_067", "scene": "SC3-05_BLUE_R8", "branch": "main", "speaker": "VDB",
       "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_04_blue_room",
-      "zh": "我在這張桌子坐了三個禮拜，沒有一晚輸超過一次。今晚真有意思。",
+      "zh": "我在這張桌子坐了三個禮拜，沒有一晚輸超過一次，今晚真有意思。",
       "en_draft": "I have sat at this table for three weeks without losing more than once a night. Tonight is fascinating.",
       "en_final": "Three weeks at this table and I never lost more than once a night. Tonight is fascinating.",
       "voice_direction": "Setting down her lemon slice with quiet intrigue"
@@ -805,7 +1011,7 @@
     {
       "id": "CH3_068", "scene": "SC3-05_BLUE_R8", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp3_04_blue_room",
-      "zh": "艾達，八回合下來我都喊弱邊，卻連連贏錢。妳那邊的格子是不是壞了？",
+      "zh": "艾達，我一直喊勝率低的那一邊，卻一直贏，妳那邊的格子是不是壞了？",
       "en_draft": "Ada, eight rounds calling weak and I keep winning. Is your grid broken?",
       "en_final": "Ada, eight rounds calling weak and I cannot stop winning. Is your grid broken?",
       "voice_direction": "Tight bewilderment"
@@ -813,26 +1019,26 @@
     {
       "id": "CH3_069", "scene": "SC3-05_BLUE_R8", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_04_blue_room",
-      "zh": "格子沒壞，格子算的是公平發牌。給我十秒，我用二項檢定測一下這八局到底有多離譜。",
-      "en_draft": "The grid is fine; it assumes fair dealing. Give me ten seconds to run a binomial test on how extreme these eight rounds are.",
-      "en_final": "The grid is fine. It assumes fair dealing. Give me ten seconds to run a binomial test on these eight rounds.",
-      "voice_direction": "Cool, razor-sharp focus"
+      "zh": "格子沒壞，它算的是規規矩矩發牌的時候。",
+      "en_draft": "The grid is fine. The grid assumes she deals it straight.",
+      "en_final": null,
+      "voice_direction": "Quiet, not finished thinking"
     },
     {
       "id": "CH3_069B", "scene": "SC3-05_BLUE_R8", "branch": "flag_luck", "speaker": "MILO",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_04_blue_room",
-      "zh": "妳在便條上標什麼？",
-      "en_draft": "What are you flagging on that sticky note?",
-      "en_final": "What are you flagging on that note?",
-      "voice_direction": "Leaning over from the tech bench"
+      "zh": "妳把那一手圈起來做什麼？",
+      "en_draft": "Why did you circle that hand?",
+      "en_final": null,
+      "voice_direction": "Curious"
     },
     {
       "id": "CH3_069C", "scene": "SC3-05_BLUE_R8", "branch": "flag_luck", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_04_blue_room",
-      "zh": "標記他運氣好得太不正常。",
-      "en_draft": "Flagging that his luck is too good to be honest.",
-      "en_final": "Flagging that his luck is too good to be honest.",
-      "voice_direction": "Crisp, ominous certainty"
+      "zh": "先留著，我還說不出哪裡怪。",
+      "en_draft": "Keeping it. I cannot say yet what is off.",
+      "en_final": null,
+      "voice_direction": "Half to herself"
     },
 
     {
@@ -909,6 +1115,14 @@
       "voice_direction": "Pleased, warm dismissal"
     },
     {
+      "id": "CH3_074E", "scene": "SC3-05_BLUE_R912", "branch": "lunch_even", "speaker": "VDB",
+      "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
+      "zh": "十二回合結束。明天中午一點，翡翠廳見。今晚我們誰也沒贏，那就各付各的吧，林德先生。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
       "id": "CH3_074_S0", "scene": "SC3-05_BLUE_R912", "branch": "susp_0", "speaker": "VDB",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
       "zh": "你今晚喊得很漂亮，林德先生。",
@@ -944,7 +1158,7 @@
     {
       "id": "CH3_075", "scene": "SC3-07_AUDIT", "branch": "net_pos", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "weary", "panel": "il_sp3_04_blue_room",
-      "zh": "我在洗手間，水龍頭開著。艾達，我今晚在藍廳贏了一大筆，我這輩子最不想贏的一筆。",
+      "zh": "我今晚在藍廳贏了一大筆，是我這輩子最不想贏的一筆。",
       "en_draft": "In the washroom, tap running. Ada, I just won a small fortune in the Blue Room, the one stack I least wanted to win in my entire life.",
       "en_final": "In the washroom, tap running. Ada, I just won a small fortune in there. The one stack I least wanted in my entire life.",
       "voice_direction": "Weary comic disbelief over soft running water"
@@ -952,7 +1166,7 @@
     {
       "id": "CH3_075B", "scene": "SC3-07_AUDIT", "branch": "net_even", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
-      "zh": "我在洗手間，水龍頭開著。艾達，今晚不輸不贏，我本來是打算輸的。",
+      "zh": "今晚不輸不贏，我本來是打算輸的。",
       "en_draft": "In the washroom, tap running. Ada, broke dead even, and I actually meant to lose.",
       "en_final": "In the washroom, tap running. Ada, broke dead even, when I actually meant to lose.",
       "voice_direction": "Dry sigh"
@@ -960,7 +1174,7 @@
     {
       "id": "CH3_075C", "scene": "SC3-07_AUDIT", "branch": "net_neg", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
-      "zh": "我在洗手間，水龍頭開著。艾達，今晚總算照計畫輸給她了。",
+      "zh": "今晚總算照計畫輸給夫人了。",
       "en_draft": "In the washroom, tap running. Ada, at least one thing went to plan and I lost to her.",
       "en_final": "In the washroom, tap running. Ada, at least one thing went to plan tonight.",
       "voice_direction": "Quiet relief"
@@ -976,13 +1190,13 @@
     {
       "id": "CH3_077", "scene": "SC3-07_AUDIT", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
-      "zh": "七。等等，我指的是我的七，還是妳的七？",
+      "zh": "七吧……等等，是我的七，還是妳的七？",
       "en_draft": "Seven. Wait. Do I mean my seven, or your seven?",
       "en_final": "Seven. Wait. Is that my seven, or your seven?",
       "voice_direction": "Turning off the tap, genuine warm rapport"
     },
     {
-      "id": "CH3_078A", "scene": "SC3-07_AUDIT", "branch": "r2_A", "speaker": "OSCAR",
+      "id": "CH3_078A", "scene": "SC3-07_AUDIT", "branch": "retired_round2", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
       "zh": "我的七先給妳，由妳換算成妳的。好，那我以後先報我的。",
       "en_draft": "Give you my seven and let you convert it to yours. Fair enough; I will call mine first from now on.",
@@ -990,7 +1204,7 @@
       "voice_direction": "Warm grin"
     },
     {
-      "id": "CH3_078B", "scene": "SC3-07_AUDIT", "branch": "r2_B", "speaker": "OSCAR",
+      "id": "CH3_078B", "scene": "SC3-07_AUDIT", "branch": "retired_round2", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
       "zh": "兩個都說？我的七大概等於妳的六，妳每次都少給我一成。",
       "en_draft": "Both? My seven is probably your six. You always dock me a point.",
@@ -998,7 +1212,7 @@
       "voice_direction": "Affectionate banter"
     },
     {
-      "id": "CH3_078C", "scene": "SC3-07_AUDIT", "branch": "r2_C", "speaker": "OSCAR",
+      "id": "CH3_078C", "scene": "SC3-07_AUDIT", "branch": "retired_round2", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
       "zh": "我的七通常比妳的七大一點，差多少這要問妳，帳都在妳那邊。",
       "en_draft": "My seven usually runs a touch higher than yours. How much higher is your department; you keep the ledger.",
@@ -1008,7 +1222,7 @@
     {
       "id": "CH3_079", "scene": "SC3-07_AUDIT", "branch": "main", "speaker": "HOSTESS",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
-      "zh": "林德先生，船長晚宴邀請卡，星期天晚上九點。船東特別交代務必交到您手上。",
+      "zh": "林德先生，打擾了，這是船長晚宴的邀請卡，船東交代一定要親手交給您。",
       "en_draft": "Mr. Lind, your invitation to the Captain's Dinner, Sunday at nine. The shipowner personally instructed it be placed in your hand.",
       "en_final": "Mr. Lind, your invitation to the Captain's Dinner, Sunday at nine. The owner personally instructed it be placed in your hand.",
       "voice_direction": "Crisp knock outside the washroom, silver tray presentation"
@@ -1016,13 +1230,13 @@
     {
       "id": "CH3_080", "scene": "SC3-07_AUDIT", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_04_blue_room",
-      "zh": "邀請卡到手了，但先別慶祝。我們把今晚主賭廳和藍廳的帳攤開，用 R 算算這張桌子到底有多不對勁。",
-      "en_draft": "We have the invitation, but hold the celebration. Let us lay out tonight's Main Hall and Blue Room logs in R and measure just how crooked this table really was.",
-      "en_final": "We got the invitation, but hold the champagne. Let us put tonight's Main Hall and Blue Room logs into R and see how crooked that table was.",
-      "voice_direction": "Cool detective turn into R4"
+      "zh": "邀請卡到手了，可是送卡來的是船東，不是夫人。",
+      "en_draft": "We have the invitation. I kept every hand from tonight. What I cannot explain yet can wait.",
+      "en_final": null,
+      "voice_direction": "Tired, careful"
     },
     {
-      "id": "CH3_081", "scene": "SC3-07_AUDIT", "branch": "after_r4", "speaker": "VERA",
+      "id": "CH3_081", "scene": "SC3-07_AUDIT", "branch": "retired_round2", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_04_blue_room",
       "zh": "主賭廳卡方檢定完全在公平範圍內。但藍廳這十二局，公平發牌想贏這麼多次的機率低得離譜。",
       "en_draft": "The Main Hall chi-square test sits squarely in fair territory. In the Blue Room, though, winning this often on a fair deck is absurdly unlikely.",
@@ -1030,7 +1244,7 @@
       "voice_direction": "Calm, devastating precision"
     },
     {
-      "id": "CH3_082", "scene": "SC3-07_AUDIT", "branch": "after_r4", "speaker": "MILO",
+      "id": "CH3_082", "scene": "SC3-07_AUDIT", "branch": "retired_round2", "speaker": "MILO",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_04_blue_room",
       "zh": "艾達，我順手把子午線號過去五晚一共十二場牌局的公開結算表拉進來了！妳跑個線性迴歸看看，是不是只有努兒今晚這一桌飄出去。",
       "en_draft": "Ada, I pulled twelve table settlement records from the past five nights on The Meridian! Run a linear regression and see if only Noor's table tonight flies off the line.",
@@ -1038,7 +1252,7 @@
       "voice_direction": "Excited tech assist feeding into R5"
     },
     {
-      "id": "CH3_083", "scene": "SC3-07_AUDIT", "branch": "after_r5", "speaker": "VERA",
+      "id": "CH3_083", "scene": "SC3-07_AUDIT", "branch": "retired_round2", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_04_blue_room",
       "zh": "抓到了。其他十一場全乖乖貼在迴歸線上，唯獨今晚努兒發的藍廳殘差超過三個標準差。只有你那一桌被動過手腳。",
       "en_draft": "Got it. All eleven other sessions hug the regression line. Only Noor's Blue Room tonight sits over three standard deviations off. Only your table was rigged.",
@@ -1046,7 +1260,7 @@
       "voice_direction": "Quiet chill of proof"
     },
     {
-      "id": "CH3_084", "scene": "SC3-07_AUDIT", "branch": "after_r5", "speaker": "OSCAR",
+      "id": "CH3_084", "scene": "SC3-07_AUDIT", "branch": "retired_round2", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "listening", "panel": "il_sp3_04_blue_room",
       "zh": "等一下，難怪她發牌前拇指一直壓著牌頂。如果她偷看前兩張牌，只要其中一張能讓我贏就發那一張，這能解釋今晚的一切嗎？",
       "en_draft": "Wait. That explains her thumb resting on the top card. If she peeks at the top two and deals whichever one lets me win, does that explain tonight?",
@@ -1054,7 +1268,7 @@
       "voice_direction": "Clicking the puzzle piece into place"
     },
     {
-      "id": "CH3_085", "scene": "SC3-07_AUDIT", "branch": "after_r5", "speaker": "VERA",
+      "id": "CH3_085", "scene": "SC3-07_AUDIT", "branch": "retired_round2", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_04_blue_room",
       "zh": "我們算最後一步。把努兒偷看前兩張的精確勝率，除以公平發牌的勝率，十二回合連乘起來看看概似比有多高。",
       "en_draft": "One final check. Divide Noor's top-two peek win probability by fair dealing, multiply across all twelve rounds, and see how high the likelihood ratio climbs.",
@@ -1062,7 +1276,7 @@
       "voice_direction": "Composed finale leading into R6"
     },
     {
-      "id": "CH3_086", "scene": "SC3-07_AUDIT", "branch": "after_r6", "speaker": "VERA",
+      "id": "CH3_086", "scene": "SC3-07_AUDIT", "branch": "retired_round2", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "listening", "panel": "il_sp3_04_blue_room",
       "zh": "結果出來了。數據壓倒性支持努兒在暗中放水，比公平發牌說得通得多。奧斯卡，羅許是故意放你進晚宴的。",
       "en_draft": "The numbers are in. The evidence overwhelmingly backs Noor dealing seconds over a fair deck. Oscar, Roche wanted you at that dinner.",
@@ -1072,22 +1286,22 @@
     {
       "id": "CH3_087", "scene": "SC3-07_AUDIT", "branch": "after_r6", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp3_04_blue_room",
-      "zh": "那張邀請卡是船東特別交代的，連這張桌子也是。好吧，既然他擺了酒席，星期天晚上我一定準時赴約。艾達，妳該下班了。",
-      "en_draft": "The invitation came straight from the owner, and so did the deck. Fine. If he set a table for me, I will be on time Sunday night. Ada, go home and get some sleep.",
-      "en_final": "The invitation came straight from the owner, and so did the deck. Fine. If he set a table for me, I will be on time Sunday. Ada, go get some sleep.",
-      "voice_direction": "Steely calm warmed by genuine care"
+      "zh": "不管是誰想見我，星期天晚上我都會準時到。艾達，妳該下班了。",
+      "en_draft": "I will be on time Sunday night. Ada, go home.",
+      "en_final": null,
+      "voice_direction": "Warm, closing the tap"
     },
 
     {
       "id": "CH3_090", "scene": "SC3-08_EPILOGUE", "branch": "main", "speaker": "MILO",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
-      "zh": "唔……十四張裡四張……賠七……",
+      "zh": "唔……它不認得粗花呢……",
       "en_draft": "Mmm... four out of fourteen... pays seven...",
       "en_final": "Mmm... four out of fourteen... pays seven...",
       "voice_direction": "Fast asleep on the 2304 sofa, muttering softly"
     },
     {
-      "id": "CH3_091", "scene": "SC3-08_EPILOGUE", "branch": "main", "speaker": "VERA",
+      "id": "CH3_091", "scene": "SC3-08_EPILOGUE", "branch": "retired_round2", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
       "zh": "半夜十二點四十分了。水箱空了，花生袋還在他胸口跟著一起一伏。手機震了一下，是奧斯卡傳來的照片。",
       "en_draft": "Zero forty in the morning. Coffee tank is dry, peanut bag rising and falling on his chest. Phone buzzed; a photo from Oscar.",
@@ -1097,14 +1311,14 @@
     {
       "id": "CH3_092", "scene": "SC3-08_EPILOGUE", "branch": "main", "speaker": "OSCAR",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_06_deck_night",
-      "zh": "艾達，今晚服務不錯。",
+      "zh": "艾達，今晚合作不錯。",
       "en_draft": "Ada, fine service tonight.",
       "en_final": "Ada, fine service tonight.",
       "voice_direction": "Text-message read-aloud, gentle warm smile over harbor night"
     },
 
     {
-      "id": "CH3_095A", "scene": "SC3-09_SUMMARY", "branch": "grade_A", "speaker": "OSCAR",
+      "id": "CH3_095A", "scene": "SC3-09_SUMMARY", "branch": "retired_round2", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": null,
       "zh": "艾達，妳讓我在八上面押漲，又在三上面喊退。兩次都對，只是第二次贏得很不舒服。",
       "en_draft": "Ada, you had me bet rise on an eight and call fall on a three. Both right, though the second one felt deeply uncomfortable.",
@@ -1112,7 +1326,7 @@
       "voice_direction": "Signature wry warmth closing the chapter"
     },
     {
-      "id": "CH3_095B", "scene": "SC3-09_SUMMARY", "branch": "grade_B", "speaker": "OSCAR",
+      "id": "CH3_095B", "scene": "SC3-09_SUMMARY", "branch": "retired_round2", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": null,
       "zh": "我們今晚贏了很多不該贏的，也輸了一點該輸的。這筆帳得對兩次才行。",
       "en_draft": "Tonight we won plenty we had no business winning, and lost a little we meant to lose. This ledger needs checking twice.",
@@ -1120,7 +1334,7 @@
       "voice_direction": "Composed, thoughtful wit"
     },
     {
-      "id": "CH3_095C", "scene": "SC3-09_SUMMARY", "branch": "grade_C", "speaker": "OSCAR",
+      "id": "CH3_095C", "scene": "SC3-09_SUMMARY", "branch": "retired_round2", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": null,
       "zh": "今天晚上我學到兩件事：三賠七是個好數字，還有別讓老先生輕易抱到我。",
       "en_draft": "I learned two things tonight: three paying seven is a lovely number, and never let an old gentleman get close enough for a hug.",

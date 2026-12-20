@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import { useEngine } from '../engine'
 import type { Speaker } from '../data/types'
 import { clockLabel } from '../logic/sp1'
+import { subtitleText } from '../logic/subtitle'
 import { ASSET, MediaImage, Placeholder } from './Media'
 
 export const SPEAKER_ZH: Record<Speaker, string> = {
@@ -29,41 +30,54 @@ export const SPEAKER_ZH: Record<Speaker, string> = {
   BENNO: '班諾',
   SELWYN: '塞爾溫上校',
   KROLL: '克羅爾',
+  /** 電話那頭的聲響（沒有配音時的文字線索，例如蒸氣熨斗） */
+  LINE: '電話另一端',
+  /** CH2 回電決定：安布拉飯店的夜班禮賓（奧斯卡另一支電話的那一頭；沒有肖像） */
+  CONCIERGE: '夜班禮賓',
 }
 
 // ---------------------------------------------------------------- 現場時鐘（C2 無框全寬類比桌面時計）
-export function PlatformClock({ clockS, deadline, preview, signal }: {
+export function PlatformClock({ clockS, deadline, preview, signal, grace = null }: {
   clockS: number
   deadline: number
   preview: number | null
   signal: 'green' | 'yellow'
+  /** 最後一條線索查完後保底的指認時間：還剩幾秒真實時間（null＝不在保底期間） */
+  grace?: number | null
 }) {
   const span = 240 // 顯示 22:00:00–22:04:00
   const late = clockS >= deadline - 60
   return (
     <div className="flex shrink-0 flex-col gap-1 px-0.5 py-0.5" aria-label="現場時鐘">
       <div className="flex items-baseline justify-between">
-        <span className="font-serif-tc text-[11px] tracking-[0.22em] text-[#8E9BA3]">七號車進站前</span>
-        <span className="text-[10.5px] text-[#8E9BA3]">
-          剩 <span className="font-mono tabular text-[#E4DFD4]">{clockLabel(Math.max(0, deadline - clockS), 0).slice(3)}</span>
-        </span>
+        <span className="font-serif-tc text-[11px] tracking-[0.22em] text-[#8E9BA3]">留在柱子旁的時間</span>
+        {grace !== null ? (
+          /* 保底期間現場時鐘停在截止前一格：這裡改報還能指認的真實秒數，不顯示會誤會成「已經到了」的 00:00 */
+          <span className="text-[11px] text-[#D0837B]" data-testid="grace-left">
+            指認剩 <span className="font-mono tabular text-[#F2B5AE]">{grace}</span> 秒
+          </span>
+        ) : (
+          <span className="text-[10.5px] text-[#8E9BA3]">
+            剩 <span className="font-mono tabular text-[#E4DFD4]">{clockLabel(Math.max(0, deadline - clockS), 0).slice(3)}</span>
+          </span>
+        )}
       </div>
       <div className="flex items-baseline justify-between">
         <div className={`font-mono text-[24px] leading-none tabular ${late ? 'text-[#D0837B]' : 'text-[#F0E9DC]'}`} data-testid="field-clock">
           {clockLabel(clockS)}
         </div>
         <span className="flex items-center gap-1 text-[10px] text-[#8E9BA3]">
-          截止 <span className="font-mono text-[#D0837B]">22:03:30</span>
+          離開柱子 <span className="font-mono text-[#D0837B]" data-testid="field-deadline">{clockLabel(deadline)}</span>
           <span className={`ml-1 inline-block h-1.5 w-1.5 rounded-full ${signal === 'yellow' ? 'bg-[#D0837B]' : 'bg-[#6E9481]'}`} title="隧道號誌" />
         </span>
       </div>
       <div className="relative mt-0.5 h-[3px] bg-[#222E38]">
-        <div className="absolute inset-y-0 left-0 bg-[#8C2D2A]" style={{ width: `${(Math.min(clockS, span) / span) * 100}%` }} />
+        <div className="absolute inset-y-0 left-0 bg-[#8C2D2A]" style={{ width: `${(Math.max(0, Math.min(clockS, span)) / span) * 100}%` }} />
         {preview !== null && (
           <motion.div
             className="absolute inset-y-0"
             style={{
-              left: `${(clockS / span) * 100}%`,
+              left: `${(Math.max(0, clockS) / span) * 100}%`,
               width: `${(Math.min(preview, span - clockS) / span) * 100}%`,
               background: clockS + preview > deadline ? '#C84B45' : 'rgba(227,218,199,0.55)',
             }}
@@ -79,7 +93,8 @@ export function PlatformClock({ clockS, deadline, preview, signal }: {
 
 export function RemedyClock({ remaining, total, untimed }: { remaining: number; total: number; untimed: boolean }) {
   const s = Math.max(0, remaining)
-  const label = `00:${String(Math.ceil(s - 1e-9)).padStart(2, '0')}`
+  const whole = Math.ceil(s - 1e-9)
+  const label = `${String(Math.floor(whole / 60)).padStart(2, '0')}:${String(whole % 60).padStart(2, '0')}`
   return (
     <div className="flex shrink-0 flex-col gap-1 bg-[#6B2F2C]/30 px-2.5 py-1.5 shadow-[0_6px_18px_rgba(0,0,0,0.4)]" aria-label="補救倒數">
       <div className="flex items-baseline justify-between">
@@ -184,7 +199,7 @@ export function Subtitles({ variant = 'panel', idleText }: { variant?: 'panel' |
   const { line, skipLine, awaiting, speaking, subEn } = useEngine()
   const active = awaiting || speaking
   if (variant === 'cinema') {
-    const fit = cinemaFit(line?.zh ?? '', subEn)
+    const fit = cinemaFit(subtitleText(line?.zh ?? ''), subEn)
     return (
       <div
         className={`relative flex h-full w-full items-center justify-center px-8 ${active ? 'cursor-pointer' : ''}`}
@@ -215,7 +230,7 @@ export function Subtitles({ variant = 'panel', idleText }: { variant?: 'panel' |
               )}
               <div className={`font-serif-tc sub-balance tracking-[0.04em] text-[#F5EFE3] ${fit.zh}`} data-testid="subtitle">
                 {fit.inline && <span className="mr-2.5 align-[1px] text-[11px] tracking-[0.3em] text-[#C8A679]">{SPEAKER_ZH[line.speaker]}</span>}
-                {line.zh}
+                {subtitleText(line.zh)}
               </div>
               {subEn && <div className="sub-balance line-clamp-2 max-w-full text-[10.5px] italic leading-[1.25] text-[#8FA1AB]">{line.en_final ?? line.en_draft}</div>}
             </motion.div>
@@ -269,7 +284,7 @@ export function Subtitles({ variant = 'panel', idleText }: { variant?: 'panel' |
               style={{ textShadow: '0 2px 14px rgba(0,0,0,0.98), 0 0 28px rgba(0,0,0,0.88)' }}
               data-testid="subtitle"
             >
-              {line.zh}
+              {subtitleText(line.zh)}
             </div>
             {subEn && (
               <div className="sub-balance mx-auto mt-1 max-w-[54em] text-[12.5px] italic leading-snug text-[#B0BBC1]" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.95)' }}>
@@ -301,7 +316,7 @@ export function Subtitles({ variant = 'panel', idleText }: { variant?: 'panel' |
             {line.radio && FX_LABEL[line.audio_fx] && <span className="ml-1.5 text-[#8FA1AB]">— {FX_LABEL[line.audio_fx]}</span>}
           </div>
           <div className="font-serif-tc mt-0.5 text-[16.5px] leading-[1.62] text-[#E4DFD4]" data-testid="subtitle">
-            {line.zh}
+            {subtitleText(line.zh)}
           </div>
           {subEn && <div className="mt-1 text-[12.5px] italic leading-snug text-[#8FA1AB]">{line.en_final ?? line.en_draft}</div>}
         </>
@@ -365,7 +380,7 @@ export function DialogueLog() {
               {transcript.map((l, i) => (
                 <div key={i} className="mb-2.5">
                   <span className="text-[12px] text-[#D6CEBE]">{SPEAKER_ZH[l.speaker]}</span>
-                  <div className="font-serif-tc text-[#E4DFD4]">{l.zh}</div>
+                  <div className="font-serif-tc text-[#E4DFD4]">{subtitleText(l.zh)}</div>
                   {subEn && <div className="text-[12px] italic text-[#8FA1AB]">{l.en_final ?? l.en_draft}</div>}
                 </div>
               ))}

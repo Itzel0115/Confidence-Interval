@@ -1,0 +1,21 @@
+/* 純邏輯檢查的總表。npm run check 會跑這裡列出的每一項。 */
+import { CH1_QUERY_REGRESSION, CH1_QUERY_REGRESSION_2, CH1_TRAM_CHECKS } from './ch1-tram'
+import { CH2_DESK_CHECKS } from './ch2-desk'
+import { CH2_K31_CHECKS } from './ch2-k31'
+import { CH2_N32_CHECKS } from './ch2-n32'
+import { CH2_C33_CHECKS } from './ch2-c33'
+import { CH2_R2_CHECKS } from './ch2-r2'
+import { CH3_ART_CHECKS } from './ch3-art'
+import { CH3_ALL_CHECKS } from './ch3-all'
+import { CH3_LAYOUT_CHECKS } from './ch3-layout'
+import { CH4_ART_CHECKS } from './ch4-art'
+import { CH4_BRIEFING_CHECKS } from './ch4-briefing'
+import { CH4_HARBOUR_CHECKS } from './ch4-harbour'
+import { CH4_LIBRARY_CHECKS } from './ch4-library'
+import { CH4_SHIP_CHECKS } from './ch4-ship'
+import { CH5_GRADE_CHECKS } from './ch5-grade'
+import { CH5_ALL_CHECKS } from './ch5-all'
+import { CH6_ALL_CHECKS } from './ch6-all'
+import type { Check } from './harness'
+
+export const CHECKS: Check[] = [...CH1_TRAM_CHECKS, ...CH1_QUERY_REGRESSION, ...CH1_QUERY_REGRESSION_2, ...CH2_DESK_CHECKS, ...CH2_K31_CHECKS, ...CH2_N32_CHECKS, ...CH2_C33_CHECKS, ...CH2_R2_CHECKS, ...CH3_ART_CHECKS, ...CH3_ALL_CHECKS, ...CH3_LAYOUT_CHECKS, ...CH4_ART_CHECKS, ...CH4_HARBOUR_CHECKS, ...CH4_LIBRARY_CHECKS, ...CH4_SHIP_CHECKS, ...CH4_BRIEFING_CHECKS, ...CH5_GRADE_CHECKS, ...CH5_ALL_CHECKS, ...CH6_ALL_CHECKS]
