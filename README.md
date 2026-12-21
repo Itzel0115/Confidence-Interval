@@ -150,7 +150,7 @@ round(100 * c(dry = p_dry, rain = p_rain), 2)
 
 ## 生成式 AI 如何參與製作
 
-製作人蕭意臻決定每章的統計問題與劇情，逐句改稿、挑圖並試玩。第二輪精修時，Claude 把定稿整理成分場規格與驗收條件，ChatGPT 依設定生成圖像，Claude Code 實作遊戲與驗算程式，Antigravity 在瀏覽器完整試玩並調整介面。Codex 協助發行前的重建、檢查與文件整理。
+製作人蕭意臻決定每章的統計問題與劇情，逐句改稿、挑圖並試玩。第二輪精修時，Claude 把定稿整理成分場規格與驗收條件，ChatGPT 依設定生成圖像，Claude Code 實作遊戲與驗算程式，Antigravity 在瀏覽器完整試玩並調整介面。
 
 [![前期規格、逐章改稿、圖像與程式並行製作、自動檢查、實機驗收和製作人試玩。未通過時退回修改。](docs/diagrams/production.png)](docs/diagrams/production.svg)
 
