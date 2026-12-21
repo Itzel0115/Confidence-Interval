@@ -1,59 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1170" viewBox="0 0 1200 1170" font-family="Microsoft JhengHei, PingFang TC, Noto Sans CJK TC, sans-serif">
-<title>從章節提案到可玩版本</title><defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#1d303b"/></pattern><marker id="a0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8abbb8"/></marker><marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#df8e80"/></marker></defs>
-<rect width="100%" height="100%" fill="#101d27"/><rect width="100%" height="100%" fill="url(#grid)"/><path d="M48 134H1152" stroke="#59727a"/><text x="48" y="46" font-size="17" font-weight="500" text-anchor="start" fill="#e5bd7d">C O N F I D E N C E    I N T E R V A L     /     01    •    PRODUCTION</text>
-<text x="48" y="102" font-size="37" font-weight="700" text-anchor="start" fill="#f1e9d6">從章節提案到可玩版本</text>
-<text x="1152" y="98" font-size="19" font-weight="500" text-anchor="end" fill="#8abbb8">製作流程  /  人工決策與 AI 協作</text>
-<rect x="385" y="162" width="430" height="92" rx="5" fill="#342f27" stroke="#e5bd7d" stroke-width="1.7"/><text x="600" y="198" font-size="23" font-weight="700" text-anchor="middle" fill="#e5bd7d">製作人  ·  任務提案</text>
-<text x="600" y="231" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">故事目標、玩家能看到的情報與限制</text>
-<path d="M600 254V296" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
-<rect x="385" y="298" width="430" height="92" rx="5" fill="#192f3d" stroke="#8abbb8" stroke-width="1.7"/><text x="600" y="334" font-size="23" font-weight="700" text-anchor="middle" fill="#8abbb8">章節試稿  ·  ChatGPT</text>
-<text x="600" y="367" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">場景節拍、玩家操作與分支草案</text>
-<path d="M815 344H922V208H818" fill="none" stroke="#df8e80" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1)"/>
-<text x="941" y="282" font-size="18" font-weight="500" text-anchor="start" fill="#df8e80">退回改稿</text>
-<text x="48" y="200" font-size="19" font-weight="500" text-anchor="start" fill="#e5bd7d">■   製作人決策</text>
-<text x="48" y="237" font-size="19" font-weight="500" text-anchor="start" fill="#8abbb8">■   開發工作</text>
-<text x="48" y="274" font-size="19" font-weight="500" text-anchor="start" fill="#96cfab">●   驗收</text>
-<text x="48" y="311" font-size="19" font-weight="500" text-anchor="start" fill="#df8e80">┄   返回修訂</text>
-<path d="M600 390V438" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
-<rect x="385" y="440" width="430" height="92" rx="5" fill="#342f27" stroke="#e5bd7d" stroke-width="1.7"/><text x="600" y="476" font-size="23" font-weight="700" text-anchor="middle" fill="#e5bd7d">製作人  ·  試讀與定案</text>
-<text x="600" y="509" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">確認角色動機、資料假設與決策後果</text>
-<path d="M600 532V566H177V603" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
-<rect x="55" y="606" width="244" height="92" rx="5" fill="#192f3d" stroke="#8abbb8" stroke-width="1.7"/><text x="177" y="642" font-size="23" font-weight="700" text-anchor="middle" fill="#8abbb8">劇本與對話</text>
-<text x="177" y="675" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">台詞、條件分支</text>
-<path d="M177 698V745" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
-<rect x="61" y="748" width="232" height="92" rx="42" fill="#16332f" stroke="#96cfab" stroke-width="1.7"/><text x="177" y="784" font-size="23" font-weight="700" text-anchor="middle" fill="#96cfab">試讀</text>
-<text x="177" y="817" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">人物語氣與時序</text>
-<path d="M293 794h20V651H301" fill="none" stroke="#df8e80" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1)"/>
-<path d="M177 840V880H600" fill="none" stroke="#8abbb8" stroke-width="2"/><path d="M600 532V566H459V603" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
-<rect x="337" y="606" width="244" height="92" rx="5" fill="#192f3d" stroke="#8abbb8" stroke-width="1.7"/><text x="459" y="642" font-size="23" font-weight="700" text-anchor="middle" fill="#8abbb8">統計模型</text>
-<text x="459" y="675" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">Python、Base R</text>
-<path d="M459 698V745" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
-<rect x="343" y="748" width="232" height="92" rx="42" fill="#16332f" stroke="#96cfab" stroke-width="1.7"/><text x="459" y="784" font-size="23" font-weight="700" text-anchor="middle" fill="#96cfab">交叉驗算</text>
-<text x="459" y="817" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">逐列比對參考值</text>
-<path d="M575 794h20V651H583" fill="none" stroke="#df8e80" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1)"/>
-<path d="M459 840V880H600" fill="none" stroke="#8abbb8" stroke-width="2"/><path d="M600 532V566H741V603" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
-<rect x="619" y="606" width="244" height="92" rx="5" fill="#192f3d" stroke="#8abbb8" stroke-width="1.7"/><text x="741" y="642" font-size="23" font-weight="700" text-anchor="middle" fill="#8abbb8">角色與場景</text>
-<text x="741" y="675" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">設定圖、分層素材</text>
-<path d="M741 698V745" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
-<rect x="625" y="748" width="232" height="92" rx="42" fill="#16332f" stroke="#96cfab" stroke-width="1.7"/><text x="741" y="784" font-size="23" font-weight="700" text-anchor="middle" fill="#96cfab">美術審查</text>
-<text x="741" y="817" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">視線、比例與光源</text>
-<path d="M857 794h20V651H865" fill="none" stroke="#df8e80" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1)"/>
-<path d="M741 840V880H600" fill="none" stroke="#8abbb8" stroke-width="2"/><path d="M600 532V566H1023V603" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
-<rect x="901" y="606" width="244" height="92" rx="5" fill="#192f3d" stroke="#8abbb8" stroke-width="1.7"/><text x="1023" y="642" font-size="23" font-weight="700" text-anchor="middle" fill="#8abbb8">互動與音效</text>
-<text x="1023" y="675" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">React、Web Audio</text>
-<path d="M1023 698V745" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
-<rect x="907" y="748" width="232" height="92" rx="42" fill="#16332f" stroke="#96cfab" stroke-width="1.7"/><text x="1023" y="784" font-size="23" font-weight="700" text-anchor="middle" fill="#96cfab">程式測試</text>
-<text x="1023" y="817" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">操作與狀態轉移</text>
-<path d="M1139 794h20V651H1147" fill="none" stroke="#df8e80" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1)"/>
-<path d="M1023 840V880H600" fill="none" stroke="#8abbb8" stroke-width="2"/><path d="M600 880V915" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
-<rect x="436" y="918" width="328" height="92" rx="5" fill="#342f27" stroke="#e5bd7d" stroke-width="1.7"/><text x="600" y="954" font-size="23" font-weight="700" text-anchor="middle" fill="#e5bd7d">整合試玩  ·  製作人</text>
-<text x="600" y="987" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">跨章存檔、畫面與操作節奏</text>
-<path d="M764 964H826" fill="none" stroke="#8abbb8" stroke-width="2"  marker-end="url(#a0)"/>
-<rect x="829" y="918" width="330" height="92" rx="42" fill="#16332f" stroke="#96cfab" stroke-width="1.7"/><text x="994" y="954" font-size="23" font-weight="700" text-anchor="middle" fill="#96cfab">回歸檢查與發行</text>
-<text x="994" y="987" font-size="18" font-weight="500" text-anchor="middle" fill="#f1e9d6">建置、資料比對與版本封存</text>
-<path d="M436 964H30V486H382" fill="none" stroke="#df8e80" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1)"/>
-<text x="237" y="945" font-size="18" font-weight="500" text-anchor="middle" fill="#df8e80">玩法不清楚，重排章節</text>
-<path d="M994 1010V1052H600V1013" fill="none" stroke="#df8e80" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a1)"/>
-<text x="797" y="1081" font-size="18" font-weight="500" text-anchor="middle" fill="#df8e80">修復後重新試玩</text>
-<text x="48" y="1132" font-size="19" font-weight="500" text-anchor="start" fill="#f1e9d6">四條製作線依章節需要交錯進行。試讀、美術審查與整合試玩由製作人決定是否通過。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="768" viewBox="0 0 1480 768" font-family="Microsoft JhengHei, PingFang TC, Noto Sans CJK TC, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">信賴區間｜整體製作流程</title>
+<desc id="desc">前期完成規格、角色場景與設計文件。每章由製作人與 Claude 討論改稿，定稿後分線生圖、實作與驗算。自動檢查和實機驗收通過後，製作人試玩並決定發行或退回。</desc>
+<defs><marker id="next" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#536272"/></marker><marker id="back" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#822f28"/></marker></defs>
+<rect x="0" y="0" width="1480" height="768" rx="0" fill="#e9dfcc" stroke="none" stroke-width="1.8"/>
+<text x="34" y="49" font-size="34" font-weight="800" fill="#172530" text-anchor="start">整體製作流程</text>
+<text x="1444" y="45" font-size="18" font-weight="600" fill="#822f28" text-anchor="end">信賴區間　/　製作卷宗</text>
+<rect x="34" y="65" width="1412" height="1" rx="0" fill="#b9ad96" stroke="none" stroke-width="1.8"/>
+<text x="34" y="99" font-size="20" font-weight="700" fill="#822f28" text-anchor="start">前期 · 只做一次</text>
+<rect x="34" y="115" width="213" height="80" rx="0" fill="#172530" stroke="none" stroke-width="1.8"/>
+<text x="140.5" y="147" font-size="16" font-weight="600" fill="#f7c270" text-anchor="middle">ChatGPT · Astra</text>
+<text x="140.5" y="175" font-size="21" font-weight="700" fill="#fffaf0" text-anchor="middle">產出遊戲規格單</text>
+<path d="M247 155H299" fill="none" stroke="#536272" stroke-width="2" marker-end="url(#next)"/>
+<rect x="300" y="115" width="220" height="80" rx="0" fill="#172530" stroke="none" stroke-width="1.8"/>
+<text x="410" y="147" font-size="16" font-weight="600" fill="#f7c270" text-anchor="middle">ChatGPT · Astra</text>
+<text x="410" y="175" font-size="21" font-weight="700" fill="#fffaf0" text-anchor="middle">角色與場景設計</text>
+<path d="M520 155H572" fill="none" stroke="#536272" stroke-width="2" marker-end="url(#next)"/>
+<rect x="573" y="102" width="286" height="106" rx="0" fill="#172530" stroke="none" stroke-width="1.8"/>
+<text x="716" y="133" font-size="16" font-weight="600" fill="#f7c270" text-anchor="middle">Claude · Fable 5.2</text>
+<text x="716" y="161" font-size="21" font-weight="700" fill="#fffaf0" text-anchor="middle">撰寫 V2 設計文件</text>
+<text x="716" y="186" font-size="21" font-weight="700" fill="#fffaf0" text-anchor="middle">玩法、劇本、統計題</text>
+<text x="924" y="162" font-size="22" font-weight="700" fill="#822f28" text-anchor="start">每章重複一次　↓</text>
+<text x="924" y="192" font-size="18" font-weight="500" fill="#536272" text-anchor="start">第二輪逐章精修</text>
+<path d="M716 208V244H140V300" fill="none" stroke="#536272" stroke-width="2" marker-end="url(#next)"/>
+<path d="M50 302h200l-20 108h-200Z" stroke="#172530" stroke-width="1.8" fill="#fffaf0"/>
+<text x="140" y="334" font-size="17" font-weight="600" fill="#822f28" text-anchor="middle">製作人</text>
+<text x="140" y="362" font-size="21" font-weight="700" fill="#172530" text-anchor="middle">定方向</text>
+<text x="140" y="387" font-size="21" font-weight="700" fill="#172530" text-anchor="middle">劇情與統計問題</text>
+<path d="M242 356H292" fill="none" stroke="#536272" stroke-width="2" marker-end="url(#next)"/>
+<rect x="294" y="302" width="206" height="108" rx="0" fill="#172530" stroke="none" stroke-width="1.8"/>
+<text x="397" y="334" font-size="16" font-weight="600" fill="#f7c270" text-anchor="middle">Claude · Fable 5.2</text>
+<text x="397" y="362" font-size="21" font-weight="700" fill="#fffaf0" text-anchor="middle">逐場討論玩法</text>
+<text x="397" y="387" font-size="21" font-weight="700" fill="#fffaf0" text-anchor="middle">寫台詞稿</text>
+<path d="M500 356H553" fill="none" stroke="#536272" stroke-width="2" marker-end="url(#next)"/>
+<path d="M564 302h191l-20 108h-191Z" stroke="#172530" stroke-width="1.8" fill="#fffaf0"/>
+<text x="649.5" y="334" font-size="17" font-weight="600" fill="#822f28" text-anchor="middle">製作人</text>
+<text x="649.5" y="362" font-size="21" font-weight="700" fill="#172530" text-anchor="middle">在 Claude 文件</text>
+<text x="649.5" y="387" font-size="21" font-weight="700" fill="#172530" text-anchor="middle">逐句批改</text>
+<path d="M746 356H805" fill="none" stroke="#536272" stroke-width="2" marker-end="url(#next)"/>
+<text x="776" y="341" font-size="17" font-weight="600" fill="#536272" text-anchor="middle">定稿</text>
+<rect x="806" y="302" width="208" height="108" rx="0" fill="#172530" stroke="none" stroke-width="1.8"/>
+<text x="910" y="334" font-size="16" font-weight="600" fill="#f7c270" text-anchor="middle">Claude · Fable 5.2</text>
+<text x="910" y="362" font-size="21" font-weight="700" fill="#fffaf0" text-anchor="middle">寫交接文件</text>
+<text x="910" y="387" font-size="21" font-weight="700" fill="#fffaf0" text-anchor="middle">給 Claude Code</text>
+<path d="M650 410C650 484 397 484 397 410" fill="none" stroke="#822f28" stroke-width="2" marker-end="url(#back)"/>
+<text x="524" y="493" font-size="18" font-weight="600" fill="#822f28" text-anchor="middle">未定稿，退回修改</text>
+<rect x="1068" y="242" width="244" height="66" rx="0" fill="#172530" stroke="none" stroke-width="1.8"/>
+<text x="1190" y="267" font-size="16" font-weight="600" fill="#f7c270" text-anchor="middle">ChatGPT · Astra</text>
+<text x="1190" y="295" font-size="21" font-weight="700" fill="#fffaf0" text-anchor="middle">依規格生成圖像</text>
+<path d="M1014 356H1040V275H1067" fill="none" stroke="#536272" stroke-width="2" marker-end="url(#next)"/>
+<path d="M1312 275H1382" fill="none" stroke="#536272" stroke-width="2"/>
+<rect x="1068" y="323" width="244" height="66" rx="0" fill="#172530" stroke="none" stroke-width="1.8"/>
+<text x="1190" y="348" font-size="16" font-weight="600" fill="#f7c270" text-anchor="middle">Claude Code · Opus 5.5</text>
+<text x="1190" y="376" font-size="21" font-weight="700" fill="#fffaf0" text-anchor="middle">分線實作遊戲</text>
+<path d="M1014 356H1040V356H1067" fill="none" stroke="#536272" stroke-width="2" marker-end="url(#next)"/>
+<path d="M1312 356H1382" fill="none" stroke="#536272" stroke-width="2"/>
+<rect x="1068" y="404" width="244" height="66" rx="0" fill="#172530" stroke="none" stroke-width="1.8"/>
+<text x="1190" y="429" font-size="16" font-weight="600" fill="#f7c270" text-anchor="middle">Claude Code · Opus 5.5</text>
+<text x="1190" y="457" font-size="21" font-weight="700" fill="#fffaf0" text-anchor="middle">Python、R 驗算</text>
+<path d="M1014 356H1040V437H1067" fill="none" stroke="#536272" stroke-width="2" marker-end="url(#next)"/>
+<path d="M1312 437H1382" fill="none" stroke="#536272" stroke-width="2"/>
+<path d="M1382 275V556" fill="none" stroke="#536272" stroke-width="2" marker-end="url(#next)"/>
+<rect x="1232" y="558" width="218" height="102" rx="51" fill="#f5e6c4" stroke="#ac7833" stroke-width="1.8"/>
+<text x="1341" y="587" font-size="17" font-weight="600" fill="#795015" text-anchor="middle">自動檢查</text>
+<text x="1341" y="615" font-size="21" font-weight="700" fill="#172530" text-anchor="middle">遊戲、Python、R</text>
+<text x="1341" y="640" font-size="21" font-weight="700" fill="#172530" text-anchor="middle">全部通過</text>
+<path d="M1232 609H1128" fill="none" stroke="#536272" stroke-width="2" marker-end="url(#next)"/>
+<text x="1180" y="596" font-size="17" font-weight="600" fill="#536272" text-anchor="middle">通過</text>
+<rect x="904" y="558" width="222" height="102" rx="0" fill="#172530" stroke="none" stroke-width="1.8"/>
+<text x="1015" y="587" font-size="16" font-weight="600" fill="#f7c270" text-anchor="middle">Antigravity · Neon</text>
+<text x="1015" y="615" font-size="21" font-weight="700" fill="#fffaf0" text-anchor="middle">完整試玩驗收</text>
+<text x="1015" y="640" font-size="21" font-weight="700" fill="#fffaf0" text-anchor="middle">修正介面</text>
+<path d="M904 609H803" fill="none" stroke="#536272" stroke-width="2" marker-end="url(#next)"/>
+<text x="854" y="596" font-size="17" font-weight="600" fill="#536272" text-anchor="middle">通過</text>
+<path d="M592 558h220l-20 102h-220Z" stroke="#172530" stroke-width="1.8" fill="#fffaf0"/>
+<text x="692" y="587" font-size="17" font-weight="600" fill="#822f28" text-anchor="middle">製作人</text>
+<text x="692" y="615" font-size="21" font-weight="700" fill="#172530" text-anchor="middle">試玩</text>
+<text x="692" y="640" font-size="21" font-weight="700" fill="#172530" text-anchor="middle">通過才合併</text>
+<path d="M581 609H475" fill="none" stroke="#536272" stroke-width="2" marker-end="url(#next)"/>
+<rect x="253" y="565" width="220" height="88" rx="6" fill="#2f5749" stroke="none" stroke-width="1.8"/>
+<text x="363" y="601" font-size="17" font-weight="600" fill="#daeedb" text-anchor="middle">合併 main</text>
+<text x="363" y="629" font-size="21" font-weight="700" fill="#fffaf0" text-anchor="middle">發行公開版</text>
+<path d="M1280 558C1280 512 1190 532 1190 471" fill="none" stroke="#822f28" stroke-width="2" marker-end="url(#back)"/>
+<text x="1114" y="532" font-size="18" font-weight="600" fill="#822f28" text-anchor="middle">未通過，退回重做</text>
+<path d="M692 660V693H140V412" fill="none" stroke="#822f28" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#back)"/>
+<text x="408" y="683" font-size="18" font-weight="600" fill="#822f28" text-anchor="middle">試玩後需要修改，從定方向再走一輪</text>
+<rect x="34" y="711" width="1412" height="1" rx="0" fill="#b9ad96" stroke="none" stroke-width="1.8"/>
+<path d="M41 729H81L74 751H34Z" stroke="#172530" stroke-width="1.5" fill="#fffaf0"/>
+<text x="92" y="747" font-size="18" font-weight="600" fill="#172530" text-anchor="start">製作人決策</text>
+<rect x="231" y="729" width="43" height="22" rx="0" fill="#172530" stroke="none" stroke-width="1.8"/>
+<text x="286" y="747" font-size="18" font-weight="600" fill="#172530" text-anchor="start">AI 產出</text>
+<rect x="392" y="729" width="45" height="22" rx="11" fill="#f5e6c4" stroke="#ac7833" stroke-width="1.8"/>
+<text x="449" y="747" font-size="18" font-weight="600" fill="#172530" text-anchor="start">自動檢查</text>
+<rect x="565" y="729" width="43" height="22" rx="4" fill="#2f5749" stroke="none" stroke-width="1.8"/>
+<text x="620" y="747" font-size="18" font-weight="600" fill="#172530" text-anchor="start">發行</text>
+<path d="M715 740H765" fill="none" stroke="#822f28" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#back)"/>
+<text x="779" y="747" font-size="18" font-weight="600" fill="#172530" text-anchor="start">退回修改</text>
+<text x="1444" y="747" font-size="18" font-weight="600" fill="#536272" text-anchor="end">遊戲 159 項　·　Python 255 項　·　R 5,454 列</text>
 </svg>
