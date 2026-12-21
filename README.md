@@ -16,19 +16,15 @@
 
 ## 故事背景
 
-> 「提奧多？……聽得到我嗎？」
+港口城市霍芬，鐘樓站。第四處的外勤探員正在月台上跟蹤一名旅客。列車進站前，總部負責通訊的分析師突然倒下，隔壁座位的同事接過了耳機。
 
-霍芬，鐘樓站。七號電車預計在 22:04 進站。奧斯卡站在雨裡，對著耳機喊了整整一分鐘。
+這次臨時換班牽出了一份名單。名單來自一套號稱能從普通旅客中辨認出情報員的系統。幾天後，這套系統將在豪華郵輪「子午線號」上公開展示，受邀的買家也將登船。
 
-第四處的 2304 室裡，提奧多的座位空著。救護車剛把他送走，桌上還留著幾張手寫便條。艾達・柯倫回辦公室取落在椅背上的外套，正好聽見耳機裡的聲音。
-
-> 「提奧多今晚不在。現在由我接你的線，專心看月台，別管這邊。」
+《信賴區間》以總部分析師的視角展開。外勤探員看得見現場的人，總部握有他們的紀錄。兩人透過一條通訊線路合作，從月台一路追查到海上的私人拍賣會。
 
 | 第四處・2304 室 | 九號碼頭・子午線號 |
 |:---:|:---:|
 | ![艾達接手的值班席](BUILD/game/public/assets/office/bg_office_room_clean.png) | ![雨夜停泊在霍芬港的子午線號](BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.png) |
-
-這次臨時換班牽出了一份名單。一套叫「紅隼」的系統，號稱能從普通旅客裡認出情報員。幾天後，買家將登上子午線號，親眼看它挑出下一個人。
 
 **單人遊玩　／　繁體中文　／　六章與尾聲　／　瀏覽器執行**
 
@@ -55,7 +51,7 @@
 <tr>
 <td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/bust_ada_calm.png" alt="艾達"><br><b>艾達</b><br><sub>情報分析師</sub></td>
 <td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_oscar_calm.png" alt="奧斯卡"><br><b>奧斯卡</b><br><sub>外勤探員</sub></td>
-<td width="16%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_teodor_phone.png" alt="提奧多"><br><b>提奧多</b><br><sub>資深分析師</sub></td>
+<td width="16%" align="center" valign="bottom"><img height="88" src="docs/images/teodor.jpg" alt="提奧多"><br><b>提奧多</b><br><sub>資深分析師</sub></td>
 <td width="16%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_milo.png" alt="米洛"><br><b>米洛</b><br><sub>技術支援</sub></td>
 <td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_fink.png" alt="芬克"><br><b>芬克</b><br><sub>情報主管</sub></td>
 <td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_rainer.png" alt="賴納"><br><b>賴納</b><br><sub>第四處處長</sub></td>
