@@ -391,7 +391,7 @@ export function taskR5(h: Habit): RTask {
       if (!t || t.length !== 3) return '請把三個習慣的估計存成 theta。'
       if (!vecClose(t, th)) {
         if (vecClose(t, [h.W / (h.nW + 2), h.S / (h.nS + 2), h.D / (h.nD + 2)])) return 'theta 少加了分子的 1：加一平滑是 (k + 1) / (n + 2)。'
-        if (vecClose(t, [(h.W + 2) / (h.nW + 2), (h.S + 2) / (h.nS + 2), (h.D + 2) / (h.nD + 2)])) return 'theta 分子加了 2：往水邊會超過 1。加一平滑是 (k + 1) / (n + 2)。'
+        if (vecClose(t, [(h.W + 2) / (h.nW + 2), (h.S + 2) / (h.nS + 2), (h.D + 2) / (h.nD + 2)])) return 'theta 分子加了 2：每一次都往水邊的時候，會直接變成 1。加一平滑是 (k + 1) / (n + 2)。'
         return 'theta 跟艾達的表對不上：(k + 1) / (n + 2)。'
       }
       const p = get(it, 'post_r1')
