@@ -624,7 +624,7 @@ function wrapAdvice(m: number): { color: string; text: string } {
     }
   return {
     color: '#BF7A76',
-    text: `高風險（${txt}）：幾乎撐到散會才走，照今晚追回速度，真博士極可能在你離開前就抵達登船口。`,
+    text: `高風險（${txt}）：幾乎撐到散會才走，照今晚追回速度，真博士極可能在奧斯卡離開前就抵達登船口。`,
   }
 }
 

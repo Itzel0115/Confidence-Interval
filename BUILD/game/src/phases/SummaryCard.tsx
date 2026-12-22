@@ -206,7 +206,7 @@ export function SummaryCard() {
 
         {result.luck && (
           <div className="mt-5 rounded-sm border border-[#2F404B] bg-[#17222C] p-3" data-testid="luck">
-            <div className="text-[15px]">這一次，運氣{result.luck.kind === 'lucky' ? '站在' : '不站在'}你這邊。</div>
+            <div className="text-[15px]">這一次，運氣{result.luck.kind === 'lucky' ? '站在' : '不站在'}妳這邊。</div>
             <div className="mt-2 flex h-4 overflow-hidden rounded-sm">
               <div className="bg-[#6E9481]" style={{ width: `${result.luck.per1000 / 10}%` }} />
               <div className="flex-1 bg-[#6B2F2C]" />

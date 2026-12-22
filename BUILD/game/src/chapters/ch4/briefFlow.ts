@@ -186,7 +186,7 @@ export const TABLE_TIMING = {
   ],
 } as const
 /** 問答由海爾主持（070A），佩爾搶著第一個發問；選項下面各一行時間，計時不變 */
-export const QA_PROMPT = '海爾開放提問，佩爾搶著舉手。你要：'
+export const QA_PROMPT = '海爾開放提問，佩爾搶著舉手。妳要：'
 export const QA_OPTIONS = [
   { id: 'qa_start', label: '搶在佩爾前面舉手', sub: '21:43' },
   { id: 'interrupt', label: '佩爾問到一半時插話', sub: '大約 21:46' },

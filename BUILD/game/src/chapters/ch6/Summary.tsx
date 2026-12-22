@@ -183,7 +183,7 @@ export function Ch6Summary({
                       ))}
                     </div>
                     <div className="text-[12.5px] leading-relaxed text-[#3A3128]">
-                      A 共 {gradeCount(all, 'A')} 格、B 共 {gradeCount(all, 'B')} 格、C 共 {gradeCount(all, 'C')} 格。結果欄看運氣也看準備；判斷欄與分析欄只看你當下手上有的資訊。
+                      A 共 {gradeCount(all, 'A')} 格、B 共 {gradeCount(all, 'B')} 格、C 共 {gradeCount(all, 'C')} 格。結果欄看運氣也看準備；判斷欄與分析欄只看妳當下手上有的資訊。
                     </div>
                     {/* 本局關鍵決策與實際紀錄（全部取自現有 run，不發明新評分） */}
                     <div className="border-t border-[#C9BEA8] pt-2.5" data-testid="summary-decisions">

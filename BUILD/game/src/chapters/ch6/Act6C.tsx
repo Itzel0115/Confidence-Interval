@@ -397,7 +397,7 @@ export function Act6C({ t, run, setRun, next }: ActProps) {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
                   <span className="font-serif-tc text-[13.5px] font-bold text-[#EDE4D2]">{STRIP_NAME[g]}</span>
-                  {guess === g && <span className="bg-[#3A3120] px-1.5 font-serif-tc text-[12px] text-[#E4C48F]">你猜先翻他</span>}
+                  {guess === g && <span className="bg-[#3A3120] px-1.5 font-serif-tc text-[12px] text-[#E4C48F]">妳猜先翻他</span>}
                 </div>
                 <div className="font-serif-tc text-[12px] text-[#8E9BA3]">
                   {STRIP_ROLE[g]}・存根 {g === 'V' ? '免撤' : `${stubCnt} 筆`}

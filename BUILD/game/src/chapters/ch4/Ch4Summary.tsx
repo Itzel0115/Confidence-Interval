@@ -258,7 +258,7 @@ export function Ch4Summary() {
                   </div>
                   <div className="mt-auto border-t border-[#B59E78]/18 pt-2" data-testid="ch4-model-col">
                     <div className="font-serif-tc text-[11px] tracking-[0.16em] text-[#B59E78]">模型欄</div>
-                    <div className="mt-0.5 font-serif-tc text-[12.5px] text-[#DCD4C4]">{ch4.trend ? '你在倫德站就換了模型。' : '這不是運氣，是模型。'}</div>
+                    <div className="mt-0.5 font-serif-tc text-[12.5px] text-[#DCD4C4]">{ch4.trend ? '妳在倫德站就換了模型。' : '這不是運氣，是模型。'}</div>
                     <div className="mt-0.5 font-mono text-[11px] text-[#7F8D96]">
                       真博士 21:58 前到登船口的機率：時刻表模型 {(pModel * 100).toFixed(1)}% ・ 趨勢調整 {(pTrend * 100).toFixed(1)}%
                     </div>
