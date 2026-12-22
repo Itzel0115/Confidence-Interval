@@ -628,6 +628,8 @@ export function taskDependent(truth: Truth, ev: Ev, key: string, prevKey: string
     syntax: '起點用 base；倍率用 clue_both。',
     check: (it) => {
       const p = get(it, 'prob')
+      // 已經丟過籌碼時，更新前後只差 0.0001，落在近似容差裡：prob 完全沒動過就不算
+      if (p && p.length === 3 && p.every((x, i) => Math.abs(x - prev[i]) < 1e-12)) return 'prob 還是上一步的數字，這次還沒有重算。從 base 出發，乘一次合併倍率，再除以總和。'
       if (approxEq(p, want)) return true
       if (p && p.length === 3) {
         if (approxEq(p, norm(prev.map((x, i) => x * joint[i]))))
