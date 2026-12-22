@@ -71,7 +71,7 @@ export function MotionPanel({ panel, className = '' }: { panel: string | null; c
 
 /** 開機至 CH1_018：雨夜月台空鏡 CCTV（取代 NO FEED）。 */
 export function CctvIdle() {
-  return <CctvFeed src={PLAT} crop={{ x: 0.66, y: 0.36, w: 0.34, h: 0.46 }} label="三號月台・待機" sub="鐘樓站" className="h-full w-full !border-0" />
+  return <CctvFeed src={PLAT} crop={{ x: 0.66, y: 0.36, w: 0.34, h: 0.46 }} label="三號月台・待機" sub="鐘樓站" baseTime="21:59" className="h-full w-full !border-0" />
 }
 
 // ---------------------------------------------------------------- 月台實景監視器（目標框＋機率柱＋望遠微距＋就地確認）

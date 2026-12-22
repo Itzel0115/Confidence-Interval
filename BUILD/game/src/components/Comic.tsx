@@ -329,23 +329,17 @@ export function NoirAtmosphereCanvas({ intensity = 'normal', layer = 'all', clas
 }
 
 // ---------------------------------------------------------------- CCTV 監視器畫面（冷青、低飽和；無掃描線）
-export function CctvFeed({ src, crop, label, sub, baseTime = '22:01', alert = false, mirror = false, className = '', children }: {
+export function CctvFeed({ src, crop, label, sub, baseTime, alert = false, mirror = false, className = '', children }: {
   src: string
   crop: Region
   label: string
   sub?: string
-  baseTime?: string
+  baseTime: string
   alert?: boolean
   mirror?: boolean
   className?: string
   children?: ReactNode
 }) {
-  const [t, setT] = useState(() => Date.now())
-  useEffect(() => {
-    const iv = window.setInterval(() => setT(Date.now()), 1000)
-    return () => window.clearInterval(iv)
-  }, [])
-  const sec = Math.floor(t / 1000) % 60
   return (
     <div className={`relative overflow-hidden bg-[#080C10] shadow-[0_10px_28px_rgba(0,0,0,0.6)] ${alert ? 'ring-1 ring-[#964641]' : ''} ${className}`} data-cctv={label}>
       <div className="absolute inset-0" style={{ transform: mirror ? 'scaleX(-1)' : undefined }}>
@@ -365,7 +359,8 @@ export function CctvFeed({ src, crop, label, sub, baseTime = '22:01', alert = fa
         {label}
       </div>
       <div className="pointer-events-none absolute bottom-1.5 right-2 font-mono text-[9.5px] tracking-wider text-[#C9D6DA]/75">
-        {sub ?? '11/19'} {baseTime}:{String(sec).padStart(2, '0')}
+        {/* 只寫到分：秒數原本拿真實時間去湊，跟劇中的時鐘對不上，還會倒退 */}
+        {sub ?? '11/19'} {baseTime}
       </div>
       {alert && <div className="pointer-events-none absolute inset-0" style={{ boxShadow: 'inset 0 0 0 2px rgba(150,70,65,0.85)' }} />}
       {children}
