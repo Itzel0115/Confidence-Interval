@@ -15,7 +15,19 @@ py -3.11 -m venv .venv
 
 第一個指令模式以既有 CSV 和單元測試檢查。第二個模式在暫存副本依序執行 generate_truth.py、generate_sp2_truth.py、sp3_model.py 至 sp6_model.py，接著跑 pytest 和六支 R 驗算程式。完整重算本機約 48 秒，機器速度會影響耗時。各章內建檢查若失敗，程序會以非零狀態結束。
 
-macOS 或 Linux 可改用 `python3.11 -m venv .venv` 與 `.venv/bin/python`，未做跨平台實測。Rscript 請加入 PATH，或指定環境變數 RSCRIPT 為完整路徑。Windows 子程序使用 UTF-8 語系。如果中文 CSV 讀取失敗，優先檢查 R 版本和語系。
+Linux 的指令如下。先設 UTF-8 語系。終端若是 `LC_ALL=C`，R 讀不了中文 CSV，`verify.py` 會停在第二章。
+
+```sh
+export LC_ALL=C.UTF-8
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r BUILD/stats_py/requirements.txt
+.venv/bin/python verify.py
+.venv/bin/python verify.py --regenerate
+```
+
+2026-12-22 由 AI 代理（Claude Code）在 Ubuntu 24.04 的全新資料夾重跑 `d63bd55`，環境是 Python 3.11.18、R 4.3.3、Node.js 22.24.0。255 項單元測試、5,454 列比對、遊戲檢查、型別檢查和建置全部通過，`verify.py --regenerate` 約 59 秒。Python、R、Node.js 是事先裝好的。這次由 AI 執行，不算非作者的真人重跑。macOS 沒有測過。
+
+Rscript 請加入 PATH，或指定環境變數 RSCRIPT 為完整路徑。Windows 子程序使用 UTF-8 語系。如果中文 CSV 讀取失敗，優先檢查 R 版本和語系。
 
 R 使用隨附的標準套件，無需安裝第三方套件。根目錄 renv.lock 記錄 R 版本與空的額外套件集合。已安裝 renv 者可在根目錄以 `renv::restore(project = ".", prompt = FALSE)` 還原，無需自動載入。環境資訊見 [sessionInfo](sessionInfo.txt)。
 
@@ -34,7 +46,7 @@ R 使用隨附的標準套件，無需安裝第三方套件。根目錄 renv.loc
 
 ## 資料、亂數與成本
 
-2026-12-20 的發行資料由作者設計情境和規則，程式合成，不使用外部旅客個資。原始遊戲快照見 [public/data](../../BUILD/game/public/data)。[資料清單](data.sha256) 記錄 JSON 和驗算 CSV，從根目錄可用 `sha256sum -c docs/verification/data.sha256` 比對未改動的發行版。
+2026-12-20 的發行資料由作者設計情境和規則，程式合成，不使用外部旅客個資。原始遊戲快照見 [public/data](../../BUILD/game/public/data)。[資料清單](data.sha256) 記錄 JSON 和驗算 CSV，從根目錄可用 `sha256sum -c docs/verification/data.sha256` 比對未改動的發行版，Windows 可在 Git Bash 執行。用 `--regenerate` 的方式重建出來的檔案，換行字元和浮點數末位會隨系統不同，不能拿來比對指紋。
 
 第一章電車以 Python Random 固定種子 20261119 產生 90 天。第三章兩個牌盒種子 22773 和 116281。第四章港區兩條參考策略各模擬 200,000 次，NumPy default_rng 種子 20261121。第五章主種子 20261121、輔助 20261123，第六章 20261122。R 端讀取固定輸入，避免依賴跨語言同種子產生同序列。不同玩家的選擇和骰子結果不要求一致。
 

@@ -206,7 +206,7 @@ React 與 TypeScript 管理遊戲狀態，Web Audio 處理環境音與互動音�
 
 ## 本機執行
 
-使用 Node.js 24 與 npm，在專案根目錄執行以下指令。
+使用 Node.js 24 與 npm（22 版也測過），在專案根目錄執行以下指令。
 
 ```sh
 cd BUILD/game
