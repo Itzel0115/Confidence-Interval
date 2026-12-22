@@ -8,7 +8,7 @@
 
 | 通訊肖像 | 場景立繪 | 雙人構圖 |
 |---|---|---|
-| ![芬克肖像](../../BUILD/game/public/assets/portraits/portrait_fink.png) | ![芬克立繪](../../BUILD/game/public/assets/portraits/bust_fink_ep.png) | ![處長室](../images/talk.jpg) |
+| ![芬克肖像](../../BUILD/game/public/assets/portraits/portrait_fink.webp) | ![芬克立繪](../../BUILD/game/public/assets/portraits/bust_fink_ep.webp) | ![處長室](../images/talk.jpg) |
 
 [立繪位置與說話狀態](../../BUILD/game/src/chapters/ch6/Ch6BustStage.tsx)
 

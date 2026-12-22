@@ -6,7 +6,7 @@
 
 艾達的輪廓以短髮、耳機與酒紅領巾辨認。通訊框中的頭像需要在小尺寸下仍看得清眼神。全身設定則保留外套、識別證、鞋與皮革文件夾的比例，供後續立繪參考。
 
-![2304 室](../../BUILD/game/public/assets/office/bg_office_room_clean.png)
+![2304 室](../../BUILD/game/public/assets/office/bg_office_room_clean.webp)
 
 ## 色票
 

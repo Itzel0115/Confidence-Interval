@@ -24,7 +24,7 @@
 
 | 第四處・2304 室 | 九號碼頭・子午線號 |
 |:---:|:---:|
-| ![艾達接手的值班席](BUILD/game/public/assets/office/bg_office_room_clean.png) | ![雨夜停泊在霍芬港的子午線號](BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.png) |
+| ![艾達接手的值班席](BUILD/game/public/assets/office/bg_office_room_clean.webp) | ![雨夜停泊在霍芬港的子午線號](BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.webp) |
 
 **單人遊玩　／　繁體中文　／　六章與尾聲　／　瀏覽器執行**
 
@@ -49,12 +49,12 @@
 
 <table>
 <tr>
-<td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/bust_ada_calm.png" alt="艾達"><br><b>艾達</b><br><sub>情報分析師</sub></td>
-<td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_oscar_calm.png" alt="奧斯卡"><br><b>奧斯卡</b><br><sub>外勤探員</sub></td>
+<td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/bust_ada_calm.webp" alt="艾達"><br><b>艾達</b><br><sub>情報分析師</sub></td>
+<td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_oscar_calm.webp" alt="奧斯卡"><br><b>奧斯卡</b><br><sub>外勤探員</sub></td>
 <td width="16%" align="center" valign="bottom"><img height="88" src="docs/images/teodor.jpg" alt="提奧多"><br><b>提奧多</b><br><sub>資深分析師</sub></td>
-<td width="16%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_milo.png" alt="米洛"><br><b>米洛</b><br><sub>技術支援</sub></td>
-<td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_fink.png" alt="芬克"><br><b>芬克</b><br><sub>情報主管</sub></td>
-<td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_rainer.png" alt="賴納"><br><b>賴納</b><br><sub>第四處處長</sub></td>
+<td width="16%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_milo.webp" alt="米洛"><br><b>米洛</b><br><sub>技術支援</sub></td>
+<td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_fink.webp" alt="芬克"><br><b>芬克</b><br><sub>情報主管</sub></td>
+<td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_rainer.webp" alt="賴納"><br><b>賴納</b><br><sub>第四處處長</sub></td>
 </tr>
 </table>
 
