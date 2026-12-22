@@ -1766,7 +1766,7 @@ function TapRow({ ripple, onReplay, onPick }: { ripple: number; onReplay: () => 
       <div className="shrink-0 font-serif-tc text-[14px] text-[#C8A679]">剛才那張是幾？</div>
       <div className="grid min-w-0 flex-1 grid-cols-9 gap-1">
         {Array.from({ length: 9 }, (_, i) => (
-          <button key={i} className="btn !h-10 !px-0 !py-0 font-mono !text-[15px]" onClick={() => onPick(i + 1)} data-tap={i + 1}>
+          <button key={i} className="btn !h-10 justify-center !px-0 !py-0 font-mono !text-[15px]" onClick={() => onPick(i + 1)} data-tap={i + 1}>
             {i + 1}
           </button>
         ))}
