@@ -801,7 +801,10 @@ export function Ch5Workstation({ inputs, replay, start, onDone, onExitArchive }:
     run.current.b14 = b14 as Ch5Run['b14']
     await s.say(`CH5_068_${b14}`)
     await s.say(`CH5_069_${gradeCh5(run.current).oscar}`)
-    await s.say('CH5_070', 'CH5_070A')
+    await s.say('CH5_070')
+    // 奧斯卡接著說「已經 4 點 40 分了」
+    setClock('04:40')
+    await s.say('CH5_070A')
     cue(() => audio.phoneHangup(), '奧斯卡掛了電話')
     await s.wait(900)
     onDone(run.current)
@@ -986,7 +989,7 @@ export function Ch5Workstation({ inputs, replay, start, onDone, onExitArchive }:
 
   return (
     <WorkstationShell
-      title={call ? '04:25・電話' : '2304 室・夜班'}
+      title={call ? `${clock}・電話` : '2304 室・夜班'}
       subtitle="11 月 22 日 星期日"
       focus={focus}
       writingR={showR}
