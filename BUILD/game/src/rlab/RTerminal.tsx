@@ -459,7 +459,7 @@ function ScriptEditor({
   const freeLines = (free ?? '').split('\n').length
 
   const gutter = (n: number) => (
-    <span className="w-[2.4ch] shrink-0 select-none pr-[1.2ch] text-right font-mono text-[11px]" style={{ color: GUTTER }} aria-hidden>
+    <span className="min-w-[3.4ch] shrink-0 select-none whitespace-nowrap pr-[1.2ch] text-right font-mono text-[11px]" style={{ color: GUTTER }} aria-hidden>
       {n}
     </span>
   )
