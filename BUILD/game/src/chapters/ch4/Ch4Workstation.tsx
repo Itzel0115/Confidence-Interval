@@ -1256,6 +1256,8 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
     setHarborDeadline(deadline !== null && sec !== null ? { at: deadline, total: sec * 1000 } : null)
     // 台詞播的時候（攝影機、雨天模型那幾句）玩家點的路照收，等台詞播完再處理；不然那一下會被吃掉
     let queued: HarborEv | null = null
+    // 上一段台詞還在播的時候就按了雨天那兩顆鍵：進岔路先把那幾句說完，不要等到選了路才說
+    await flushRain(s)
     while (picked === '') {
       const ev: HarborEv =
         queued ??
