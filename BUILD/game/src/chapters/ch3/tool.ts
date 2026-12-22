@@ -197,7 +197,7 @@ export function part3SessionR(code: string, hands: { hand: number; tide: number;
     'for (i in seq_len(nrow(my_hands))) {',
     '  stakes <- my_stakes[[i]]',
     '  r <- my_part3(my_hands$tide[i], my_remain[[i]], my_hands$bank[i], stakes, my_hands$hands_left[i])',
-    '  cat(sprintf("第 %d 手：潮 %d，籌碼 %d，還剩 %d 手，best %d\\n", my_hands$hand[i], my_hands$tide[i], my_hands$bank[i], my_hands$hands_left[i], r$best))',
+    '  cat(sprintf("第 %d 手：潮 %d，籌碼 %d，還剩 %d 手，best %g\\n", my_hands$hand[i], my_hands$tide[i], my_hands$bank[i], my_hands$hands_left[i], r$best))',
     '  print(round(rbind(stakes, up_final = r$up_final, tie_final = r$tie_final, down_final = r$down_final), 4))',
     '}',
   ].join('\n')
