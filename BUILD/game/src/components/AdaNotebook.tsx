@@ -205,7 +205,7 @@ const CHARACTERS: CharacterEntry[] = [
   {
     id: 'noor',
     unlockCh: 5,
-    name: '努爾',
+    name: '努兒',
     portrait: './assets/portraits/portrait_noor.png',
     portraitPos: '50% 18%',
     role: () => '《子午線號》藍廳發牌員',
