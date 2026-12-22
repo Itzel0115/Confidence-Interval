@@ -1283,7 +1283,7 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
         if (beforeBridge.current) pol.current.pre_waits = (pol.current.pre_waits ?? 0) + 1
         setCh4({ harborCams: harborCams.current, preWaits: pol.current.pre_waits ?? 0 })
         const aNorth = key === 'D3' || key === 'D2'
-        setHv((v) => (v ? { ...v, waiting: null, aAt: aNorth ? 'T' : key === 'D5' ? 'O' : (v.aAt ?? 'T') } : v))
+        setHv((v) => (v ? { ...v, waiting: null, aAt: key === 'D1' ? "Y'" : aNorth ? 'T' : key === 'D5' ? 'O' : (v.aAt ?? 'T') } : v))
         // 攝影機看到的東西由米洛說（取代原本的提示字）
         await s.say(key === 'D1' ? 'CH4_101_CAM' : key === 'D3' || key === 'D2' ? 'CH4_102_CAM' : key === 'D5' ? 'CH4_108_CAM' : 'CH4_109_CAM')
       }
