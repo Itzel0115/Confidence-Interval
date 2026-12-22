@@ -166,7 +166,7 @@ const V3_LINES =
  * 每一手跟她的程式一起重跑（絨布上的第 4 行就是這裡的 up_final／down_final／tie_final）。
  */
 export const V3_AFTER =
-  '# 押退、押平潮也照同一套算（自動接上）\ndown_pay <- floor(stakes * (9 - tide) / (10 * (tide - 1))) * 10\ndown_times <- (1 + down_pay / bank)^p_down * (1 - (stakes / 2) / bank)^p_tie * (1 - stakes / bank)^p_up\ntie_times <- (1 + 10 * stakes / bank)^p_tie * (1 - stakes / bank)^(1 - p_tie)\n# 照這樣押到最後一手，籌碼變成幾倍\nup_final <- up_times^hands_left\ndown_final <- down_times^hands_left\ntie_final <- tie_times^hands_left\n# 每一檔押一次的平均淨利（元）\nup_net <- p_up * win_pay - p_tie * stakes / 2 - p_down * stakes\ndown_net <- p_down * down_pay - p_tie * stakes / 2 - p_up * stakes\ntie_net <- p_tie * 10 * stakes - (1 - p_tie) * stakes'
+  '# 押退、押平潮也照同一套算（自動接上）\nup_pay <- floor(stakes * (tide - 1) / (10 * (9 - tide))) * 10\ndown_pay <- floor(stakes * (9 - tide) / (10 * (tide - 1))) * 10\ndown_times <- (1 + down_pay / bank)^p_down * (1 - (stakes / 2) / bank)^p_tie * (1 - stakes / bank)^p_up\ntie_times <- (1 + 10 * stakes / bank)^p_tie * (1 - stakes / bank)^(1 - p_tie)\n# 照這樣押到最後一手，籌碼變成幾倍\nup_final <- up_times^hands_left\ndown_final <- down_times^hands_left\ntie_final <- tie_times^hands_left\n# 每一檔押一次的平均淨利（元）\nup_net <- p_up * up_pay - p_tie * stakes / 2 - p_down * stakes\ndown_net <- p_down * down_pay - p_tie * stakes / 2 - p_up * stakes\ntie_net <- p_tie * 10 * stakes - (1 - p_tie) * stakes'
 /** 第三段寫完那一次才畫的圖（內建的 R 只有一張圖：橫軸是幾檔注額，點是押到最後一手的倍數，旁邊標平均淨利） */
 const V3_PLOT =
   'round(rbind(stakes, up_net, up_final, tie_final, down_final), 4)\nbest\nplot(stakes, up_final, type = "b", pch = 19, xlim = c(0, max(stakes) * 1.15), ylim = c(min(c(up_final, 1)) * 0.95, max(up_final) * 1.08), main = "押漲：照這樣押到最後一手，籌碼變成幾倍", xlab = "注額", ylab = "押到最後一手的倍數")\nabline(h = 1, lty = 2)\ntext(stakes, up_final, labels = paste0("平均 +", round(up_net)), pos = 3)'
@@ -213,7 +213,7 @@ export const toolProgram = (code: string) => (hasPart3(code) ? `${code.replace(/
  * 對得回範本的（積木／挖空寫的）四格都還能重選；玩家自己改寫過的，上半段原樣留著，只能用自由輸入接著改。
  */
 /** 玩家程式會寫出來的名字：每次進編輯器先拿掉，免得舊值看起來像這一版算出來的 */
-const TOOL_OUTPUTS = ['up_cards', 'down_cards', 'p_up', 'p_down', 'p_tie', 'tie_loss', 'tie_cost', 'ev_up', 'ev_down', 'ev_tie', 'win_pay', 'up_win', 'up_half', 'up_lose', 'up_times', 'best', 'down_pay', 'down_times', 'tie_times', 'up_final', 'down_final', 'tie_final', 'up_net']
+const TOOL_OUTPUTS = ['up_cards', 'down_cards', 'p_up', 'p_down', 'p_tie', 'tie_loss', 'tie_cost', 'ev_up', 'ev_down', 'ev_tie', 'win_pay', 'up_win', 'up_half', 'up_lose', 'up_times', 'best', 'up_pay', 'down_pay', 'down_times', 'tie_times', 'up_final', 'down_final', 'tie_final', 'up_net']
 export function taskTool(stage: 1 | 2 | 3, tide: number, remain: number[], code?: string | null, money?: ToolMoney): RTask {
   const left = remain.reduce((a, b) => a + b, 0)
   const setup = `${TOOL_PRELUDE_R}\n${toolInputsR(tide, remain, money)}`
