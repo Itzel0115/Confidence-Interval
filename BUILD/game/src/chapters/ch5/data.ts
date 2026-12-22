@@ -410,7 +410,7 @@ export function buildSp5Script(chunks: LogChunk[], meta: { mode: RMode; when: st
     '# 用法：Rscript sp5_session.R（圖存成 sp5_session_01.png 起），或在 RStudio 中按 Source with Echo 逐段看輸出',
     '# 資料：全部是合成規則資料（紅隼驗證表 600 列、港區 GV-7 持有者 119 人、藍廳與主賭廳手牌），各段自帶本局實際數值',
     '# 變數對照（白話名／統計學名）：',
-    '#   tab_gv7  ＝ 標籤與 GV-7 的交叉表          r2_gv7  ＝ 單一欄位迴歸的判定係數',
+    '#   tab_gv7  ＝ 標籤與 GV-7 的交叉表          fit_gv7 ＝ 只用 GV-7 筆數的迴歸（r.squared 是判定係數）',
     '#   ppv_reg  ＝ 被點名的人裡真的是我們的人   exp_wins ＝ 照規矩發牌該贏的手數（每一手的機率加總）',
     '#   swing    ＝ 該贏手數的粗估標準差         post_two ＝ 算完之後說法一的機率（貝氏因子，桌上兩張卡）',
     '#   post_one ＝ 只留一張卡時說法一的機率（敏感度）   half／as_is／double ＝ 判斷值的分量看輕一半、照紀錄、看重一倍時，算完之後的機率',
