@@ -389,8 +389,9 @@ function ScreenScores({ demo, revealed }: { demo: DemoState; revealed: number })
         >
           <div className="font-serif-tc text-[12px] font-bold leading-none tracking-[0.18em] text-[#222D36]">紅隼・現場示範</div>
           <div className="relative flex flex-1 flex-col justify-evenly pt-[2%]">
-            {SCAN_ORDER.map((g, idx) => {
-              const show = idx < revealed
+            {/* 安德烈不在座位表上；門檻改回 0.50 點到他的時候才多一行 */}
+            {[...SCAN_ORDER, ...(demo.fl.includes('W') ? (['W'] as GuestId[]) : [])].map((g, idx) => {
+              const show = idx < revealed || g === 'W'
               const sc = scoreOf(g, demo.k)
               const hit = g !== 'S' && sc >= demo.thr
               return (

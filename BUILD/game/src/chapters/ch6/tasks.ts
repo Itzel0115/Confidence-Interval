@@ -6,7 +6,7 @@ import type { Interp, RDf, RVal } from '../../rlab/rmini'
 import type { LogChunk, RMode, RTask } from '../../rlab/tasks'
 import { MODE_LABEL } from '../../rlab/tasks'
 import type { DemoState, GuestId, Habit, PlanGuest, Sp6Truth } from './core'
-import { GUEST_SHORT, PLAN_GUESTS, ROUND_ATTR, WEIGHT, auditOrder, herQueue, kestrelScore, minimax, roundRank, scoreOf, thetaOf, ZONE_R1 } from './core'
+import { GUEST_SHORT, PLAN_GUESTS, ROUND_ATTR, THR_LOW, WEIGHT, auditOrder, demoFlags, herQueue, kestrelScore, minimax, roundRank, scoreOf, thetaOf, ZONE_R1 } from './core'
 
 const get = (it: Interp, name: string) => numValue(it.env.get(name))
 const tol = () => Math.max(1e-6, CHECK_TOL.v)
@@ -113,7 +113,9 @@ function binom(k: number, n: number) {
 
 // ----------------------------------------------------------------- R2：回條算九點半會認錯誰（6B）
 export function taskR2(k: number[]): RTask {
-  const ids: GuestId[] = ['O', 'K', 'D', 'P', 'V', 'S', 'R']
+  // 侍酒師不在座位表上；只有他的補登多到門檻 0.50 會點到他時才列進來（晚宴上改門檻真的會認錯他）
+  const andre = demoFlags(k, THR_LOW).fl.includes('W')
+  const ids: GuestId[] = ['O', 'K', 'D', 'P', 'V', 'S', 'R', ...(andre ? (['W'] as GuestId[]) : [])]
   const score = ids.map((g) => Number(scoreOf(g, k).toFixed(3)))
   const w = ids.map((g) => (g === 'O' ? 0 : g === 'S' ? 3 : WEIGHT[g as PlanGuest]))
   const absurd = ids.map((g) => (g === 'O' ? 0 : 1))
