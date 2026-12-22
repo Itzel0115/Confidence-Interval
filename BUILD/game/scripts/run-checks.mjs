@@ -2,14 +2,21 @@
    不碰 React、不開瀏覽器；用的是 vite 已經帶進來的 esbuild，不另外加相依套件。
    用法：npm run check（在 BUILD/game 底下）；可加關鍵字只跑名稱相符的檢查，例如 npm run check -- ch5 */
 import { build } from 'esbuild'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const out = join(root, 'node_modules', '.tmp', 'checks.mjs')
+// src/checks/fixes/ 底下一個檔案對一個修正（default export 是 Check[]），自動收進來；撤回某個修正時檔案跟著消失，不用改總表
+const fixes = readdirSync(join(root, 'src', 'checks', 'fixes')).filter((f) => f.endsWith('.ts')).sort()
+const entry = [
+  "import { CHECKS as BASE } from './index'",
+  ...fixes.map((f, i) => `import f${i} from './fixes/${f}'`),
+  `export const CHECKS = [...BASE, ${fixes.map((_, i) => `...f${i}`).join(', ')}]`,
+].join('\n')
 const res = await build({
-  entryPoints: [join(root, 'src', 'checks', 'index.ts')],
+  stdin: { contents: entry, resolveDir: join(root, 'src', 'checks'), loader: 'ts' },
   bundle: true,
   platform: 'node',
   format: 'esm',
