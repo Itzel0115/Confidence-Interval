@@ -682,6 +682,9 @@ export class Interp {
         const v = this.env.get(n.name)
         if (!v) {
           if (/^_+$/.test(n.name)) throw new RError('空格 ___ 還沒填')
+          if (n.name === 'pi') return num([Math.PI])
+          if (n.name === 'NaN') return num([NaN])
+          if (n.name === 'NA') throw new RError('此終端不支援直接寫 NA')
           throw new RError(`object '${n.name}' not found`)
         }
         return v
@@ -2360,6 +2363,15 @@ const BUILTINS: Record<string, Builtin> = {
     const base = argOf(args, 'base', 1)
     const b = base ? scalarNum(base, 'base') : Math.E
     return num(asNum(args[0].val).map((v) => Math.log(v) / Math.log(b)), names(args[0].val))
+  },
+  log10: mapFn(Math.log10),
+  log2: mapFn(Math.log2),
+  order: (args) => {
+    const m = matchArgs(args, ['x', 'decreasing'], showEval)
+    if (!m.x) throw new RError('argument "x" is missing, with no default')
+    const x = asNum(m.x.val)
+    const s = m.decreasing && asLgl(m.decreasing.val)[0] ? -1 : 1
+    return num(x.map((_, i) => i).sort((a, b) => s * (x[a] - x[b]) || a - b).map((i) => i + 1))
   },
   cumsum: (args) => {
     let s = 0
