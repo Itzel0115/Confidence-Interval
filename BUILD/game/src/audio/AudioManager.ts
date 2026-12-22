@@ -67,7 +67,8 @@ class AudioManagerImpl {
   private music: MusicEngine | null = null
   private musicCue: CueAt = null
   musicMode: MusicMode = (() => {
-    const url = new URLSearchParams(window.location.search).get('bgm')
+    // 檢查腳本在 node 裡載入這個檔，沒有 window
+    const url = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('bgm')
     const saved = stored('ci_music_mode')
     return isMode(url) ? url : isMode(saved) ? saved : DEFAULT_MUSIC_MODE
   })()
@@ -1087,3 +1088,5 @@ class AudioManagerImpl {
 }
 
 export const audio = new AudioManagerImpl()
+// QA 模式（?qa）讓自動測試讀得到配樂狀態
+if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('qa')) (window as unknown as { __audio: unknown }).__audio = audio
