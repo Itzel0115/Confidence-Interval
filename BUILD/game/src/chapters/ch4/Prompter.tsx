@@ -10,7 +10,7 @@ import type { Ch4PortraitId } from './Plates'
 // ----------------------------------------------------------------- 詞塊內容（V2 SP4A 各窗；份量由 core.CHIP_RULES 判定）
 export interface WinText {
   title: string
-  waiting: '薩賓娜' | '夫人' | '少校'
+  waiting: '海爾' | '夫人' | '少校'
   A: [string, string, string]
   N: [string, string, string]
   H: [string, string, string]
@@ -18,7 +18,7 @@ export interface WinText {
 export const WIN_TEXT: Record<Win | 'B0', WinText> = {
   B0: {
     title: '海爾讀過博士的論文',
-    waiting: '薩賓娜',
+    waiting: '海爾',
     A: ['謝謝妳讀到最後', '有些船我們沒等到它出事', '我不太記得了'],
     N: ['14% 的船到觀察結束都還沒出過險', '那是很多年的理賠紀錄', '（不加數字）'],
     H: ['審稿人比我更討厭它', '（不加）', '我可能記錯'],
@@ -32,14 +32,14 @@ export const WIN_TEXT: Record<Win | 'B0', WinText> = {
   },
   B4: {
     title: '這張表告訴夫人什麼',
-    waiting: '薩賓娜',
+    waiting: '海爾',
     A: ['它說紅隼排得很準，沒說門檻要付什麼代價', '它沒說被點名的人有幾成真的是情報員', '它什麼都沒告訴她'],
     N: ['兩個門檻，300 個一般旅客都沒被誤報', '從 0.5 換到 0.8，多放走 8 個情報員', '被點名的全是情報員'],
     H: ['就像少校一開始問的事前機率', '在這 600 個人身上', '不過這些都很難說'],
   },
   B5W: {
     title: '夫人該在乎排得準，還是分數準',
-    waiting: '薩賓娜',
+    waiting: '海爾',
     A: ['夫人要分數準，她要拿機率去算保費', '排得準就夠了', '問她中間為什麼是空的'],
     N: ['到了 200 個裡只有 1 個情報員的地方，0.97 分只剩 14%', '0.2 到 0.6 之間，一個人都沒有', 'Brier 0.035 很好'],
     H: ['前提是這張圖是在一半一半的人身上畫的', '我只是好奇', '（不加）'],
@@ -53,14 +53,14 @@ export const WIN_TEXT: Record<Win | 'B0', WinText> = {
   },
   B7: {
     title: '外部驗證最下面那行小字',
-    waiting: '薩賓娜',
+    waiting: '海爾',
     A: ['這不是外部驗證', '0.968 很漂亮', '給我看表格'],
     N: ['五折交叉驗證', 'n = 600，就是前面那 600 個人', '0.968 比 0.973 低'],
     H: ['除非我看錯註腳', '恕我直言', '不過我可能太挑剔了'],
   },
   B10: {
     title: '夫人的問題',
-    waiting: '薩賓娜',
+    waiting: '海爾',
     A: ['誤報率是在一般旅客身上量的，她的船東不是一般旅客', '紅隼很好，問題只在門檻', '紅隼在她的客戶身上不能用'],
     N: ['那 300 個人全是一般商務旅客', '零誤報的上限大約是 1%', '0.968'],
     H: ['換一群人，數字就要重新驗', '在她的客戶身上，沒有人量過', '（不加）'],
@@ -99,7 +99,7 @@ export function OpponentBars({
       <div className={compact ? 'grid shrink-0 grid-cols-2 gap-1.5' : 'flex shrink-0 flex-col gap-1.5'} data-testid="ch4-opponents">
         {(
           [
-            ['sabine', '薩賓娜', S, postureOf(E), speaking === 'SABINE'],
+            ['sabine', '海爾', S, postureOf(E), speaking === 'SABINE'],
             ['dask', '達斯克少校', D, null, speaking === 'DASK'],
           ] as const
         ).map(([id, name, v, posture, hi]) => (

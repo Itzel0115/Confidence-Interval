@@ -150,7 +150,7 @@ const FEEDBACK: Record<string, string> = {
   soft: '太軟：內容是對的，但保留語讓這句話站不住。',
   hard: '太硬：內容是對的，但房間裡有人會覺得被頂撞。',
   half: '半對：主張和數字沒有接在一起，對方只會記住其中一半。',
-  wrong: '說錯了：那個數字對不上這個主張，薩賓娜記下了。',
+  wrong: '說錯了：那個數字對不上這個主張，海爾記下了。',
   wrong2: '份量差太多：同一句話，口氣完全不對。',
   timeout: '時間到：奧斯卡用飯店的比喻硬撐過去。',
 }
@@ -258,7 +258,7 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
       if (out.kind === 'stall' && !stallUsed.current && win !== 'B0') {
         stallUsed.current = true
         plan.current.stall = [win === 'B5W' ? 'B5' : win]
-        showToast('奧斯卡：「讓我換個說法。」薩賓娜多等了一分鐘，耐心少了一點。')
+        showToast('奧斯卡：「讓我換個說法。」海爾多等了一分鐘，耐心少了一點。')
         if (soft !== null) at = Date.now() + soft * 1000
         snap()
       } else if (out.kind === 'table') {
