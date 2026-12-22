@@ -1312,7 +1312,7 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "她的正確答案，大半是先看有沒有 GV-7 才挑出來的。拿這種答案去考紅隼，它當然每一題都對。",
+      "zh": "她的正確答案，大半是先看有沒有 GV-7 才挑出來的。拿這種答案去考紅隼，它當然考得漂亮。",
       "en_draft": "Only 46 positives are publicly confirmed C-class, 25 of them with GV-7, AUC 0.823. The other 254 proprietary P-class labels all have GV-7, 100 percent. She labeled her ground truth with GV-7 itself. Circular validation.",
       "en_final": "Only 46 positives are publicly confirmed C-class, 25 of them with GV-7, AUC 0.823. The other 254 proprietary P-class labels all have GV-7, 100 percent. She labeled her ground truth with GV-7 itself. Circular validation.",
       "voice_direction": "Sharp realization."
@@ -1326,7 +1326,7 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "這一欄我在拆那張表的時候就打開過了，她的正確答案大半是照 GV-7 挑的。拿這種答案去考紅隼，它當然每一題都對。",
+      "zh": "這一欄我在拆那張表的時候就打開過了，她的正確答案大半是照 GV-7 挑的。拿這種答案去考紅隼，它當然考得漂亮。",
       "en_draft": "I checked it earlier. All 254 proprietary P-class labels carry GV-7; only the 46 public C-class cases include the 21 without it. Her ground truth was circular from the start.",
       "en_final": "I checked it earlier. All 254 proprietary P-class labels carry GV-7; only the 46 public C-class cases include the 21 without it. Her ground truth was circular from the start.",
       "voice_direction": "Composed, one step ahead."
