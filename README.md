@@ -53,7 +53,7 @@
 <td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_oscar_calm.png" alt="奧斯卡"><br><b>奧斯卡</b><br><sub>外勤探員</sub></td>
 <td width="16%" align="center" valign="bottom"><img height="88" src="docs/images/teodor.jpg" alt="提奧多"><br><b>提奧多</b><br><sub>資深分析師</sub></td>
 <td width="16%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_milo.png" alt="米洛"><br><b>米洛</b><br><sub>技術支援</sub></td>
-<td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_fink.png" alt="芬克"><br><b>芬克</b><br><sub>情報主管</sub></td>
+<td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_fink.png" alt="芬克"><br><b>芬克</b><br><sub>內部審查官</sub></td>
 <td width="17%" align="center" valign="bottom"><img height="88" src="BUILD/game/public/assets/portraits/portrait_rainer.png" alt="賴納"><br><b>賴納</b><br><sub>第四處處長</sub></td>
 </tr>
 </table>
