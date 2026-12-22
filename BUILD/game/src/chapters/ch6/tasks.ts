@@ -180,7 +180,7 @@ export function taskR2(k: number[]): RTask {
       return true
     },
     after:
-      'barplot(demo_tbl$score, names.arg = demo_tbl$id, ylim = c(0, 1), col = ifelse(flag80, "#6B2F2C", "#8A9095"),\n        main = "九點半：紅隼分數", ylab = "score")\nabline(h = c(0.50, 0.80), lty = 2, col = "#6B2F2C")',
+      'flag80 <- demo_tbl$score >= 0.80 & demo_tbl$absurd == 1\nbarplot(demo_tbl$score, names.arg = demo_tbl$id, ylim = c(0, 1), col = ifelse(flag80, "#6B2F2C", "#8A9095"),\n        main = "九點半：紅隼分數", ylab = "score")\nabline(h = c(0.50, 0.80), lty = 2, col = "#6B2F2C")',
   }
 }
 
@@ -460,7 +460,7 @@ export function taskR6(r4: boolean): RTask {
       return true
     },
     after:
-      'barplot(p_die * a + sum(p_die * r_win), names.arg = c("守前門", "守補給門", "守引水梯"), ylim = c(0, 0.9), col = "#3E6B53",\n        main = "二十面骰：她守哪個門，我們被攔的機會", ylab = "機會")\nabline(h = c(v_star, 0.80), lty = 2, col = "#6B2F2C")',
+      'a <- 0.8 - r_win\np_die <- faces_ref / 20\nbarplot(p_die * a + sum(p_die * r_win), names.arg = c("守前門", "守補給門", "守引水梯"), ylim = c(0, 0.9), col = "#3E6B53",\n        main = "二十面骰：她守哪個門，我們被攔的機會", ylab = "機會")\nabline(h = c(v_star, 0.80), lty = 2, col = "#6B2F2C")',
   }
 }
 

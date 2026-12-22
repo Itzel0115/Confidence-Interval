@@ -290,7 +290,7 @@ export function taskR5(o: TableOutcome): RTask {
     },
     explainError: (err) => (/'(p_h1|p_h2)' not found/.test(err) ? 'p_h1、p_h2 都是 ev_fink 裡的欄位，前面要加 ev_fink$ 才取得到。' : GENERIC_ERR(err)),
     after:
-      `# 判斷值是審查假設：把${o.sameSource ? '留下那張卡' : '兩張卡'}的分量看輕一半（half）、照紀錄（as_is）、看重一倍（double），算完之後的機率各是多少\nlr_used <- ${o.sameSource ? 'lr_left' : 'lr_f'}\nodds_half <- odds0 / prod(lr_used ^ 0.5)\nodds_double <- odds0 / prod(lr_used ^ 2)\nround(c(half = odds_half / (1 + odds_half), as_is = ${o.sameSource ? 'post_one' : 'post_two'}, double = odds_double / (1 + odds_double)), 3)\n` +
+      `# 判斷值是審查假設：把${o.sameSource ? '留下那張卡' : '兩張卡'}的分量看輕一半（half）、照紀錄（as_is）、看重一倍（double），算完之後的機率各是多少\nlr_used <- (ev_fink$p_h2 / ev_fink$p_h1)${o.sameSource ? `[-${o.flipIdx}]` : ''}\nodds0 <- 0.30 / 0.70\nodds_half <- odds0 / prod(lr_used ^ 0.5)\nodds_double <- odds0 / prod(lr_used ^ 2)\nround(c(half = odds_half / (1 + odds_half), as_is = ${o.sameSource ? 'post_one' : 'post_two'}, double = odds_double / (1 + odds_double)), 3)\n` +
       'barplot(c("兩張都算" = post_two, "只留一張" = post_one), ylim = c(0, 0.4), col = c("#3E6B53", "#B87333"), main = "他在替對面做事的機率（算完之後），虛線是一成", ylab = "機率")\nabline(h = 0.10, lty = 2, col = "#6B2F2C")',
   }
 }

@@ -93,7 +93,7 @@ export function taskR1(): RTask {
       }
     },
     after:
-      'plot(n_grid, (1 - claim)^n_grid * 100, type = "l", col = "#3E6B53", main = "誤報率真的是 0.2% 時，n 個人都沒被誤報的機會", xlab = "驗了幾個一般旅客", ylab = "機會（%）")\nabline(h = alpha * 100, lty = 2, col = "#6B2F2C")\nabline(v = n_neg, lty = 3, col = "#B87333")\nabline(v = n_need, lty = 3, col = "#6B2F2C")',
+      'n_grid <- 1:2000\nplot(n_grid, (1 - claim)^n_grid * 100, type = "l", col = "#3E6B53", main = "誤報率真的是 0.2% 時，n 個人都沒被誤報的機會", xlab = "驗了幾個一般旅客", ylab = "機會（%）")\nabline(h = alpha * 100, lty = 2, col = "#6B2F2C")\nabline(v = n_neg, lty = 3, col = "#B87333")\nabline(v = n_need, lty = 3, col = "#6B2F2C")',
   }
 }
 
@@ -259,7 +259,7 @@ export function taskR3(): RTask {
       return `ppv_worst 算出 ${fmt(p)}，對不上。分母是「真的抓到的」加「錯抓的」，錯抓的人是沒問題的船東數乘上限。`
     },
     after:
-      'fpr <- seq(0, 0.02, by = 0.0005)\ncost05 <- fn_05 * c_fn + neg * fpr * c_fp\ncost08 <- rep(fn_08 * c_fn, length(fpr))\nplot(fpr * 100, cost05, type = "l", col = "#B87333", ylim = c(400, 740), main = "兩個門檻的一年期望成本", xlab = "0.5 門檻的真實誤報率（%）", ylab = "期望成本（萬）")\nlines(fpr * 100, cost08, col = "#3E6B53")\nabline(v = p_upper * 100, lty = 2, col = "#6B2F2C")\nabline(v = diff_fn / (neg * c_fp) * 100, lty = 3, col = "#1D252D")\nlegend("topleft", legend = c("門檻 0.5", "門檻 0.8", "95% 上限", "兩邊一樣貴"), col = c("#B87333", "#3E6B53", "#6B2F2C", "#1D252D"), lty = c(1, 1, 2, 3))',
+      '# 畫圖要用的人數：沒問題的船東、兩個門檻各漏掉幾個\nneg <- N - N * pi\nfn_05 <- N * pi - N * pi * sens05\nfn_08 <- N * pi - N * pi * sens08\nfpr <- seq(0, 0.02, by = 0.0005)\ncost05 <- fn_05 * c_fn + neg * fpr * c_fp\ncost08 <- rep(fn_08 * c_fn, length(fpr))\nplot(fpr * 100, cost05, type = "l", col = "#B87333", ylim = c(400, 740), main = "兩個門檻的一年期望成本", xlab = "0.5 門檻的真實誤報率（%）", ylab = "期望成本（萬）")\nlines(fpr * 100, cost08, col = "#3E6B53")\nabline(v = p_upper * 100, lty = 2, col = "#6B2F2C")\nabline(v = diff_fn / (neg * c_fp) * 100, lty = 3, col = "#1D252D")\nlegend("topleft", legend = c("門檻 0.5", "門檻 0.8", "95% 上限", "兩邊一樣貴"), col = c("#B87333", "#3E6B53", "#6B2F2C", "#1D252D"), lty = c(1, 1, 2, 3))',
   }
 }
 
