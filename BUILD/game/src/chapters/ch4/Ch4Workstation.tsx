@@ -1413,7 +1413,11 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
         await s.say('CH4_107_T')
       }
       setInset(null)
-      if (rainRef.current) setSecondAdj('offer')
+      // 「四段都比雨天的估法還慢」要真的開了四段才說得出口：繞電車橋到這裡只有三段，等到舊城下再給這顆鍵
+      const offerAdj = (node: string) => {
+        if (rainRef.current && legsUntil(runHarbor(), node).length === 4) setSecondAdj((v) => v ?? 'offer')
+      }
+      offerAdj(r3.side)
       const d4 = await harborDecide(
         s,
         'D4',
@@ -1441,6 +1445,7 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
         } else await s.say('CH4_107_PUBLIC')
       } else await s.say(pol.current.d4 === 'staff' ? 'CH4_107_DEPOT' : 'CH4_107_CROSSING')
       // D5
+      offerAdj('H')
       await s.say('CH4_108', 'CH4_108_TURN')
       const d5 = await harborDecide(
         s,
@@ -1453,6 +1458,7 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
         4,
       )
       pol.current.d5 = d5 === 'bell' ? 'bell' : 'harbor'
+      setSecondAdj((v) => (v === 'done' ? 'done' : null))
       setCh4({ d5: pol.current.d5 })
       syncHarbor('O', { title: '舊城口' })
       if (pol.current.d5 === 'bell') await s.say('CH4_108_BELL')
