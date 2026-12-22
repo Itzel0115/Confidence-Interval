@@ -4,6 +4,7 @@
 import { CHECK_TOL, Interp, numValue } from '../../rlab/rmini'
 import type { RVal } from '../../rlab/rmini'
 import type { RTask } from '../../rlab/tasks'
+import { clock22 } from './core'
 import { capturedScores, kestrelCapR, rNum, rVec, sp4, telR } from './data'
 
 const get = (it: Interp, name: string) => numValue(it.env.get(name))
@@ -345,9 +346,11 @@ export function taskR4(extra: Tele[]): RTask {
 }
 
 // ----------------------------------------------------------------- R5：對數常態開橋機率
-export function taskR5(): RTask {
+/** arrive＝這一局實際到鹽倉街口的時刻（22 點之後幾分鐘）。題目固定照 22:25:48 出發、剩 4.2 分鐘算；走得比較快的路線，說明多一行講清楚 */
+export function taskR5(arrive?: number): RTask {
   const t = sp4()
   const h = t.harbor.r5
+  const early = arrive !== undefined && 30 - arrive > 4.25
   return {
     id: 'ch4_r5',
     goal: '22:30 開合橋就要打開：照晴天和雨天的估法，各有多少機會趕不上？',
@@ -357,6 +360,7 @@ export function taskR5(): RTask {
       lines: [
         '鹽倉街口到開合橋，晴天一般要 m_dry＝3.0 分鐘，s_dry＝0.10 是快慢的幅度（取對數之後的標準差）；22:25:48 出發，離開橋還剩 t_limit＝4.2 分鐘。',
         '雨天：時間乘 M_rain、幅度乘 S_rain，這兩個倍率是借鄰港去年雨夜的。',
+        ...(early ? [`妳今晚走的路比較快，${clock22(arrive)} 就到鹽倉街口，離開橋還有 ${(30 - arrive).toFixed(1)} 分鐘。這一題照 22:25:48 出發、剩 4.2 分鐘來算，實際只會更來得及。`] : []),
       ],
       note: '想先看資料？切到「自由試跑」打 z_e1a、z_e2a（前兩段比估的慢了幾個標準差）；試跑不計分。',
     },

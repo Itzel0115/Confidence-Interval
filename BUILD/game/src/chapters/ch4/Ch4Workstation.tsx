@@ -1372,7 +1372,7 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
       await s.say('CH4_104', 'CH4_104A')
       // R5 與 D3
       await s.say('CH4_105_R5')
-      await runTask(s, taskR5())
+      await runTask(s, taskR5(evT(runHarbor(), 'S')))
       setHold(false)
       await flushRain(s)
       if (ch4().r3) await s.say('CH4_105_RAP')
