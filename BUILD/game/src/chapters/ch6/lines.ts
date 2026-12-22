@@ -46,7 +46,7 @@ const RAW: L[] = [
   // 6C
   ['CH6L_6C_LOCK', 'MILO', '帳戶鎖住了，我趁這半分鐘吃一口三明治。', 'Number two is locked. Grey Gull is running its night index; thirty more seconds. Don’t look at me, I’m eating.', { fx: 'room' }],
   ['CH6L_6C_SIT_KROLL', 'OSCAR', '克羅爾，今晚的甜點是巧克力的，坐一下吧。', 'Bastian. The dessert is chocolate. Sit for a moment?', { radio: true, fx: 'radio', expr: 'listening' }],
-  ['CH6L_6C_SIT_ROCHE', 'ROCHE', '林德先生，甜點還合口味嗎？三年前我買下安布拉飯店，把它關了，只把主廚帶走。', 'Mr. Lind, is the dessert to your taste? The Ambra’s chef. I took him with me when I bought the hotel.', { radio: true, fx: 'radio' }],
+  ['CH6L_6C_SIT_ROCHE', 'ROCHE', '林德先生，甜點還合口味嗎？三年前我買下安布拉飯店，只把主廚帶走。', 'Mr. Lind, is the dessert to your taste? The Ambra’s chef. I took him with me when I bought the hotel.', { radio: true, fx: 'radio' }],
   ['CH6L_6C_STALL1', 'OSCAR', '佩爾先生，您花大錢來買紅隼，不先請它重算一次您自己的分數嗎？', 'Mr. Pell, 0.35. If I may, with your itinerary that score is an insult.', { radio: true, fx: 'radio', expr: 'calm' }],
   ['CH6L_6C_STALL1_PELL', 'PELL', '對啊！羅許，叫海爾小姐現在就重算我的分數！', 'Right? Casimir, I demand my score be rerun. Now.', { radio: true, fx: 'radio' }],
   ['CH6L_6C_STALL2', 'OSCAR', '少校，資料是您親手鎖的，出了這種事，不請海爾小姐下來說清楚嗎？', 'Colonel, may I ask whether your side is still bidding tonight?', { radio: true, fx: 'radio', expr: 'calm' }],
