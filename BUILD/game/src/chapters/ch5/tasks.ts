@@ -50,7 +50,7 @@ export function taskR1(n: number): RTask {
     logTitle: 'R 實作 1｜情報員和一般旅客差在哪一欄',
     brief: {
       title: '差在哪一欄 ・ R 實作 1',
-      lines: ['kestrel_cap＝第四章抓到的那幾列。label 1 是海爾標的情報員，0 是一般旅客；gv7_n＝過去兩年的訂票紀錄裡，標著 GV-7 的有幾筆。', 'kestrel_cap$gv7_n > 0 會給每個人一個 TRUE／FALSE：有沒有用過 GV-7。'],
+      lines: ['kestrel_cap＝昨晚抓到的那幾列。label 1 是海爾標的情報員，0 是一般旅客；gv7_n＝過去兩年的訂票紀錄裡，標著 GV-7 的有幾筆。', 'kestrel_cap$gv7_n > 0 會給每個人一個 TRUE／FALSE：有沒有用過 GV-7。'],
       note: f.used > n ? `抓到的不到 200 列，這一題用名次最前面的 ${f.used} 列。想先看資料？切到「自由試跑」打 head(kestrel_cap)；試跑不計分。` : '想先看資料？切到「自由試跑」打 head(kestrel_cap)、nrow(kestrel_cap)；試跑不計分。',
     },
     setup: kestrelCapR(n),

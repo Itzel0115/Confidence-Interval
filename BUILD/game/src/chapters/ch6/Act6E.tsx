@@ -408,7 +408,7 @@ export function Act6E({ t, f, run, setRun, next }: ActProps) {
     <div className="paper-sheet min-w-0 flex-1 px-3 py-2" data-testid="habit-reveal">
       <div className="mb-1 flex items-baseline justify-between gap-2">
         <span className="font-serif-tc text-[13px] font-bold tracking-[0.12em] text-[#262E36]">昨晚的紀錄：奧斯卡怎麼轉彎</span>
-        <span className="font-serif-tc text-[12px] text-[#665C50]">{f.habitKnown ? '第四章的追逐' : '參考局'}</span>
+        <span className="font-serif-tc text-[12px] text-[#665C50]">{f.habitKnown ? '昨晚的追逐' : '參考局'}</span>
       </div>
       <div className="grid grid-cols-3 gap-2 text-[12px] text-[#3A3128]">
         {(
