@@ -1708,6 +1708,38 @@
       "voice_direction": "第二輪中文定稿，全文字不配音。"
     },
     {
+      "id": "CH4_098_SIX_GLOVE", "scene": "SC4-06_P4", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_05_gangway_guards",
+      "zh": "六層走廊的攝影機，戴灰手套的在那裡！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_098_SIX_FLAT", "scene": "SC4-06_P4", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_05_gangway_guards",
+      "zh": "六層走廊的攝影機，那個平頭的在那裡！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_098_CAM_NONE", "scene": "SC4-06_P4", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_05_gangway_guards",
+      "zh": "登船口的攝影機抓到了！畫面裡沒有追兵，只有兩個羅許的人，那個大個子從真博士上船到現在一步都沒動。而且有人正跟我同時在看這支鏡頭！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
+      "id": "CH4_098_CASINO_NONE", "scene": "SC4-06_P4", "branch": "round2", "speaker": "MILO",
+      "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp4_05_gangway_guards",
+      "zh": "賭場的攝影機，畫面裡沒有追兵！",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "第二輪中文定稿，全文字不配音。"
+    },
+    {
       "id": "CH4_099_PILOT", "scene": "SC4-06_P4", "branch": "round2", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": null, "panel": "il_sp4_05_gangway_guards",
       "zh": "艾達，引水梯下面真的沒有船，還撞上了戴圍巾的那個，我翻過欄杆繞回補給門了。",

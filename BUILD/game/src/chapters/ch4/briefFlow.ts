@@ -1,5 +1,6 @@
 // CH4 簡報線（場一到場四）的台詞順序：每一拍播哪幾句、畫面上同時發生什麼。
 // 元件照這裡播，checks/ch4-briefing.ts 也照這裡驗，兩邊不會各寫一份。台詞的字在劇本檔裡，這裡只有編號。
+import { camSeen } from './core'
 import type { Pursuer } from './core'
 
 /** 停播的八句（留在劇本檔，程式不再呼叫） */
@@ -165,6 +166,13 @@ export const B5_OPTIONS = [
 /** 「讓他自己問」和「給他一個詞」都播這三句 */
 export const B5_LET_LINES = ['CH4_059_LET', 'CH4_059_LET2', 'CH4_060_LET'] as const
 export const B6_EXTRA_ASK = '問她：說好七個特徵，卡片上怎麼只有五個？'
+/** 船內攝影機：台詞說的要跟畫面同一件事。原本三句對得上就回 null，對不上才換一句 */
+export function camLine(cam: string, step: number, margin: number): string | null {
+  const seen = camSeen(cam, step, margin)
+  if (cam === 'gangway') return seen.glove ? null : 'CH4_098_CAM_NONE'
+  if (cam === 'casino') return seen.scarf ? null : 'CH4_098_CASINO_NONE'
+  return seen.glove ? 'CH4_098_SIX_GLOVE' : seen.flat ? 'CH4_098_SIX_FLAT' : null
+}
 export const B7_MANGLE = {
   prompt: '奧斯卡說成「打五折」了，替他改口：',
   options: [

@@ -73,6 +73,7 @@ import {
   WARMUP_LINES,
   ZERO_LINES,
   aucLines,
+  camLine,
 } from './briefFlow'
 import type { Reaction } from './briefFlow'
 import { LibraryEntry, SEAT_CARDS, STAGE_CARDS } from './LibraryEntry'
@@ -969,7 +970,11 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
           setCh4({ casinoCam: true })
           putBeliefs(beliefP3(margin(), true, ch4().diag === 'other'))
         } else putBeliefs(applyCam(beliefsRef.current!, ev.cam, camStep, margin()))
-        if (ev.cam === 'gangway') {
+        const other = camLine(ev.cam, camStep, margin())
+        if (other) {
+          if (ev.cam === 'gangway') setPlate('il_sp4_05_gangway_guards')
+          await s.say(other)
+        } else if (ev.cam === 'gangway') {
           setPlate('il_sp4_05_gangway_guards')
           await s.say('CH4_098_CAM')
         } else await s.say(ev.cam === 'casino' ? 'CH4_098_CASINO' : 'CH4_098_SIX')
