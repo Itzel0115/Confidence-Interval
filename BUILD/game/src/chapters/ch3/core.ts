@@ -343,7 +343,14 @@ export function blueLinesAfter(rounds: BlueRound[], i: number): string[] {
   const rd = rs[i - 1]
   if (!rd) return []
   const first = (ok: (x: BlueRound, k: number) => boolean) => ok(rd, i - 1) && rs.findIndex(ok) === i - 1
-  const weakWin = (x: BlueRound) => x.win && x.intent === 'LOSE'
+  // 兩邊張數一樣時 intent 照舊記成 LOSE（評分與模型用），可是那不是「勝率低的那一邊」，台詞不算它
+  const even = (x: BlueRound) => !!x.counts && x.counts.slice(x.tide).reduce((a, b) => a + b, 0) === x.counts.slice(0, x.tide - 1).reduce((a, b) => a + b, 0)
+  const weakWin = (x: BlueRound) => x.win && x.intent === 'LOSE' && !even(x)
+  // 「我一直喊勝率低的那一邊，卻一直贏」：贏滿三次，而且到這一手為止三手裡至少有兩手真的喊低的那一邊
+  const keepsWinning = (x: BlueRound, k: number) => {
+    const upTo = rs.slice(0, k + 1)
+    return weakWin(x) && upTo.filter(weakWin).length >= 3 && 3 * upTo.filter((r) => r.intent === 'LOSE' && !even(r)).length >= 2 * upTo.length
+  }
   const out: string[] = []
   if (i === 1) out.push(rd.win ? 'CH3_060' : 'CH3_060B')
   if (first(weakWin)) out.push('CH3_060W')
@@ -352,7 +359,7 @@ export function blueLinesAfter(rounds: BlueRound[], i: number): string[] {
   if (first((x) => suspFlag(x.susp) >= 2)) out.push('CH3_062S')
   if (first((x) => suspFlag(x.susp) >= 3)) out.push('CH3_062T')
   if (first((x, k) => x.round >= 5 && weakWin(x) && !!rs[k - 1]?.win)) out.push('CH3_065', 'CH3_065B', 'CH3_065C')
-  if (weakWin(rd) && rs.filter(weakWin).length === 3) out.push('CH3_068', 'CH3_069')
+  if (first(keepsWinning)) out.push('CH3_068', 'CH3_069')
   return out
 }
 /** 藍廳第 i 回合打完、第 8 回合的漫畫之後才播的（072、073） */
