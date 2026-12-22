@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { audio } from '../audio/AudioManager'
-import { useEngine } from '../engine'
+import { SUB_EN_READY, useEngine } from '../engine'
 import type { TimeMode } from '../data/types'
 import { useDismiss } from './useDismiss'
 
@@ -220,9 +220,11 @@ export function TopBar({ extra, rightExtra, floating = false, center, title, sub
               <Row label="自動播放" hint="關：每句說完停住，點擊或按 Space 繼續">
                 <Seg value={autoPlay ? 'on' : 'off'} opts={[['off', '關'], ['on', '開']]} onChange={(v) => setAutoPlay(v === 'on')} />
               </Row>
-              <Row label="字幕附加英文">
-                <Seg value={subEn ? 'on' : 'off'} opts={[['off', '關'], ['on', '開']]} onChange={(v) => setSubEn(v === 'on')} />
-              </Row>
+              {SUB_EN_READY && (
+                <Row label="字幕附加英文">
+                  <Seg value={subEn ? 'on' : 'off'} opts={[['off', '關'], ['on', '開']]} onChange={(v) => setSubEn(v === 'on')} />
+                </Row>
+              )}
               <div className="mb-1.5 mt-3 font-serif-tc text-[11px] tracking-[0.28em] text-[#8FA1AB]">演出</div>
               <Row label="演出" hint="精簡：關鍵決定不展開全螢幕動態漫畫，便於重刷路線">
                 <Seg value={cinema} opts={[['full', '完整'], ['lite', '精簡']]} onChange={(v) => setCinema(v as 'full' | 'lite')} testid="cinema" />

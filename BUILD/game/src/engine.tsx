@@ -344,6 +344,8 @@ export interface SayOpts {
   auto?: boolean
 }
 const PREF_AUTO = 'ci_autoplay'
+/** 英文字幕還是改稿前的舊稿，很多句跟中文不是同一件事，也寫死了年份：對過之前開關先藏起來，改成 true 就回來 */
+export const SUB_EN_READY: boolean = false
 const PREF_SUB_EN = 'ci_sub_en'
 const PREF_CINEMA = 'ci_cinema_lite'
 const readPref = (k: string) => {
@@ -463,7 +465,8 @@ export function EngineProvider({ truth, scriptFile, children }: { truth: Truth; 
   const [speaking, setSpeaking] = useState(false)
   const [autoPlay, setAutoPlayState] = useState(() => readPref(PREF_AUTO))
   const autoRef = useRef(autoPlay)
-  const [subEn, setSubEnState] = useState(() => readPref(PREF_SUB_EN))
+  const [subEnPref, setSubEnState] = useState(() => readPref(PREF_SUB_EN))
+  const subEn = SUB_EN_READY && subEnPref
   const [logOpen, setLogOpen] = useState(false)
   const setAutoPlay = useCallback((v: boolean) => {
     autoRef.current = v
