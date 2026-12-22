@@ -78,7 +78,10 @@ export function Act6C({ t, run, setRun, next }: ActProps) {
   /** 進行中的台詞排成一條，不會互相插話（鎖住、拖住她、第 100 秒的甜點） */
   const autoQ = useRef<Promise<unknown>>(Promise.resolve())
   const raceOver = useRef(false)
+  /** 還有幾段話沒說完：時間軸等他們說完再走，事件和台詞才對得上 */
+  const talking = useRef(0)
   const sayAuto = (ids: string[], before?: (id: string) => void, after?: () => void) => {
+    talking.current += 1
     autoQ.current = autoQ.current.then(async () => {
       for (const id of ids) {
         if (raceOver.current) return
@@ -86,6 +89,8 @@ export function Act6C({ t, run, setRun, next }: ActProps) {
         await engRef.current.say(id, { auto: true })
       }
       after?.()
+    }).finally(() => {
+      talking.current -= 1
     })
   }
 
@@ -139,6 +144,10 @@ export function Act6C({ t, run, setRun, next }: ActProps) {
         const firstDisc = r.opens.find((o) => o.disc)
         const stopAt = firstDisc ? firstDisc.t : last
         if (nowRef.current >= stopAt) break
+        if (talking.current > 0 && !stepRef.current) {
+          await s.wait(100)
+          continue
+        }
         if (stepRef.current) {
           await gate.wait(s)
           nowRef.current = Math.min(stopAt, nowRef.current + 10)
