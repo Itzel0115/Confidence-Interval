@@ -16,7 +16,7 @@
 
 《信賴區間》以總部分析師的視角展開。外勤探員看得見現場的人，總部握有他們的紀錄。兩人透過一條通訊線路合作，從月台一路追查到海上的私人拍賣會。
 
-![霍芬港的子午線號](../../BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.png)
+![霍芬港的子午線號](../../BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.webp)
 
 ## 在工作站上
 
@@ -58,8 +58,8 @@
 *艾達・柯倫　／　早期角色設定稿*
 
 <table>
-<tr><td width="33%" valign="top" align="center"><img width="128" src="../../BUILD/game/public/assets/portraits/bust_ada_calm.png" alt="艾達"><br><b>艾達</b>　情報分析師<p align="left">臨時接手 2304 室的值班席，負責分析資料、指揮現場行動。</p></td><td width="33%" valign="top" align="center"><img width="128" src="../../BUILD/game/public/assets/portraits/portrait_oscar_calm.png" alt="奧斯卡"><br><b>奧斯卡</b>　外勤探員<p align="left">前飯店首席禮賓，習慣從一個人的穿著和舉止讀出端倪。</p></td><td width="33%" valign="top" align="center"><img width="128" src="../images/teodor.jpg" alt="提奧多"><br><b>提奧多</b>　資深分析師<p align="left">奧斯卡的老搭檔，工作站旁留著他寫給後輩的便條。</p></td></tr>
-<tr><td width="33%" valign="top" align="center"><img width="128" src="../../BUILD/game/public/assets/portraits/portrait_milo.png" alt="米洛"><br><b>米洛</b>　技術支援<p align="left">負責維持通訊，在斷訊時協助總部追查訊號。</p></td><td width="33%" valign="top" align="center"><img width="128" src="../../BUILD/game/public/assets/portraits/portrait_fink.png" alt="芬克"><br><b>芬克</b>　內部審查官<p align="left">審查奧斯卡的嫌疑，也替第六章的行動簽核。</p></td><td width="33%" valign="top" align="center"><img width="128" src="../../BUILD/game/public/assets/portraits/portrait_rainer.png" alt="賴納"><br><b>賴納</b>　第四處處長<p align="left">統籌情報工作，協調總部與外勤的行動。</p></td></tr>
+<tr><td width="33%" valign="top" align="center"><img width="128" src="../../BUILD/game/public/assets/portraits/bust_ada_calm.webp" alt="艾達"><br><b>艾達</b>　情報分析師<p align="left">臨時接手 2304 室的值班席，負責分析資料、指揮現場行動。</p></td><td width="33%" valign="top" align="center"><img width="128" src="../../BUILD/game/public/assets/portraits/portrait_oscar_calm.webp" alt="奧斯卡"><br><b>奧斯卡</b>　外勤探員<p align="left">前飯店首席禮賓，習慣從一個人的穿著和舉止讀出端倪。</p></td><td width="33%" valign="top" align="center"><img width="128" src="../images/teodor.jpg" alt="提奧多"><br><b>提奧多</b>　資深分析師<p align="left">奧斯卡的老搭檔，工作站旁留著他寫給後輩的便條。</p></td></tr>
+<tr><td width="33%" valign="top" align="center"><img width="128" src="../../BUILD/game/public/assets/portraits/portrait_milo.webp" alt="米洛"><br><b>米洛</b>　技術支援<p align="left">負責維持通訊，在斷訊時協助總部追查訊號。</p></td><td width="33%" valign="top" align="center"><img width="128" src="../../BUILD/game/public/assets/portraits/portrait_fink.webp" alt="芬克"><br><b>芬克</b>　情報主管<p align="left">審查行動計畫，決定哪些風險值得承擔。</p></td><td width="33%" valign="top" align="center"><img width="128" src="../../BUILD/game/public/assets/portraits/portrait_rainer.webp" alt="賴納"><br><b>賴納</b>　第四處處長<p align="left">統籌情報工作，協調總部與外勤的行動。</p></td></tr>
 </table>
 
 在遊戲中按 **N** 翻閱「艾達的筆記本」。隨著調查推進，筆記本會新增人物與關係紀錄。

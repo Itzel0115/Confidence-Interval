@@ -11,28 +11,28 @@ import './desk.css'
 const D = 'assets/ch2desk/'
 /** 第一段用到的圖層（全部都在 media_manifest 裡；原檔見 ASSET_MANIFEST A84～A93、紅隼簡報內頁 A100～A104） */
 export const DESK_ART = {
-  desk: `${D}ch2_briefing_desk_clean_A84.png`,
-  cover: `${D}ch2_kestrel_cover_A85a.png`,
-  sheet: `${D}ch2_kestrel_inner_stack_A85b.png`,
-  curl: `${D}ch2_kestrel_page_curl_A85c.png`,
-  price: `${D}ch2_kestrel_price_sheet_A86.png`,
-  note: `${D}ch2_concierge_note_A87.png`,
-  phone: `${D}ch2_speakerphone_A88.png`,
-  chief: `${D}ch2_rainer_push_A89.png`,
-  ada: `${D}ch2_ada_hold_A90.png`,
-  milo: `${D}ch2_milo_slide_A91.png`,
-  board: `${D}ch2_harbour_board_A92.png`,
-  photo: `${D}ch2_board_photo_A93.png`,
-  pin: `${D}ch2_board_pin_A93.png`,
-  strip: `${D}ch2_board_strip_A93.png`,
-  pencil: `${D}ch2_board_pencil_A93.png`,
-  deck1: `${D}ch2_kestrel_p1_arrivals_A100.png`,
-  deck2: `${D}ch2_kestrel_p2_feed_A101.png`,
-  deck3: `${D}ch2_kestrel_p3_seven_A102.png`,
-  deck4: `${D}ch2_kestrel_p4_harbour_A103.png`,
-  seal: `${D}ch2_kestrel_seal_A104.png`,
-  ship: 'assets/illustrations/il_sp2_01_meridian_ship.png',
-  roche: 'assets/illustrations/il_sp2_06_roche_dossier.png',
+  desk: `${D}ch2_briefing_desk_clean_A84.webp`,
+  cover: `${D}ch2_kestrel_cover_A85a.webp`,
+  sheet: `${D}ch2_kestrel_inner_stack_A85b.webp`,
+  curl: `${D}ch2_kestrel_page_curl_A85c.webp`,
+  price: `${D}ch2_kestrel_price_sheet_A86.webp`,
+  note: `${D}ch2_concierge_note_A87.webp`,
+  phone: `${D}ch2_speakerphone_A88.webp`,
+  chief: `${D}ch2_rainer_push_A89.webp`,
+  ada: `${D}ch2_ada_hold_A90.webp`,
+  milo: `${D}ch2_milo_slide_A91.webp`,
+  board: `${D}ch2_harbour_board_A92.webp`,
+  photo: `${D}ch2_board_photo_A93.webp`,
+  pin: `${D}ch2_board_pin_A93.webp`,
+  strip: `${D}ch2_board_strip_A93.webp`,
+  pencil: `${D}ch2_board_pencil_A93.webp`,
+  deck1: `${D}ch2_kestrel_p1_arrivals_A100.webp`,
+  deck2: `${D}ch2_kestrel_p2_feed_A101.webp`,
+  deck3: `${D}ch2_kestrel_p3_seven_A102.webp`,
+  deck4: `${D}ch2_kestrel_p4_harbour_A103.webp`,
+  seal: `${D}ch2_kestrel_seal_A104.webp`,
+  ship: 'assets/illustrations/il_sp2_01_meridian_ship.webp',
+  roche: 'assets/illustrations/il_sp2_06_roche_dossier.webp',
 } as const
 export const src = (p: string) => `./${p}`
 
@@ -142,10 +142,10 @@ export function DeskStage({
 /** 字幕左側的講者小肖像（E.1）：艾達、米洛、賴納沿用辦公室半身像；奧斯卡用通話頭像（現在的他，不是 A95 舊照）。
  *  x／y／z：裁到頭肩的位置與放大倍數（相對肖像框）。 */
 const SPEAKER_ART: Record<string, { src: string; x: number; y: number; z: number }> = {
-  VERA: { src: 'assets/portraits/bust_ada_calm.png', x: 44, y: 0, z: 2.05 },
-  MILO: { src: 'assets/portraits/bust_milo_calm.png', x: 47, y: 0, z: 2.05 },
-  RAINER: { src: 'assets/portraits/bust_rainer_calm.png', x: 54, y: 0, z: 2.05 },
-  OSCAR: { src: 'assets/portraits/portrait_oscar_calm.png', x: 60, y: 6, z: 1.55 },
+  VERA: { src: 'assets/portraits/bust_ada_calm.webp', x: 44, y: 0, z: 2.05 },
+  MILO: { src: 'assets/portraits/bust_milo_calm.webp', x: 47, y: 0, z: 2.05 },
+  RAINER: { src: 'assets/portraits/bust_rainer_calm.webp', x: 54, y: 0, z: 2.05 },
+  OSCAR: { src: 'assets/portraits/portrait_oscar_calm.webp', x: 60, y: 6, z: 1.55 },
 }
 export const SPEAKER_ART_SRC = Object.values(SPEAKER_ART).map((a) => a.src)
 

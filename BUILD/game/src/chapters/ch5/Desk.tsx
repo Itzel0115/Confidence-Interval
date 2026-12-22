@@ -32,38 +32,38 @@ const f3 = (x: number) => x.toFixed(3)
 
 /* ----------------------------------------------------------------- 圖檔與共用 */
 export const ART = {
-  woodDesk: 'assets/ch2desk/ch2_briefing_desk_clean_A84.png',
-  kestrelCover: 'assets/ch2desk/ch2_kestrel_cover_A85a.png',
-  kestrelStack: 'assets/ch2desk/ch2_kestrel_inner_stack_A85b.png',
-  kestrelP1: 'assets/ch2desk/ch2_kestrel_p1_arrivals_A100.png',
-  kestrelP2: 'assets/ch2desk/ch2_kestrel_p2_feed_A101.png',
-  kestrelP3: 'assets/ch2desk/ch2_kestrel_p3_seven_A102.png',
-  kestrelP4: 'assets/ch2desk/ch2_kestrel_p4_harbour_A103.png',
-  kestrelSeal: 'assets/ch2desk/ch2_kestrel_seal_A104.png',
-  tornNote: 'assets/ch2desk/ch2_concierge_note_A87.png',
-  speaker: 'assets/ch2desk/ch2_speakerphone_A88.png',
-  stub: 'assets/ch5/ch5_gv7_stub_A120.png',
-  memo: 'assets/ch5/ch5_budget_memo_A121.png',
-  stamp: 'assets/ch5/ch5_registry_stamp_A122a.png',
-  inkpad: 'assets/ch5/ch5_registry_inkpad_A122b.png',
-  clip: 'assets/ch5/ch5_registry_clip_A122c.png',
-  mark: 'assets/ch5/ch5_registry_mark_A122d.png',
-  turn: 'assets/ch5/ch5_fink_turn_A123.png',
-  pen: 'assets/ch5/ch5_fink_pen_A124.png',
-  folder: 'assets/ch5/ch5_evidence_folder_A125a.png',
-  card: 'assets/ch5/ch5_evidence_card_A125b.png',
-  pouch: 'assets/ch5/ch5_evidence_pouch_A125c.png',
-  matchbox: 'assets/ch5/ch5_matchbox_A126.png',
-  rod: 'assets/ch5/ch5_shirt_rod_A127a.png',
-  shirtMen: 'assets/ch5/ch5_shirt_men_A127b.png',
-  shirtWomen: 'assets/ch5/ch5_shirt_women_A127c.png',
-  office: 'assets/office/bg_office_room_clean.png',
-  noorThumb: 'assets/ch3table/ch3_noor_thumb.png',
-  harbourMap: 'assets/ch4stage/ch4_harbour_map_A149.png',
-  cutaway: 'assets/ch4stage/ch4_meridian_cutaway_A113.png',
-  aaltoFile: 'assets/ch4stage/ch4_aalto_file_A107.png',
-  krollPortrait: 'assets/portraits/portrait_kroll.png',
-  anchorCard: 'assets/ch3table/ch3_card_anchor.png',
+  woodDesk: 'assets/ch2desk/ch2_briefing_desk_clean_A84.webp',
+  kestrelCover: 'assets/ch2desk/ch2_kestrel_cover_A85a.webp',
+  kestrelStack: 'assets/ch2desk/ch2_kestrel_inner_stack_A85b.webp',
+  kestrelP1: 'assets/ch2desk/ch2_kestrel_p1_arrivals_A100.webp',
+  kestrelP2: 'assets/ch2desk/ch2_kestrel_p2_feed_A101.webp',
+  kestrelP3: 'assets/ch2desk/ch2_kestrel_p3_seven_A102.webp',
+  kestrelP4: 'assets/ch2desk/ch2_kestrel_p4_harbour_A103.webp',
+  kestrelSeal: 'assets/ch2desk/ch2_kestrel_seal_A104.webp',
+  tornNote: 'assets/ch2desk/ch2_concierge_note_A87.webp',
+  speaker: 'assets/ch2desk/ch2_speakerphone_A88.webp',
+  stub: 'assets/ch5/ch5_gv7_stub_A120.webp',
+  memo: 'assets/ch5/ch5_budget_memo_A121.webp',
+  stamp: 'assets/ch5/ch5_registry_stamp_A122a.webp',
+  inkpad: 'assets/ch5/ch5_registry_inkpad_A122b.webp',
+  clip: 'assets/ch5/ch5_registry_clip_A122c.webp',
+  mark: 'assets/ch5/ch5_registry_mark_A122d.webp',
+  turn: 'assets/ch5/ch5_fink_turn_A123.webp',
+  pen: 'assets/ch5/ch5_fink_pen_A124.webp',
+  folder: 'assets/ch5/ch5_evidence_folder_A125a.webp',
+  card: 'assets/ch5/ch5_evidence_card_A125b.webp',
+  pouch: 'assets/ch5/ch5_evidence_pouch_A125c.webp',
+  matchbox: 'assets/ch5/ch5_matchbox_A126.webp',
+  rod: 'assets/ch5/ch5_shirt_rod_A127a.webp',
+  shirtMen: 'assets/ch5/ch5_shirt_men_A127b.webp',
+  shirtWomen: 'assets/ch5/ch5_shirt_women_A127c.webp',
+  office: 'assets/office/bg_office_room_clean.webp',
+  noorThumb: 'assets/ch3table/ch3_noor_thumb.webp',
+  harbourMap: 'assets/ch4stage/ch4_harbour_map_A149.webp',
+  cutaway: 'assets/ch4stage/ch4_meridian_cutaway_A113.webp',
+  aaltoFile: 'assets/ch4stage/ch4_aalto_file_A107.webp',
+  krollPortrait: 'assets/portraits/portrait_kroll.webp',
+  anchorCard: 'assets/ch3table/ch3_card_anchor.webp',
 }
 /** 有圖就放圖，沒有圖就放一塊同色的紙（零 404） */
 export function Img({ path, className = '', style, alt = '', fallback }: { path: string; className?: string; style?: CSSProperties; alt?: string; fallback?: ReactNode }) {
@@ -1424,7 +1424,7 @@ export function InviteCard({ small = false, className = '' }: { small?: boolean;
         }}
         aria-hidden
       />
-      {/* 降飽和海事船錨極淡壓紋（唯讀重用 ch3_card_anchor.png） */}
+      {/* 降飽和海事船錨極淡壓紋（唯讀重用 ch3_card_anchor.webp） */}
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden" aria-hidden>
         <Img
           path={ART.anchorCard}
@@ -1657,7 +1657,7 @@ export function BlueDeskPanel({
                       <div className="relative mx-auto h-[156px] w-full overflow-hidden border border-[#2F404B]/60 bg-black xl:h-[218px]">
                         {cell ? (
                           <motion.div key={cell} className="absolute inset-0" initial={{ opacity: 0.2 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
-                            <Img path={cell % 2 ? ART.noorThumb : 'assets/illustrations/il_sp5_02_blue_thumb.png'} className="absolute inset-0 h-full w-full object-cover" />
+                            <Img path={cell % 2 ? ART.noorThumb : 'assets/illustrations/il_sp5_02_blue_thumb.webp'} className="absolute inset-0 h-full w-full object-cover" />
                             <div className="absolute inset-0" style={{ background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0 2px, transparent 2px 4px)' }} />
                           </motion.div>
                         ) : (
@@ -2465,7 +2465,7 @@ export function KrollPanel({
                 data-stubs={stubs}
               >
                 <Img path={ART.aaltoFile} className="h-full w-full object-contain" style={{ filter: PAPER_FILTER }} />
-                {/* 左頁相片角精準嵌入 portrait_kroll.png */}
+                {/* 左頁相片角精準嵌入 portrait_kroll.webp */}
                 <div
                   className="pointer-events-none absolute overflow-hidden bg-[#151D24] shadow-[inset_0_0_12px_rgba(0,0,0,0.45)]"
                   style={{

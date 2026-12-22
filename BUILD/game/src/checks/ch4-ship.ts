@@ -320,7 +320,7 @@ CH4_SHIP_CHECKS.push(
       must(ship.lastIndexOf('setDoor(null)', iV) > iOk, '094_OK_V 前收起門')
       must(ws.includes('door === \'open\' ? DOOR_OPEN_SRC : DOOR_CLOSED_SRC'), '門的兩張圖')
       same([CUT_SRC, HULL_SRC, DOOR_CLOSED_SRC, DOOR_OPEN_SRC].map((x) => x.match(/A11\d/)![0]), ['A113', 'A114', 'A115', 'A116'], '四張圖')
-      must(HULL_RIM_SRC.endsWith('_A114r.png'), '船殼邊')
+      must(HULL_RIM_SRC.endsWith('_A114r.webp'), '船殼邊')
       // 減少動態：走路直接到、雜訊停住、閃一下不動
       must(/reduceMotion \|\| path\.length < 2/.test(ship), '減少動態時直接到')
       must((cut.match(/useReducedMotion/g) ?? []).length >= 2, '小圖讀減少動態')

@@ -37,11 +37,11 @@ const R2_HINT = ['照習慣走', '避開她猜的那條', '猜她會猜你避開
 const DOOR: Record<Exit3, Pt> = { '3A': PLACE.front, '3B': PLACE.supply, '3C': PLACE.pilot }
 const PIER: Pt = { x: 300, y: 796 }
 
-const DESK_SRC = 'assets/ch6/ch6_die_desk_A142.png'
-const HAND_OPEN_SRC = 'assets/ch6/ch6_ada_hand_open_A159.png'
-const HAIER_PORTRAIT_SRC = 'assets/portraits/portrait_sabine.png'
-const WINDOW_PLATE = 'assets/illustrations/il_sp6_06_sabine_radio.png'
-const GANGWAY_PLATE = 'assets/illustrations/il_sp6_07_gangway_exit.png'
+const DESK_SRC = 'assets/ch6/ch6_die_desk_A142.webp'
+const HAND_OPEN_SRC = 'assets/ch6/ch6_ada_hand_open_A159.webp'
+const HAIER_PORTRAIT_SRC = 'assets/portraits/portrait_sabine.webp'
+const WINDOW_PLATE = 'assets/illustrations/il_sp6_06_sabine_radio.webp'
+const GANGWAY_PLATE = 'assets/illustrations/il_sp6_07_gangway_exit.webp'
 
 /** 開發與檢查用：?ch6r3=骰子,v3,u3（沒給就真的隨機） */
 export const r3Override = () => (typeof window === 'undefined' ? {} : parseR3Override(window.location.search))

@@ -19,12 +19,12 @@ import { ch6Env, describeCh6 } from './tasks'
 const f3 = (x: number) => x.toFixed(3)
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`
 
-export const DESK_SRC = 'assets/ch2desk/ch2_briefing_desk_clean_A84.png'
-export const SEATING_SRC = 'assets/ch6/ch6_dinner_seating_A128.png'
-export const PLACE_CARD_SRC = 'assets/ch6/ch6_place_card_A129a.png'
-export const STUB_SRC = 'assets/ch5/ch5_gv7_stub_A120.png'
-export const RECEIPT_SRC = 'assets/ch6/ch6_gv7_sync_receipt_A130.png'
-export const PEN_SRC = 'assets/ch5/ch5_fink_pen_A124.png'
+export const DESK_SRC = 'assets/ch2desk/ch2_briefing_desk_clean_A84.webp'
+export const SEATING_SRC = 'assets/ch6/ch6_dinner_seating_A128.webp'
+export const PLACE_CARD_SRC = 'assets/ch6/ch6_place_card_A129a.webp'
+export const STUB_SRC = 'assets/ch5/ch5_gv7_stub_A120.webp'
+export const RECEIPT_SRC = 'assets/ch6/ch6_gv7_sync_receipt_A130.webp'
+export const PEN_SRC = 'assets/ch5/ch5_fink_pen_A124.webp'
 
 /** 名牌在座位圖（A128）上的位置（0～1）：六個人坐在盤子前，克羅爾在門邊，安德烈在酒櫃旁 */
 export const SEAT: Record<GuestId, { x: number; y: number; where?: string }> = {

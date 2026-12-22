@@ -17,7 +17,7 @@ type Rect = { x: number; y: number; w: number; h: number }
 export const W = 1000
 export const H = 562.5
 
-// 可行走區（對齊 bg_office_room_clean.png）：北側平台走道 → 寬幅中央樓梯 → 下層地板
+// 可行走區（對齊 bg_office_room_clean.webp）：北側平台走道 → 寬幅中央樓梯 → 下層地板
 const WALK: Rect[] = [
   { x: 110, y: 172, w: 810, h: 28 },
   { x: 290, y: 196, w: 420, h: 60 },

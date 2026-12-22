@@ -40,8 +40,8 @@ export function useCh6SpeakerNames() {
 }
 
 // ----------------------------------------------------------------- 船剖面幾何（A113 原圖座標，與 ch4/shipGeo.ts 同一組）
-export const CUT_SRC = 'assets/ch4stage/ch4_meridian_cutaway_A113.png'
-export const HULL_RIM_SRC = 'assets/ch4stage/ch4_meridian_hull_rim_A114r.png'
+export const CUT_SRC = 'assets/ch4stage/ch4_meridian_cutaway_A113.webp'
+export const HULL_RIM_SRC = 'assets/ch4stage/ch4_meridian_hull_rim_A114r.webp'
 const CUT_W = 1672
 const CUT_H = 941
 /** 取景：整艘船加上八層頂上的無線電室小屋，下方留一點碼頭 */
@@ -195,8 +195,8 @@ export function MapButton() {
 }
 
 // F7：照第四章 ShipCutaway.tsx 的做法，以 mask-image 把現成角色輪廓填成單色剪影（不跨章匯入）
-const WALK = { src: 'assets/office/sprite_vera_walk.png', sheetW: 1024, sheetH: 256, frameW: 256, y0: 12, y1: 244 }
-const STAND = { src: 'assets/office/npc_milo_tech.png', sheetW: 1024, sheetH: 1536, x0: 332, x1: 697, y0: 29, y1: 1507 }
+const WALK = { src: 'assets/office/sprite_vera_walk.webp', sheetW: 1024, sheetH: 256, frameW: 256, y0: 12, y1: 244 }
+const STAND = { src: 'assets/office/npc_milo_tech.webp', sheetW: 1024, sheetH: 1536, x0: 332, x1: 697, y0: 29, y1: 1507 }
 const OSCAR_INK = '#F2ECE0'
 const HAIER_INK = '#9E4F4C'
 const ROCHE_COLOR = '#8B969E'

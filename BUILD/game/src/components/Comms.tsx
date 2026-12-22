@@ -163,7 +163,7 @@ export function OscarPortrait({ compact = false }: { compact?: boolean }) {
                   className="h-full w-full"
                   label={`奧斯卡 · ${{ calm: '冷靜', listening: '專注聆聽', weary: '緊繃疲憊' }[gs.expression]}`}
                   sub="表情頭像"
-                  file={`portrait_oscar_${gs.expression}.png`}
+                  file={`portrait_oscar_${gs.expression}.webp`}
                 />
               }
             />

@@ -12,7 +12,7 @@
 
 | 桌面物件 | 進入遊戲後 |
 |---|---|
-| ![展開的牛皮紙檔案夾](../../BUILD/game/public/assets/ch2desk/ch2_folder_open_A94.png) | ![疊加照片與資料的檔案](../images/files.jpg) |
+| ![展開的牛皮紙檔案夾](../../BUILD/game/public/assets/ch2desk/ch2_folder_open_A94.webp) | ![疊加照片與資料的檔案](../images/files.jpg) |
 
 ## 立體物件
 
@@ -20,4 +20,4 @@
 
 | 樹脂材質 | 遊戲畫面 |
 |---|---|
-| <img width="210" alt="酒紅樹脂" src="../../BUILD/game/public/assets/ch6/ch6_die_texture_A160.png"> | ![投擲動作](../images/dice.jpg) |
+| <img width="210" alt="酒紅樹脂" src="../../BUILD/game/public/assets/ch6/ch6_die_texture_A160.webp"> | ![投擲動作](../images/dice.jpg) |

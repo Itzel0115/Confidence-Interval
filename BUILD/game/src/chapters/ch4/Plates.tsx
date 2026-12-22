@@ -185,7 +185,7 @@ export function Ch4PlateFallback({ id, rain = 'none' }: { id: Ch4PlateId; rain?:
     <div className="relative h-full w-full overflow-hidden" data-plate-fallback={id}>
       {FALLBACK[id]()}
       {rain !== 'none' && <NoirAtmosphereCanvas intensity={rain === 'heavy' ? 'heavy' : rain === 'light' ? 'light' : 'normal'} layer="all" />}
-      <div className="pointer-events-none absolute bottom-1.5 right-2 font-mono text-[9.5px] text-[#8FA1AB]/45">待入庫 {id}.png</div>
+      <div className="pointer-events-none absolute bottom-1.5 right-2 font-mono text-[9.5px] text-[#8FA1AB]/45">待入庫 {id}.webp</div>
     </div>
   )
 }

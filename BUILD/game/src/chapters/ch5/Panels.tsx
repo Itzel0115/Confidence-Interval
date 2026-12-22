@@ -11,10 +11,10 @@ import { BASE, sp5 } from './data'
 const BRASS = '#A88759'
 const f3 = (x: number) => x.toFixed(3)
 const PANEL_ART = {
-  oscarPhoto: 'assets/ch2desk/ch2_oscar_staff_photo_A95.png',
-  drawerDice: 'assets/illustrations/il_sp2_03_drawer_dice.png',
-  drawerOpen: 'assets/illustrations/il_sp2_07_drawer_open.png',
-  tornNote: 'assets/ch2desk/ch2_concierge_note_A87.png',
+  oscarPhoto: 'assets/ch2desk/ch2_oscar_staff_photo_A95.webp',
+  drawerDice: 'assets/illustrations/il_sp2_03_drawer_dice.webp',
+  drawerOpen: 'assets/illustrations/il_sp2_07_drawer_open.webp',
+  tornNote: 'assets/ch2desk/ch2_concierge_note_A87.webp',
 } as const
 
 /* ----------------------------------------------------------------- 共用外框 */
@@ -345,7 +345,7 @@ export function DrawerNote({ text }: { text: string | null }) {
   return (
     <div className="relative flex h-full min-h-0 items-center justify-center overflow-hidden bg-[#0A1016]" data-testid="ch5-drawer">
       <DrawerCover ratio={16 / 9}>
-        {/* 尚未寫便條：提奧多的抽屜、手與暗紅二十面骰（il_sp2_03_drawer_dice.png） */}
+        {/* 尚未寫便條：提奧多的抽屜、手與暗紅二十面骰（il_sp2_03_drawer_dice.webp） */}
         {hasMedia(PANEL_ART.drawerDice) && (
           <motion.img
             src={`${BASE}${PANEL_ART.drawerDice}`}
@@ -356,7 +356,7 @@ export function DrawerNote({ text }: { text: string | null }) {
             draggable={false}
           />
         )}
-        {/* 寫完便條：平滑過渡至同角度開抽屜淨景（il_sp2_07_drawer_open.png） */}
+        {/* 寫完便條：平滑過渡至同角度開抽屜淨景（il_sp2_07_drawer_open.webp） */}
         {hasMedia(PANEL_ART.drawerOpen) && (
           <motion.img
             src={`${BASE}${PANEL_ART.drawerOpen}`}

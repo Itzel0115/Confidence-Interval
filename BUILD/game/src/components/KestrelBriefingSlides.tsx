@@ -48,11 +48,11 @@ export interface KestrelSlideProps {
 const BASE = ((import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL || './').replace(/\/?$/, '/')
 
 const KESTREL_ART = {
-  p1: 'assets/ch2desk/ch2_kestrel_p1_arrivals_A100.png',
-  p2: 'assets/ch2desk/ch2_kestrel_p2_feed_A101.png',
-  p3: 'assets/ch2desk/ch2_kestrel_p3_seven_A102.png',
-  p4: 'assets/ch2desk/ch2_kestrel_p4_harbour_A103.png',
-  seal: 'assets/ch2desk/ch2_kestrel_seal_A104.png',
+  p1: 'assets/ch2desk/ch2_kestrel_p1_arrivals_A100.webp',
+  p2: 'assets/ch2desk/ch2_kestrel_p2_feed_A101.webp',
+  p3: 'assets/ch2desk/ch2_kestrel_p3_seven_A102.webp',
+  p4: 'assets/ch2desk/ch2_kestrel_p4_harbour_A103.webp',
+  seal: 'assets/ch2desk/ch2_kestrel_seal_A104.webp',
 } as const
 
 // 統一品牌色票（延續 CH2 紅隼簡報手冊：深海軍藍 × 暖舊紙 × 暗酒紅 × 啞光黃銅 × 低飽和松綠）

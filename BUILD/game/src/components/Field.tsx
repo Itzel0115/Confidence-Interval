@@ -55,7 +55,7 @@ export function MotionPanel({ panel, className = '' }: { panel: string | null; c
               kenBurns={0.04}
               alt={info.title}
               className="h-full w-full"
-              fallback={<Placeholder className="h-full w-full" label={`插畫格 ${info.id}｜${info.title}`} sub={info.desc} file={`${panel}.png`} />}
+              fallback={<Placeholder className="h-full w-full" label={`插畫格 ${info.id}｜${info.title}`} sub={info.desc} file={`${panel}.webp`} />}
             />
           </motion.div>
         ) : (
@@ -109,7 +109,7 @@ export function PlatformLive({ post, excluded, onPick, disabled, pickLabel = '�
         rain={rain ? 'normal' : 'none'}
         className="h-full w-full"
         alt="鐘樓站 3 號月台"
-        fallback={<Placeholder className="h-full w-full" label="插畫格 A04｜鐘樓站 3 號月台" file="il_sp1_01_platform.png" />}
+        fallback={<Placeholder className="h-full w-full" label="插畫格 A04｜鐘樓站 3 號月台" file="il_sp1_01_platform.webp" />}
         overlay={(map, box) => (
           <>
             {CANDS.map((c) => {
@@ -600,7 +600,7 @@ export function PlatformPlanView({ mode, walked = 0, showSpot = true, stamp, cap
         rain={rain ? 'normal' : 'none'}
         className="h-full w-full"
         alt="鐘樓站 3 號月台全景"
-        fallback={<Placeholder className="h-full w-full" label="插畫格 A04｜鐘樓站 3 號月台" file="il_sp1_01_platform.png" />}
+        fallback={<Placeholder className="h-full w-full" label="插畫格 A04｜鐘樓站 3 號月台" file="il_sp1_01_platform.webp" />}
         overlay={(map, box) => {
           const [sx] = map(SPOT_X, FOOT_Y)
           const [, fy] = map(SPOT_X, FOOT_Y)

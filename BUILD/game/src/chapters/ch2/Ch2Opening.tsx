@@ -68,7 +68,7 @@ export function Ch2Opening() {
             rain="none"
             kenBurns={0.06}
             className="h-full w-full"
-            fallback={<Placeholder className="h-full w-full" label="咖啡館・撬開籌碼牌" file="il_sp1_04_plaque_reveal.png" />}
+            fallback={<Placeholder className="h-full w-full" label="咖啡館・撬開籌碼牌" file="il_sp1_04_plaque_reveal.webp" />}
           />
           <PaperTag className="left-3 top-3">11 月 19 日・咖啡館</PaperTag>
         </ComicCell>

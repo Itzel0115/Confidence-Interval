@@ -105,8 +105,8 @@ function PierBoarding() {
 }
 // 第二輪場四（製作人 12/18）：21:58 登船口換成 A111（真博士在雨中遞證件），簽到卡疊在右上角；083 之後切到 A112（少校在圖書室接電話回頭），播 083A。
 // step 0：A111；step 1：簽到卡；step 2：A112。
-export const A111_SRC = 'assets/ch4stage/ch4_aalto_checkpoint_A111.png'
-export const A112_SRC = 'assets/ch4stage/ch4_dask_turn_A112.png'
+export const A111_SRC = 'assets/ch4stage/ch4_aalto_checkpoint_A111.webp'
+export const A112_SRC = 'assets/ch4stage/ch4_dask_turn_A112.webp'
 export const CHECKIN_TITLE = '登船口簽到・21:58'
 export const GANGWAY_TAG = '21:58 子午線號登船口'
 /** A112 是圖書室：切過去時標籤跟著換 */

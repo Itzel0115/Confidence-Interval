@@ -9,8 +9,8 @@ import { audio } from '../../audio/AudioManager'
 import { hasMedia } from '../../components/Media'
 
 const DIR = 'assets/ch4stage/'
-export const FILE_SRC = `${DIR}ch4_aalto_file_A107.png`
-export const PHOTO_SRC = `${DIR}ch4_aalto_portrait_A106.png`
+export const FILE_SRC = `${DIR}ch4_aalto_file_A107.webp`
+export const PHOTO_SRC = `${DIR}ch4_aalto_portrait_A106.webp`
 
 /** 第一張紙：秘書傳來的簡歷（CH4_spec 場一第 6 節；年份照製作人寫成 19XX、20XX，論文摘要那一行搬到第二張紙） */
 export const DOC15 = {

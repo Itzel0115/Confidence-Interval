@@ -1514,10 +1514,10 @@ const KIND_KEYS: Kind[] = ['DOWN', 'TIE', 'UP']
 const CHIP_DIR = 'assets/ch3table/'
 /** 四疊籌碼用桌上那幾疊的圖（不畫新圖），越大疊越高 */
 const STACK_IMG: Record<Tier, { src: string; h: number }> = {
-  min: { src: `${CHIP_DIR}ch3_chips_navy_short.png`, h: 18 },
-  small: { src: `${CHIP_DIR}ch3_chips_navy_short.png`, h: 26 },
-  mid: { src: `${CHIP_DIR}ch3_chips_navy_medium.png`, h: 32 },
-  big: { src: `${CHIP_DIR}ch3_chips_burgundy_tall.png`, h: 38 },
+  min: { src: `${CHIP_DIR}ch3_chips_navy_short.webp`, h: 18 },
+  small: { src: `${CHIP_DIR}ch3_chips_navy_short.webp`, h: 26 },
+  mid: { src: `${CHIP_DIR}ch3_chips_navy_medium.webp`, h: 32 },
+  big: { src: `${CHIP_DIR}ch3_chips_burgundy_tall.webp`, h: 38 },
 }
 const stacksOf = (bank: number) => TIER_ORDER.map((tr) => ({ tr, amt: betAmount(tr, bank).amt }))
 

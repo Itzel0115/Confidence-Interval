@@ -648,13 +648,13 @@ export function ColdOpen() {
         {/* 格 1：上方橫幅 34%（CH1_001） */}
         <ComicCell show={step >= 1} style={{ left: G, top: G, right: G, height: `calc(34% - ${G * 1.5}px)` }} clip="polygon(0 0, 100% 0, 100% 100%, 0 100%)" testid="prologue-1">
           <motion.div className="absolute inset-y-0 left-0 w-[112%]" initial={{ x: 0 }} animate={{ x: '-7%' }} transition={{ duration: 16, ease: 'linear' }}>
-            <LivingComicFrame src={ASSET.illustration('il_sp1_01_platform')} crop={{ x: 0, y: 0.34, w: 1, h: 0.62 }} lights={LIGHTS.platform} sway={SWAY.platform} rain="heavy" className="h-full w-full" fallback={<Placeholder className="h-full w-full" label="鐘樓站 3 號月台" file="il_sp1_01_platform.png" />} />
+            <LivingComicFrame src={ASSET.illustration('il_sp1_01_platform')} crop={{ x: 0, y: 0.34, w: 1, h: 0.62 }} lights={LIGHTS.platform} sway={SWAY.platform} rain="heavy" className="h-full w-full" fallback={<Placeholder className="h-full w-full" label="鐘樓站 3 號月台" file="il_sp1_01_platform.webp" />} />
           </motion.div>
           <PaperTag className="left-3 top-3">11月19日・21:58・鐘樓站 3 號月台</PaperTag>
         </ComicCell>
         {/* 格 2：左下（CH1_002） */}
         <ComicCell show={step >= 2} style={{ left: G, top: `calc(34% + ${G / 2}px)`, bottom: G, width: '36%' }} clip="polygon(0 0, 100% 0, 92% 100%, 0 100%)" testid="prologue-2">
-          <LivingComicFrame src={ASSET.poster} aspect={1024 / 1536} crop={{ x: 0.18, y: 0.55, w: 0.64, h: 0.3 }} sway={SWAY.poster} lights={[{ x: 53.6, y: 61, r: 6 }]} rain="heavy" kenBurns={0.05} className="h-full w-full" fallback={<Placeholder className="h-full w-full" label="石板街雨夜" file="key_art_poster.png" />} />
+          <LivingComicFrame src={ASSET.poster} aspect={1024 / 1536} crop={{ x: 0.18, y: 0.55, w: 0.64, h: 0.3 }} sway={SWAY.poster} lights={[{ x: 53.6, y: 61, r: 6 }]} rain="heavy" kenBurns={0.05} className="h-full w-full" fallback={<Placeholder className="h-full w-full" label="石板街雨夜" file="key_art_poster.webp" />} />
           <div className="absolute bottom-3 left-3 font-mono text-[11px] tracking-[0.25em] text-[#D0837B]">
             <motion.span className="mr-1.5 inline-block h-1.5 w-1.5 rotate-45 bg-[#D0837B]" animate={{ opacity: [1, 0.2, 1] }} transition={{ repeat: Infinity, duration: 1 }} />
             CH-04 ・ 無回應
@@ -681,7 +681,7 @@ export function ColdOpen() {
           {hasMedia(PROLOGUE_CHAIR) ? (
             <LivingComicFrame src={PROLOGUE_CHAIR} rain="light" kenBurns={0.05} className="h-full w-full" />
           ) : (
-            <LivingComicFrame src={ASSET.officeRoom} crop={{ x: 0.42, y: 0.02, w: 0.2, h: 0.3 }} lights={[{ x: 61.7, y: 16, r: 4 }]} rain="none" kenBurns={0.06} className="h-full w-full" fallback={<Placeholder className="h-full w-full" label="空著的工作站" file="il_prologue_empty_chair.png" />}>
+            <LivingComicFrame src={ASSET.officeRoom} crop={{ x: 0.42, y: 0.02, w: 0.2, h: 0.3 }} lights={[{ x: 61.7, y: 16, r: 4 }]} rain="none" kenBurns={0.06} className="h-full w-full" fallback={<Placeholder className="h-full w-full" label="空著的工作站" file="il_prologue_empty_chair.webp" />}>
               {/* 只在實繪中央拱窗內下雨 */}
               <div className="absolute overflow-hidden" style={{ left: '43.2%', top: '1.5%', width: '13.8%', height: '17.5%', borderRadius: '45% 45% 0 0 / 22% 22% 0 0' }}>
                 <NoirAtmosphereCanvas intensity="heavy" layer="back" />

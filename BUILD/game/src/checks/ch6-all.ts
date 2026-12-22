@@ -545,23 +545,23 @@ export const CH6_ALL_CHECKS: Check[] = [
     },
   },
   {
-    name: 'ch6 修正 1-9：portraits/ 不得有 bust_{oscar,teodor,fink}_calm.png；第 5 節八張新圖都在且登錄於 media_manifest.json',
+    name: 'ch6 修正 1-9：portraits/ 不得有 bust_{oscar,teodor,fink}_calm（png、webp 都算）；第 5 節八張新圖都在且登錄於 media_manifest.json',
     run: (ctx) => {
       const media = ctx.file('public/media_manifest.json')
-      const forbidden = ['assets/portraits/bust_oscar_calm.png', 'assets/portraits/bust_teodor_calm.png', 'assets/portraits/bust_fink_calm.png']
+      const forbidden = ['oscar', 'teodor', 'fink'].flatMap((id) => ['png', 'webp'].map((ext) => `assets/portraits/bust_${id}_calm.${ext}`))
       for (const rel of forbidden) {
         must(!pngExists(`public/${rel}`), `不可存在 ${rel}（會覆蓋 CH2–CH5 共用 DialogueStage）`)
         must(!media.includes(`"${rel}"`), `media_manifest.json 不可有 ${rel}`)
       }
       const required = [
-        'assets/portraits/portrait_andre.png',
-        'assets/portraits/bust_teodor_ep.png',
-        'assets/portraits/bust_oscar_ep_crimson.png',
-        'assets/portraits/bust_oscar_ep_navy.png',
-        'assets/portraits/bust_ada_smile.png',
-        'assets/portraits/bust_fink_ep.png',
-        'assets/ch6/ch6_ada_hand_open_A159.png',
-        'assets/ch6/ch6_die_texture_A160.png',
+        'assets/portraits/portrait_andre.webp',
+        'assets/portraits/bust_teodor_ep.webp',
+        'assets/portraits/bust_oscar_ep_crimson.webp',
+        'assets/portraits/bust_oscar_ep_navy.webp',
+        'assets/portraits/bust_ada_smile.webp',
+        'assets/portraits/bust_fink_ep.webp',
+        'assets/ch6/ch6_ada_hand_open_A159.webp',
+        'assets/ch6/ch6_die_texture_A160.webp',
       ]
       for (const rel of required) {
         must(pngExists(`public/${rel}`), `缺少新圖檔案：public/${rel}`)
@@ -576,8 +576,8 @@ export const CH6_ALL_CHECKS: Check[] = [
       const src = stripComments(ctx.file('src/chapters/ch6/Act6E.tsx'))
       must(!/\bfunction\s+D20\b/.test(src), 'Act6E.tsx 還有程式畫的 D20 函式')
       must(!/<polygon\b/.test(src), 'Act6E.tsx 還有 SVG polygon（六邊形骰子）')
-      must(!src.includes('ch6_ada_die_grip_A143.png'), 'Act6E.tsx 不應再使用 A143')
-      must(src.includes('ch6_ada_hand_open_A159.png'), 'Act6E.tsx 應使用 A159 空手圖')
+      must(!src.includes('ch6_ada_die_grip_A143.webp'), 'Act6E.tsx 不應再使用 A143')
+      must(src.includes('ch6_ada_hand_open_A159.webp'), 'Act6E.tsx 應使用 A159 空手圖')
       must(src.includes('Die3D'), 'Act6E.tsx 應使用立體二十面骰元件 Die3D')
       must(src.includes('die-interactive'), 'Act6E.tsx 應支援直接點擊或拖曳骰子')
       return '無六邊形骰子，已接 Die3D＋A159＋直接互動'
@@ -588,13 +588,13 @@ export const CH6_ALL_CHECKS: Check[] = [
     run: (ctx) => {
       const media = ctx.file('public/media_manifest.json')
       const req = [
-        'assets/ch6/ep_room_morning_A162.png',
-        'assets/ch6/ep_two_chairs_A163.png',
-        'assets/ch6/ep_window_A164.png',
-        'assets/ch6/ep_platform_A165.png',
-        'assets/ch6/ep_newsstand_A166.png',
-        'assets/ch6/ep_berth_A167.png',
-        'assets/ch6/ep_hoven_A168.png',
+        'assets/ch6/ep_room_morning_A162.webp',
+        'assets/ch6/ep_two_chairs_A163.webp',
+        'assets/ch6/ep_window_A164.webp',
+        'assets/ch6/ep_platform_A165.webp',
+        'assets/ch6/ep_newsstand_A166.webp',
+        'assets/ch6/ep_berth_A167.webp',
+        'assets/ch6/ep_hoven_A168.webp',
       ]
       for (const rel of req) {
         must(pngExists(`public/${rel}`), `缺少新圖檔案：public/${rel}`)
@@ -607,7 +607,7 @@ export const CH6_ALL_CHECKS: Check[] = [
       must(ep.includes('蕭意臻'), 'Epilogue.tsx 應包含製作名單（蕭意臻）')
       must(ep.includes('audio.phoneRing()'), 'Epilogue.tsx 晨光電話應使用真實 phoneRing 鈴聲')
       const sum = stripComments(ctx.file('src/chapters/ch6/Summary.tsx'))
-      must(sum.includes('ep_hoven_A168.png'), 'Summary.tsx 應包含 A168 晴朗霍芬局部橫幅')
+      must(sum.includes('ep_hoven_A168.webp'), 'Summary.tsx 應包含 A168 晴朗霍芬局部橫幅')
       must(sum.includes('搭檔與行動檔案'), 'Summary.tsx 右欄應標示「搭檔與行動檔案」')
       must(!sum.includes('closingLines'), 'Summary.tsx 不應重複渲染片尾三句 closingLines')
       must(sum.includes('ch6-replay-credits'), 'Summary.tsx 應提供重看片尾按鈕')
@@ -629,8 +629,8 @@ export const CH6_ALL_CHECKS: Check[] = [
       must(a6.includes('fink-approval-sheet') && a6.includes('行動核准簽署單'), '6A 應具備《行動核准簽署單》簽名頁')
       must(b6.includes('perspective(') && b6.includes('現場失控值'), '6B 投影幕應套用 3D 透視且計數卡改為現場失控值')
       must(c6.includes('r3-audit-ref') && c6.includes('查帳對象參考卡'), '6C 開 R3 左欄應顯示查帳對象參考卡')
-      must(e6.includes('portrait_sabine.png'), '6E 海爾通訊框應改用 portrait_sabine.png')
-      must(ep.includes('il_sp2_01_meridian_ship.png') && ep.includes('11 月 29 日') && ep.includes('week-card'), '02:14 應鋪船全身照，七天後應含日期地點標題卡')
+      must(e6.includes('portrait_sabine.webp'), '6E 海爾通訊框應改用 portrait_sabine.webp')
+      must(ep.includes('il_sp2_01_meridian_ship.webp') && ep.includes('11 月 29 日') && ep.includes('week-card'), '02:14 應鋪船全身照，七天後應含日期地點標題卡')
       must(!cards.includes('建議佩戴耳機') && cards.includes('whisper="接上耳機"'), '首頁應移除建議佩戴耳機且開始值班副標改為接上耳機')
       must(top.includes('notebook-btn') && top.includes('ambient-toggle') && top.includes('showTheoNote'), '頂欄應依章顯示提奧多便條、常駐艾達的筆記本與環境底音開關')
       for (const fn of ['terminalKey', 'terminalPass', 'terminalErr', 'paperFlip', 'folderOpen', 'stampThud', 'headsetClick', 'sceneSwell', 'pinPush', 'cardFlip', 'slideClick', 'funicularClose', 'penScratch', 'alertPulse']) {
