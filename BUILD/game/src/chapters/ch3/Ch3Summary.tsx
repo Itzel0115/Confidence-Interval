@@ -75,7 +75,9 @@ export function Ch3Summary() {
     saveCh3Flags({ reached20k: reached, flaggedLuck: kept.length > 0, keptHands: kept, vdbSuspicion: suspFlag(susp), rapport: 2, blueNet, askedNoor: !!ch3.askNoor })
     // 章節結束：中途存檔用不到了（逐手紀錄 ci_ch3_replay 留著給第五章）
     clearCh3Checkpoint()
-  }, [reached, kept, susp, blueNet])
+    // 只在進結算時存一次：按「繼續下一章」會先清掉 gs.ch3，跟著變動重存會把圈起來的手蓋成空的
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const T = sp3()
   const ref = T.main_ref
