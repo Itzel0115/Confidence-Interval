@@ -308,6 +308,10 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
         return
       }
       if (id === 'elevator') {
+        if (mode !== 'arrive' && phoneState === 'idle') {
+          setInfo('先聽米洛把話說完。')
+          return
+        }
         if (phoneState === 'ringing') {
           setInfo('桌上的內線電話還在響，先接一下賴納處長再走吧。')
           return
