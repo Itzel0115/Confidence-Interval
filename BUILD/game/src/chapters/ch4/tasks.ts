@@ -1,8 +1,8 @@
 // CH4 六階 Base R 任務（R1–R6）：每格 2–3 個帶白話副標的積木（副標只描述、不評價）。
 // R1 三的法則與所需樣本數、R2 夜車常態後驗預測、R3 基率 PPV 與期望成本、R4 斷訊貝氏診斷、R5 對數常態開橋機率、R6 驗證表斷崖。
 // 檢核值與 sp4_model.py／verify_sp4.R 同一套公式。
-import { CHECK_TOL, numValue } from '../../rlab/rmini'
-import type { Interp } from '../../rlab/rmini'
+import { CHECK_TOL, Interp, numValue } from '../../rlab/rmini'
+import type { RVal } from '../../rlab/rmini'
 import type { RTask } from '../../rlab/tasks'
 import { capturedScores, kestrelCapR, rNum, rVec, sp4, telR } from './data'
 
@@ -427,6 +427,18 @@ export function taskR5(): RTask {
 // ----------------------------------------------------------------- R6：驗證表斷崖
 /** 抓到這麼多列才看得到第 279、280 列之間的斷層（等於 Ch4Workstation 的 CLIFF_ROWS，檢查會對） */
 export const R6_CLIFF_ROWS = 280
+/** 把前六列的分數換成 0.2、0.3、0.45、0.55、0.6、0.7 再跑一次：照 0.2 到 0.6 數會數到 4 個 */
+function r6Probe(it: Interp, code: string): 'ok' | 'empty' | 'fixed' {
+  const cap = it.env.get('kestrel_cap')
+  if (!code.trim() || !cap || cap.t !== 'df' || cap.nrow < 10) return 'ok'
+  const put = [0.2, 0.3, 0.45, 0.55, 0.6, 0.7]
+  const cols = cap.cols.map(([k, v]): [string, RVal] => (k === 'kestrel_score' && v.t === 'num' ? [k, { t: 'num', v: v.v.map((x, i) => put[i] ?? x) }] : [k, v]))
+  const sb = new Interp(new Map(it.env))
+  sb.env.set('kestrel_cap', { ...cap, cols })
+  if (!sb.run(code)) return 'ok'
+  const m = one(get(sb, 'mid_cnt'))
+  return m === 4 ? 'ok' : m === 0 && /0?\.2\s*&[^\n]*<\s*0?\.20?\b/.test(code) ? 'empty' : 'fixed'
+}
 export function taskR6(rows: number): RTask {
   const n = Math.max(1, Math.min(600, rows))
   // 沒抓到 280 列：概念提示和圖的標題不能照全表寫（製作人 2026-12-19）
@@ -477,7 +489,7 @@ export function taskR6(rows: number): RTask {
       ? '一個真的在打分數的模型，分數會連續分布。正例全在 0.613 以上、負例全在 0.136 以下，中間一個人都沒有，這張表像是先知道答案再排的。'
       : '一個真的在打分數的模型，分數會連續分布。抓到的這幾列全在 0.6 以上，還看不出中間有沒有人。',
     syntax: 'sort(x, decreasing = TRUE) 由大到小；diff(x) 相鄰兩項相減；sum(條件) 數有幾個 TRUE。',
-    check: (it) => {
+    check: (it, code) => {
       const m = one(get(it, 'mid_cnt'))
       const g = one(get(it, 'max_gap'))
       if (m === null) return '請把中間的人數存進 mid_cnt。'
@@ -485,6 +497,10 @@ export function taskR6(rows: number): RTask {
         if (m === 0 && mid !== 0) return 'mid_cnt 是 0：上緣跟下緣一樣，區間是空的。要數的是 0.2 到 0.6。'
         return `mid_cnt 算出 ${m}：上緣不對。校準圖空白的那四格是 0.2 到 0.6。`
       }
+      // 正確答案本來就是 0，空的區間也是 0：換一份中間有人的分數重跑，看她數的是不是 0.2 到 0.6
+      const probe = r6Probe(it, code ?? '')
+      if (probe === 'empty') return 'mid_cnt 是 0：上緣跟下緣一樣，區間是空的。要數的是 0.2 到 0.6。'
+      if (probe === 'fixed') return 'mid_cnt 沒有跟著分數走：換一份中間有人的分數，它數到的人數不對。要從 kestrel_score 數出 0.2 到 0.6 的人。'
       if (g === null) return '請把最大落差存進 max_gap。'
       if (close(g, gap, 1e-9)) return true
       return `max_gap 算出 ${fmt(g)}：要先把相鄰兩個分數相減，再取絕對值的最大值。`
