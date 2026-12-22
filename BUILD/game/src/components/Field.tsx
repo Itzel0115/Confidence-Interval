@@ -297,15 +297,16 @@ export function CandidateStrip({ post, excluded, onPick, disabled, pickLabel = '
 }
 
 // ---------------------------------------------------------------- 出站：樓梯 vs 通道雙鏡頭
-export function DualCams({ children }: { children?: ReactNode }) {
+/** marked＝米洛切到這兩支鏡頭之後才框出跟蹤的人 */
+export function DualCams({ children, marked = true }: { children?: ReactNode; marked?: boolean }) {
   return (
     <div className="flex h-full flex-col gap-2" data-testid="dual-cams">
       <div className="grid min-h-0 flex-1 grid-cols-2 gap-2">
-        <CctvFeed src={LIFT} crop={STAIRS_CROP} label="一號鏡・月台樓梯" baseTime="22:05" alert className="h-full">
-          <div className="pointer-events-none absolute inset-x-[30%] inset-y-[14%] border border-dashed border-[#D0837B]/80" />
+        <CctvFeed src={LIFT} crop={STAIRS_CROP} label="一號鏡・月台樓梯" baseTime="22:05" alert={marked} className="h-full">
+          {marked && <div className="pointer-events-none absolute inset-x-[30%] inset-y-[14%] border border-dashed border-[#D0837B]/80" />}
         </CctvFeed>
-        <CctvFeed src={LIFT} crop={{ x: 0.83, y: 0.3, w: 0.17, h: 0.34 }} label="二號鏡・站內通道" baseTime="22:05" alert mirror className="h-full">
-          <div className="pointer-events-none absolute inset-x-[28%] inset-y-[16%] border border-dashed border-[#D0837B]/80" />
+        <CctvFeed src={LIFT} crop={{ x: 0.83, y: 0.3, w: 0.17, h: 0.34 }} label="二號鏡・站內通道" baseTime="22:05" alert={marked} mirror className="h-full">
+          {marked && <div className="pointer-events-none absolute inset-x-[28%] inset-y-[16%] border border-dashed border-[#D0837B]/80" />}
         </CctvFeed>
       </div>
       {children}

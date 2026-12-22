@@ -869,7 +869,7 @@ export function Workstation() {
         {exitStage === 'rules' ? (
           <RulesCard onStart={() => exitPick.current?.('start')} />
         ) : (
-          <DualCams>
+          <DualCams marked={activeCams.length > 0}>
             <div className="shrink-0 space-y-1" aria-label="雙鏡頭判讀">
               {exitStage === 'judge' ? (
                 <>
