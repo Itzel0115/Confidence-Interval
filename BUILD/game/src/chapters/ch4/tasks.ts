@@ -86,7 +86,8 @@ export function taskR1(): RTask {
       return {
         title: '零誤報有多可靠',
         cells: [
-          { label: '誤報率 0.2%、0.5%、1%：300 人都沒被誤報', value: [r.try_002, r.try_005, r.try_010].map((v) => pct(v)).join('、') },
+          // 自由模式沒算這三個機率就不列
+          ...(get(it, 'p_try') ? [{ label: '誤報率 0.2%、0.5%、1%：300 人都沒被誤報', value: [r.try_002, r.try_005, r.try_010].map((v) => pct(v)).join('、') }] : []),
           { label: '誤報率的上限', value: pct(u, 3) },
           { label: '要驗幾個人', value: n === null || Number.isNaN(n) ? 'NA' : n.toLocaleString('en-US') },
         ],
