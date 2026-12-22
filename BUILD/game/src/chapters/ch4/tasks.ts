@@ -456,7 +456,7 @@ export function taskR6(rows: number): RTask {
     brief: {
       title: '驗證表斷崖檢視 ・ R 實作 6',
       lines: [
-        `kestrel_cap＝鏡像擷取的驗證表，${n} 列（依分數排名），kestrel_score＝紅隼分數，label＝1 是間諜。`,
+        `kestrel_cap＝鏡像擷取的驗證表，${n} 列（依分數排名），kestrel_score＝紅隼分數，label＝1 是情報員。`,
         '投影片 S4 的校準圖，0.2 到 0.6 四格是空的。數一數，再看排好的分數哪裡落差最大。',
       ],
       note: '想先看資料？切到「自由試跑」打 head(kestrel_cap)、summary(kestrel_cap$kestrel_score)；試跑不計分。',

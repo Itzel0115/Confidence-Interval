@@ -162,7 +162,7 @@ export const CH4_LIBRARY_CHECKS: Check[] = [
         'title="效能預覽"', '作業門檻 0.80（敏感度 0.903） ・ 誤報 0 / 300', "['敏感度', '0.93']", "['誤報率', '≤ 0.2%']", "['AUC', '0.973']", '驗證樣本 300 正例 / 300 商務旅客',
         'title="ROC 曲線"', 'AUC 0.973 ・ 游標移到點上看讀數', '門檻 ${keys[hi].thr.toFixed(3)} ・ 誤報率 ${keys[hi].fpr.toFixed(3)} ・ 抓到 ${keys[hi].tpr.toFixed(3)}', 'xLabel="誤報率" yLabel="抓到比例"',
         'title="混淆矩陣"', 'foot="兩個門檻，誤報都是 0"', "['門檻 0.5', k.cm05]", "['門檻 0.8', k.cm08]", "two('判為', '情報員')", "two('判為', '一般旅客')", '一般旅客', '情報員', // 第二輪場三「畫面上的字」換了混淆矩陣的列和欄
-        'title="校準圖"', '十個等寬區間 ・ Brier ${t.kestrel.brier.toFixed(3)} ・ 分數就是機率', 'xLabel="紅隼分數" yLabel="實際間諜比例"',
+        'title="校準圖"', '十個等寬區間 ・ Brier ${t.kestrel.brier.toFixed(3)} ・ 分數就是機率', 'xLabel="紅隼分數" yLabel="實際情報員比例"',
         'title="個案研究"', 'foot="紅隼看的是行為的整體輪廓"', '一年趟數 {String(c.trips_12m)}', '單程比例 {String(c.oneway_ratio)}', '公司付款 {String(c.pay_corp)}', '提前天數 {String(c.lead_days)}', '退票率 {String(c.refund_rate)}', '{Number(c.score).toFixed(3)}',
         'title="外部驗證"', '替代模型（梯度提升）；五折交叉驗證；n = 600', '樣本外 AUC', '{k.cv_auc_fixed.toFixed(3)}', '比內部只低千分之五', '紅隼 KESTREL ・ {code}',
       ]

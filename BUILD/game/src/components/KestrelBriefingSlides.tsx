@@ -749,7 +749,7 @@ function SlideS4({ t }: { t: KestrelSlideData }) {
         }}
       >
         <div className="relative min-h-0">
-          <Plot xLabel="紅隼分數" yLabel="實際間諜比例">
+          <Plot xLabel="紅隼分數" yLabel="實際情報員比例">
             {({ X, Y, pw, ph, f }) => (
               <>
                 {bins.map((b) => (

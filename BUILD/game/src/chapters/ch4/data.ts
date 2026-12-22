@@ -146,7 +146,7 @@ function wrapVec(items: string[], per: number, indent: string): string {
 export function kestrelCapR(n: number, t: Sp4Truth = sp4()): string {
   const rows = [...t.kestrel_rows].sort((a, b) => a[10] - b[10]).slice(0, n)
   return [
-    `# 鏡像擷取到的紅隼驗證表：排名 1 到 ${n}（依分數由高到低），kestrel_score＝紅隼分數，label＝1 是間諜`,
+    `# 鏡像擷取到的紅隼驗證表：排名 1 到 ${n}（依分數由高到低），kestrel_score＝紅隼分數，label＝1 是情報員`,
     'kestrel_cap <- data.frame(',
     `  rank          = 1:${n},`,
     `  kestrel_score = c(\n${wrapVec(rows.map((r) => rNum(r[9])), 12, '    ')}\n  ),`,
