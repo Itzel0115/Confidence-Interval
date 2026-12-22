@@ -352,7 +352,7 @@ export function ShipEscapeMap({ v }: { v: ShipView }) {
             ) : (
               <span className="text-[#7F8D96]">游標移到右側選項，直接在船剖面上預覽路線與風險</span>
             )}
-            {v.guardsNoticed && <div className="text-[11px] text-[#8B969E]">羅許的保全座標：21:58 與 22:06 完全重疊</div>}
+            {v.guardsNoticed && <div className="text-[11px] text-[#8B969E]">羅許的保全座標：到現在都跟 21:58 完全重疊</div>}
           </div>
         </div>
       )}
