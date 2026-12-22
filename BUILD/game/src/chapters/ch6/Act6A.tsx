@@ -502,7 +502,7 @@ function CardDetail({ g, n, locked, canTake, onTake, canPlace, onPlace }: { g: G
 /** R 實作 1 寫完才出現：跟著存根變 */
 function Metrics({ m }: { m: ReturnType<typeof planEval> }) {
   return (
-    <motion.div className="absolute bottom-1.5 left-1.5 flex gap-3 bg-[#0B1116]/88 px-2.5 py-1.5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} data-testid="plan-metrics" onClick={(e) => e.stopPropagation()}>
+    <motion.div className="absolute bottom-1.5 right-1.5 flex gap-3 bg-[#0B1116]/88 px-2.5 py-1.5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} data-testid="plan-metrics" onClick={(e) => e.stopPropagation()}>
       <Metric label="拍賣會垮的機會" v={pct(m.crash)} hot={m.crash >= 0.7} />
       <Metric label="平均失控值" v={m.expDmg.toFixed(2)} hot={m.expDmg >= 5} />
       <Metric label="買家全部離席的機會" v={pct(m.rout)} hot={m.rout >= 0.5} />
