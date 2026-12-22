@@ -171,7 +171,7 @@ export function sideHeader(rows: OscarRead[]): string {
 }
 
 /** 對象是女性的幾筆（只影響「他／她」） */
-const SHE = /女侍|女人|夫人|小姐|太太/
+const SHE = /女侍|女服務生|女人|夫人|小姐|太太/
 /** 墨水：當時的原話。說謊、緊張用奧斯卡那句話（照對象改他／她）；直覺本身就是原話 */
 export function inkWords(r: OscarRead): string | null {
   const p = SHE.test(r.subject) ? '她' : '他'

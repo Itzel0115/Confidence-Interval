@@ -61,7 +61,7 @@ for (sc in scenarios) {
   }
 }
 
-# ---- 2. 奧斯塔文 12 週入境與名單（獨立讀檔＋t.test / qt 雙驗） ------------------
+# ---- 2. 霍芬 12 週入境與名單（獨立讀檔＋t.test / qt 雙驗） ------------------
 tw <- read.csv(weeks_csv, fileEncoding = "UTF-8")
 stopifnot(nrow(tw) == 12)
 

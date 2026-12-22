@@ -15,7 +15,7 @@ DEFAULT_OURS = 7
 DEFAULT_SENS = F(93, 100)
 DEFAULT_FPR = F(2, 1000)
 
-# 12 週奧斯塔文外國商務旅客與紅隼試算名單（精確平均：3500 與 13.5）
+# 12 週霍芬外國商務旅客與紅隼試算名單（精確平均：3500 與 13.5）
 TRAVEL_WEEKS: List[Dict[str, int]] = [
     {"week": 1, "travelers": 3340, "list_size": 11},
     {"week": 2, "travelers": 3480, "list_size": 14},
@@ -38,14 +38,14 @@ OSCAR_LOG: List[Dict[str, object]] = [
     {"read_id": 3,  "year": 1, "op": "燈籠", "read_type": "說謊", "subject": "碼頭領班：「沒見過照片上的人。」", "verified": True,  "verify_by": "監視器"},
     {"read_id": 4,  "year": 1, "op": "白楊", "read_type": "直覺", "subject": "「他今晚會來。」", "verified": False, "verify_by": "沒來（他請了我一頓午餐。）"},
     {"read_id": 5,  "year": 1, "op": "白楊", "read_type": "說謊", "subject": "銀行經理：「帳戶上個月關了。」", "verified": False, "verify_by": "帳戶確實關了"},
-    {"read_id": 6,  "year": 1, "op": "白楊", "read_type": "緊張", "subject": "女侍一直摸圍裙口袋", "verified": False, "verify_by": "音樂學院的信。還沒拆。"},
+    {"read_id": 6,  "year": 1, "op": "白楊", "read_type": "緊張", "subject": "女服務生一直摸圍裙口袋", "verified": False, "verify_by": "音樂學院的信。還沒拆。"},
     {"read_id": 7,  "year": 1, "op": "白楊", "read_type": "說謊", "subject": "包車司機：「那天沒載客。」", "verified": True,  "verify_by": "行車紀錄"},
     {"read_id": 8,  "year": 2, "op": "鹽罐", "read_type": "說謊", "subject": "旅館夜班：「房客已經退房。」", "verified": True,  "verify_by": "房卡紀錄"},
     {"read_id": 9,  "year": 2, "op": "鹽罐", "read_type": "直覺", "subject": "「後門會開。」", "verified": True,  "verify_by": "開了"},
     {"read_id": 10, "year": 2, "op": "鹽罐", "read_type": "說謊", "subject": "律師秘書：「老闆出國了。」", "verified": True,  "verify_by": "出境紀錄（沒出境）"},
     {"read_id": 11, "year": 2, "op": "鹽罐", "read_type": "緊張", "subject": "一直換手拿公事包的男人", "verified": True,  "verify_by": "公事包裡是另一本護照"},
     {"read_id": 12, "year": 2, "op": "鹽罐", "read_type": "說謊", "subject": "花店老闆：「沒送過花去那裡。」", "verified": True,  "verify_by": "收據"},
-    {"read_id": 13, "year": 2, "op": "雙橋", "read_type": "說謊", "subject": "船員：「第一次來奧斯塔文。」", "verified": True,  "verify_by": "港務登記"},
+    {"read_id": 13, "year": 2, "op": "雙橋", "read_type": "說謊", "subject": "船員：「第一次來霍芬。」", "verified": True,  "verify_by": "港務登記"},
     {"read_id": 14, "year": 2, "op": "雙橋", "read_type": "直覺", "subject": "「她不是一個人來的。」", "verified": False, "verify_by": "是一個人"},
     {"read_id": 15, "year": 2, "op": "雙橋", "read_type": "緊張", "subject": "打了三次電話的會計", "verified": True,  "verify_by": "轉帳那晚"},
     {"read_id": 16, "year": 2, "op": "雙橋", "read_type": "說謊", "subject": "外交官夫人：「我不認識他。」", "verified": False, "verify_by": "確實不認識"},
