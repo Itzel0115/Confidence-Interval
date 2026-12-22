@@ -1006,7 +1006,7 @@ export function Workstation() {
     ) : isPlatform ? (
       <PlatformClock clockS={gs.clockS} deadline={deadline} preview={gs.previewEv ? truth.platform.evidence[gs.previewEv].cost_s : null} signal={gs.signal} grace={assessing && !gs.designation && !gs.timedOut ? graceLeft : null} />
     ) : (
-      <SceneClock label={phase === 'CAFE_REVEAL' ? gs.arrival ?? '22:14' : '22:05'} sub={phase === 'CAFE_REVEAL' ? '抵達咖啡館' : '出站護送'} />
+      <SceneClock label={gs.arrival ?? (phase === 'CAFE_REVEAL' ? '22:14' : phase === 'EXIT_HARBOR' ? '22:07' : '22:05')} sub={phase === 'CAFE_REVEAL' ? '抵達咖啡館' : '出站護送'} />
     )
 
   const rightActions = (
