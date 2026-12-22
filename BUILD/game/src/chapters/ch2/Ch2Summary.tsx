@@ -114,14 +114,15 @@ export function Ch2Summary() {
     await s.say(lineId)
   }, [])
 
-  // 產出 CH3 繼承旗標
+  // 產出 CH3 繼承旗標：只在進結算時存一次。按「繼續下一章」會先把 gs.ch2 清掉，跟著變動重存會把領帶蓋成預設的酒紅
   useEffect(() => {
     try {
       localStorage.setItem('ci_ch2_flags', JSON.stringify({ sp2Tie: ch2.tie ?? 'CRIMSON', partnerCard: ch2.partnerCard ?? { lying: 4, nervous: 1.5, gut: 1 } }))
     } catch {
       /* private mode */
     }
-  }, [ch2.tie, ch2.partnerCard])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const lineDesc = [
     ch2.reply ? `給處長：${ch2.reply === 'C' ? '名單＋前提' : ch2.reply === 'A' ? '名單' : '覆蓋'}` : `給處長：${k31Advice(ch2)?.text ?? '—'}`,
