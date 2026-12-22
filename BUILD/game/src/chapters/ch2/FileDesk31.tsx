@@ -137,7 +137,7 @@ function OldPhoto() {
 
 /** 打開的那一份（左頁：照片或收據；右頁：排印的檔案） */
 function Spread({ id, week, ours, portrait, stamp, matchRef, slot }: { id: number; week: number; ours: boolean; portrait: boolean; stamp: boolean; matchRef?: ReactNode; slot?: ReactNode }) {
-  const who = portrait ? { job: '安布拉大飯店　前禮賓主任', trip: '十四年，週末不休' } : identity31(week, id)
+  const who = portrait ? { job: '安布拉大飯店　前首席禮賓', trip: '十四年，週末不休' } : identity31(week, id)
   return (
     <div className="f-spread" data-testid="folder-open" data-id={id}>
       <img className="f-folder" src={src(ART31.folder)} alt="" draggable={false} />
