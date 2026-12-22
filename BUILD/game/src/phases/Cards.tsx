@@ -47,7 +47,7 @@ const CHAPTERS: ChapterMeta[] = [
     place: '2304 室・子午線簡報',
     status: 'playable',
     stamp: '已啟封',
-    rTopic: 'mean / sd / quantile ・ t.test 與 qt 95% 信賴區間 ・ tapply 分組摘要 ・ 對數概似比區間森林圖',
+    rTopic: 'mean 週平均 ・ 盲查取樣 ・ 照敏感度與誤報率標記名單 ・ tapply 分組摘要 ・ 對數概似比區間森林圖',
     brief: '籌碼牌裡的記憶卡沒有加密：一份《紅隼》簡報，還有一張價目表。艾達有 20 分鐘向處長判斷它危不危險；在奧斯卡今晚 21:10 登上子午線號前，她還得先整理好他四年的觀察紀錄。',
   },
   {

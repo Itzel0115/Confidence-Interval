@@ -33,7 +33,7 @@ import type { TrayStage } from './Callback33'
 
 export const CH2_STEPS: DossierStep[] = [
   { id: 0, code: '壹', label: '壹 核對每週旅客數' },
-  { id: 1, code: '貳', label: '貳 紅隼基率與信賴區間' },
+  { id: 1, code: '貳', label: '貳 十四份檔案' },
   { id: 2, code: '參', label: '參 藍色筆記本分組' },
   { id: 3, code: '肆', label: '肆 校準判讀卡與登船' },
 ]
