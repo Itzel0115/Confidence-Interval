@@ -7,7 +7,7 @@
 | 任務 | 主要方法 | 程式與結果 |
 |---|---|---|
 | [01　換座](ch1.md) | 概似比、貝氏更新、相依證據 | [Python](../../BUILD/stats_py/sp1_model.py) · [R](../../BUILD/stats_r/verify_sp1.R) · [CSV](../../BUILD/stats_r/sp1_cross_check.csv) |
-| [02　紅隼名單](ch2.md) | 基率、t 信賴區間、分組比較 | [Python](../../BUILD/stats_py/sp2_model.py) · [R](../../BUILD/stats_r/verify_sp2.R) · [CSV](../../BUILD/stats_r/sp2_cross_check.csv) |
+| [02　紅隼名單](ch2.md) | 基率、分組比較、概似比的信賴區間 | [Python](../../BUILD/stats_py/sp2_model.py) · [R](../../BUILD/stats_r/verify_sp2.R) · [CSV](../../BUILD/stats_r/sp2_cross_check.csv) |
 | [03　潮線](ch3.md) | 條件機率、期望淨利、凱利比例 | [Python](../../BUILD/stats_py/sp3_model.py) · [R](../../BUILD/stats_r/verify_sp3.R) · [CSV](../../BUILD/stats_r/sp3_cross_check.csv) |
 | [04　兩位阿爾托博士](ch4.md) | 二項上限、預測區間、對數常態分布 | [Python](../../BUILD/stats_py/sp4_model.py) · [R](../../BUILD/stats_r/verify_sp4.R) · [CSV](../../BUILD/stats_r/sp4_cross_check.csv) |
 | [05　捷徑](ch5.md) | 交叉表、迴歸、特徵消融、貝氏更新 | [Python](../../BUILD/stats_py/sp5_model.py) · [R](../../BUILD/stats_r/verify_sp5.R) · [CSV](../../BUILD/stats_r/sp5_cross_check.csv) |
