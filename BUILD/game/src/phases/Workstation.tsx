@@ -1103,12 +1103,14 @@ export function Workstation() {
             >
               <div className="h-[26px] text-[11px] leading-[26px] tracking-[0.25em] text-[#5F463B]">提奧多的便條 — 三行重點</div>
               {MEMO.map(([k, v]) => (
-                <div key={k} className="h-[26px] text-[15px] leading-[26px]" style={{ fontFamily: '"Kaiti TC","DFKai-SB","BiauKai","Noto Serif TC",serif' }}>
-                  <span className="mr-2 text-[#6B2F2C]">{k}</span>
-                  {v}
+                // 行高要能長：窄視窗或 Mac 的楷體-繁會讓第一行換行，固定 26px 時第二行會疊到下一行上。
+                // 行距 26px 與橫線同距，換行後仍落在線上；值另成一欄，換行時對齊在標籤右邊。
+                <div key={k} className="flex min-h-[26px] text-[15px] leading-[26px]" style={{ fontFamily: '"Kaiti TC","DFKai-SB","BiauKai","Noto Serif TC",serif' }}>
+                  <span className="mr-2 shrink-0 text-[#6B2F2C]">{k}</span>
+                  <span className="min-w-0">{v}</span>
                 </div>
               ))}
-              <div className="mt-2 text-[11.5px] leading-snug text-[#3a4752]">提示：終端右上角可隨時切換「積木／挖空／自由」；完整便條按 Tab。</div>
+              <div className="text-[11.5px] leading-[26px] text-[#3a4752]">提示：終端右上角可隨時切換「積木／挖空／自由」；完整便條按 Tab。</div>
               <div className="mt-2 flex justify-end">
                 <button
                   className="bg-[#1E2730] px-4 py-1 font-serif-tc text-[13px] tracking-[0.2em] text-[#EFE9DC] shadow-sm transition-colors hover:bg-[#7A2926]"

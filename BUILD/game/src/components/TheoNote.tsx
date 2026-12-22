@@ -122,7 +122,7 @@ export function TheoNote() {
               {lines.map((l, i) => {
                                 const last = i === lines.length - 1
                 return (
-                  <div key={i} className="h-[28px]">
+                  <div key={i} className="min-h-[28px]">
                     {last && !showMemo ? (
                       <span>
                         22:04 七號
