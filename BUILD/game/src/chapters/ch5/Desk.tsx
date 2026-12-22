@@ -2067,7 +2067,7 @@ export function FolderPanel({
             </div>
           ) : (
             <div className="flex shrink-0 items-center gap-2">
-              <span className="min-w-0 flex-1 font-serif-tc text-[12.5px] leading-snug text-[#9AABB4]">{phase === 'pick' ? '夾子裡只放得下兩張。點盤子裡的卡放上去，再點一次拿回來；放定之前隨妳換。' : phase === 'swap' ? '挑一張換上空出來的那一格。' : '兩張已經放定。'}</span>
+              <span className="min-w-0 flex-1 font-serif-tc text-[12.5px] leading-snug text-[#9AABB4]">{!fixed && phase !== 'pick' ? '夾子還是空的。' : phase === 'pick' ? '夾子裡只放得下兩張。點盤子裡的卡放上去，再點一次拿回來；放定之前隨妳換。' : phase === 'swap' ? '挑一張換上空出來的那一格。' : '兩張已經放定。'}</span>
               {phase === 'pick' && (
                 <button
                   className="shrink-0 bg-[#A88759] px-3.5 py-1 font-serif-tc text-[13px] font-bold tracking-[0.12em] text-[#0E151C] shadow-[0_4px_12px_rgba(0,0,0,0.45)] transition-colors hover:bg-[#BC9B6B] disabled:opacity-40"
