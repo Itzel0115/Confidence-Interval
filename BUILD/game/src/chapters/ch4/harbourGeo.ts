@@ -240,7 +240,7 @@ export function joinRounded(pieces: Pt[][], d = 26, keep: ReadonlySet<number> = 
   return { poly, joints: marks.map((m) => poly.cum[idx[m]]) }
 }
 /** 路名標在線上的哪一點（0–1）：避開兩端的路口 */
-export const LABEL_F: Record<string, number> = { e1a: 0.55, e1b: 0.6, e3: 0.45, e3d: 0.35, e5a: 0.5, e5b: 0.35, e5c: 0.3, e5d: 0.55, e6a: 0.42, e6b: 0.4, e7a: 0.55, e7b: 0.45 }
+export const LABEL_F: Record<string, number> = { e1a: 0.55, e1b: 0.6, e3: 0.45, e3d: 0.35, e5a: 0.5, e5b: 0.35, e5c: 0.3, e5d: 0.8, e6a: 0.42, e6b: 0.4, e7a: 0.55, e7b: 0.45 }
 
 // ------------------------------------------------------------------ 決策：只亮可選的路
 /** 每一個岔路選項對應的路段；D2（躲或衝）不是選路，不亮線 */
