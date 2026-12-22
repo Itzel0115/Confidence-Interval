@@ -43,8 +43,8 @@ const CHARACTERS: CharacterEntry[] = [
       ch <= 1
         ? '在鐘樓站三號月台戴著耳機，負責辨識並攔下賭場交貨人。'
         : ch === 2
-          ? '準備登上停泊在九號碼頭的《子午線號》，追查記憶卡裡的《紅隼》名單。'
-          : '獨自深入《子午線號》賭廳、圖書室與船長晚宴，只透過耳機與我連線。',
+          ? '準備登上停泊在九號碼頭的子午線號，追查記憶卡裡的紅隼名單。'
+          : '獨自深入子午線號賭廳、圖書室與船長晚宴，只透過耳機與我連線。',
     note: (ch) =>
       ch <= 1
         ? '眼光很利、習慣自己看鞋與細節；但直覺不一定每次都準，得先校準他的說法。'
@@ -87,7 +87,7 @@ const CHARACTERS: CharacterEntry[] = [
     role: () => '第四處處長',
     relation: (ch) =>
       ch <= 2
-        ? '審閱籌碼牌裡取出的《紅隼》簡報與價目表，要求二十分鐘內給出風險評估。'
+        ? '審閱籌碼牌裡取出的紅隼簡報與價目表，要求二十分鐘內給出風險評估。'
         : '核准登船調查與後續應對方案的最高負責人，只看能站得住腳的證據。',
     note: () => '不愛聽冗長解釋，但只要把前提與代價攤平講清楚，他會扛住上頭的壓力。',
   },
@@ -97,11 +97,11 @@ const CHARACTERS: CharacterEntry[] = [
     name: '羅許',
     portrait: './assets/portraits/portrait_roche.png',
     portraitPos: '50% 18%',
-    role: () => '《子午線號》船東・霍芬港區商界人士',
+    role: () => '子午線號船東・霍芬港區商界人士',
     relation: (ch) =>
       ch <= 3
-        ? '名下郵輪停泊在九號碼頭，週日將於船上私人場合兜售《紅隼》完整授權。'
-        : '在船上主辦《紅隼》技術說明會與船長晚宴，把系統包裝成萬無一失的賣品。',
+        ? '名下郵輪停泊在九號碼頭，週日將於船上私人場合兜售紅隼完整授權。'
+        : '在船上主辦紅隼技術說明會與船長晚宴，把系統包裝成萬無一失的賣品。',
     note: () => '講究排場、眼神算計得很深，對自家船上任何一點風吹草動都極為警覺。',
   },
   {
@@ -113,8 +113,8 @@ const CHARACTERS: CharacterEntry[] = [
     role: () => '北海承保人協會代表',
     relation: (ch) =>
       ch <= 3
-        ? '常駐《子午線號》藍廳的重量級座上賓，掌握通往週日船長晚宴的入場機會。'
-        : '受邀評估《紅隼》的買方之一，自費請來外部統計專家替她把關。',
+        ? '常駐子午線號藍廳的重量級座上賓，掌握通往週日船長晚宴的入場機會。'
+        : '受邀評估紅隼的買方之一，自費請來外部統計專家替她把關。',
     note: () => '極有教養也極難糊弄。她欣賞體面與分寸，絕不接受明顯的敷衍。',
   },
   {
@@ -123,7 +123,7 @@ const CHARACTERS: CharacterEntry[] = [
     name: '克羅爾',
     portrait: './assets/portraits/portrait_kroll.png',
     portraitPos: '50% 18%',
-    role: () => '《子午線號》保全主管',
+    role: () => '子午線號保全主管',
     relation: (ch) =>
       ch <= 3
         ? '盯著大賭廳與藍廳門口的動靜，對每個陌生面孔都記得一清二楚。'
@@ -136,7 +136,7 @@ const CHARACTERS: CharacterEntry[] = [
     name: '安德烈',
     portrait: './assets/portraits/portrait_andre.png',
     portraitPos: '50% 18%',
-    role: () => '《子午線號》侍酒師',
+    role: () => '子午線號侍酒師',
     relation: (ch) =>
       ch <= 4
         ? '往來藍廳與高層餐廳之間，熟悉船上貴賓的習慣與座位安排。'
@@ -149,11 +149,11 @@ const CHARACTERS: CharacterEntry[] = [
     name: '海爾',
     portrait: './assets/portraits/portrait_sabine.png',
     portraitPos: '50% 16%',
-    role: (ch) => (ch <= 4 ? '《紅隼》技術說明會主講人' : '《紅隼》系統精算師'),
+    role: (ch) => (ch <= 4 ? '紅隼技術說明會主講人' : '紅隼系統精算師'),
     relation: (ch) =>
       ch <= 4
         ? '在七層圖書室主持簡報，熟讀阿爾托博士的論文，對每個追問都接得滴水不漏。'
-        : '《紅隼》背後的關鍵操盤者，冷靜、講證據，能從細微異常裡反推對手意圖。',
+        : '紅隼背後的關鍵操盤者，冷靜、講證據，能從細微異常裡反推對手意圖。',
     note: (ch) =>
       ch <= 4
         ? '語速平穩，簡報做得太乾淨了——越是零瑕疵的數字，越要看它藏了哪一頁註腳。'
@@ -166,7 +166,7 @@ const CHARACTERS: CharacterEntry[] = [
     portrait: './assets/portraits/portrait_pell.png',
     portraitPos: '50% 18%',
     role: () => '私人情報顧問公司負責人',
-    relation: () => '《紅隼》技術說明會與船長晚宴的潛在買家之一，最在乎系統實戰表現與報價。',
+    relation: () => '紅隼技術說明會與船長晚宴的潛在買家之一，最在乎系統實戰表現與報價。',
     note: () => '說話直接、耐性有限，對漂亮口號沒興趣，只在乎這套東西值不值這個價錢。',
   },
   {
@@ -186,7 +186,7 @@ const CHARACTERS: CharacterEntry[] = [
     portrait: './assets/portraits/portrait_selwyn.png',
     portraitPos: '50% 18%',
     role: () => '軍方採購代表',
-    relation: () => '《紅隼》最重要的大買主，行蹤低調，簽字與否決定整場拍賣的成敗。',
+    relation: () => '紅隼最重要的大買主，行蹤低調，簽字與否決定整場拍賣的成敗。',
     note: () => '很少主動表態，只看現場結果。一旦覺得這套系統不靠譜，就會立刻起身離席。',
   },
   {
@@ -208,7 +208,7 @@ const CHARACTERS: CharacterEntry[] = [
     name: '努兒',
     portrait: './assets/portraits/portrait_noor.png',
     portraitPos: '50% 18%',
-    role: () => '《子午線號》藍廳發牌員',
+    role: () => '子午線號藍廳發牌員',
     relation: () => '在藍廳替范德堡夫人與奧斯卡發牌，是還原當晚藍廳牌局是否公平的關鍵人物。',
     note: () => '手法俐落、神情克制，只看單幾手很難下定論，得把整晚紀錄攤開來算。',
   },
