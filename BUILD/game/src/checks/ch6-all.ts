@@ -209,7 +209,7 @@ const LINE_DIGEST: Record<string, string> = {
   CH6_025D: '05594bfa',
   CH6_025E: '225b1bfc',
   CH6_026: '0dcad85b',
-  CH6_026A: '951d6b3a',
+  CH6_026A: '505ac9be',
   CH6_026B: 'a31d1b32',
   CH6_027_R1_OK: '5127cfdd',
   CH6_027_R1_HIT: '765485e7',
