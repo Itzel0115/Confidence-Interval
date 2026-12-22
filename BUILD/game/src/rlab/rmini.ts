@@ -3089,6 +3089,12 @@ const STATS_BUILTINS: Record<string, Builtin> = {
     if (x.every((v) => v === x[0])) throw new RError(`預測變數 ${xname} 的值全部相同，無法估計斜率`)
     const call = `lm(formula = ${deparse(fArg)}${m.data?.value ? `, data = ${deparse(m.data.value)}` : ''})`
     const L = fitLm(x, y, keep.map((i) => rnAll[i]), call, yname, xname)
+    // 右邊放了左邊那一欄：真 R 會丟掉這一項，只剩截距，解釋比例是 0
+    if (xname === yname) {
+      it.warn('model.matrix.default(mt, mf, contrasts)', 'the response appeared on the right-hand side and was dropped')
+      L.r2 = 0
+      L.adjr2 = 0
+    }
     return lmList(L, keep.map((i) => rowIds[i]))
   },
   coef: (args) => listItem(args[0]?.val, 'coefficients', 'coef'),

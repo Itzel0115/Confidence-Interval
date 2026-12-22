@@ -111,7 +111,7 @@ export function taskR2(n: number): RTask {
       const tr = lmInfo(it, 'fit_trip')
       if (!g) return '請把只用 GV-7 筆數的迴歸存進 fit_gv7。'
       if (!tr) return '請把只用出差次數的迴歸存進 fit_trip。'
-      if (g.xname === 'logit_s' || tr.xname === 'logit_s') return '右邊放了 logit_s：拿分數解釋分數自己，當然全部解釋得了。右邊要放拿來解釋的那一欄。'
+      if (g.xname === 'logit_s' || tr.xname === 'logit_s') return '右邊放了 logit_s：不能拿分數解釋分數自己，R 會把這一項丟掉。右邊要放拿來解釋的那一欄。'
       if (g.xname === 'trips_12m' && tr.xname === 'gv7_cap') return 'fit_gv7 跟 fit_trip 放反了：fit_gv7 的右邊放 GV-7 筆數，fit_trip 的右邊放一年出差幾次。'
       if (g.xname !== 'gv7_cap') return 'fit_gv7 的右邊要放 GV-7 筆數（gv7_cap）。'
       if (tr.xname !== 'trips_12m') return 'fit_trip 的右邊要放一年出差幾次（trips_12m）。'
