@@ -205,7 +205,7 @@ const LINE_DIGEST: Record<string, string> = {
   CH5_049_PICKED: '2a945cfd',
   CH5_049_SELF: 'a6487a4d',
   CH5_050: '672eac33',
-  CH5_051: 'd1e4fee3',
+  CH5_051: '72c3eb30',
   CH5_052: '16c08ae4',
   CH5_053: 'db747956',
   CH5_054: '80b246b0',
