@@ -110,7 +110,7 @@ const CHARACTERS: CharacterEntry[] = [
     name: '范德堡夫人',
     portrait: './assets/portraits/portrait_vanderbilt.png',
     portraitPos: '50% 18%',
-    role: () => '海事承保人協會代表',
+    role: () => '北海承保人協會代表',
     relation: (ch) =>
       ch <= 3
         ? '常駐《子午線號》藍廳的重量級座上賓，掌握通往週日船長晚宴的入場機會。'
