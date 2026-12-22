@@ -403,6 +403,15 @@ function ScriptEditor({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, oneClick, ids])
 
+  // 打開題目時把第一個還沒填的空格捲進畫面：接著寫的程式，要填的常在最下面
+  useEffect(() => {
+    if (oneClick || mode === 'free') return
+    const id = ids.find((x) => !vals[x])
+    const el = id ? (chipBtns.current[id] ?? inputs.current[id]) : null
+    el?.scrollIntoView({ block: 'nearest' })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [task, mode])
+
   const code = oneClick ? solution(task) : mode === 'free' && free !== null ? free : fillTemplate(tpl, vals)
   // 程式一改，上一份結果就不算數了（查詢型的題目連數字與圖一起收回紀錄）
   const seenCode = useRef(code)
