@@ -4,7 +4,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { audio } from '../audio/AudioManager'
-import type { MusicMode } from '../audio/AudioManager'
 import { useEngine } from '../engine'
 import type { TimeMode } from '../data/types'
 import { useDismiss } from './useDismiss'
@@ -242,8 +241,8 @@ export function TopBar({ extra, rightExtra, floating = false, center, title, sub
                   value={bgm}
                   opts={[['off', '關'], ['classic', '原版'], ['new', '新版']]}
                   onChange={(v) => {
-                    setBgm(v as MusicMode)
-                    audio.setMusicMode(v as MusicMode)
+                    setBgm(v as typeof bgm)
+                    audio.setMusicMode(v as typeof bgm)
                   }}
                   testid="bgm-mode"
                 />
