@@ -665,7 +665,7 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
                 <div className="mt-4 space-y-2.5 font-serif-tc text-[14.5px] leading-relaxed">
                   <div className="flex justify-between border-b border-[#242D35]/10 pb-1.5 text-[#58636C]">
                     <span>11/18（三） 21:00–02:00</span>
-                    <span>提奧多・林德奎斯特 ／ 米洛</span>
+                    <span>提奧多・布拉斯克 ／ 米洛</span>
                   </div>
                   <div className="flex justify-between border-b border-[#242D35]/10 pb-1.5">
                     <span>11/19（四） 21:00–02:00</span>
