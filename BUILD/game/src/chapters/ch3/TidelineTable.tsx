@@ -227,7 +227,7 @@ function MainRuleCard({ tableName, onDone }: { tableName: string; onDone: () => 
           <li>
             <strong className="text-[#7A2926]">看大小：</strong>猜下一張比「潮」大（漲）、小（退）或同點（平潮）；1／9 死潮重翻。
           </li>
-          <li data-testid="rule-card-tie">押漲或押退時開出平潮，只輸一半</li>
+          <li data-testid="rule-card-tie">押漲或押退時開出平潮，只輸一半。</li>
           <li>
             <strong className="text-[#7A2926]">看牌格：</strong>右側的牌格記著每個點數還剩幾張。勝算要妳自己算，下面三塊的數字一開始是空的。
           </li>
