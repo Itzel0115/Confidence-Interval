@@ -516,7 +516,7 @@ export function taskBlind(week: number, repeat: number, initCode?: string): RTas
     check: (it, code) => {
       const c = vecOf(it, 'check')
       if (!c) return '把這一週要查的編號存進 check。'
-      if (sameNums(c, queue.slice(-c.length)) && c.length) return 'check 取的是排在最後的那幾個。照查核順序，從頭取。'
+      if (c.length < queue.length && sameNums(c, queue.slice(-c.length)) && c.length) return 'check 取的是排在最後的那幾個。照查核順序，從頭取。'
       if (c.length !== CAP) return `check 有 ${c.length} 個編號。兩個人一週查得完的是十四份。`
       if (!sameNums(c, queue.slice(0, CAP))) return 'check 和 queue 開頭的十四個對不上。順序已經打亂，照順序取就好。'
       const a = rerun(code ?? '', [['queue', num(alt)]])
