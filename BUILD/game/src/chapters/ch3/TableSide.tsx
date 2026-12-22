@@ -133,7 +133,7 @@ function ProgramPanel({
   onExtendTool?: () => void
 }) {
   const tool = v.tool
-  const status = tool.state === 'none' ? '還沒寫' : tool.state === 'error' ? '這一手跑不動' : v.toolHand ? `第 ${v.toolHand} 手・已重跑` : '已執行'
+  const status = tool.state === 'none' ? (code ? '已寫好' : '還沒寫') : tool.state === 'error' ? '這一手跑不動' : v.toolHand ? `第 ${v.toolHand} 手・已重跑` : '已執行'
   const hasEv = tool.ev.UP !== undefined || tool.ev.DOWN !== undefined || tool.ev.TIE !== undefined
   const lines = (code ?? '').replace(/\s+$/, '').split('\n')
   const lit = (l: string) => !!hoverKind && LINE_KIND[hoverKind].test(l)
