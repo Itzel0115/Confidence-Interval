@@ -1,0 +1,257 @@
+5 %/% 2
+-5 %/% 2
+-5 %% 3
+5.5 %% 2
+1 %/% 0.1
+5 %/% 0
+5 %% 0
+round(0.5)
+round(1.5)
+round(2.5)
+round(-2.5)
+round(0.3125, 3)
+round(0.125, 2)
+round(2.675, 2)
+round(0.15, 1)
+round(1234.5678, -2)
+round(-0.55, 1)
+signif(0.00012345, 2)
+sprintf("%.1f%%", 31.25)
+sprintf("%.0f", 2.5)
+sprintf("%.2f", 0.125)
+sprintf("%d", 3)
+sprintf("%5.2f|%-6s|", 3.14159, "ab")
+sprintf("%05.1f", 3.14159)
+sprintf("%+.1f", 3.14159)
+sprintf("%g", 1e-5)
+sprintf("%s", 0.1 + 0.2)
+quantile(c(1, 2, 3, 4, 10))
+quantile(c(1, 2, 3, 4), 0.9)
+quantile(c(3, 1, 2), c(0.025, 0.975))
+sd(c(1, 2, 3, 4))
+sd(5)
+var(c(1, 2, 3, 4))
+median(c(5, 1, 4, 2))
+table(c("b", "a", "b"))
+table(c(3, 1, 3, 2))
+table(c(TRUE, FALSE, TRUE))
+table(c("a", "b"), c(TRUE, FALSE))
+summary(c(1, 2, 3, 4, 100))
+summary(c(TRUE, FALSE, TRUE))
+c(1, NA, 3)
+NA
+sum(c(1, NA, 3))
+mean(c(1, NA, 3), na.rm = TRUE)
+is.na(c(1, NA))
+NaN
+pi
+0 / 0
+1 / 0
+c(1, 2, 3)[5]
+max(numeric(0))
+c(1, 2, 3, 4) + c(10, 20)
+c(1, 2, 3) + c(10, 20)
+c(1, 2, 3) > 2
+seq(0, 1, by = 0.1)
+seq(0, 1, by = 0.3)
+seq(5, 1)
+seq(1, 10, length.out = 4)
+seq(1, 2, by = -1)
+seq(10)
+seq(2, 10, 2)
+seq_len(0)
+1:0
+0:3
+1.5:4
+rev(1:5)
+rep(c(1, 2), times = c(2, 3))
+rep(c(1, 2), each = 2, times = 2)
+rep(1:2, length.out = 5)
+100000
+123456.789
+1e-5
+0.00001234
+c(1, 1000000)
+c(0.001, 1000)
+1e15
+1e5
+0.1 + 0.2
+1/3
+c(1/3, 100)
+c(a = 1, b = 2.5)
+-0.5^2
+2^-1
+-2:2
+!TRUE & FALSE
+TRUE + TRUE
+"a" == "b"
+"10" < "9"
+max(c("a", "b"))
+which(c(FALSE, TRUE, TRUE))
+which.max(c(1, 3, 3))
+order(c(3, 1, 2))
+sort(c(3, 1, 2), decreasing = TRUE)
+sort(c(b = 2, a = 1))
+sort(c("乙", "甲", "丙"))
+cumsum(c(1, 2, 3))
+cumsum(c(a = 1, b = 2))
+cumprod(1:5)
+diff(c(1, 4, 9))
+prod(1:6)
+length(NULL)
+nchar("abc")
+exp(1)
+log(8, base = 2)
+log(8, 2)
+log2(8)
+log10(1000)
+log1p(0.1)
+log(-1)
+sqrt(-1)
+abs(-3:3)
+floor(-1.5)
+trunc(-1.7)
+ifelse(c(1, 5) > 3, "big", "small")
+ifelse(NA, 1, 2)
+paste("a", 1:3, sep = "-")
+paste0("x", 1:2, collapse = "+")
+toupper("abc")
+any(c(FALSE, TRUE))
+all(logical(0))
+unique(c(3, 1, 3))
+3 %in% c(1, 2, 3)
+c(1, 2, 3)[-1]
+c(1, 2, 3)[c(TRUE, FALSE, TRUE)]
+c(a = 1, b = 2)["b"]
+c(a = 1, b = 2)["z"]
+c(a = 1, b = 2)[["b"]]
+list(a = 1, b = "x")
+matrix(1:4, 2)
+round(c(0.12345, 12.3), 2)
+as.integer(3.9)
+as.numeric("abc")
+as.numeric("3.5")
+class(1:3)
+class(3)
+class("a")
+1 == 1L
+5L / 2L
+5L %/% 2L
+identical(c(1, 2), c(1, 2))
+pnorm(1.96)
+pnorm(65, mean = 63.3, sd = 6.5)
+pnorm(1.96, lower.tail = FALSE)
+pnorm(c(1, 2), mean = c(0, 1))
+qnorm(0.975)
+qnorm(c(0.025, 0.975))
+qt(0.975, 11)
+pt(2, 5, lower.tail = FALSE)
+pt(-2, 5)
+dbinom(0:3, 3, 0.9)
+pbinom(2, 3, 0.9)
+pbinom(2, 3, 0.9, lower.tail = FALSE)
+pbinom(2, c(3, 4, 5), 0.9)
+plnorm(4.2, log(3), 0.1)
+dlnorm(3, 1, 0.5)
+binom.test(7, 12, p = 0.4)$p.value
+chisq.test(matrix(c(25, 21, 254, 0), 2))$p.value
+prop.table(c(1, 3))
+prop.table(table(c("a", "b", "a")))
+t.test(c(1, 2, 3, 4), mu = 2)$p.value
+t.test(c(1, 2, 3, 4), alternative = "greater")$p.value
+head(1:10, 3)
+head(1:10, -3)
+tail(1:10, 3)
+tail(1:10, -7)
+nrow(data.frame(a = 1:3))
+data.frame(a = 1:3, b = c("x", "y", "z"))
+x <- c(5, 3); x[4] <- 1; x
+x <- 1:3; x[x > 1] <- 0; x
+x <- c(1, 2); names(x) <- c("a", "b"); x
+x = 3; x
+5 -> y; y
+min(3, 1, 2)
+range(c(3, 1, 2))
+mean(c(TRUE, FALSE))
+sum(1:10 > 5)
+1:3 == c(1, 5, 3)
+crossprod(1:3)
+if (TRUE) 1 else 2
+for (i in 1:3) print(i)
+f <- function(x) x + 1; f(2)
+sapply(1:3, sqrt)
+(1:3)^2
+exp(log(0.3) - 1)
+1 - 0.05^(1/300)
+xor(TRUE, FALSE)
+c(1, 2, 3) && TRUE
+tapply(c(1, 2, 3), c("b", "a", "b"), mean)
+tapply(c(1, 2, 3), c("b", "a", "b"), sum)
+cor(1:5, c(2, 4, 6, 8, 11))
+aggregate(1:3, list(c(1, 1, 2)), mean)
+print(0.3125, digits = 3)
+format(0.12345, digits = 2)
+cat(0.1 + 0.2, "\n")
+cat(1/3, 100000, 1e-10, "\n")
+cat("a", "b", sep = "")
+strsplit("a,b", ",")
+x <- c(1, 2, 3); x[2]
+1e-300 * 1e-300
+.5 + 1
+5 == 5.0000000001
+sqrt(2)^2 == 2
+0x10
+"it's"
+c(1, "a", TRUE)
+c(1.5, NA, 3)[2]
+NULL
+median(c(1, 3))
+mean(numeric(0))
+numeric(3)
+character(0)
+rnorm(1)
+which(c(1, 0, 2) > 0)[1]
+which(FALSE)[1]
+c(1, 2, )
+sum(1, 2, )
+round(3.14159, digit = 2)
+mean(c(1, 2), 3)
+length(c(1, 2), 3)
+x　<-　3; x
+x <- 3; x
+0.5 -> 門檻; 門檻
+門檻 <- 30 / 60; 門檻
+x <- c(1, 2, 3); x[5]
+x <- c(1, 2, 3); x[1:2] <- c(9, 8); x
+sum(c(TRUE, TRUE)) / length(c(TRUE, TRUE))
+(x = 3)
+x <<- 3; x
+{ 1 + 1 }
+1 + 1; 2 + 2
+"a" + 1
+sum("a")
+x <- 5 > 3; x
+hit <- c(0.5, 1) >= 30/60; sum(hit)
+sum(c(1.2, 0.3) >= 0.3 & c(1, 2) < 2)
+mean(c(1, 2) >= 1.5) * 100
+!c(1, 0)
+-c(TRUE, FALSE)
+c(1, 2)[0]
+which.min(c(b = 2, a = 1))
+c(0.1, 0.123456789)
+c(1234567.891, 0.1)
+22/7
+c(0.00012, 0.5)
+0.0000995
+123456789
+1234567890
+0.1234567891
+100 * 1/3
+c(1e-10, 1)
+2.80393530517709
+1/7 * 1e-4
+exp(-20)
+paste(0.1 + 0.2)
+paste(100000)
+paste(1/3)
+as.character(1e5)
