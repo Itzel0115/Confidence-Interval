@@ -956,7 +956,7 @@
     {
       "id": "CH4_064_P", "scene": "SC4-04_B6", "branch": "b6_precise", "speaker": "OSCAR",
       "radio": true, "audio_fx": "radio", "expression": "calm", "panel": "il_sp4_01_library",
-      "zh": "夫人，我建議用 0.5，0.8 一年多放走的人，賠起來比 0.5 在最壞情況下多擋錯的人還貴，這個我可以保證。",
+      "zh": "夫人，我建議用 0.5，0.8 一年多放走的人，賠起來比 0.5 在最壞情況下多擋錯的人還貴。照海爾小姐這張表算是這樣，用在船東身上要先驗過。",
       "en_draft": "Zero point five. You catch an extra one point three five a year, times 1.2 million is 1.62 million, cheaper even at the worst false-positive ceiling. I calculate tips quickly. I would sign it.",
       "en_final": "Zero point five. You catch an extra one-point-three-five a year: 1.62 million saved, beating even the worst false-positive ceiling. I am quick with tips. I would sign it.",
       "voice_direction": "Confident, looking up as if calculating a bill"
