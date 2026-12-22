@@ -722,7 +722,7 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
                     <dd>11 月 19 日 22:04（{eng.gs.wrongFirst ? '車門口補救得手' : '首次指定命中'}，{eng.gs.arrival ?? '22:14'} 抵達安全點）</dd>
                   </div>
                   <div className="grid grid-cols-[96px_1fr] gap-2">
-                    <dt className="font-serif-tc text-[#5B473C]">加密內容</dt>
+                    <dt className="font-serif-tc text-[#5B473C]">記憶卡內容</dt>
                     <dd className="text-[#7A2926]">留待明晚 19:00 簡報由分析科接手拆解</dd>
                   </div>
                 </dl>
