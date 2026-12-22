@@ -201,7 +201,8 @@ export function Workstation() {
               break
             }
           }
-          patch({ leavePlan: plan })
+          // 時鐘同時撥到查證起點：不然會先停在 22:00:00，進月台查證再倒退回 21:59:40
+          patch({ leavePlan: plan, clockS: TRAM_PLAN.assessStartS })
           labRef.current.record('月台｜下令：幾點離開柱子', leaveOrderCode(plan))
           await s.say(...(plan === 'early' ? ['CH1_016A', 'CH1_017A'] : ['CH1_016B', 'CH1_017B']))
           setPlanStage(0)
