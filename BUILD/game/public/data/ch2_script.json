@@ -200,7 +200,7 @@
     {
       "id": "CH2_B010", "scene": "SC2-02_CALL", "branch": "call_roche", "speaker": "OSCAR",
       "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
-      "zh": "認識，我以前在安布拉大飯店當禮賓，每天早上都要送報紙到他房間，送了 11 年。",
+      "zh": "認識，我以前在安布拉飯店當禮賓，每天早上都要送報紙到他房間，送了 11 年。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"

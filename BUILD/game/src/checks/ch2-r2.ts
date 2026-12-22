@@ -136,7 +136,7 @@ export const CH2_R2_CHECKS: Check[] = [
   {
     name: 'ch2 R2：手抄接送單：三張的飯店與時間、時間不留空格；手寫字型的子集涵蓋所有手寫的字',
     run: (ctx) => {
-      same(NOTES.map((n) => [n.hotel, n.time]), [['安布拉大飯店', '17:30'], ['北岸酒店', '17:45'], ['維斯特飯店', '18:10']], '三張抄件')
+      same(NOTES.map((n) => [n.hotel, n.time]), [['安布拉飯店', '17:30'], ['北岸酒店', '17:45'], ['維斯特飯店', '18:10']], '三張抄件')
       for (const n of NOTES) same([n.port, n.dest, n.room], ['國際機場', '九號碼頭', '—'], `${n.hotel} 的路線與房號`)
       const chars = new Set(ctx.file('src/chapters/ch2/fonts/chars.txt').replace(/\n/g, ''))
       const row = cal(ctx)[0]

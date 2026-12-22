@@ -796,7 +796,7 @@ export function BriefDesk({ review = false, onCarry, onLeave }: { review?: boole
         <Prop className="prop pic d-roche" label="羅許的相片" pressed={pick === 'roche'} onPick={() => onProp('roche')} testid="desk-roche">
           <img src={src(DESK_ART.roche)} alt="" draggable={false} />
           <span>
-            安布拉大飯店<i>Casimir Roche</i>
+            安布拉飯店<i>Casimir Roche</i>
           </span>
           {pick === 'roche' && connected && !desk.said.includes('paper') && (
             <button className={`spot ${gate === 'paper' ? 'hot' : ''}`} style={{ left: 205, top: 72, width: 36, height: 34 }} aria-label="他手上的報紙" onClick={blurThen(onPaper)} data-testid="roche-paper" />

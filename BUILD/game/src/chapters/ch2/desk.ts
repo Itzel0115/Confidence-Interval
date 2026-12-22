@@ -190,7 +190,7 @@ export interface PickupNote {
 }
 /** 安布拉那張是玩家親手判讀的；另兩張的目的地沿用已讀的結論（不要她再答一次） */
 export const NOTES: PickupNote[] = [
-  { hotel: '安布拉大飯店', date: '11 月 22 日　星期日', time: '17:30', port: '國際機場', dest: '九號碼頭', room: '—' },
+  { hotel: '安布拉飯店', date: '11 月 22 日　星期日', time: '17:30', port: '國際機場', dest: '九號碼頭', room: '—' },
   { hotel: '北岸酒店', date: '11 月 22 日　星期日', time: '17:45', port: '國際機場', dest: '九號碼頭', room: '—' },
   { hotel: '維斯特飯店', date: '11 月 22 日　星期日', time: '18:10', port: '國際機場', dest: '九號碼頭', room: '—' },
 ]
