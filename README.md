@@ -172,7 +172,7 @@ round(100 * c(dry = p_dry, rain = p_rain), 2)
 
 | v1.0.0 驗證紀錄 | 結果 | 範圍 |
 |---|---:|---|
-| [遊戲檢查](docs/verification/game-checks.txt) | 159 項通過 | 任務、對話分支、評價與互動規則 |
+| [遊戲檢查](docs/verification/game-checks.txt) | 172 項通過 | 任務、對話分支、評價與互動規則 |
 | [Python 單元測試](BUILD/stats_py) | 255 項通過 | 六章統計模型與情境 |
 | [Python 與 Base R 交叉比對](docs/verification/statistics.txt) | 5,454 列通過 | 固定輸入下，最大絕對誤差為 4.547 × 10⁻¹³ |
 
