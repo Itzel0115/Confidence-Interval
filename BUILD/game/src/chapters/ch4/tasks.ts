@@ -419,6 +419,12 @@ export function taskR5(): RTask {
       if (close(r, 1 - h.p_rain_lower) === false && r < 0.05) return `p_rain 算出 ${fmt(r, 6)}：時間沒乘上雨夜倍率，算的還是晴天。`
       return `p_rain 算出 ${fmt(r)}，跟雨天的估法對不上。`
     },
+    explainError: (err, code) =>
+      /unused argument/.test(err) && /\b(pnorm|dlnorm)\s*\(/.test(code)
+        ? /\bpnorm\s*\(/.test(code)
+          ? 'pnorm 沒有 meanlog、sdlog 這兩個參數：分鐘數直接套了常態分布。行車時間要先取對數，用對數常態。'
+          : 'dlnorm 沒有 lower.tail：它給的是曲線在那一點的高度，不是機率。要的是超過 t_limit 的機率。'
+        : null,
     after:
       'xs <- seq(2, 6.5, by = 0.02)\nplot(xs, dlnorm(xs, log(m_dry * M_rain), s_dry * S_rain), type = "l", col = "#3E6B53", ylim = c(0, 1.45), main = "往開合橋這一段的行車時間", xlab = "分鐘", ylab = "密度")\nlines(xs, dlnorm(xs, log(m_dry), s_dry), col = "#B87333")\nabline(v = t_limit, lty = 2, col = "#6B2F2C")\nlegend("topright", legend = c("雨天模型", "晴天模型", "22:30 開橋"), col = c("#3E6B53", "#B87333", "#6B2F2C"), lty = c(1, 1, 2))',
   }

@@ -1241,7 +1241,10 @@ function headTail(fromEnd: boolean): Builtin {
   return (args) => {
     const x = args[0].val
     const nArg = argOf(args, 'n', 1)
-    const k = nArg ? scalarNum(nArg, 'n') : 6
+    const kRaw = nArg ? scalarNum(nArg, 'n') : 6
+    // head(x, -n)：去掉最後 n 個；tail(x, -n)：去掉最前 n 個
+    const size = x.t === 'df' ? x.nrow : isAtomic(x) ? x.v.length : 0
+    const k = kRaw < 0 ? Math.max(0, size + kRaw) : kRaw
     if (x.t === 'df') {
       const rows = fromEnd ? Array.from({ length: Math.min(k, x.nrow) }, (_, i) => x.nrow - Math.min(k, x.nrow) + i) : Array.from({ length: Math.min(k, x.nrow) }, (_, i) => i)
       return { t: 'df', cols: x.cols.map(([c, v]) => [c, pickAny(v, rows)]), nrow: rows.length, rows: rows.map((i) => x.rows[i]) }
@@ -2168,28 +2171,24 @@ const BUILTINS: Record<string, Builtin> = {
     return x.t === 'chr' && x.levels ? chr([...x.levels]) : NULLV
   },
   qnorm: (args) => {
-    const p = asNum(argOf(args, 'p', 0) ?? NULLV)
-    const m = argOf(args, 'mean', 1)
-    const s = argOf(args, 'sd', 2)
-    if (args.some((a) => a.name && !['p', 'mean', 'sd', 'lower.tail'].includes(a.name))) {
-      const bad = args.find((a) => a.name && !['p', 'mean', 'sd', 'lower.tail'].includes(a.name))!
-      throw new RError(`unused argument (${bad.name} = ...)`)
-    }
-    const mu = m ? scalarNum(m, 'mean') : 0
-    const sd = s ? scalarNum(s, 'sd') : 1
-    const lower = args.find((a) => a.name === 'lower.tail')
-    const lt = lower ? asLgl(lower.val)[0] : true
-    return num(p.map((x) => mu + sd * qnormStd(lt ? x : 1 - x)))
+    const m = matchArgs(args, ['p', 'mean', 'sd', 'lower.tail'], showEval)
+    if (!m.p) throw new RError('argument "p" is missing, with no default')
+    const lt = m['lower.tail'] ? asLgl(m['lower.tail'].val)[0] : true
+    const r = recycleN([asNum(m.p.val), m.mean ? asNum(m.mean.val) : [0], m.sd ? asNum(m.sd.val) : [1]])
+    return num(Array.from({ length: r.n }, (_, i) => r.at(1, i) + r.at(2, i) * qnormStd(lt ? r.at(0, i) : 1 - r.at(0, i))))
   },
   pnorm: (args) => {
-    const q = asNum(argOf(args, 'q', 0) ?? NULLV)
-    const m = argOf(args, 'mean', 1)
-    const s = argOf(args, 'sd', 2)
-    const mu = m ? scalarNum(m, 'mean') : 0
-    const sd = s ? scalarNum(s, 'sd') : 1
-    const lower = args.find((a) => a.name === 'lower.tail')
-    const lt = lower ? asLgl(lower.val)[0] : true
-    return num(q.map((x) => pnormStd(lt ? (x - mu) / sd : (mu - x) / sd)))
+    const m = matchArgs(args, ['q', 'mean', 'sd', 'lower.tail'], showEval)
+    if (!m.q) throw new RError('argument "q" is missing, with no default')
+    const lt = m['lower.tail'] ? asLgl(m['lower.tail'].val)[0] : true
+    const r = recycleN([asNum(m.q.val), m.mean ? asNum(m.mean.val) : [0], m.sd ? asNum(m.sd.val) : [1]])
+    return num(
+      Array.from({ length: r.n }, (_, i) => {
+        const z = (r.at(0, i) - r.at(1, i)) / r.at(2, i)
+        return pnormStd(lt ? z : -z)
+      }),
+      r.n === asNum(m.q.val).length ? names(m.q.val) : undefined,
+    )
   },
   dnorm: (args) => {
     const m = matchArgs(args, ['x', 'mean', 'sd', 'log'], showEval)
@@ -2264,15 +2263,20 @@ const BUILTINS: Record<string, Builtin> = {
     return num(p.map((x) => qtFn(lt ? x : 1 - x, df)))
   },
   pt: (args) => {
-    const q = asNum(argOf(args, 'q', 0) ?? NULLV)
-    const dfV = argOf(args, 'df', 1)
-    if (!dfV) throw new RError('argument "df" is missing, with no default')
-    const df = scalarNum(dfV, 'df')
-    return num(q.map((x) => ptFn(x, df)))
+    const m = matchArgs(args, ['q', 'df', 'lower.tail'], showEval)
+    if (!m.q) throw new RError('argument "q" is missing, with no default')
+    if (!m.df) throw new RError('argument "df" is missing, with no default')
+    const df = scalarNum(m.df.val, 'df')
+    const lt = m['lower.tail'] ? asLgl(m['lower.tail'].val)[0] : true
+    return num(asNum(m.q.val).map((x) => ptFn(lt ? x : -x, df)))
   },
   't.test': (args) => {
     const xv = argOf(args, 'x', 0)
     if (!xv) throw new RError('argument "x" is missing, with no default')
+    // 只做單一樣本；其他用法直接說不支援，不要默默算成別的東西
+    if (args.filter((a) => !a.name).length > (args.some((a) => a.name === 'x') ? 0 : 1) || args.some((a) => a.name && !['x', 'mu', 'conf.level', 'alternative'].includes(a.name)))
+      throw new RError('此終端的 t.test 只支援單一樣本：t.test(x, mu = , conf.level = , alternative = )')
+    const alt = matchAlt(args.find((a) => a.name === 'alternative')?.val)
     const xs = asNum(xv)
     const n = xs.length
     if (n < 2) throw new RError('not enough \'x\' observations')
@@ -2285,9 +2289,9 @@ const BUILTINS: Record<string, Builtin> = {
     const se = sd / Math.sqrt(n)
     const df = n - 1
     const tstat = (mean - mu) / se
-    const pval = 2 * ptFn(-Math.abs(tstat), df)
-    const tc = qtFn(1 - (1 - level) / 2, df)
-    const ci = [mean - tc * se, mean + tc * se]
+    const pval = alt === 'less' ? ptFn(tstat, df) : alt === 'greater' ? ptFn(-tstat, df) : 2 * ptFn(-Math.abs(tstat), df)
+    const tc = qtFn(alt === 'two.sided' ? 1 - (1 - level) / 2 : level, df)
+    const ci = [alt === 'less' ? -Infinity : mean - tc * se, alt === 'greater' ? Infinity : mean + tc * se]
     const dataName = (() => {
       const nd = (args.find((a) => a.name === 'x') ?? args.filter((a) => !a.name)[0])?.node
       if (!nd) return 'x'
@@ -2302,7 +2306,7 @@ const BUILTINS: Record<string, Builtin> = {
       '',
       `data:  ${dataName}`,
       `t = ${signifStr(tstat, 5)}, df = ${df}, p-value ${formatPval(pval)}`,
-      `alternative hypothesis: true mean is not equal to ${fmtScalar(mu)}`,
+      `alternative hypothesis: true mean is ${alt === 'two.sided' ? 'not equal to' : `${alt} than`} ${fmtScalar(mu)}`,
       `${fmtScalar(level * 100)} percent confidence interval:`,
       ` ${ciCells.join(' ')}`,
       'sample estimates:',
@@ -2321,7 +2325,7 @@ const BUILTINS: Record<string, Builtin> = {
         ['estimate', num([mean], ['mean of x'])],
         ['null.value', num([mu], ['mean'])],
         ['stderr', num([se])],
-        ['alternative', chr(['two.sided'])],
+        ['alternative', chr([alt])],
         ['method', chr(['One Sample t-test'])],
         ['data.name', chr([dataName])],
       ],
@@ -2334,17 +2338,19 @@ const BUILTINS: Record<string, Builtin> = {
     return num(ps.map((p) => quantile7(xs, p)), ps.map((p) => `${formatNums([p * 100])[0]}%`))
   },
   round: (args) => {
-    const x = args[0].val
-    const d = argOf(args, 'digits', 1)
-    const k = d ? scalarNum(d, 'digits') : 0
+    const m = matchArgs(args, ['x', 'digits'], showEval)
+    if (!m.x) throw new RError('argument "x" is missing, with no default')
+    const x = m.x.val
+    const k = m.digits ? scalarNum(m.digits.val, 'digits') : 0
     const f = (v: number) => roundR4(v, Math.floor(k + 0.5))
     if (x.t === 'mat') return { ...x, v: x.v.map(f) }
     return num(asNum(x).map(f), names(x))
   },
   signif: (args) => {
-    const x = args[0].val
-    const d = argOf(args, 'digits', 1)
-    const k = d ? scalarNum(d, 'digits') : 6
+    const m = matchArgs(args, ['x', 'digits'], showEval)
+    if (!m.x) throw new RError('argument "x" is missing, with no default')
+    const x = m.x.val
+    const k = m.digits ? scalarNum(m.digits.val, 'digits') : 6
     return num(asNum(x).map((v) => Number(v.toPrecision(k))), names(x))
   },
   abs: mapFn(Math.abs),
@@ -2406,6 +2412,8 @@ const BUILTINS: Record<string, Builtin> = {
     const from = argOf(args, 'from', 0)
     const to = argOf(args, 'to', 1)
     const by = argOf(args, 'by', 2)
+    // seq(10) 是 1 到 10；seq(x) 是 x 的位置
+    if (from && !to && !by && args.length === 1) return num(Array.from({ length: len(from) > 1 ? len(from) : Math.max(0, Math.floor(scalarNum(from, 'from'))) }, (_, i) => i + 1))
     const lo = from ? scalarNum(from, 'from') : 1
     const hi = to ? scalarNum(to, 'to') : 1
     const lout = args.find((a) => a.name === 'length.out')
@@ -2422,11 +2430,17 @@ const BUILTINS: Record<string, Builtin> = {
     const x = args[0].val
     const t = argOf(args, 'times', 1)
     const each = args.find((a) => a.name === 'each')
-    const k = t ? scalarNum(t, 'times') : 1
+    const lout = args.find((a) => a.name === 'length.out')
     const e = each ? scalarNum(each.val, 'each') : 1
     if (!isAtomic(x)) throw new RError('attempt to replicate an object of type list')
+    const base: number[] = []
+    x.v.forEach((_, i) => { for (let j = 0; j < e; j++) base.push(i) })
+    const ts = t ? asNum(t) : [1]
+    if (ts.length > 1 && ts.length !== base.length) throw new RError("invalid 'times' argument")
     const idx: number[] = []
-    for (let r = 0; r < k; r++) x.v.forEach((_, i) => { for (let j = 0; j < e; j++) idx.push(i) })
+    if (lout) for (let i = 0; base.length && i < scalarNum(lout.val, 'length.out'); i++) idx.push(base[i % base.length])
+    else if (ts.length > 1) base.forEach((b, i) => { for (let r = 0; r < ts[i]; r++) idx.push(b) })
+    else for (let r = 0; r < ts[0]; r++) idx.push(...base)
     const p = pickAny(x, idx) as RAtomic
     return { ...p, names: undefined } as RAtomic
   },
