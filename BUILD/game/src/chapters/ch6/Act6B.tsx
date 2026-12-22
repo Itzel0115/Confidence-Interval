@@ -24,13 +24,13 @@ export const HIT_LINE: Partial<Record<GuestId, string>> = { K: 'CH6_012_KROLL', 
 export const MISS_LINE: Partial<Record<GuestId, string>> = { K: 'CH6L_6B_KROLL_NOT', D: 'CH6L_6B_DASK_NOT', P: 'CH6L_6B_PELL_LOW', V: 'CH6L_6B_VDB_NOT' }
 
 const IMG = {
-  roche: 'assets/ch6/ch6_roche_remembers_A131.png',
-  oscar: 'assets/ch6/ch6_oscar_answers_A132.png',
-  dask: 'assets/ch6/ch6_dask_rises_A133.png',
-  radio: 'assets/ch6/ch6_roche_takes_radio_A134.png',
+  roche: 'assets/ch6/ch6_roche_remembers_A131.webp',
+  oscar: 'assets/ch6/ch6_oscar_answers_A132.webp',
+  dask: 'assets/ch6/ch6_dask_rises_A133.webp',
+  radio: 'assets/ch6/ch6_roche_takes_radio_A134.webp',
 }
-const DINNER = 'assets/illustrations/il_sp6_02_captains_table.png'
-const COLLAPSE = 'assets/illustrations/il_sp6_04_dinner_collapse.png'
+const DINNER = 'assets/illustrations/il_sp6_02_captains_table.webp'
+const COLLAPSE = 'assets/illustrations/il_sp6_04_dinner_collapse.webp'
 /** il_sp6_02 裡的銀幕外框多邊形（0～100%），沿羅許頭髮裁開左下角 */
 const SCREEN_CLIP = 'polygon(50.75% 19.45%, 83.06% 17%, 83.18% 49.1%, 54.16% 49.4%, 53.74% 46.76%, 52.9% 43.36%, 51.94% 39.74%, 50.75% 38.47%)'
 /** 銀幕內文安全框（避開左下羅許頭髮與上緣傾斜邊） */

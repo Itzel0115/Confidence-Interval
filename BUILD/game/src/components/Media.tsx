@@ -9,18 +9,18 @@ export function setMediaManifest(files: string[]) {
 export const hasMedia = (path: string) => available.has(path)
 
 export const ASSET = {
-  portrait: (expr: string) => `assets/portraits/portrait_oscar_${expr}.png`,
+  portrait: (expr: string) => `assets/portraits/portrait_oscar_${expr}.webp`,
   /** CH2 起的配角頭像：rainer（A15）、milo（A16）、teodor_phone（A17 醫院聽筒意象）；CH3：vanderbilt（A34）、roche（A35）、noor（A36） */
-  portraitById: (id: 'rainer' | 'milo' | 'teodor_phone' | 'vanderbilt' | 'roche' | 'noor' | 'sabine' | 'dask' | 'pell' | string) => `assets/portraits/portrait_${id}.png`,
-  illustration: (id: string) => `assets/illustrations/${id}.png`,
+  portraitById: (id: 'rainer' | 'milo' | 'teodor_phone' | 'vanderbilt' | 'roche' | 'noor' | 'sabine' | 'dask' | 'pell' | string) => `assets/portraits/portrait_${id}.webp`,
+  illustration: (id: string) => `assets/illustrations/${id}.webp`,
   /** 《逆轉裁判》風對話舞台的透明半身立繪：bust_{ada|rainer|milo|oscar|teodor}_{calm|stern|listening|weary|flustered}.png */
-  bust: (id: string, expr: string) => `assets/portraits/bust_${id}_${expr}.png`,
+  bust: (id: string, expr: string) => `assets/portraits/bust_${id}_${expr}.webp`,
   /** 2304 室 NPC 站位透明圖層（賴納坐簡報桌、米洛站技術台） */
-  npc: (id: 'rainer' | 'milo') => (id === 'rainer' ? 'assets/office/npc_rainer_briefing.png' : 'assets/office/npc_milo_tech.png'),
-  officeRoom: 'assets/office/bg_office_room_clean.png',
-  officeCity: 'assets/office/bg_office_city_night.png',
-  veraSprite: 'assets/office/sprite_vera_walk.png',
-  poster: 'assets/ui/key_art_poster.png',
+  npc: (id: 'rainer' | 'milo') => (id === 'rainer' ? 'assets/office/npc_rainer_briefing.webp' : 'assets/office/npc_milo_tech.webp'),
+  officeRoom: 'assets/office/bg_office_room_clean.webp',
+  officeCity: 'assets/office/bg_office_city_night.webp',
+  veraSprite: 'assets/office/sprite_vera_walk.webp',
+  poster: 'assets/ui/key_art_poster.webp',
   titleScreen: 'assets/ui/bg_title_screen.jpg',
 }
 

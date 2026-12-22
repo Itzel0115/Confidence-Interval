@@ -35,7 +35,7 @@ function NoorThumb({ on }: { on: boolean }) {
       {on && (
         <motion.img
           key="thumb"
-          src="assets/ch3table/ch3_noor_thumb.png"
+          src="assets/ch3table/ch3_noor_thumb.webp"
           alt=""
           className="absolute inset-0 z-[2] h-full w-full object-cover"
           initial={{ opacity: 0, scale: 1.04 }}

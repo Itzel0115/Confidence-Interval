@@ -22,10 +22,10 @@ const LABEL: Record<Slot, string> = { A: '監視錄影', B: '賭場', C: '無線
 const LABEL_SHORT: Record<Slot, string> = { A: '監視錄影', B: '賭場', C: 'S.H.', D: '系統', E: 'S.H.', F: '客房' }
 const W = 30
 
-const RACK_SRC = 'assets/ch6/ch6_rack_empty_A137.png'
-const CADDY_SRC = 'assets/ch6/ch6_drive_caddy_A138.png'
-const HAND_REACH = 'assets/ch6/ch6_oscar_drive_grip_A139.png'
-const HAND_GRIP = 'assets/ch6/ch6_oscar_drive_grip_A139g.png'
+const RACK_SRC = 'assets/ch6/ch6_rack_empty_A137.webp'
+const CADDY_SRC = 'assets/ch6/ch6_drive_caddy_A138.webp'
+const HAND_REACH = 'assets/ch6/ch6_oscar_drive_grip_A139.webp'
+const HAND_GRIP = 'assets/ch6/ch6_oscar_drive_grip_A139g.webp'
 /** F6：A138（2172×724）五段水平拉伸鋪滿 A137 六格；總寬 58.8%（左緣 25.9%～84.7%），格高 18.5% */
 const CADDY_W = 2172
 const CADDY_LEFT = 25.9

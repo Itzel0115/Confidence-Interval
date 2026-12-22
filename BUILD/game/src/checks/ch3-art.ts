@@ -40,9 +40,9 @@ export const CH3_ART_CHECKS: Check[] = [
         ctx.file(`public/assets/ch3table/${a[0].filename}`)
         must(ctx.file('public/media_manifest.json').includes(`assets/ch3table/${a[0].filename}`), `${id} 不在 media_manifest`)
       }
-      same(m.assets.find((x) => x.id === 'A73')?.filename, 'ch3_cuff_push_ring.png', 'A73 檔名')
-      same(m.assets.find((x) => x.id === 'A105')?.filename, 'il_sp3_07_washroom.png', 'A105 檔名')
-      must(!m.assets.some((x) => x.filename === 'ch3_cuff_push.png'), '沒有戒指的 ch3_cuff_push.png 不匯入')
+      same(m.assets.find((x) => x.id === 'A73')?.filename, 'ch3_cuff_push_ring.webp', 'A73 檔名')
+      same(m.assets.find((x) => x.id === 'A105')?.filename, 'il_sp3_07_washroom.webp', 'A105 檔名')
+      must(!m.assets.some((x) => /^ch3_cuff_push\.(png|webp)$/.test(x.filename)), '沒有戒指的 ch3_cuff_push 不匯入')
       return `${IDS.length} 筆，共 ${m.total_assets}`
     },
   },
@@ -120,7 +120,7 @@ export const CH3_ART_CHECKS: Check[] = [
       const table = ctx.file('src/chapters/ch3/TidelineTable.tsx')
       const felt = ctx.file('src/chapters/ch3/TableFelt.tsx')
       must(!/CHIP_CROPS|il_sp3_01_main_hall|repeating-linear-gradient/.test(table), 'TidelineTable 還留著 A37 局部裁切或 CSS 斜條紋')
-      must(!/il_sp3_01_main_hall\.png|repeating-linear-gradient/.test(felt), 'TableFelt 還在用 A37 或 CSS 斜條紋')
+      must(!/il_sp3_01_main_hall\.(?:png|webp)|repeating-linear-gradient/.test(felt), 'TableFelt 還在用 A37 或 CSS 斜條紋')
       for (const f of ['ch3_table_clean', 'ch3_tweed_occlusion', 'ch3_cuff_push_ring', 'ch3_card_back', 'ch3_chips_burgundy_tall']) must(felt.includes(f), `TableFelt 沒用到 ${f}`)
       must(!felt.includes('ch3_noor_thumb') && !felt.includes('il_sp3_07_washroom'), 'A81、A105 本批只登錄，不上畫面')
       const comics = ctx.file('src/chapters/ch3/Ch3Comics.tsx')

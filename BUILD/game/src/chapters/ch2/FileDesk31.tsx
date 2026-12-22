@@ -37,10 +37,10 @@ export interface StubRow {
 const A = 'assets/ch2desk/'
 /** 3.1 的美術（ASSET_MANIFEST A94～A96b；原檔位元組不改） */
 export const ART31 = {
-  folder: `${A}ch2_folder_open_A94.png`,
-  oscar: `${A}ch2_oscar_staff_photo_A95.png`,
-  faces: `${A}ch2_traveller_faces_A96.png`,
-  faces2: `${A}ch2_traveller_faces_A96b.png`,
+  folder: `${A}ch2_folder_open_A94.webp`,
+  oscar: `${A}ch2_oscar_staff_photo_A95.webp`,
+  faces: `${A}ch2_traveller_faces_A96.webp`,
+  faces2: `${A}ch2_traveller_faces_A96b.webp`,
 } as const
 let preloaded31 = false
 function preload31() {

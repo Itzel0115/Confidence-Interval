@@ -409,7 +409,7 @@
   width: 400px;
   height: 148px;
   z-index: 3;
-  background-image: url('/assets/illustrations/il_sp2_07_drawer_open.png');
+  background-image: url('/assets/illustrations/il_sp2_07_drawer_open.webp');
   /* 取樣：鑰匙右邊、迴紋針上方的空木面（1280 座標 560…782 × 398…492），等比 ×1.8 */
   background-size: 2304px 1296px;
   background-position: -1008px -716px;
@@ -492,7 +492,7 @@
 /* 摺起的那半：同一張紙、同一塊紋理對齊疊上，壓暗＋摺邊陰影，看起來是紙背翻過來 */
 .ch2d .s32-prog .flap {
   position: absolute;
-  background-image: url('/assets/ch2desk/ch2_concierge_note_A87.png');
+  background-image: url('/assets/ch2desk/ch2_concierge_note_A87.webp');
   background-size: 440px 300px;
   filter: brightness(0.8) sepia(0.06);
 }
@@ -638,7 +638,7 @@
   width: 816px;
   height: 522px;
   z-index: 3;
-  background-image: url('/assets/illustrations/il_sp2_08_cage_notebooks.png');
+  background-image: url('/assets/illustrations/il_sp2_08_cage_notebooks.webp');
   background-size: 2600px auto;
   background-position: -560px -560px;
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);

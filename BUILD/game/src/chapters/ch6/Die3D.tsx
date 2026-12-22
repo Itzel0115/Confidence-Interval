@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { assetUrl } from './Plates'
 
-const TEX_SRC = 'assets/ch6/ch6_die_texture_A160.png'
+const TEX_SRC = 'assets/ch6/ch6_die_texture_A160.webp'
 
 type Vec3 = [number, number, number]
 type Quat = [number, number, number, number] // [w, x, y, z]

@@ -18,11 +18,11 @@ import { taskR3 } from './tasks'
 type Phase = 'brief' | 'guess' | 'queue' | 'race' | 'done'
 type Top = 'radio' | 'kroll' | 'tart'
 
-const RADIO_SRC = 'assets/ch6/ch6_radio_room_clean_A140.png'
-const HAIER_SRC = 'assets/ch6/ch6_sabine_headset_A141.png'
-const CHAIR_FRONT_SRC = 'assets/ch6/ch6_radio_chair_front_A140f.png'
-const KROLL_SRC = 'assets/ch6/ch6_kroll_silence_A135.png'
-const TART_SRC = 'assets/ch6/ch6_chocolate_tart_A136.png'
+const RADIO_SRC = 'assets/ch6/ch6_radio_room_clean_A140.webp'
+const HAIER_SRC = 'assets/ch6/ch6_sabine_headset_A141.webp'
+const CHAIR_FRONT_SRC = 'assets/ch6/ch6_radio_chair_front_A140f.webp'
+const KROLL_SRC = 'assets/ch6/ch6_kroll_silence_A135.webp'
+const TART_SRC = 'assets/ch6/ch6_chocolate_tart_A136.webp'
 /** A140 中間那台螢幕（0～1） */
 const MONITOR = { x: 0.322, y: 0.31, w: 0.14, h: 0.25 }
 

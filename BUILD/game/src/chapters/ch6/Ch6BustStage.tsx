@@ -36,13 +36,13 @@ interface BustSpec {
 }
 
 const SPEC: Record<EpBustId, BustSpec> = {
-  ada_calm: { src: 'assets/portraits/bust_ada_calm.png', ratio: 1024 / 1280, cropTop: 1, scale: 1.08 },
-  ada_smile: { src: 'assets/portraits/bust_ada_smile.png', ratio: 1122 / 1402, cropTop: 1, scale: 1.08 },
-  oscar_crimson: { src: 'assets/portraits/bust_oscar_ep_crimson.png', ratio: 1072 / 1467, cropTop: 0.74, scale: 0.96 },
-  oscar_navy: { src: 'assets/portraits/bust_oscar_ep_navy.png', ratio: 1072 / 1467, cropTop: 0.74, scale: 0.96 },
-  teodor: { src: 'assets/portraits/bust_teodor_ep.png', ratio: 1122 / 1402, cropTop: 0.82, scale: 1.02 },
-  rainer: { src: 'assets/portraits/bust_rainer_calm.png', ratio: 1024 / 1280, cropTop: 1, scale: 1.04 },
-  fink: { src: 'assets/portraits/bust_fink_ep.png', ratio: 1122 / 1402, cropTop: 1, scale: 1.06 },
+  ada_calm: { src: 'assets/portraits/bust_ada_calm.webp', ratio: 1024 / 1280, cropTop: 1, scale: 1.08 },
+  ada_smile: { src: 'assets/portraits/bust_ada_smile.webp', ratio: 1122 / 1402, cropTop: 1, scale: 1.08 },
+  oscar_crimson: { src: 'assets/portraits/bust_oscar_ep_crimson.webp', ratio: 1072 / 1467, cropTop: 0.74, scale: 0.96 },
+  oscar_navy: { src: 'assets/portraits/bust_oscar_ep_navy.webp', ratio: 1072 / 1467, cropTop: 0.74, scale: 0.96 },
+  teodor: { src: 'assets/portraits/bust_teodor_ep.webp', ratio: 1122 / 1402, cropTop: 0.82, scale: 1.02 },
+  rainer: { src: 'assets/portraits/bust_rainer_calm.webp', ratio: 1024 / 1280, cropTop: 1, scale: 1.04 },
+  fink: { src: 'assets/portraits/bust_fink_ep.webp', ratio: 1122 / 1402, cropTop: 1, scale: 1.06 },
 }
 
 export interface BustSlot {

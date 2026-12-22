@@ -240,7 +240,7 @@ export function Ch6PlateFallback({ id, rain = 'none' }: { id: Ch6PlateId; rain?:
     <div className="absolute inset-0 overflow-hidden" data-plate-fallback={id}>
       {FALLBACK[id]()}
       {rain !== 'none' && <NoirAtmosphereCanvas intensity={rain === 'heavy' ? 'heavy' : rain === 'light' ? 'light' : 'normal'} layer="all" />}
-      <div className="pointer-events-none absolute bottom-1.5 right-2 font-mono text-[12px] text-[#8FA1AB]/45">待入庫 {id}.png</div>
+      <div className="pointer-events-none absolute bottom-1.5 right-2 font-mono text-[12px] text-[#8FA1AB]/45">待入庫 {id}.webp</div>
     </div>
   )
 }
@@ -251,13 +251,13 @@ export function Ch6Plate({ id, className = '', kenBurns = 0.04, rain = 'none', c
     <div className={`${/\babsolute\b/.test(className) ? "" : "relative "}overflow-hidden bg-[#0D141A] ${className}`} data-plate={id}>
       <motion.div className="absolute inset-0" initial={{ scale: 1 }} animate={{ scale: 1 + kenBurns }} transition={{ duration: 14, ease: 'linear' }}>
         <Ch6Img
-          path={`assets/illustrations/${id}.png`}
+          path={`assets/illustrations/${id}.webp`}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
           fallback={<Ch6PlateFallback id={id} rain={rain} />}
         />
       </motion.div>
-      {rain !== 'none' && hasMedia(`assets/illustrations/${id}.png`) && <NoirAtmosphereCanvas intensity={rain === 'heavy' ? 'heavy' : rain === 'light' ? 'light' : 'normal'} layer="all" />}
+      {rain !== 'none' && hasMedia(`assets/illustrations/${id}.webp`) && <NoirAtmosphereCanvas intensity={rain === 'heavy' ? 'heavy' : rain === 'light' ? 'light' : 'normal'} layer="all" />}
       {children}
     </div>
   )
@@ -283,7 +283,7 @@ export function Ch6Portrait({ id, className = '' }: { id: Ch6PortraitId; classNa
   const m = MONO[id]
   return (
     <Ch6Img
-      path={`assets/portraits/portrait_${id}.png`}
+      path={`assets/portraits/portrait_${id}.webp`}
       alt={m.name}
       className={`object-cover object-[50%_20%] ${className}`}
       fallback={

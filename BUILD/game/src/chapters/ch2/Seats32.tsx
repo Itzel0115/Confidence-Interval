@@ -44,9 +44,9 @@ const CHAIR = { at: { x: 508, y: 156 }, approach: { x: 508, y: 186 } }
 const MILO = { at: { x: 822, y: 282 }, approach: NPC_SPOT.milo.approach }
 
 const ART = {
-  drawer: 'assets/illustrations/il_sp2_07_drawer_open.png',
-  cage: 'assets/illustrations/il_sp2_08_cage_notebooks.png',
-  ward: 'assets/portraits/portrait_teodor_phone.png',
+  drawer: 'assets/illustrations/il_sp2_07_drawer_open.webp',
+  cage: 'assets/illustrations/il_sp2_08_cage_notebooks.webp',
+  ward: 'assets/portraits/portrait_teodor_phone.webp',
   paper: DESK_ART.sheet,
   note: DESK_ART.note,
   phone: DESK_ART.phone,

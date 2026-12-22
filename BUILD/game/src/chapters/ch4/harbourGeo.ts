@@ -45,14 +45,14 @@ export const NODE_PT = GEO.nodes as unknown as Record<string, Pt>
 export const SEG_KEYS = Object.keys(GEO.roads)
 
 /** 素材路徑（public/ 底下）；A117、A118、A119 在美術 A 已匯入，這一批換成綠車版 */
-export const HARBOUR_MAP = 'assets/ch4stage/ch4_harbour_map_A149.png'
+export const HARBOUR_MAP = 'assets/ch4stage/ch4_harbour_map_A149.webp'
 export const HARBOUR_OCCLUSION = 'assets/ch4stage/ch4_harbour_occlusion_A149a.png'
-export const HARBOUR_ROADLIGHT = 'assets/ch4stage/ch4_harbour_roadlight_A149b.png'
-export const HARBOUR_CARS = 'assets/ch4stage/ch4_harbour_cars_A117.png'
-export const HARBOUR_TRAM = 'assets/ch4stage/ch4_tram_sprite_A150.png'
-export const HARBOUR_PARTS = 'assets/ch4stage/ch4_harbour_parts_A151.png'
-export const HARBOUR_FISH = 'assets/ch4stage/ch4_fishmarket_alley_A118.png'
-export const HARBOUR_PLAZA = 'assets/ch4stage/ch4_tram_square_A119.png'
+export const HARBOUR_ROADLIGHT = 'assets/ch4stage/ch4_harbour_roadlight_A149b.webp'
+export const HARBOUR_CARS = 'assets/ch4stage/ch4_harbour_cars_A117.webp'
+export const HARBOUR_TRAM = 'assets/ch4stage/ch4_tram_sprite_A150.webp'
+export const HARBOUR_PARTS = 'assets/ch4stage/ch4_harbour_parts_A151.webp'
+export const HARBOUR_FISH = 'assets/ch4stage/ch4_fishmarket_alley_A118.webp'
+export const HARBOUR_PLAZA = 'assets/ch4stage/ch4_tram_square_A119.webp'
 
 // ------------------------------------------------------------------ 中心線：控制點 → 向心 Catmull-Rom 取樣（彎道平滑）
 const ctrl = (seg: string): Pt[] => (GEO.roads as Record<string, (string | number[])[]>)[seg].map((p) => (typeof p === 'string' ? NODE_PT[p] : (p as Pt)))

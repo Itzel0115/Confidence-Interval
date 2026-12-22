@@ -18,8 +18,8 @@ export interface Sway { x0: number; x1: number; y0: number; y1: number; amp?: nu
 /** 燈源呼吸光暈（圖片百分比座標；r＝半徑佔圖寬 %） */
 export interface Light { x: number; y: number; r: number; lo?: number; hi?: number; flicker?: boolean }
 
-export const FG_COAT = 'assets/illustrations/fg_comic_oscar_coat.png'
-export const PROLOGUE_CHAIR = 'assets/illustrations/il_prologue_empty_chair.png'
+export const FG_COAT = 'assets/illustrations/fg_comic_oscar_coat.webp'
+export const PROLOGUE_CHAIR = 'assets/illustrations/il_prologue_empty_chair.webp'
 const FULL: Region = { x: 0, y: 0, w: 1, h: 1 }
 
 // ---------------------------------------------------------------- 預設遮罩與燈源座標（§6.1）
@@ -546,7 +546,7 @@ function PlatformLock({ step }: { step: number }) {
   ]
   return (
     <>
-      <LivingComicFrame src={PLAT} crop={{ x: 0, y: 0.3, w: 1, h: 0.6 }} sway={SWAY.platform} lights={LIGHTS.platform} rain="normal" fg kenBurns={0.04} className="absolute inset-0" fallback={fb('il_sp1_01_platform.png')} />
+      <LivingComicFrame src={PLAT} crop={{ x: 0, y: 0.3, w: 1, h: 0.6 }} sway={SWAY.platform} lights={LIGHTS.platform} rain="normal" fg kenBurns={0.04} className="absolute inset-0" fallback={fb('il_sp1_01_platform.webp')} />
       <div className="absolute inset-x-[4%] top-[7%] flex h-[34%] gap-[1.4%]">
         {names.map(([cand, n, where], i) => (
           <div key={cand} className="relative flex-1">
@@ -607,7 +607,7 @@ function Lift({ ok }: { ok: boolean }) {
   const k = useAutoStep(ok ? [2600] : [900, 1050, 1200])
   return (
     <motion.div className="absolute inset-0" animate={!ok && k >= 1 ? { x: [0, -8, 7, -5, 3, 0] } : { x: 0 }} transition={{ duration: 0.45 }}>
-      <LivingComicFrame src={LIFT} sway={SWAY.lift} lights={LIGHTS.lift} rain="normal" kenBurns={0.05} className="absolute inset-0" fallback={fb('il_sp1_02_tram_lift.png')} />
+      <LivingComicFrame src={LIFT} sway={SWAY.lift} lights={LIGHTS.lift} rain="normal" kenBurns={0.05} className="absolute inset-0" fallback={fb('il_sp1_02_tram_lift.webp')} />
       {ok && (
         <Inset show={k >= 1} className="bottom-[16%] right-[4%] h-[30%] w-[18%]" dir={-1}>
           <LivingComicFrame src={LIFT} crop={STAIRS_CROP} rain="light" className="h-full w-full" imgStyle={{ filter: 'brightness(0.75) saturate(0.6)' }} fallback={fb('樓梯口')} />
@@ -654,7 +654,7 @@ function RouteEscape({ route }: { route: 'arcade' | 'harbor' }) {
             fallback={fb('海關路雨夜石板街')}
           />
         ) : (
-          <LivingComicFrame src={ARCADE} lights={LIGHTS.arcade} rain="heavy" fg kenBurns={0.06} className="absolute inset-0" fallback={fb('il_sp1_03_arcade_escape.png')} />
+          <LivingComicFrame src={ARCADE} lights={LIGHTS.arcade} rain="heavy" fg kenBurns={0.06} className="absolute inset-0" fallback={fb('il_sp1_03_arcade_escape.webp')} />
         )}
         <div className="absolute left-[4%] top-[7%] border border-[#1D252D]/30 bg-[#DBD3C3]/92 px-3.5 py-1 text-[13px] tracking-[0.22em] text-[#1D252D] shadow-lg" style={{ fontFamily: 'var(--font-serif)' }}>
           {harbor ? '22:06・港區閘口 → 海關路' : '22:06・舊城閘口 → 聖艾琳拱廊'}
@@ -685,7 +685,7 @@ function HarborTail() {
 function Cafe({ step }: { step: number }) {
   return (
     <motion.div className="absolute inset-0" animate={step === 1 ? { x: [0, -5, 4, -2, 0], y: [0, 2, -2, 0, 0] } : { x: 0 }} transition={{ duration: 0.35 }}>
-      <LivingComicFrame src={CAFE} lights={LIGHTS.cafe} rain="none" kenBurns={0.05} className="absolute inset-0" fallback={fb('il_sp1_04_plaque_reveal.png')}>
+      <LivingComicFrame src={CAFE} lights={LIGHTS.cafe} rain="none" kenBurns={0.05} className="absolute inset-0" fallback={fb('il_sp1_04_plaque_reveal.webp')}>
         {/* 只在窗外下傾盆雨 */}
         <div className="absolute overflow-hidden" style={{ left: '47%', top: 0, width: '53%', height: '24%' }}>
           <NoirAtmosphereCanvas intensity="heavy" layer="back" />

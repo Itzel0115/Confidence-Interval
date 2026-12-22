@@ -31,8 +31,8 @@
       "id": "A01",
       "wave": "wave1",
       "category": "portrait",
-      "filename": "portrait_oscar_calm.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_oscar_calm.png",
+      "filename": "portrait_oscar_calm.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_oscar_calm.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -44,8 +44,8 @@
       "id": "A02",
       "wave": "wave1",
       "category": "portrait",
-      "filename": "portrait_oscar_listening.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_oscar_listening.png",
+      "filename": "portrait_oscar_listening.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_oscar_listening.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -57,8 +57,8 @@
       "id": "A03",
       "wave": "wave1",
       "category": "portrait",
-      "filename": "portrait_oscar_weary.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_oscar_weary.png",
+      "filename": "portrait_oscar_weary.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_oscar_weary.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -70,8 +70,8 @@
       "id": "A04",
       "wave": "wave1",
       "category": "illustration",
-      "filename": "il_sp1_01_platform.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp1_01_platform.png",
+      "filename": "il_sp1_01_platform.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp1_01_platform.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -83,8 +83,8 @@
       "id": "A05",
       "wave": "wave1",
       "category": "illustration",
-      "filename": "il_sp1_02_tram_lift.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp1_02_tram_lift.png",
+      "filename": "il_sp1_02_tram_lift.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp1_02_tram_lift.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -96,8 +96,8 @@
       "id": "A06",
       "wave": "wave2",
       "category": "office_25d",
-      "filename": "bg_office_room_clean.png",
-      "target_path": "BUILD/game/public/assets/office/bg_office_room_clean.png",
+      "filename": "bg_office_room_clean.webp",
+      "target_path": "BUILD/game/public/assets/office/bg_office_room_clean.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -109,8 +109,8 @@
       "id": "A07",
       "wave": "wave2",
       "category": "office_25d",
-      "filename": "bg_office_city_night.png",
-      "target_path": "BUILD/game/public/assets/office/bg_office_city_night.png",
+      "filename": "bg_office_city_night.webp",
+      "target_path": "BUILD/game/public/assets/office/bg_office_city_night.webp",
       "dimensions": {
         "width": 2048,
         "height": 768
@@ -122,8 +122,8 @@
       "id": "A08",
       "wave": "wave2",
       "category": "sprite",
-      "filename": "sprite_vera_walk.png",
-      "target_path": "BUILD/game/public/assets/office/sprite_vera_walk.png",
+      "filename": "sprite_vera_walk.webp",
+      "target_path": "BUILD/game/public/assets/office/sprite_vera_walk.webp",
       "dimensions": {
         "width": 1024,
         "height": 256
@@ -135,8 +135,8 @@
       "id": "A09",
       "wave": "wave2",
       "category": "illustration",
-      "filename": "il_sp1_03_arcade_escape.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp1_03_arcade_escape.png",
+      "filename": "il_sp1_03_arcade_escape.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp1_03_arcade_escape.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -148,8 +148,8 @@
       "id": "A10",
       "wave": "wave2",
       "category": "illustration",
-      "filename": "il_sp1_04_plaque_reveal.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp1_04_plaque_reveal.png",
+      "filename": "il_sp1_04_plaque_reveal.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp1_04_plaque_reveal.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -161,8 +161,8 @@
       "id": "A11",
       "wave": "wave3_motion_comic",
       "category": "illustration",
-      "filename": "il_prologue_empty_chair.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_prologue_empty_chair.png",
+      "filename": "il_prologue_empty_chair.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_prologue_empty_chair.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -174,8 +174,8 @@
       "id": "A12",
       "wave": "wave3_motion_comic",
       "category": "foreground_cutout",
-      "filename": "fg_comic_oscar_coat.png",
-      "target_path": "BUILD/game/public/assets/illustrations/fg_comic_oscar_coat.png",
+      "filename": "fg_comic_oscar_coat.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/fg_comic_oscar_coat.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -187,8 +187,8 @@
       "id": "A13",
       "wave": "wave3_motion_comic",
       "category": "ui",
-      "filename": "key_art_poster.png",
-      "target_path": "BUILD/game/public/assets/ui/key_art_poster.png",
+      "filename": "key_art_poster.webp",
+      "target_path": "BUILD/game/public/assets/ui/key_art_poster.webp",
       "dimensions": {
         "width": 1024,
         "height": 1536
@@ -213,8 +213,8 @@
       "id": "A15",
       "wave": "wave5_ch2",
       "category": "portrait",
-      "filename": "portrait_rainer.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_rainer.png",
+      "filename": "portrait_rainer.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_rainer.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -226,8 +226,8 @@
       "id": "A16",
       "wave": "wave5_ch2",
       "category": "portrait",
-      "filename": "portrait_milo.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_milo.png",
+      "filename": "portrait_milo.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_milo.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -239,8 +239,8 @@
       "id": "A17",
       "wave": "wave5_ch2",
       "category": "portrait",
-      "filename": "portrait_teodor_phone.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_teodor_phone.png",
+      "filename": "portrait_teodor_phone.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_teodor_phone.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -252,8 +252,8 @@
       "id": "A18",
       "wave": "wave5_ch2",
       "category": "illustration",
-      "filename": "il_sp2_01_meridian_ship.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.png",
+      "filename": "il_sp2_01_meridian_ship.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_01_meridian_ship.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -265,8 +265,8 @@
       "id": "A19",
       "wave": "wave5_ch2",
       "category": "illustration",
-      "filename": "il_sp2_02_briefing_desk.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_02_briefing_desk.png",
+      "filename": "il_sp2_02_briefing_desk.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_02_briefing_desk.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -278,8 +278,8 @@
       "id": "A20",
       "wave": "wave5_ch2",
       "category": "illustration",
-      "filename": "il_sp2_03_drawer_dice.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_03_drawer_dice.png",
+      "filename": "il_sp2_03_drawer_dice.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_03_drawer_dice.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -291,8 +291,8 @@
       "id": "A21",
       "wave": "wave5_ch2",
       "category": "illustration",
-      "filename": "il_sp2_04_tie_crimson.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_04_tie_crimson.png",
+      "filename": "il_sp2_04_tie_crimson.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_04_tie_crimson.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -304,8 +304,8 @@
       "id": "A22",
       "wave": "wave5_ch2",
       "category": "illustration",
-      "filename": "il_sp2_05_tie_navy.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_05_tie_navy.png",
+      "filename": "il_sp2_05_tie_navy.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_05_tie_navy.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -317,8 +317,8 @@
       "id": "A23",
       "wave": "wave6_ch2_polish",
       "category": "portrait",
-      "filename": "portrait_fink.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_fink.png",
+      "filename": "portrait_fink.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_fink.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -330,8 +330,8 @@
       "id": "A24",
       "wave": "wave6_ch2_polish",
       "category": "illustration",
-      "filename": "il_sp2_06_roche_dossier.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_06_roche_dossier.png",
+      "filename": "il_sp2_06_roche_dossier.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_06_roche_dossier.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -343,8 +343,8 @@
       "id": "A25",
       "wave": "wave6_ch2_polish",
       "category": "illustration",
-      "filename": "il_sp2_07_drawer_open.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_07_drawer_open.png",
+      "filename": "il_sp2_07_drawer_open.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_07_drawer_open.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -356,8 +356,8 @@
       "id": "A26",
       "wave": "wave6_ch2_polish",
       "category": "illustration",
-      "filename": "il_sp2_08_cage_notebooks.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_08_cage_notebooks.png",
+      "filename": "il_sp2_08_cage_notebooks.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp2_08_cage_notebooks.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -369,8 +369,8 @@
       "id": "A27",
       "wave": "wave7_office_npc_and_busts",
       "category": "office_npc",
-      "filename": "npc_rainer_briefing.png",
-      "target_path": "BUILD/game/public/assets/office/npc_rainer_briefing.png",
+      "filename": "npc_rainer_briefing.webp",
+      "target_path": "BUILD/game/public/assets/office/npc_rainer_briefing.webp",
       "dimensions": {
         "width": 682,
         "height": 1024
@@ -382,8 +382,8 @@
       "id": "A28",
       "wave": "wave7_office_npc_and_busts",
       "category": "office_npc",
-      "filename": "npc_milo_tech.png",
-      "target_path": "BUILD/game/public/assets/office/npc_milo_tech.png",
+      "filename": "npc_milo_tech.webp",
+      "target_path": "BUILD/game/public/assets/office/npc_milo_tech.webp",
       "dimensions": {
         "width": 682,
         "height": 1024
@@ -395,8 +395,8 @@
       "id": "A29",
       "wave": "wave7_office_npc_and_busts",
       "category": "dialogue_bust",
-      "filename": "bust_ada_calm.png",
-      "target_path": "BUILD/game/public/assets/portraits/bust_ada_calm.png",
+      "filename": "bust_ada_calm.webp",
+      "target_path": "BUILD/game/public/assets/portraits/bust_ada_calm.webp",
       "dimensions": {
         "width": 819,
         "height": 1024
@@ -408,8 +408,8 @@
       "id": "A30",
       "wave": "wave7_office_npc_and_busts",
       "category": "dialogue_bust",
-      "filename": "bust_rainer_calm.png",
-      "target_path": "BUILD/game/public/assets/portraits/bust_rainer_calm.png",
+      "filename": "bust_rainer_calm.webp",
+      "target_path": "BUILD/game/public/assets/portraits/bust_rainer_calm.webp",
       "dimensions": {
         "width": 819,
         "height": 1024
@@ -421,8 +421,8 @@
       "id": "A31",
       "wave": "wave7_office_npc_and_busts",
       "category": "dialogue_bust",
-      "filename": "bust_milo_calm.png",
-      "target_path": "BUILD/game/public/assets/portraits/bust_milo_calm.png",
+      "filename": "bust_milo_calm.webp",
+      "target_path": "BUILD/game/public/assets/portraits/bust_milo_calm.webp",
       "dimensions": {
         "width": 819,
         "height": 1024
@@ -434,8 +434,8 @@
       "id": "A32",
       "wave": "wave7_office_npc_and_busts",
       "category": "dialogue_bust",
-      "filename": "bust_ada_listening.png",
-      "target_path": "BUILD/game/public/assets/portraits/bust_ada_listening.png",
+      "filename": "bust_ada_listening.webp",
+      "target_path": "BUILD/game/public/assets/portraits/bust_ada_listening.webp",
       "dimensions": {
         "width": 819,
         "height": 1024
@@ -447,8 +447,8 @@
       "id": "A33",
       "wave": "wave7_office_npc_and_busts",
       "category": "dialogue_bust",
-      "filename": "bust_rainer_listening.png",
-      "target_path": "BUILD/game/public/assets/portraits/bust_rainer_listening.png",
+      "filename": "bust_rainer_listening.webp",
+      "target_path": "BUILD/game/public/assets/portraits/bust_rainer_listening.webp",
       "dimensions": {
         "width": 819,
         "height": 1024
@@ -460,8 +460,8 @@
       "id": "A34",
       "wave": "wave8_ch3",
       "category": "portrait",
-      "filename": "portrait_vanderbilt.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_vanderbilt.png",
+      "filename": "portrait_vanderbilt.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_vanderbilt.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -473,8 +473,8 @@
       "id": "A35",
       "wave": "wave8_ch3",
       "category": "portrait",
-      "filename": "portrait_roche.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_roche.png",
+      "filename": "portrait_roche.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_roche.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -486,8 +486,8 @@
       "id": "A36",
       "wave": "wave8_ch3",
       "category": "portrait",
-      "filename": "portrait_noor.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_noor.png",
+      "filename": "portrait_noor.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_noor.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -499,8 +499,8 @@
       "id": "A37",
       "wave": "wave8_ch3",
       "category": "illustration",
-      "filename": "il_sp3_01_main_hall.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_01_main_hall.png",
+      "filename": "il_sp3_01_main_hall.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_01_main_hall.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -512,8 +512,8 @@
       "id": "A38",
       "wave": "wave8_ch3",
       "category": "illustration",
-      "filename": "il_sp3_02_eight_nine.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_02_eight_nine.png",
+      "filename": "il_sp3_02_eight_nine.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_02_eight_nine.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -525,8 +525,8 @@
       "id": "A39",
       "wave": "wave8_ch3",
       "category": "illustration",
-      "filename": "il_sp3_03_roche_door_crimson.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_03_roche_door_crimson.png",
+      "filename": "il_sp3_03_roche_door_crimson.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_03_roche_door_crimson.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -538,8 +538,8 @@
       "id": "A40",
       "wave": "wave8_ch3",
       "category": "illustration",
-      "filename": "il_sp3_03_roche_door_navy.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_03_roche_door_navy.png",
+      "filename": "il_sp3_03_roche_door_navy.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_03_roche_door_navy.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -551,8 +551,8 @@
       "id": "A41",
       "wave": "wave8_ch3",
       "category": "illustration",
-      "filename": "il_sp3_04_blue_room.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_04_blue_room.png",
+      "filename": "il_sp3_04_blue_room.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_04_blue_room.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -564,8 +564,8 @@
       "id": "A42",
       "wave": "wave8_ch3",
       "category": "illustration",
-      "filename": "il_sp3_05_lady_chip.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_05_lady_chip.png",
+      "filename": "il_sp3_05_lady_chip.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_05_lady_chip.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -577,8 +577,8 @@
       "id": "A43",
       "wave": "wave8_ch3",
       "category": "illustration",
-      "filename": "il_sp3_06_deck_night.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_06_deck_night.png",
+      "filename": "il_sp3_06_deck_night.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp3_06_deck_night.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -590,8 +590,8 @@
       "id": "A44",
       "wave": "wave9_ch4",
       "category": "portrait",
-      "filename": "portrait_sabine.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_sabine.png",
+      "filename": "portrait_sabine.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_sabine.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -603,8 +603,8 @@
       "id": "A45",
       "wave": "wave9_ch4",
       "category": "portrait",
-      "filename": "portrait_dask.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_dask.png",
+      "filename": "portrait_dask.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_dask.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -616,8 +616,8 @@
       "id": "A46",
       "wave": "wave9_ch4",
       "category": "portrait",
-      "filename": "portrait_pell.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_pell.png",
+      "filename": "portrait_pell.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_pell.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -629,8 +629,8 @@
       "id": "A47",
       "wave": "wave9_ch4",
       "category": "illustration",
-      "filename": "il_sp4_01_library.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_01_library.png",
+      "filename": "il_sp4_01_library.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_01_library.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -642,8 +642,8 @@
       "id": "A48",
       "wave": "wave9_ch4",
       "category": "illustration",
-      "filename": "il_sp4_02_night_train.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_02_night_train.png",
+      "filename": "il_sp4_02_night_train.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_02_night_train.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -655,8 +655,8 @@
       "id": "A49",
       "wave": "wave9_ch4",
       "category": "illustration",
-      "filename": "il_sp4_03_aalto_gangway.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_03_aalto_gangway.png",
+      "filename": "il_sp4_03_aalto_gangway.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_03_aalto_gangway.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -668,8 +668,8 @@
       "id": "A50",
       "wave": "wave9_ch4",
       "category": "illustration",
-      "filename": "il_sp4_04_service_corridor.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_04_service_corridor.png",
+      "filename": "il_sp4_04_service_corridor.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_04_service_corridor.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -681,8 +681,8 @@
       "id": "A51",
       "wave": "wave9_ch4",
       "category": "illustration",
-      "filename": "il_sp4_05_gangway_guards.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_05_gangway_guards.png",
+      "filename": "il_sp4_05_gangway_guards.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_05_gangway_guards.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -694,8 +694,8 @@
       "id": "A52",
       "wave": "wave9_ch4",
       "category": "illustration",
-      "filename": "il_sp4_06_drawbridge.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_06_drawbridge.png",
+      "filename": "il_sp4_06_drawbridge.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_06_drawbridge.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -707,8 +707,8 @@
       "id": "A53",
       "wave": "wave9_ch4",
       "category": "illustration",
-      "filename": "il_sp4_07_funicular_doors.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_07_funicular_doors.png",
+      "filename": "il_sp4_07_funicular_doors.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp4_07_funicular_doors.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -720,8 +720,8 @@
       "id": "A54",
       "wave": "wave10_ch5",
       "category": "illustration",
-      "filename": "il_sp5_01_laundry_quiet.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_01_laundry_quiet.png",
+      "filename": "il_sp5_01_laundry_quiet.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_01_laundry_quiet.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -733,8 +733,8 @@
       "id": "A55",
       "wave": "wave10_ch5",
       "category": "illustration",
-      "filename": "il_sp5_02_blue_thumb.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_02_blue_thumb.png",
+      "filename": "il_sp5_02_blue_thumb.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_02_blue_thumb.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -746,8 +746,8 @@
       "id": "A56",
       "wave": "wave10_ch5",
       "category": "illustration",
-      "filename": "il_sp5_03_car_outside.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_03_car_outside.png",
+      "filename": "il_sp5_03_car_outside.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_03_car_outside.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -759,8 +759,8 @@
       "id": "A57",
       "wave": "wave10_ch5",
       "category": "illustration",
-      "filename": "il_sp5_04_canal_umbrella.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_04_canal_umbrella.png",
+      "filename": "il_sp5_04_canal_umbrella.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_04_canal_umbrella.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -772,8 +772,8 @@
       "id": "A58",
       "wave": "wave10_ch5",
       "category": "illustration",
-      "filename": "il_sp5_05_night_shift.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_05_night_shift.png",
+      "filename": "il_sp5_05_night_shift.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_05_night_shift.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -785,8 +785,8 @@
       "id": "A59",
       "wave": "wave10_ch5",
       "category": "illustration",
-      "filename": "il_sp5_06_laundry_window.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_06_laundry_window.png",
+      "filename": "il_sp5_06_laundry_window.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp5_06_laundry_window.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -798,8 +798,8 @@
       "id": "A60",
       "wave": "wave11_ch6",
       "category": "portrait",
-      "filename": "portrait_selwyn.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_selwyn.png",
+      "filename": "portrait_selwyn.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_selwyn.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -811,8 +811,8 @@
       "id": "A61",
       "wave": "wave11_ch6",
       "category": "portrait",
-      "filename": "portrait_kroll.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_kroll.png",
+      "filename": "portrait_kroll.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_kroll.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -824,8 +824,8 @@
       "id": "A62",
       "wave": "wave11_ch6",
       "category": "illustration",
-      "filename": "il_sp6_01_pier_boarding.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_01_pier_boarding.png",
+      "filename": "il_sp6_01_pier_boarding.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_01_pier_boarding.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -837,8 +837,8 @@
       "id": "A63",
       "wave": "wave11_ch6",
       "category": "illustration",
-      "filename": "il_sp6_02_captains_table.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_02_captains_table.png",
+      "filename": "il_sp6_02_captains_table.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_02_captains_table.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -850,8 +850,8 @@
       "id": "A64",
       "wave": "wave11_ch6",
       "category": "illustration",
-      "filename": "il_sp6_03_kroll_doorway.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_03_kroll_doorway.png",
+      "filename": "il_sp6_03_kroll_doorway.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_03_kroll_doorway.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -863,8 +863,8 @@
       "id": "A65",
       "wave": "wave11_ch6",
       "category": "illustration",
-      "filename": "il_sp6_04_dinner_collapse.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_04_dinner_collapse.png",
+      "filename": "il_sp6_04_dinner_collapse.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_04_dinner_collapse.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -876,8 +876,8 @@
       "id": "A66",
       "wave": "wave11_ch6",
       "category": "illustration",
-      "filename": "il_sp6_05_server_rack.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_05_server_rack.png",
+      "filename": "il_sp6_05_server_rack.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_05_server_rack.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -889,8 +889,8 @@
       "id": "A67",
       "wave": "wave11_ch6",
       "category": "illustration",
-      "filename": "il_sp6_06_sabine_radio.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_06_sabine_radio.png",
+      "filename": "il_sp6_06_sabine_radio.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_06_sabine_radio.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -902,8 +902,8 @@
       "id": "A68",
       "wave": "wave11_ch6",
       "category": "illustration",
-      "filename": "il_sp6_07_gangway_exit.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_07_gangway_exit.png",
+      "filename": "il_sp6_07_gangway_exit.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_07_gangway_exit.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -915,8 +915,8 @@
       "id": "A69",
       "wave": "wave11_ch6",
       "category": "illustration",
-      "filename": "il_sp6_08_ironed_paper.png",
-      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_08_ironed_paper.png",
+      "filename": "il_sp6_08_ironed_paper.webp",
+      "target_path": "BUILD/game/public/assets/illustrations/il_sp6_08_ironed_paper.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -928,8 +928,8 @@
       "id": "A84",
       "wave": "round2_ch2_batch3",
       "category": "background",
-      "filename": "ch2_briefing_desk_clean_A84.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_briefing_desk_clean_A84.png",
+      "filename": "ch2_briefing_desk_clean_A84.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_briefing_desk_clean_A84.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -941,8 +941,8 @@
       "id": "A85a",
       "wave": "round2_ch2_batch3",
       "category": "prop",
-      "filename": "ch2_kestrel_cover_A85a.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_cover_A85a.png",
+      "filename": "ch2_kestrel_cover_A85a.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_cover_A85a.webp",
       "dimensions": {
         "width": 1086,
         "height": 1448
@@ -954,8 +954,8 @@
       "id": "A85b",
       "wave": "round2_ch2_batch3",
       "category": "prop",
-      "filename": "ch2_kestrel_inner_stack_A85b.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_inner_stack_A85b.png",
+      "filename": "ch2_kestrel_inner_stack_A85b.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_inner_stack_A85b.webp",
       "dimensions": {
         "width": 1086,
         "height": 1448
@@ -967,8 +967,8 @@
       "id": "A85c",
       "wave": "round2_ch2_batch3",
       "category": "prop",
-      "filename": "ch2_kestrel_page_curl_A85c.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_page_curl_A85c.png",
+      "filename": "ch2_kestrel_page_curl_A85c.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_page_curl_A85c.webp",
       "dimensions": {
         "width": 1086,
         "height": 1448
@@ -980,8 +980,8 @@
       "id": "A86",
       "wave": "round2_ch2_batch3",
       "category": "prop",
-      "filename": "ch2_kestrel_price_sheet_A86.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_price_sheet_A86.png",
+      "filename": "ch2_kestrel_price_sheet_A86.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_price_sheet_A86.webp",
       "dimensions": {
         "width": 1145,
         "height": 1374
@@ -993,8 +993,8 @@
       "id": "A87",
       "wave": "round2_ch2_batch3",
       "category": "prop",
-      "filename": "ch2_concierge_note_A87.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_concierge_note_A87.png",
+      "filename": "ch2_concierge_note_A87.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_concierge_note_A87.webp",
       "dimensions": {
         "width": 1086,
         "height": 1448
@@ -1006,8 +1006,8 @@
       "id": "A88",
       "wave": "round2_ch2_batch3",
       "category": "prop",
-      "filename": "ch2_speakerphone_A88.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_speakerphone_A88.png",
+      "filename": "ch2_speakerphone_A88.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_speakerphone_A88.webp",
       "dimensions": {
         "width": 1448,
         "height": 1086
@@ -1019,8 +1019,8 @@
       "id": "A89",
       "wave": "round2_ch2_batch3",
       "category": "hand",
-      "filename": "ch2_rainer_push_A89.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_rainer_push_A89.png",
+      "filename": "ch2_rainer_push_A89.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_rainer_push_A89.webp",
       "dimensions": {
         "width": 1122,
         "height": 1402
@@ -1032,8 +1032,8 @@
       "id": "A90",
       "wave": "round2_ch2_batch3",
       "category": "hand",
-      "filename": "ch2_ada_hold_A90.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_ada_hold_A90.png",
+      "filename": "ch2_ada_hold_A90.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_ada_hold_A90.webp",
       "dimensions": {
         "width": 1122,
         "height": 1402
@@ -1045,8 +1045,8 @@
       "id": "A91",
       "wave": "round2_ch2_batch3",
       "category": "hand",
-      "filename": "ch2_milo_slide_A91.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_milo_slide_A91.png",
+      "filename": "ch2_milo_slide_A91.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_milo_slide_A91.webp",
       "dimensions": {
         "width": 1536,
         "height": 1024
@@ -1058,8 +1058,8 @@
       "id": "A92",
       "wave": "round2_ch2_batch3",
       "category": "background",
-      "filename": "ch2_harbour_board_A92.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_harbour_board_A92.png",
+      "filename": "ch2_harbour_board_A92.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_harbour_board_A92.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1071,8 +1071,8 @@
       "id": "A93",
       "wave": "round2_ch2_batch3",
       "category": "prop",
-      "filename": "ch2_board_pencil_A93.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_board_pencil_A93.png",
+      "filename": "ch2_board_pencil_A93.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_board_pencil_A93.webp",
       "dimensions": {
         "width": 1536,
         "height": 1024
@@ -1080,18 +1080,18 @@
       "aspect_ratio": "3:2",
       "transparent_required": true,
       "components": [
-        "BUILD/game/public/assets/ch2desk/ch2_board_pencil_A93.png",
-        "BUILD/game/public/assets/ch2desk/ch2_board_photo_A93.png",
-        "BUILD/game/public/assets/ch2desk/ch2_board_pin_A93.png",
-        "BUILD/game/public/assets/ch2desk/ch2_board_strip_A93.png"
+        "BUILD/game/public/assets/ch2desk/ch2_board_pencil_A93.webp",
+        "BUILD/game/public/assets/ch2desk/ch2_board_photo_A93.webp",
+        "BUILD/game/public/assets/ch2desk/ch2_board_pin_A93.webp",
+        "BUILD/game/public/assets/ch2desk/ch2_board_strip_A93.webp"
       ]
     },
     {
       "id": "A94",
       "wave": "round2_ch2_batch3_1",
       "category": "prop",
-      "filename": "ch2_folder_open_A94.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_folder_open_A94.png",
+      "filename": "ch2_folder_open_A94.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_folder_open_A94.webp",
       "dimensions": {
         "width": 1536,
         "height": 1024
@@ -1103,8 +1103,8 @@
       "id": "A95",
       "wave": "round2_ch2_batch3_1",
       "category": "portrait",
-      "filename": "ch2_oscar_staff_photo_A95.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_oscar_staff_photo_A95.png",
+      "filename": "ch2_oscar_staff_photo_A95.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_oscar_staff_photo_A95.webp",
       "dimensions": {
         "width": 1122,
         "height": 1402
@@ -1116,8 +1116,8 @@
       "id": "A96",
       "wave": "round2_ch2_batch3_1",
       "category": "portrait",
-      "filename": "ch2_traveller_faces_A96.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_traveller_faces_A96.png",
+      "filename": "ch2_traveller_faces_A96.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_traveller_faces_A96.webp",
       "dimensions": {
         "width": 1122,
         "height": 1402
@@ -1129,8 +1129,8 @@
       "id": "A96b",
       "wave": "round2_ch2_batch3_1",
       "category": "portrait",
-      "filename": "ch2_traveller_faces_A96b.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_traveller_faces_A96b.png",
+      "filename": "ch2_traveller_faces_A96b.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_traveller_faces_A96b.webp",
       "dimensions": {
         "width": 1774,
         "height": 887
@@ -1142,8 +1142,8 @@
       "id": "A100",
       "wave": "round2_ch2_r2",
       "category": "prop",
-      "filename": "ch2_kestrel_p1_arrivals_A100.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_p1_arrivals_A100.png",
+      "filename": "ch2_kestrel_p1_arrivals_A100.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_p1_arrivals_A100.webp",
       "dimensions": {
         "width": 1536,
         "height": 1024
@@ -1155,8 +1155,8 @@
       "id": "A101",
       "wave": "round2_ch2_r2",
       "category": "prop",
-      "filename": "ch2_kestrel_p2_feed_A101.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_p2_feed_A101.png",
+      "filename": "ch2_kestrel_p2_feed_A101.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_p2_feed_A101.webp",
       "dimensions": {
         "width": 1536,
         "height": 1024
@@ -1168,8 +1168,8 @@
       "id": "A102",
       "wave": "round2_ch2_r2",
       "category": "prop",
-      "filename": "ch2_kestrel_p3_seven_A102.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_p3_seven_A102.png",
+      "filename": "ch2_kestrel_p3_seven_A102.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_p3_seven_A102.webp",
       "dimensions": {
         "width": 1536,
         "height": 1024
@@ -1181,8 +1181,8 @@
       "id": "A103",
       "wave": "round2_ch2_r2",
       "category": "prop",
-      "filename": "ch2_kestrel_p4_harbour_A103.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_p4_harbour_A103.png",
+      "filename": "ch2_kestrel_p4_harbour_A103.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_p4_harbour_A103.webp",
       "dimensions": {
         "width": 1536,
         "height": 1024
@@ -1194,8 +1194,8 @@
       "id": "A104",
       "wave": "round2_ch2_r2",
       "category": "prop",
-      "filename": "ch2_kestrel_seal_A104.png",
-      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_seal_A104.png",
+      "filename": "ch2_kestrel_seal_A104.webp",
+      "target_path": "BUILD/game/public/assets/ch2desk/ch2_kestrel_seal_A104.webp",
       "dimensions": {
         "width": 1254,
         "height": 1254
@@ -1207,8 +1207,8 @@
       "id": "A70",
       "wave": "round2_ch3_wave12",
       "category": "illustration",
-      "filename": "ch3_table_clean.png",
-      "target_path": "BUILD/game/public/assets/ch3table/ch3_table_clean.png",
+      "filename": "ch3_table_clean.webp",
+      "target_path": "BUILD/game/public/assets/ch3table/ch3_table_clean.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1220,8 +1220,8 @@
       "id": "A71",
       "wave": "round2_ch3_wave12",
       "category": "prop",
-      "filename": "ch3_card_anchor.png",
-      "target_path": "BUILD/game/public/assets/ch3table/ch3_card_anchor.png",
+      "filename": "ch3_card_anchor.webp",
+      "target_path": "BUILD/game/public/assets/ch3table/ch3_card_anchor.webp",
       "dimensions": {
         "width": 700,
         "height": 1000
@@ -1233,8 +1233,8 @@
       "id": "A72",
       "wave": "round2_ch3_wave12",
       "category": "prop",
-      "filename": "ch3_chips_navy_short.png",
-      "target_path": "BUILD/game/public/assets/ch3table/ch3_chips_navy_short.png",
+      "filename": "ch3_chips_navy_short.webp",
+      "target_path": "BUILD/game/public/assets/ch3table/ch3_chips_navy_short.webp",
       "dimensions": {
         "width": 768,
         "height": 768
@@ -1246,8 +1246,8 @@
       "id": "A73",
       "wave": "round2_ch3_wave12",
       "category": "prop",
-      "filename": "ch3_cuff_push_ring.png",
-      "target_path": "BUILD/game/public/assets/ch3table/ch3_cuff_push_ring.png",
+      "filename": "ch3_cuff_push_ring.webp",
+      "target_path": "BUILD/game/public/assets/ch3table/ch3_cuff_push_ring.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1259,8 +1259,8 @@
       "id": "A74",
       "wave": "round2_ch3_wave12",
       "category": "prop",
-      "filename": "ch3_card_gull.png",
-      "target_path": "BUILD/game/public/assets/ch3table/ch3_card_gull.png",
+      "filename": "ch3_card_gull.webp",
+      "target_path": "BUILD/game/public/assets/ch3table/ch3_card_gull.webp",
       "dimensions": {
         "width": 700,
         "height": 1000
@@ -1272,8 +1272,8 @@
       "id": "A75",
       "wave": "round2_ch3_wave12",
       "category": "prop",
-      "filename": "ch3_card_bell.png",
-      "target_path": "BUILD/game/public/assets/ch3table/ch3_card_bell.png",
+      "filename": "ch3_card_bell.webp",
+      "target_path": "BUILD/game/public/assets/ch3table/ch3_card_bell.webp",
       "dimensions": {
         "width": 700,
         "height": 1000
@@ -1285,8 +1285,8 @@
       "id": "A76",
       "wave": "round2_ch3_wave12",
       "category": "prop",
-      "filename": "ch3_card_key.png",
-      "target_path": "BUILD/game/public/assets/ch3table/ch3_card_key.png",
+      "filename": "ch3_card_key.webp",
+      "target_path": "BUILD/game/public/assets/ch3table/ch3_card_key.webp",
       "dimensions": {
         "width": 700,
         "height": 1000
@@ -1298,8 +1298,8 @@
       "id": "A77",
       "wave": "round2_ch3_wave12",
       "category": "prop",
-      "filename": "ch3_card_back.png",
-      "target_path": "BUILD/game/public/assets/ch3table/ch3_card_back.png",
+      "filename": "ch3_card_back.webp",
+      "target_path": "BUILD/game/public/assets/ch3table/ch3_card_back.webp",
       "dimensions": {
         "width": 700,
         "height": 1000
@@ -1311,8 +1311,8 @@
       "id": "A78",
       "wave": "round2_ch3_wave12",
       "category": "prop",
-      "filename": "ch3_chips_burgundy_tall.png",
-      "target_path": "BUILD/game/public/assets/ch3table/ch3_chips_burgundy_tall.png",
+      "filename": "ch3_chips_burgundy_tall.webp",
+      "target_path": "BUILD/game/public/assets/ch3table/ch3_chips_burgundy_tall.webp",
       "dimensions": {
         "width": 768,
         "height": 1240
@@ -1324,8 +1324,8 @@
       "id": "A79",
       "wave": "round2_ch3_wave12",
       "category": "prop",
-      "filename": "ch3_chips_navy_medium.png",
-      "target_path": "BUILD/game/public/assets/ch3table/ch3_chips_navy_medium.png",
+      "filename": "ch3_chips_navy_medium.webp",
+      "target_path": "BUILD/game/public/assets/ch3table/ch3_chips_navy_medium.webp",
       "dimensions": {
         "width": 768,
         "height": 1000
@@ -1337,8 +1337,8 @@
       "id": "A80",
       "wave": "round2_ch3_wave12",
       "category": "illustration",
-      "filename": "ch3_tweed_occlusion.png",
-      "target_path": "BUILD/game/public/assets/ch3table/ch3_tweed_occlusion.png",
+      "filename": "ch3_tweed_occlusion.webp",
+      "target_path": "BUILD/game/public/assets/ch3table/ch3_tweed_occlusion.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1350,8 +1350,8 @@
       "id": "A81",
       "wave": "round2_ch3_wave12",
       "category": "illustration",
-      "filename": "ch3_noor_thumb.png",
-      "target_path": "BUILD/game/public/assets/ch3table/ch3_noor_thumb.png",
+      "filename": "ch3_noor_thumb.webp",
+      "target_path": "BUILD/game/public/assets/ch3table/ch3_noor_thumb.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1363,8 +1363,8 @@
       "id": "A105",
       "wave": "round2_ch3_wave12",
       "category": "illustration",
-      "filename": "il_sp3_07_washroom.png",
-      "target_path": "BUILD/game/public/assets/ch3table/il_sp3_07_washroom.png",
+      "filename": "il_sp3_07_washroom.webp",
+      "target_path": "BUILD/game/public/assets/ch3table/il_sp3_07_washroom.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1376,8 +1376,8 @@
       "id": "A106",
       "wave": "round2_ch4",
       "category": "portrait",
-      "filename": "ch4_aalto_portrait_A106.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_aalto_portrait_A106.png",
+      "filename": "ch4_aalto_portrait_A106.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_aalto_portrait_A106.webp",
       "dimensions": {
         "width": 1254,
         "height": 1254
@@ -1389,8 +1389,8 @@
       "id": "A107",
       "wave": "round2_ch4",
       "category": "prop",
-      "filename": "ch4_aalto_file_A107.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_aalto_file_A107.png",
+      "filename": "ch4_aalto_file_A107.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_aalto_file_A107.webp",
       "dimensions": {
         "width": 1536,
         "height": 1024
@@ -1402,8 +1402,8 @@
       "id": "A108",
       "wave": "round2_ch4",
       "category": "background",
-      "filename": "ch4_library_clean_A108.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_library_clean_A108.png",
+      "filename": "ch4_library_clean_A108.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_library_clean_A108.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1415,8 +1415,8 @@
       "id": "A109",
       "wave": "round2_ch4",
       "category": "character",
-      "filename": "ch4_sabine_presenter_A109.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_sabine_presenter_A109.png",
+      "filename": "ch4_sabine_presenter_A109.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_sabine_presenter_A109.webp",
       "dimensions": {
         "width": 1024,
         "height": 1536
@@ -1428,8 +1428,8 @@
       "id": "A110",
       "wave": "round2_ch4",
       "category": "overlay",
-      "filename": "ch4_library_foreground_A110.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_library_foreground_A110.png",
+      "filename": "ch4_library_foreground_A110.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_library_foreground_A110.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1441,8 +1441,8 @@
       "id": "A111",
       "wave": "round2_ch4",
       "category": "illustration",
-      "filename": "ch4_aalto_checkpoint_A111.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_aalto_checkpoint_A111.png",
+      "filename": "ch4_aalto_checkpoint_A111.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_aalto_checkpoint_A111.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1454,8 +1454,8 @@
       "id": "A112",
       "wave": "round2_ch4",
       "category": "illustration",
-      "filename": "ch4_dask_turn_A112.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_dask_turn_A112.png",
+      "filename": "ch4_dask_turn_A112.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_dask_turn_A112.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1467,8 +1467,8 @@
       "id": "A113",
       "wave": "round2_ch4",
       "category": "illustration",
-      "filename": "ch4_meridian_cutaway_A113.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_meridian_cutaway_A113.png",
+      "filename": "ch4_meridian_cutaway_A113.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_meridian_cutaway_A113.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1480,8 +1480,8 @@
       "id": "A114",
       "wave": "round2_ch4",
       "category": "overlay",
-      "filename": "ch4_meridian_hull_overlay_A114.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_meridian_hull_overlay_A114.png",
+      "filename": "ch4_meridian_hull_overlay_A114.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_meridian_hull_overlay_A114.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1493,8 +1493,8 @@
       "id": "A115",
       "wave": "round2_ch4",
       "category": "illustration",
-      "filename": "ch4_stairwell_closed_A115.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_stairwell_closed_A115.png",
+      "filename": "ch4_stairwell_closed_A115.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_stairwell_closed_A115.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1506,8 +1506,8 @@
       "id": "A116",
       "wave": "round2_ch4",
       "category": "illustration",
-      "filename": "ch4_stairwell_open_A116.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_stairwell_open_A116.png",
+      "filename": "ch4_stairwell_open_A116.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_stairwell_open_A116.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1519,8 +1519,8 @@
       "id": "A117",
       "wave": "round2_ch4",
       "category": "prop",
-      "filename": "ch4_harbour_cars_A117.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_harbour_cars_A117.png",
+      "filename": "ch4_harbour_cars_A117.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_harbour_cars_A117.webp",
       "dimensions": {
         "width": 1536,
         "height": 1024
@@ -1532,8 +1532,8 @@
       "id": "A118",
       "wave": "round2_ch4",
       "category": "illustration",
-      "filename": "ch4_fishmarket_alley_A118.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_fishmarket_alley_A118.png",
+      "filename": "ch4_fishmarket_alley_A118.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_fishmarket_alley_A118.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1545,8 +1545,8 @@
       "id": "A119",
       "wave": "round2_ch4",
       "category": "illustration",
-      "filename": "ch4_tram_square_A119.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_tram_square_A119.png",
+      "filename": "ch4_tram_square_A119.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_tram_square_A119.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1558,8 +1558,8 @@
       "id": "A149",
       "wave": "round2_ch4",
       "category": "background",
-      "filename": "ch4_harbour_map_A149.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_harbour_map_A149.png",
+      "filename": "ch4_harbour_map_A149.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_harbour_map_A149.webp",
       "dimensions": {
         "width": 1536,
         "height": 1024
@@ -1584,8 +1584,8 @@
       "id": "A149b",
       "wave": "round2_ch4",
       "category": "overlay",
-      "filename": "ch4_harbour_roadlight_A149b.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_harbour_roadlight_A149b.png",
+      "filename": "ch4_harbour_roadlight_A149b.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_harbour_roadlight_A149b.webp",
       "dimensions": {
         "width": 1536,
         "height": 1024
@@ -1597,8 +1597,8 @@
       "id": "A150",
       "wave": "round2_ch4",
       "category": "prop",
-      "filename": "ch4_tram_sprite_A150.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_tram_sprite_A150.png",
+      "filename": "ch4_tram_sprite_A150.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_tram_sprite_A150.webp",
       "dimensions": {
         "width": 2172,
         "height": 724
@@ -1610,8 +1610,8 @@
       "id": "A151",
       "wave": "round2_ch4",
       "category": "prop",
-      "filename": "ch4_harbour_parts_A151.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_harbour_parts_A151.png",
+      "filename": "ch4_harbour_parts_A151.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_harbour_parts_A151.webp",
       "dimensions": {
         "width": 1536,
         "height": 1024
@@ -1649,8 +1649,8 @@
       "id": "A114r",
       "wave": "round2_ch4",
       "category": "overlay",
-      "filename": "ch4_meridian_hull_rim_A114r.png",
-      "target_path": "BUILD/game/public/assets/ch4stage/ch4_meridian_hull_rim_A114r.png",
+      "filename": "ch4_meridian_hull_rim_A114r.webp",
+      "target_path": "BUILD/game/public/assets/ch4stage/ch4_meridian_hull_rim_A114r.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1662,8 +1662,8 @@
       "id": "A120",
       "wave": "round2_ch5",
       "category": "prop",
-      "filename": "ch5_gv7_stub_A120.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_gv7_stub_A120.png",
+      "filename": "ch5_gv7_stub_A120.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_gv7_stub_A120.webp",
       "dimensions": {
         "width": 1880,
         "height": 940
@@ -1675,8 +1675,8 @@
       "id": "A121",
       "wave": "round2_ch5",
       "category": "prop",
-      "filename": "ch5_budget_memo_A121.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_budget_memo_A121.png",
+      "filename": "ch5_budget_memo_A121.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_budget_memo_A121.webp",
       "dimensions": {
         "width": 1086,
         "height": 1448
@@ -1688,8 +1688,8 @@
       "id": "A122",
       "wave": "round2_ch5",
       "category": "prop",
-      "filename": "ch5_registry_parts_A122.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_registry_parts_A122.png",
+      "filename": "ch5_registry_parts_A122.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_registry_parts_A122.webp",
       "dimensions": {
         "width": 1254,
         "height": 1254
@@ -1701,8 +1701,8 @@
       "id": "A122a",
       "wave": "round2_ch5",
       "category": "prop",
-      "filename": "ch5_registry_stamp_A122a.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_registry_stamp_A122a.png",
+      "filename": "ch5_registry_stamp_A122a.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_registry_stamp_A122a.webp",
       "dimensions": {
         "width": 474,
         "height": 482
@@ -1714,8 +1714,8 @@
       "id": "A122b",
       "wave": "round2_ch5",
       "category": "prop",
-      "filename": "ch5_registry_inkpad_A122b.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_registry_inkpad_A122b.png",
+      "filename": "ch5_registry_inkpad_A122b.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_registry_inkpad_A122b.webp",
       "dimensions": {
         "width": 473,
         "height": 466
@@ -1727,8 +1727,8 @@
       "id": "A122c",
       "wave": "round2_ch5",
       "category": "prop",
-      "filename": "ch5_registry_clip_A122c.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_registry_clip_A122c.png",
+      "filename": "ch5_registry_clip_A122c.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_registry_clip_A122c.webp",
       "dimensions": {
         "width": 453,
         "height": 376
@@ -1740,8 +1740,8 @@
       "id": "A122d",
       "wave": "round2_ch5",
       "category": "prop",
-      "filename": "ch5_registry_mark_A122d.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_registry_mark_A122d.png",
+      "filename": "ch5_registry_mark_A122d.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_registry_mark_A122d.webp",
       "dimensions": {
         "width": 537,
         "height": 305
@@ -1753,8 +1753,8 @@
       "id": "A123",
       "wave": "round2_ch5",
       "category": "overlay",
-      "filename": "ch5_fink_turn_A123.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_fink_turn_A123.png",
+      "filename": "ch5_fink_turn_A123.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_fink_turn_A123.webp",
       "dimensions": {
         "width": 1856,
         "height": 1044
@@ -1766,8 +1766,8 @@
       "id": "A124",
       "wave": "round2_ch5",
       "category": "overlay",
-      "filename": "ch5_fink_pen_A124.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_fink_pen_A124.png",
+      "filename": "ch5_fink_pen_A124.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_fink_pen_A124.webp",
       "dimensions": {
         "width": 1856,
         "height": 1044
@@ -1779,8 +1779,8 @@
       "id": "A125",
       "wave": "round2_ch5",
       "category": "prop",
-      "filename": "ch5_evidence_parts_A125.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_evidence_parts_A125.png",
+      "filename": "ch5_evidence_parts_A125.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_evidence_parts_A125.webp",
       "dimensions": {
         "width": 1254,
         "height": 1254
@@ -1792,8 +1792,8 @@
       "id": "A125a",
       "wave": "round2_ch5",
       "category": "prop",
-      "filename": "ch5_evidence_folder_A125a.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_evidence_folder_A125a.png",
+      "filename": "ch5_evidence_folder_A125a.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_evidence_folder_A125a.webp",
       "dimensions": {
         "width": 1184,
         "height": 602
@@ -1805,8 +1805,8 @@
       "id": "A125b",
       "wave": "round2_ch5",
       "category": "prop",
-      "filename": "ch5_evidence_card_A125b.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_evidence_card_A125b.png",
+      "filename": "ch5_evidence_card_A125b.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_evidence_card_A125b.webp",
       "dimensions": {
         "width": 454,
         "height": 298
@@ -1818,8 +1818,8 @@
       "id": "A125c",
       "wave": "round2_ch5",
       "category": "prop",
-      "filename": "ch5_evidence_pouch_A125c.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_evidence_pouch_A125c.png",
+      "filename": "ch5_evidence_pouch_A125c.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_evidence_pouch_A125c.webp",
       "dimensions": {
         "width": 205,
         "height": 421
@@ -1831,8 +1831,8 @@
       "id": "A126",
       "wave": "round2_ch5",
       "category": "illustration",
-      "filename": "ch5_matchbox_A126.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_matchbox_A126.png",
+      "filename": "ch5_matchbox_A126.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_matchbox_A126.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1844,8 +1844,8 @@
       "id": "A127",
       "wave": "round2_ch5",
       "category": "prop",
-      "filename": "ch5_shirt_layers_A127.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_shirt_layers_A127.png",
+      "filename": "ch5_shirt_layers_A127.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_shirt_layers_A127.webp",
       "dimensions": {
         "width": 1536,
         "height": 1024
@@ -1857,8 +1857,8 @@
       "id": "A127a",
       "wave": "round2_ch5",
       "category": "prop",
-      "filename": "ch5_shirt_rod_A127a.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_shirt_rod_A127a.png",
+      "filename": "ch5_shirt_rod_A127a.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_shirt_rod_A127a.webp",
       "dimensions": {
         "width": 1060,
         "height": 100
@@ -1870,8 +1870,8 @@
       "id": "A127b",
       "wave": "round2_ch5",
       "category": "prop",
-      "filename": "ch5_shirt_men_A127b.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_shirt_men_A127b.png",
+      "filename": "ch5_shirt_men_A127b.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_shirt_men_A127b.webp",
       "dimensions": {
         "width": 561,
         "height": 767
@@ -1883,8 +1883,8 @@
       "id": "A127c",
       "wave": "round2_ch5",
       "category": "prop",
-      "filename": "ch5_shirt_women_A127c.png",
-      "target_path": "BUILD/game/public/assets/ch5/ch5_shirt_women_A127c.png",
+      "filename": "ch5_shirt_women_A127c.webp",
+      "target_path": "BUILD/game/public/assets/ch5/ch5_shirt_women_A127c.webp",
       "dimensions": {
         "width": 468,
         "height": 698
@@ -1896,8 +1896,8 @@
       "id": "A128",
       "wave": "round2_ch6",
       "category": "scene",
-      "filename": "ch6_dinner_seating_A128.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_dinner_seating_A128.png",
+      "filename": "ch6_dinner_seating_A128.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_dinner_seating_A128.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -1909,8 +1909,8 @@
       "id": "A129",
       "wave": "round2_ch6",
       "category": "prop",
-      "filename": "ch6_place_setting_parts_A129.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_place_setting_parts_A129.png",
+      "filename": "ch6_place_setting_parts_A129.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_place_setting_parts_A129.webp",
       "dimensions": {
         "width": 1254,
         "height": 1254
@@ -1922,8 +1922,8 @@
       "id": "A129a",
       "wave": "round2_ch6",
       "category": "prop",
-      "filename": "ch6_place_card_A129a.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_place_card_A129a.png",
+      "filename": "ch6_place_card_A129a.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_place_card_A129a.webp",
       "dimensions": {
         "width": 487,
         "height": 221
@@ -1935,8 +1935,8 @@
       "id": "A129b",
       "wave": "round2_ch6",
       "category": "prop",
-      "filename": "ch6_napkin_A129b.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_napkin_A129b.png",
+      "filename": "ch6_napkin_A129b.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_napkin_A129b.webp",
       "dimensions": {
         "width": 253,
         "height": 462
@@ -1948,8 +1948,8 @@
       "id": "A129c",
       "wave": "round2_ch6",
       "category": "prop",
-      "filename": "ch6_fork_A129c.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_fork_A129c.png",
+      "filename": "ch6_fork_A129c.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_fork_A129c.webp",
       "dimensions": {
         "width": 107,
         "height": 545
@@ -1961,8 +1961,8 @@
       "id": "A129d",
       "wave": "round2_ch6",
       "category": "prop",
-      "filename": "ch6_knife_A129d.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_knife_A129d.png",
+      "filename": "ch6_knife_A129d.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_knife_A129d.webp",
       "dimensions": {
         "width": 97,
         "height": 550
@@ -1974,8 +1974,8 @@
       "id": "A130",
       "wave": "round2_ch6",
       "category": "prop",
-      "filename": "ch6_gv7_sync_receipt_A130.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_gv7_sync_receipt_A130.png",
+      "filename": "ch6_gv7_sync_receipt_A130.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_gv7_sync_receipt_A130.webp",
       "dimensions": {
         "width": 1632,
         "height": 1088
@@ -1987,8 +1987,8 @@
       "id": "A131",
       "wave": "round2_ch6",
       "category": "illustration",
-      "filename": "ch6_roche_remembers_A131.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_roche_remembers_A131.png",
+      "filename": "ch6_roche_remembers_A131.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_roche_remembers_A131.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2000,8 +2000,8 @@
       "id": "A132",
       "wave": "round2_ch6",
       "category": "illustration",
-      "filename": "ch6_oscar_answers_A132.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_oscar_answers_A132.png",
+      "filename": "ch6_oscar_answers_A132.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_oscar_answers_A132.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2013,8 +2013,8 @@
       "id": "A133",
       "wave": "round2_ch6",
       "category": "illustration",
-      "filename": "ch6_dask_rises_A133.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_dask_rises_A133.png",
+      "filename": "ch6_dask_rises_A133.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_dask_rises_A133.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2026,8 +2026,8 @@
       "id": "A134",
       "wave": "round2_ch6",
       "category": "illustration",
-      "filename": "ch6_roche_takes_radio_A134.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_roche_takes_radio_A134.png",
+      "filename": "ch6_roche_takes_radio_A134.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_roche_takes_radio_A134.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2039,8 +2039,8 @@
       "id": "A135",
       "wave": "round2_ch6",
       "category": "illustration",
-      "filename": "ch6_kroll_silence_A135.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_kroll_silence_A135.png",
+      "filename": "ch6_kroll_silence_A135.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_kroll_silence_A135.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2052,8 +2052,8 @@
       "id": "A136",
       "wave": "round2_ch6",
       "category": "illustration",
-      "filename": "ch6_chocolate_tart_A136.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_chocolate_tart_A136.png",
+      "filename": "ch6_chocolate_tart_A136.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_chocolate_tart_A136.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2065,8 +2065,8 @@
       "id": "A137",
       "wave": "round2_ch6",
       "category": "scene",
-      "filename": "ch6_rack_empty_A137.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_rack_empty_A137.png",
+      "filename": "ch6_rack_empty_A137.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_rack_empty_A137.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2078,8 +2078,8 @@
       "id": "A138",
       "wave": "round2_ch6",
       "category": "prop",
-      "filename": "ch6_drive_caddy_A138.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_drive_caddy_A138.png",
+      "filename": "ch6_drive_caddy_A138.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_drive_caddy_A138.webp",
       "dimensions": {
         "width": 2172,
         "height": 724
@@ -2091,8 +2091,8 @@
       "id": "A139",
       "wave": "round2_ch6",
       "category": "prop",
-      "filename": "ch6_oscar_drive_grip_A139.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_oscar_drive_grip_A139.png",
+      "filename": "ch6_oscar_drive_grip_A139.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_oscar_drive_grip_A139.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2104,8 +2104,8 @@
       "id": "A139g",
       "wave": "round2_ch6",
       "category": "prop",
-      "filename": "ch6_oscar_drive_grip_A139g.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_oscar_drive_grip_A139g.png",
+      "filename": "ch6_oscar_drive_grip_A139g.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_oscar_drive_grip_A139g.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2117,8 +2117,8 @@
       "id": "A140",
       "wave": "round2_ch6",
       "category": "scene",
-      "filename": "ch6_radio_room_clean_A140.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_radio_room_clean_A140.png",
+      "filename": "ch6_radio_room_clean_A140.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_radio_room_clean_A140.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2130,8 +2130,8 @@
       "id": "A141",
       "wave": "round2_ch6",
       "category": "character",
-      "filename": "ch6_sabine_headset_A141.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_sabine_headset_A141.png",
+      "filename": "ch6_sabine_headset_A141.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_sabine_headset_A141.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2143,8 +2143,8 @@
       "id": "A142",
       "wave": "round2_ch6",
       "category": "scene",
-      "filename": "ch6_die_desk_A142.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_die_desk_A142.png",
+      "filename": "ch6_die_desk_A142.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_die_desk_A142.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2156,8 +2156,8 @@
       "id": "A143",
       "wave": "round2_ch6",
       "category": "prop",
-      "filename": "ch6_ada_die_grip_A143.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_ada_die_grip_A143.png",
+      "filename": "ch6_ada_die_grip_A143.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_ada_die_grip_A143.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2169,8 +2169,8 @@
       "id": "A144",
       "wave": "round2_ch6",
       "category": "character",
-      "filename": "ep_oscar_fullbody_A144.png",
-      "target_path": "BUILD/game/public/assets/ch6/ep_oscar_fullbody_A144.png",
+      "filename": "ep_oscar_fullbody_A144.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ep_oscar_fullbody_A144.webp",
       "dimensions": {
         "width": 1024,
         "height": 1536
@@ -2182,8 +2182,8 @@
       "id": "A145",
       "wave": "round2_ch6",
       "category": "illustration",
-      "filename": "ep_oscar_elevator_A145.png",
-      "target_path": "BUILD/game/public/assets/ch6/ep_oscar_elevator_A145.png",
+      "filename": "ep_oscar_elevator_A145.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ep_oscar_elevator_A145.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2195,8 +2195,8 @@
       "id": "A146",
       "wave": "round2_ch6",
       "category": "illustration",
-      "filename": "ep_oscar_first_look_A146.png",
-      "target_path": "BUILD/game/public/assets/ch6/ep_oscar_first_look_A146.png",
+      "filename": "ep_oscar_first_look_A146.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ep_oscar_first_look_A146.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2208,8 +2208,8 @@
       "id": "A147",
       "wave": "round2_ch6",
       "category": "illustration",
-      "filename": "ep_ironed_paper_push_A147.png",
-      "target_path": "BUILD/game/public/assets/ch6/ep_ironed_paper_push_A147.png",
+      "filename": "ep_ironed_paper_push_A147.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ep_ironed_paper_push_A147.webp",
       "dimensions": {
         "width": 1671,
         "height": 941
@@ -2221,8 +2221,8 @@
       "id": "A148",
       "wave": "round2_ch6",
       "category": "illustration",
-      "filename": "ep_two_chairs_A148.png",
-      "target_path": "BUILD/game/public/assets/ch6/ep_two_chairs_A148.png",
+      "filename": "ep_two_chairs_A148.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ep_two_chairs_A148.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2234,8 +2234,8 @@
       "id": "A140f",
       "wave": "round2_ch6_fix1",
       "category": "prop",
-      "filename": "ch6_radio_chair_front_A140f.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_radio_chair_front_A140f.png",
+      "filename": "ch6_radio_chair_front_A140f.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_radio_chair_front_A140f.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2247,8 +2247,8 @@
       "id": "A153",
       "wave": "round2_ch6_fix1",
       "category": "portrait",
-      "filename": "portrait_andre.png",
-      "target_path": "BUILD/game/public/assets/portraits/portrait_andre.png",
+      "filename": "portrait_andre.webp",
+      "target_path": "BUILD/game/public/assets/portraits/portrait_andre.webp",
       "dimensions": {
         "width": 1024,
         "height": 1024
@@ -2260,8 +2260,8 @@
       "id": "A154",
       "wave": "round2_ch6_fix1",
       "category": "portrait",
-      "filename": "bust_teodor_ep.png",
-      "target_path": "BUILD/game/public/assets/portraits/bust_teodor_ep.png",
+      "filename": "bust_teodor_ep.webp",
+      "target_path": "BUILD/game/public/assets/portraits/bust_teodor_ep.webp",
       "dimensions": {
         "width": 1122,
         "height": 1402
@@ -2273,8 +2273,8 @@
       "id": "A155",
       "wave": "round2_ch6_fix1",
       "category": "portrait",
-      "filename": "bust_oscar_ep_crimson.png",
-      "target_path": "BUILD/game/public/assets/portraits/bust_oscar_ep_crimson.png",
+      "filename": "bust_oscar_ep_crimson.webp",
+      "target_path": "BUILD/game/public/assets/portraits/bust_oscar_ep_crimson.webp",
       "dimensions": {
         "width": 1072,
         "height": 1467
@@ -2286,8 +2286,8 @@
       "id": "A156",
       "wave": "round2_ch6_fix1",
       "category": "portrait",
-      "filename": "bust_oscar_ep_navy.png",
-      "target_path": "BUILD/game/public/assets/portraits/bust_oscar_ep_navy.png",
+      "filename": "bust_oscar_ep_navy.webp",
+      "target_path": "BUILD/game/public/assets/portraits/bust_oscar_ep_navy.webp",
       "dimensions": {
         "width": 1072,
         "height": 1467
@@ -2299,8 +2299,8 @@
       "id": "A157",
       "wave": "round2_ch6_fix1",
       "category": "portrait",
-      "filename": "bust_ada_smile.png",
-      "target_path": "BUILD/game/public/assets/portraits/bust_ada_smile.png",
+      "filename": "bust_ada_smile.webp",
+      "target_path": "BUILD/game/public/assets/portraits/bust_ada_smile.webp",
       "dimensions": {
         "width": 1122,
         "height": 1402
@@ -2312,8 +2312,8 @@
       "id": "A159",
       "wave": "round2_ch6_fix1",
       "category": "prop",
-      "filename": "ch6_ada_hand_open_A159.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_ada_hand_open_A159.png",
+      "filename": "ch6_ada_hand_open_A159.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_ada_hand_open_A159.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2325,8 +2325,8 @@
       "id": "A160",
       "wave": "round2_ch6_fix1",
       "category": "texture",
-      "filename": "ch6_die_texture_A160.png",
-      "target_path": "BUILD/game/public/assets/ch6/ch6_die_texture_A160.png",
+      "filename": "ch6_die_texture_A160.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ch6_die_texture_A160.webp",
       "dimensions": {
         "width": 1254,
         "height": 1254
@@ -2338,8 +2338,8 @@
       "id": "A161",
       "wave": "round2_ch6_fix1",
       "category": "portrait",
-      "filename": "bust_fink_ep.png",
-      "target_path": "BUILD/game/public/assets/portraits/bust_fink_ep.png",
+      "filename": "bust_fink_ep.webp",
+      "target_path": "BUILD/game/public/assets/portraits/bust_fink_ep.webp",
       "dimensions": {
         "width": 1122,
         "height": 1402
@@ -2351,8 +2351,8 @@
       "id": "A162",
       "wave": "round2_ch6_refine_ending",
       "category": "background",
-      "filename": "ep_room_morning_A162.png",
-      "target_path": "BUILD/game/public/assets/ch6/ep_room_morning_A162.png",
+      "filename": "ep_room_morning_A162.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ep_room_morning_A162.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2364,8 +2364,8 @@
       "id": "A163",
       "wave": "round2_ch6_refine_ending",
       "category": "illustration",
-      "filename": "ep_two_chairs_A163.png",
-      "target_path": "BUILD/game/public/assets/ch6/ep_two_chairs_A163.png",
+      "filename": "ep_two_chairs_A163.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ep_two_chairs_A163.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2377,8 +2377,8 @@
       "id": "A164",
       "wave": "round2_ch6_refine_ending",
       "category": "illustration",
-      "filename": "ep_window_A164.png",
-      "target_path": "BUILD/game/public/assets/ch6/ep_window_A164.png",
+      "filename": "ep_window_A164.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ep_window_A164.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -2390,8 +2390,8 @@
       "id": "A165",
       "wave": "round2_ch6_refine_ending",
       "category": "illustration",
-      "filename": "ep_platform_A165.png",
-      "target_path": "BUILD/game/public/assets/ch6/ep_platform_A165.png",
+      "filename": "ep_platform_A165.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ep_platform_A165.webp",
       "dimensions": {
         "width": 1672,
         "height": 941
@@ -2403,8 +2403,8 @@
       "id": "A166",
       "wave": "round2_ch6_refine_ending",
       "category": "illustration",
-      "filename": "ep_newsstand_A166.png",
-      "target_path": "BUILD/game/public/assets/ch6/ep_newsstand_A166.png",
+      "filename": "ep_newsstand_A166.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ep_newsstand_A166.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -2416,8 +2416,8 @@
       "id": "A167",
       "wave": "round2_ch6_refine_ending",
       "category": "illustration",
-      "filename": "ep_berth_A167.png",
-      "target_path": "BUILD/game/public/assets/ch6/ep_berth_A167.png",
+      "filename": "ep_berth_A167.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ep_berth_A167.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080
@@ -2429,8 +2429,8 @@
       "id": "A168",
       "wave": "round2_ch6_refine_ending",
       "category": "illustration",
-      "filename": "ep_hoven_A168.png",
-      "target_path": "BUILD/game/public/assets/ch6/ep_hoven_A168.png",
+      "filename": "ep_hoven_A168.webp",
+      "target_path": "BUILD/game/public/assets/ch6/ep_hoven_A168.webp",
       "dimensions": {
         "width": 1920,
         "height": 1080

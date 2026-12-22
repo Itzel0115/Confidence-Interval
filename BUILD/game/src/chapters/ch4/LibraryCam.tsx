@@ -14,9 +14,9 @@ import { Ch4Plate } from './Plates'
 export { LIB_SCREEN }
 
 const DIR = 'assets/ch4stage/'
-export const LIB_BG = `${DIR}ch4_library_clean_A108.png`
-export const LIB_SABINE = `${DIR}ch4_sabine_presenter_A109.png`
-export const LIB_FG = `${DIR}ch4_library_foreground_A110.png`
+export const LIB_BG = `${DIR}ch4_library_clean_A108.webp`
+export const LIB_SABINE = `${DIR}ch4_sabine_presenter_A109.webp`
+export const LIB_FG = `${DIR}ch4_library_foreground_A110.webp`
 
 /** A109（1024×1536）放在 A108 上的位置（A108 原圖像素）：縮成 0.38 倍，頭頂約在 y 260，手停在銀幕左緣（x 598）之前 */
 export const SABINE_BOX = { x: 90, y: 231, w: 1024 * 0.38, h: 1536 * 0.38 }

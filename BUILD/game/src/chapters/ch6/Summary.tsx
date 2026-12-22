@@ -15,7 +15,7 @@ import { assetUrl } from './Plates'
 import type { ActKey, Run } from './run'
 import { buildSp6Script } from './tasks'
 
-const HOVEN_BANNER = 'assets/ch6/ep_hoven_A168.png'
+const HOVEN_BANNER = 'assets/ch6/ep_hoven_A168.webp'
 
 const STAMP_INK: Record<Grade, string> = { A: '#9fc3a9', B: '#C89A5B', C: '#D0837B' }
 const STAMP_MASK = 'radial-gradient(circle at 30% 35%, #000 55%, rgba(0,0,0,.72) 80%)'

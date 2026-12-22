@@ -87,12 +87,12 @@ export const CH4_ART_CHECKS: Check[] = [
         const a = m.assets.filter((x) => x.id === id)
         must(a.length === 1, `${id} 應該剛好登錄一次（找到 ${a.length}）`)
         must(a[0].wave === 'round2_ch4', `${id} 的 wave 是 ${a[0].wave}`)
-        must(a[0].filename.endsWith(`_${id}.png`), `${id} 的檔名 ${a[0].filename}`)
+        must(a[0].filename.endsWith(`_${id}.webp`), `${id} 的檔名 ${a[0].filename}`)
         must(a[0].target_path === `BUILD/game/public/assets/ch4stage/${a[0].filename}`, `${id} 的路徑 ${a[0].target_path}`)
         ctx.file(`public/assets/ch4stage/${a[0].filename}`)
         must(media.includes(`"assets/ch4stage/${a[0].filename}"`), `${id} 不在 media_manifest`)
       }
-      same(m.assets.find((x) => x.id === 'A116')?.filename, 'ch4_stairwell_open_A116.png', 'A116 檔名')
+      same(m.assets.find((x) => x.id === 'A116')?.filename, 'ch4_stairwell_open_A116.webp', 'A116 檔名')
       const dims = (id: string) => m.assets.find((x) => x.id === id)!.dimensions
       same(dims('A107'), { width: 1536, height: 1024 }, 'A107 尺寸')
       same(dims('A108'), { width: 1672, height: 941 }, 'A108 尺寸')
@@ -110,7 +110,7 @@ export const CH4_ART_CHECKS: Check[] = [
         const fn = m.assets.find((x) => x.id === id)!.filename
         for (const [p, s] of src) {
           must(!s.includes(fn), `${p} 用到了只匯入的 ${fn}`)
-          must(!s.includes(fn.replace(/\.png$/, '')), `${p} 提到 ${fn}`)
+          must(!s.includes(fn.replace(/\.webp$/, '')), `${p} 提到 ${fn}`)
         }
       }
       // ch4stage/ 只能從 AaltoFile、LibraryCam、harbourGeo、shipGeo、Ch4Comics 五支讀，路徑寫死成常數

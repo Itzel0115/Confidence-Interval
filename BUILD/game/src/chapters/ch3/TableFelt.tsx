@@ -13,21 +13,21 @@ import type { FeltSlot, FeltState } from './felt'
 import { Ch3Plate } from './Plates'
 
 const DIR = 'assets/ch3table/'
-export const TABLE_SRC = `${DIR}ch3_table_clean.png`
+export const TABLE_SRC = `${DIR}ch3_table_clean.webp`
 const SUIT_SRC: Record<string, string> = {
-  錨: `${DIR}ch3_card_anchor.png`,
-  鷗: `${DIR}ch3_card_gull.png`,
-  鐘: `${DIR}ch3_card_bell.png`,
-  鑰: `${DIR}ch3_card_key.png`,
+  錨: `${DIR}ch3_card_anchor.webp`,
+  鷗: `${DIR}ch3_card_gull.webp`,
+  鐘: `${DIR}ch3_card_bell.webp`,
+  鑰: `${DIR}ch3_card_key.webp`,
 }
-const BACK_SRC = `${DIR}ch3_card_back.png`
-const HAND_SRC = `${DIR}ch3_cuff_push_ring.png`
-const TWEED_SRC = `${DIR}ch3_tweed_occlusion.png`
+const BACK_SRC = `${DIR}ch3_card_back.webp`
+const HAND_SRC = `${DIR}ch3_cuff_push_ring.webp`
+const TWEED_SRC = `${DIR}ch3_tweed_occlusion.webp`
 /** 籌碼塔：0＝墨藍矮、1＝墨藍中、2＝酒紅高（顏色不代表面額，注越大塔越多越高） */
 const CHIPS = [
-  { src: `${DIR}ch3_chips_navy_short.png`, h: 768, base: 744 },
-  { src: `${DIR}ch3_chips_navy_medium.png`, h: 1000, base: 976 },
-  { src: `${DIR}ch3_chips_burgundy_tall.png`, h: 1240, base: 1216 },
+  { src: `${DIR}ch3_chips_navy_short.webp`, h: 768, base: 744 },
+  { src: `${DIR}ch3_chips_navy_medium.webp`, h: 1000, base: 976 },
+  { src: `${DIR}ch3_chips_burgundy_tall.webp`, h: 1240, base: 1216 },
 ]
 const CHIP_IMG_W = 768
 /** 塔身在圖裡的左右範圍（四周留透明邊） */

@@ -7,7 +7,7 @@ import type { BlueRound } from './core'
 
 export type WashStage = 'room' | 'invite' | 'sheet'
 
-export const WASHROOM_SRC = 'assets/ch3table/il_sp3_07_washroom.png'
+export const WASHROOM_SRC = 'assets/ch3table/il_sp3_07_washroom.webp'
 export const SHEET_HEAD = '想之後再問的那幾手，圈起來'
 export const SHEET_DONE = '收進卷宗'
 export const KNOCK_TEXT = '叩、叩'

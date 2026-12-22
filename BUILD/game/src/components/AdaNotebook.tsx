@@ -15,15 +15,15 @@ interface CharacterEntry {
   note: (ch: number) => string
 }
 
-const FOLDER_SRC = './assets/ch2desk/ch2_folder_open_A94.png'
-const PAPER_SRC = './assets/ch2desk/ch2_concierge_note_A87.png'
+const FOLDER_SRC = './assets/ch2desk/ch2_folder_open_A94.webp'
+const PAPER_SRC = './assets/ch2desk/ch2_concierge_note_A87.webp'
 
 const CHARACTERS: CharacterEntry[] = [
   {
     id: 'ada',
     unlockCh: 1,
     name: '艾達・柯倫',
-    portrait: './assets/portraits/bust_ada_calm.png',
+    portrait: './assets/portraits/bust_ada_calm.webp',
     portraitPos: '50% 18%',
     role: () => '第四處・2304 室分析師',
     relation: (ch) =>
@@ -36,7 +36,7 @@ const CHARACTERS: CharacterEntry[] = [
     id: 'oscar',
     unlockCh: 1,
     name: '奧斯卡・林德',
-    portrait: './assets/portraits/portrait_oscar_calm.png',
+    portrait: './assets/portraits/portrait_oscar_calm.webp',
     portraitPos: '50% 16%',
     role: () => '現場搭檔・前安布拉飯店首席禮賓',
     relation: (ch) =>
@@ -54,7 +54,7 @@ const CHARACTERS: CharacterEntry[] = [
     id: 'milo',
     unlockCh: 1,
     name: '米洛',
-    portrait: './assets/portraits/portrait_milo.png',
+    portrait: './assets/portraits/portrait_milo.webp',
     portraitPos: '50% 18%',
     role: () => '第四處・技術支援',
     relation: (ch) =>
@@ -67,7 +67,7 @@ const CHARACTERS: CharacterEntry[] = [
     id: 'teodor',
     unlockCh: 1,
     name: '提奧多',
-    portrait: './assets/portraits/portrait_teodor_phone.png',
+    portrait: './assets/portraits/portrait_teodor_phone.webp',
     portraitPos: '50% 20%',
     role: () => '第四處・資深分析師（前輩）',
     relation: (ch) =>
@@ -82,7 +82,7 @@ const CHARACTERS: CharacterEntry[] = [
     id: 'rainer',
     unlockCh: 2,
     name: '賴納處長',
-    portrait: './assets/portraits/portrait_rainer.png',
+    portrait: './assets/portraits/portrait_rainer.webp',
     portraitPos: '50% 18%',
     role: () => '第四處處長',
     relation: (ch) =>
@@ -95,7 +95,7 @@ const CHARACTERS: CharacterEntry[] = [
     id: 'roche',
     unlockCh: 2,
     name: '羅許',
-    portrait: './assets/portraits/portrait_roche.png',
+    portrait: './assets/portraits/portrait_roche.webp',
     portraitPos: '50% 18%',
     role: () => '《子午線號》船東・霍芬港區商界人士',
     relation: (ch) =>
@@ -108,7 +108,7 @@ const CHARACTERS: CharacterEntry[] = [
     id: 'vanderbilt',
     unlockCh: 3,
     name: '范德堡夫人',
-    portrait: './assets/portraits/portrait_vanderbilt.png',
+    portrait: './assets/portraits/portrait_vanderbilt.webp',
     portraitPos: '50% 18%',
     role: () => '海事承保人協會代表',
     relation: (ch) =>
@@ -121,7 +121,7 @@ const CHARACTERS: CharacterEntry[] = [
     id: 'kroll',
     unlockCh: 3,
     name: '克羅爾',
-    portrait: './assets/portraits/portrait_kroll.png',
+    portrait: './assets/portraits/portrait_kroll.webp',
     portraitPos: '50% 18%',
     role: () => '《子午線號》保全主管',
     relation: (ch) =>
@@ -134,7 +134,7 @@ const CHARACTERS: CharacterEntry[] = [
     id: 'andre',
     unlockCh: 3,
     name: '安德烈',
-    portrait: './assets/portraits/portrait_andre.png',
+    portrait: './assets/portraits/portrait_andre.webp',
     portraitPos: '50% 18%',
     role: () => '《子午線號》侍酒師',
     relation: (ch) =>
@@ -147,7 +147,7 @@ const CHARACTERS: CharacterEntry[] = [
     id: 'haier',
     unlockCh: 4,
     name: '海爾',
-    portrait: './assets/portraits/portrait_sabine.png',
+    portrait: './assets/portraits/portrait_sabine.webp',
     portraitPos: '50% 16%',
     role: (ch) => (ch <= 4 ? '《紅隼》技術說明會主講人' : '《紅隼》系統精算師'),
     relation: (ch) =>
@@ -163,7 +163,7 @@ const CHARACTERS: CharacterEntry[] = [
     id: 'pell',
     unlockCh: 4,
     name: '佩爾',
-    portrait: './assets/portraits/portrait_pell.png',
+    portrait: './assets/portraits/portrait_pell.webp',
     portraitPos: '50% 18%',
     role: () => '私人情報顧問公司負責人',
     relation: () => '《紅隼》技術說明會與船長晚宴的潛在買家之一，最在乎系統實戰表現與報價。',
@@ -173,7 +173,7 @@ const CHARACTERS: CharacterEntry[] = [
     id: 'dask',
     unlockCh: 4,
     name: '達斯克少校',
-    portrait: './assets/portraits/portrait_dask.png',
+    portrait: './assets/portraits/portrait_dask.webp',
     portraitPos: '50% 18%',
     role: () => '塞爾溫上校副官',
     relation: () => '代表軍方採購線出席說明會與晚宴，負責替上校先探聽技術底細。',
@@ -183,7 +183,7 @@ const CHARACTERS: CharacterEntry[] = [
     id: 'selwyn',
     unlockCh: 4,
     name: '塞爾溫上校',
-    portrait: './assets/portraits/portrait_selwyn.png',
+    portrait: './assets/portraits/portrait_selwyn.webp',
     portraitPos: '50% 18%',
     role: () => '軍方採購代表',
     relation: () => '《紅隼》最重要的大買主，行蹤低調，簽字與否決定整場拍賣的成敗。',
@@ -193,7 +193,7 @@ const CHARACTERS: CharacterEntry[] = [
     id: 'fink',
     unlockCh: 5,
     name: '芬克',
-    portrait: './assets/portraits/portrait_fink.png',
+    portrait: './assets/portraits/portrait_fink.webp',
     portraitPos: '50% 18%',
     role: () => '內部審查官',
     relation: (ch) =>
@@ -206,7 +206,7 @@ const CHARACTERS: CharacterEntry[] = [
     id: 'noor',
     unlockCh: 5,
     name: '努爾',
-    portrait: './assets/portraits/portrait_noor.png',
+    portrait: './assets/portraits/portrait_noor.webp',
     portraitPos: '50% 18%',
     role: () => '《子午線號》藍廳發牌員',
     relation: () => '在藍廳替范德堡夫人與奧斯卡發牌，是還原當晚藍廳牌局是否公平的關鍵人物。',

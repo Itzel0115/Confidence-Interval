@@ -3,12 +3,12 @@
 import { EDGES, NODES, PURSUERS, laneOf } from './core'
 import type { Beliefs, Pursuer } from './core'
 
-export const CUT_SRC = 'assets/ch4stage/ch4_meridian_cutaway_A113.png'
-export const HULL_SRC = 'assets/ch4stage/ch4_meridian_hull_overlay_A114.png'
+export const CUT_SRC = 'assets/ch4stage/ch4_meridian_cutaway_A113.webp'
+export const HULL_SRC = 'assets/ch4stage/ch4_meridian_hull_overlay_A114.webp'
 /** A114 只留外緣一圈（BUILD/tools/ship_hull_rim.py 產生） */
-export const HULL_RIM_SRC = 'assets/ch4stage/ch4_meridian_hull_rim_A114r.png'
-export const DOOR_CLOSED_SRC = 'assets/ch4stage/ch4_stairwell_closed_A115.png'
-export const DOOR_OPEN_SRC = 'assets/ch4stage/ch4_stairwell_open_A116.png'
+export const HULL_RIM_SRC = 'assets/ch4stage/ch4_meridian_hull_rim_A114r.webp'
+export const DOOR_CLOSED_SRC = 'assets/ch4stage/ch4_stairwell_closed_A115.webp'
+export const DOOR_OPEN_SRC = 'assets/ch4stage/ch4_stairwell_open_A116.webp'
 /** A113、A114 同一張畫布 */
 export const CUT_W = 1672
 export const CUT_H = 941

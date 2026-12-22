@@ -1,5 +1,5 @@
 // 2304 室 NPC 站位圖層（T-12g）：與艾達走路精靈同一套 Y 軸深度遮擋（zIndex = 腳底 y）與立體陰影。
-// 獨立透明 PNG（assets/office/npc_*.png）入庫後自動亮起；缺圖時顯示精緻剪影，零 404，不更動 bg_office_room_clean.png。
+// 獨立透明 PNG（assets/office/npc_*.png）入庫後自動亮起；缺圖時顯示精緻剪影，零 404，不更動 bg_office_room_clean.webp。
 // 點擊本人：交給場景走過去並觸發對話（onTalk）。
 import { motion } from 'framer-motion'
 import { ASSET, hasMedia } from './Media'

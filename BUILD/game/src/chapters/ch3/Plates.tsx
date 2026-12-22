@@ -232,7 +232,7 @@ export function Ch3PlateFallback({ id, step = 0, rain = 'none' }: { id: Ch3Plate
     <div className="relative h-full w-full overflow-hidden" data-plate-fallback={id}>
       {FALLBACK[id]({ step })}
       {rain !== 'none' && <NoirAtmosphereCanvas intensity={rain === 'heavy' ? 'heavy' : rain === 'light' ? 'light' : 'normal'} layer="all" />}
-      <div className="pointer-events-none absolute bottom-1.5 right-2 font-mono text-[9.5px] text-[#8FA1AB]/45">待入庫 {id}.png</div>
+      <div className="pointer-events-none absolute bottom-1.5 right-2 font-mono text-[9.5px] text-[#8FA1AB]/45">待入庫 {id}.webp</div>
     </div>
   )
 }

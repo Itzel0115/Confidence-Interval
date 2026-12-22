@@ -35,20 +35,20 @@ const ENDING_SCENES: Scene[] = ['end_chairs', 'end_window', 'end_platform', 'end
 
 const REPLY_MAX = 20
 const POPUP_WAIT_MS = 20000
-const OFFICE_BG = 'assets/office/bg_office_room_clean.png'
-const SHIP_NIGHT_BG = 'assets/illustrations/il_sp2_01_meridian_ship.png'
-const FOLDER_TEX = 'assets/ch6/ch6_die_texture_A160.png'
+const OFFICE_BG = 'assets/office/bg_office_room_clean.webp'
+const SHIP_NIGHT_BG = 'assets/illustrations/il_sp2_01_meridian_ship.webp'
+const FOLDER_TEX = 'assets/ch6/ch6_die_texture_A160.webp'
 const EP = {
-  elevator: 'assets/ch6/ep_oscar_elevator_A145.png',
-  first: 'assets/ch6/ep_oscar_first_look_A146.png',
-  paper: 'assets/ch6/ep_ironed_paper_push_A147.png',
-  roomMorning: 'assets/ch6/ep_room_morning_A162.png',
-  chairsMorning: 'assets/ch6/ep_two_chairs_A163.png',
-  window: 'assets/ch6/ep_window_A164.png',
-  platform: 'assets/ch6/ep_platform_A165.png',
-  newsstand: 'assets/ch6/ep_newsstand_A166.png',
-  berth: 'assets/ch6/ep_berth_A167.png',
-  hoven: 'assets/ch6/ep_hoven_A168.png',
+  elevator: 'assets/ch6/ep_oscar_elevator_A145.webp',
+  first: 'assets/ch6/ep_oscar_first_look_A146.webp',
+  paper: 'assets/ch6/ep_ironed_paper_push_A147.webp',
+  roomMorning: 'assets/ch6/ep_room_morning_A162.webp',
+  chairsMorning: 'assets/ch6/ep_two_chairs_A163.webp',
+  window: 'assets/ch6/ep_window_A164.webp',
+  platform: 'assets/ch6/ep_platform_A165.webp',
+  newsstand: 'assets/ch6/ep_newsstand_A166.webp',
+  berth: 'assets/ch6/ep_berth_A167.webp',
+  hoven: 'assets/ch6/ep_hoven_A168.webp',
 }
 const PRELOAD_SRCS = [SHIP_NIGHT_BG, EP.roomMorning, EP.chairsMorning, EP.window, EP.platform, EP.newsstand, EP.berth, EP.hoven]
 
