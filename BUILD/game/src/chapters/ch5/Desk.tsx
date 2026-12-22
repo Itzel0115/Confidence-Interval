@@ -2372,6 +2372,8 @@ export function KrollPanel({
     prevStubs.current = stubs
   }, [stubs])
   const canStub = scored && stubs < 3
+  /** 拖著放開時瀏覽器會先送一次 click，再輪到 onDragEnd：拖的那一下只由 onDragEnd 算 */
+  const dragging = useRef(false)
   const dropped = (pt: { x: number; y: number }) => {
     const r = fileRef.current?.getBoundingClientRect()
     if (r && pt.x >= r.left && pt.x <= r.right && pt.y >= r.top && pt.y <= r.bottom) onStub()
@@ -2562,10 +2564,16 @@ export function KrollPanel({
                         dragMomentum={false}
                         whileHover={{ y: -6 }}
                         whileDrag={{ scale: 1.06, zIndex: 50 }}
-                        onDragEnd={(_, info) => dropped(info.point)}
+                        onDragStart={() => (dragging.current = true)}
+                        onDragEnd={(_, info) => {
+                          dropped(info.point)
+                          window.setTimeout(() => (dragging.current = false), 60)
+                        }}
                         className="relative w-[30%] max-w-[190px] cursor-grab focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A88759] active:cursor-grabbing"
                         style={{ aspectRatio: '1880 / 940', rotate: -2 + i * 2.5 }}
-                        onClick={() => onStub()}
+                        onClick={() => {
+                          if (!dragging.current) onStub()
+                        }}
                         aria-label="把一張存根放到克羅爾的檔案上"
                         data-stub={i}
                       >
