@@ -416,7 +416,7 @@ export const CH4_HARBOUR_CHECKS: Check[] = [
       const full = taskR6(600)
       const part = taskR6(266)
       const edge = taskR6(280)
-      same(full.concept, '一個真的在打分數的模型，分數會連續分布。正例全在 0.613 以上、負例全在 0.136 以下，中間一個人都沒有，這張表像是先知道答案再排的。', '600 列的概念提示照舊')
+      same(full.concept, '一個真的在打分數的模型，分數會連續分布。分數不是在 0.613 以上，就是在 0.136 以下，中間一個人都沒有，這張表像是先知道答案再排的。', '600 列的概念提示照舊')
       same(edge.concept, full.concept, '剛好 280 列照舊')
       same(part.concept, '一個真的在打分數的模型，分數會連續分布。抓到的這幾列全在 0.6 以上，還看不出中間有沒有人。', '266 列的概念提示')
       must(aft(full).includes('main = "紅隼分數十區間：中間沒有人"'), '600 列的圖標題照舊')

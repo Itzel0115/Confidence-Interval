@@ -493,7 +493,7 @@ export function taskR6(rows: number): RTask {
     ],
     freeStart: '# 目標：mid_cnt ＝ 分數落在 0.2 到 0.6 的人數；max_gap ＝ 排好的分數相鄰最大落差\n# 可用：kestrel_cap（kestrel_score、label）\n',
     concept: cliff
-      ? '一個真的在打分數的模型，分數會連續分布。正例全在 0.613 以上、負例全在 0.136 以下，中間一個人都沒有，這張表像是先知道答案再排的。'
+      ? '一個真的在打分數的模型，分數會連續分布。分數不是在 0.613 以上，就是在 0.136 以下，中間一個人都沒有，這張表像是先知道答案再排的。'
       : '一個真的在打分數的模型，分數會連續分布。抓到的這幾列全在 0.6 以上，還看不出中間有沒有人。',
     syntax: 'sort(x, decreasing = TRUE) 由大到小；diff(x) 相鄰兩項相減；sum(條件) 數有幾個 TRUE。',
     check: (it, code) => {
