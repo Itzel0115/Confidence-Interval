@@ -3,6 +3,7 @@
 // 內部狀態機 OPENING → ACT_6A → ACT_6B → ACT_6C → ACT_6D → ACT_6E → EPILOGUE → SUMMARY。
 // RLab 沿用外層 Provider（三拍節奏與 Space 確認由外層 GlobalKeys 處理）。
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { clickedByMouse } from '../../components/clickedButton'
 import { DialogueLog } from '../../components/Comms'
 import { EngineProvider, useEngine } from '../../engine'
 import type { ScriptFile } from '../../data/types'
@@ -155,8 +156,9 @@ function Ch6Inner({ onExitArchive, startAt = 'OPENING', t, timeMode }: Ch6Chapte
       const typing = !!el && ((el.tagName === 'INPUT' && (el as HTMLInputElement).type !== 'range' && (el as HTMLInputElement).type !== 'checkbox') || el.tagName === 'TEXTAREA' || el.isContentEditable)
       const g = engRef.current
       if (e.key === 'Escape') g.setLogOpen(false)
-      else if ((e.key === ' ' || e.code === 'Space') && !typing && el?.tagName !== 'BUTTON' && !e.repeat && (g.awaiting || g.speaking)) {
+      else if ((e.key === ' ' || e.code === 'Space') && !typing && (el?.tagName !== 'BUTTON' || clickedByMouse(el)) && !e.repeat && (g.awaiting || g.speaking)) {
         e.preventDefault()
+        if (clickedByMouse(el)) el?.blur()
         g.skipLine()
       }
     }

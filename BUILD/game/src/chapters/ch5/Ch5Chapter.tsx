@@ -3,6 +3,7 @@
    內部狀態機 OPENING → HUB_OPEN → WS_MAIN → HUB_EPILOGUE → SUMMARY。RLab 沿用外層 Provider（三拍節奏與 Space 確認照舊）。
    中途存檔：工作站每一幕開始寫 ci_ch5_checkpoint；再進本章時先問要不要接續。開發跳轉：?qa&stage=WS_MAIN&act=2|3|4（可加 demo=1|2|3）。 */
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { clickedByMouse } from '../../components/clickedButton'
 import { DialogueLog } from '../../components/Comms'
 import { EngineProvider, useEngine } from '../../engine'
 import { useRLab } from '../../rlab/RLab'
@@ -130,8 +131,9 @@ function Ch5Inner({ onExitArchive, onContinueCh6, startAt = 'OPENING', timeMode,
       const typing = !!el && ((el.tagName === 'INPUT' && (el as HTMLInputElement).type !== 'range') || el.tagName === 'TEXTAREA' || el.isContentEditable)
       const g = engRef.current
       if (e.key === 'Escape') g.setLogOpen(false)
-      else if ((e.key === ' ' || e.code === 'Space') && !typing && el?.tagName !== 'BUTTON' && !e.repeat && (g.awaiting || g.speaking)) {
+      else if ((e.key === ' ' || e.code === 'Space') && !typing && (el?.tagName !== 'BUTTON' || clickedByMouse(el)) && !e.repeat && (g.awaiting || g.speaking)) {
         e.preventDefault()
+        if (clickedByMouse(el)) el?.blur()
         g.skipLine()
       }
     }
