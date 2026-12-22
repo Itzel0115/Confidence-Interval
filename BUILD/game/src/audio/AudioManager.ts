@@ -3,12 +3,34 @@
 // - 濾鏡：radio 300–3200Hz + 壓縮 + 粉紅底噪 -32dB + 25ms squelch；pa 400–2800Hz + 0.08s 迴響；phone 350–3000Hz；room 直通。
 // - 程序化雨聲（粉紅雜訊低通 + LFO）、籌碼落地、電梯叮、電車、車門、撬開籌碼牌、電話鈴、腳步。
 import type { AudioFx, ScriptLine } from '../data/types'
+import type { CueAt } from './music/cues'
+import { MusicEngine } from './music/engine'
 
 export type RainMode = 'off' | 'indoor' | 'platform' | 'title' | 'street'
 
 export interface VoHandle {
   ended: Promise<void>
   stop: () => void
+}
+
+/** 配樂模式：new＝新配樂；classic＝只有原本的環境音與原版片尾；off＝連片尾也不放音樂 */
+export type MusicMode = 'new' | 'classic' | 'off'
+/** 出廠預設。要全面退回原版只改這一行；單次試聽可在網址加 ?bgm=classic（或 new、off），不會寫進設定。 */
+const DEFAULT_MUSIC_MODE: MusicMode = 'new'
+const isMode = (v: string | null): v is MusicMode => v === 'new' || v === 'classic' || v === 'off'
+const stored = (k: string) => {
+  try {
+    return localStorage.getItem(k)
+  } catch {
+    return null
+  }
+}
+const store = (k: string, v: string) => {
+  try {
+    localStorage.setItem(k, v)
+  } catch {
+    /* private mode */
+  }
 }
 
 const dbToGain = (db: number) => Math.pow(10, db / 20)
@@ -41,6 +63,18 @@ class AudioManagerImpl {
     }
   })()
   private rainMode: RainMode = 'off'
+  private musicBus!: GainNode
+  private music: MusicEngine | null = null
+  private musicCue: CueAt = null
+  musicMode: MusicMode = (() => {
+    const url = new URLSearchParams(window.location.search).get('bgm')
+    const saved = stored('ci_music_mode')
+    return isMode(url) ? url : isMode(saved) ? saved : DEFAULT_MUSIC_MODE
+  })()
+  musicVolume = (() => {
+    const v = parseFloat(stored('ci_music_vol') ?? '')
+    return v >= 0 && v <= 1 ? v : 0.8
+  })()
 
   setManifest(files: string[]) {
     this.available = new Set(files)
@@ -72,6 +106,11 @@ class AudioManagerImpl {
       this.pinkBuf = this.makePink(4)
       this.buildRain()
       this.buildRoomTone()
+      this.musicBus = ctx.createGain()
+      this.musicBus.gain.value = this.musicVolume
+      this.musicBus.connect(this.master)
+      document.addEventListener('visibilitychange', () => this.music?.setHidden(document.hidden))
+      this.applyMusic()
     }
     if (this.ctx.state === 'suspended') await this.ctx.resume().catch(() => undefined)
   }
@@ -94,6 +133,33 @@ class AudioManagerImpl {
       /* private mode */
     }
     if (this.ctx) this.envBus.gain.setTargetAtTime(on ? 1 : 0, this.ctx.currentTime, 0.25)
+  }
+
+  // ---------------------------------------------------------------- 配樂（作曲與播放在 ./music）
+  /** 告訴配樂現在是哪一段；同一首只換張力，不會重來。還沒解鎖聲音前先記著。 */
+  setMusic(cue: CueAt) {
+    this.musicCue = cue
+    this.applyMusic()
+  }
+
+  setMusicMode(m: MusicMode) {
+    this.musicMode = m
+    store('ci_music_mode', m)
+    this.applyMusic()
+  }
+
+  setMusicVolume(v: number) {
+    this.musicVolume = v
+    store('ci_music_vol', String(v))
+    if (this.ctx) this.musicBus.gain.setTargetAtTime(v, this.ctx.currentTime, 0.05)
+  }
+
+  private applyMusic() {
+    if (!this.ctx) return
+    const cue = this.musicMode === 'new' ? this.musicCue : null
+    if (!cue && !this.music) return
+    this.music ??= new MusicEngine(this.ctx, this.musicBus)
+    this.music.set(cue && cue[0], cue ? cue[1] : 0)
   }
 
   // ---------------------------------------------------------------- noise
@@ -254,6 +320,7 @@ class AudioManagerImpl {
     this.ambBus.gain.cancelScheduledValues(t)
     this.ambBus.gain.setTargetAtTime(dbToGain(db), t, 0.05)
     this.ambBus.gain.setTargetAtTime(1, t + ms / 1000, 0.4)
+    if (db < 0) this.music?.duck(db, t, ms / 1000)
   }
 
   // ---------------------------------------------------------------- VO
@@ -424,6 +491,7 @@ class AudioManagerImpl {
   // ---------------------------------------------------------------- SFX
   private tone(freq: number, start: number, dur: number, gain: number, type: OscillatorType = 'sine') {
     const ctx = this.ctx!
+    this.duckMusic(gain, start, dur)
     const o = ctx.createOscillator()
     o.type = type
     o.frequency.value = freq
@@ -438,6 +506,7 @@ class AudioManagerImpl {
 
   private noiseBurst(start: number, dur: number, gain: number, type: BiquadFilterType, freq: number, q = 1) {
     const ctx = this.ctx!
+    this.duckMusic(gain, start, dur)
     const src = this.noiseSource(false)
     const f = ctx.createBiquadFilter()
     f.type = type
@@ -450,6 +519,11 @@ class AudioManagerImpl {
     src.connect(f).connect(g).connect(this.sfxBus)
     src.start(start)
     src.stop(start + dur + 0.05)
+  }
+
+  /** 音效響時配樂讓開 4 dB；打字、翻紙這類很輕的聲音不觸發，免得音樂一直起伏。 */
+  private duckMusic(gain: number, start: number, dur: number) {
+    if (gain >= 0.14) this.music?.duck(-4, start, Math.min(dur, 1.2))
   }
 
   /** 全章最重要音效：清脆高頻短脈衝＋2 次衰減滾動輕敲＋落地停頓；同時雨聲 -6dB 留白。 */
@@ -864,7 +938,16 @@ class AudioManagerImpl {
    */
   startEndingMusic() {
     this.stopEndingMusic(0.25)
-    if (!this.ctx) return
+    if (!this.ctx || this.musicMode === 'off') return
+    if (this.musicMode === 'new') {
+      this.setMusic(['credits', 0])
+      this.endingStop = (fadeSec = 1) => {
+        this.endingStop = null
+        if (this.musicCue?.[0] === 'credits') this.musicCue = null
+        if (this.music?.cue === 'credits') this.music.stopCurrent(fadeSec)
+      }
+      return
+    }
     const ctx = this.ctx
     const bus = ctx.createGain()
     bus.gain.setValueAtTime(0.0001, ctx.currentTime)

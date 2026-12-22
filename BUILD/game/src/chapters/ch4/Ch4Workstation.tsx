@@ -296,6 +296,9 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
   // ================================================================ 上半場
   // 場一（製作人 12/19）：21:06 進圖書室之前工作站上沒有圖書室。左欄先是檔案（卷宗蓋在上面），020B 起是夜車時刻條，21:05 疊上袖扣鏡頭小畫面。
   const [inLib, setInLib] = useState(act !== 'briefing')
+  useEffect(() => {
+    if (act === 'briefing') audio.setMusic(inLib ? ['briefing', 0] : ['duty', 1])
+  }, [act, inLib])
   const [tabs, setTabs] = useState<BriefTab[]>(act === 'briefing' ? ['docs'] : ['live', 'train', 'docs'])
   const [btab, setBtab] = useState<BriefTab>(act === 'briefing' ? 'docs' : 'live')
   const [slide, setSlide] = useState<SlideId>('S1')

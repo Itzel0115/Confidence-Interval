@@ -146,6 +146,7 @@ export function Ch6Epilogue({
       const pace = (ms: number) => (reduce ? Math.min(ms, 900) : ms)
       if (!creditsOnly) {
         audio.setRain('indoor')
+        audio.setMusic(['duty', 0])
         await s.wait(500)
         await s.say('CH6_036', 'CH6_036A', 'CH6_037', 'CH6_037C', 'CH6_037D', 'CH6_037A', 'CH6_037E')
         setDoc30Visible(true)
@@ -153,6 +154,7 @@ export function Ch6Epilogue({
         // 02:14
         setScene('popup')
         audio.setRain('off')
+        audio.setMusic(null)
         await s.wait(1800)
         audio.uiTick()
         const res = await s.until(
@@ -192,6 +194,7 @@ export function Ch6Epilogue({
         )
         setWeekReady(false)
         setScene('elevator')
+        audio.setMusic(['dawn', 0])
         await s.wait(2600)
         setScene('first')
         audio.footstep(true)
@@ -222,6 +225,7 @@ export function Ch6Epilogue({
         await s.wait(reduce ? 180 : 650)
         await s.say('CH6_044B')
         // 靜靜留白約兩秒，接著辦公室電話響起
+        audio.setMusic(null)
         await s.wait(reduce ? 280 : 1900)
         setRinging(true)
         audio.phoneRing()

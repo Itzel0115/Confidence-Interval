@@ -429,6 +429,7 @@ export function Ch5Workstation({ inputs, replay, start, onDone, onExitArchive }:
       setView('car')
       setCarPlate('il_sp5_06_laundry_window')
       audio.setRain('street')
+      audio.setMusic(['duty', 2])
       await s.wait(900)
       /* 車出現之前就按了的，先接通再讓奧斯卡開口 */
       await tellPoint(s)
@@ -545,6 +546,7 @@ export function Ch5Workstation({ inputs, replay, start, onDone, onExitArchive }:
       setView('blue')
       setBluePhase('room')
       audio.setRain('indoor')
+      audio.setMusic(['duty', 1])
       await s.wait(600)
       await s.say('CH5_036A')
       setBluePhase('fink')
@@ -784,6 +786,7 @@ export function Ch5Workstation({ inputs, replay, start, onDone, onExitArchive }:
     beat('04:25', '打給奧斯卡')
     setView('call')
     audio.setRain('street')
+    audio.setMusic(null) // 最安靜的一通電話：只留雨聲
     cue(() => audio.phoneRing(), '撥號中……')
     await s.wait(1600)
     const t = run.current.table

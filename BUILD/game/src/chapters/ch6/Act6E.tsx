@@ -267,6 +267,7 @@ export function Act6E({ t, f, run, setRun, next }: ActProps) {
       const rt: ExitRoute = exitRouteOf(exit, fail3)
       setRoute(rt)
       setPhase('exit')
+      audio.setMusic(['duty', 0])
       setClock('23:18')
       audio.setRain('platform')
       const toPier = walkVia(from3, DOOR[exit], PIER)

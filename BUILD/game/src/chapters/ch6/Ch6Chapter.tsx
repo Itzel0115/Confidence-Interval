@@ -3,6 +3,8 @@
 // 內部狀態機 OPENING → ACT_6A → ACT_6B → ACT_6C → ACT_6D → ACT_6E → EPILOGUE → SUMMARY。
 // RLab 沿用外層 Provider（三拍節奏與 Space 確認由外層 GlobalKeys 處理）。
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { audio } from '../../audio/AudioManager'
+import { STAGE_CUE } from '../../audio/music/cues'
 import { DialogueLog } from '../../components/Comms'
 import { EngineProvider, useEngine } from '../../engine'
 import type { ScriptFile } from '../../data/types'
@@ -117,6 +119,10 @@ function Ch6Inner({ onExitArchive, startAt = 'OPENING', t, timeMode }: Ch6Chapte
   const f = useMemo(() => loadCh6Flags(), [])
   const setRun = useCallback((p: Partial<Run> | ((r: Run) => Partial<Run>)) => setRunState((r) => ({ ...r, ...(typeof p === 'function' ? p(r) : p) })), [])
   const booted = useRef(false)
+  // 尾聲自己控制配樂（安靜 → 晨光 → 片尾）
+  useEffect(() => {
+    if (stage !== 'EPILOGUE') audio.setMusic(STAGE_CUE[`ch6:${stage}`])
+  }, [stage])
   useEffect(() => {
     if (booted.current) return
     booted.current = true

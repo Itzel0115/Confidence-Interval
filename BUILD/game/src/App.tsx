@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { audio } from './audio/AudioManager'
+import { PHASE_CUE } from './audio/music/cues'
 import { setMediaManifest } from './components/Media'
 import { FullscreenComicStage } from './components/Comic'
 import { AdaNotebook } from './components/AdaNotebook'
@@ -117,6 +118,21 @@ export default function App() {
 function Router() {
   const { gs, reset, go, qa } = useEngine()
   const p = gs.phase
+  useEffect(() => {
+    const cue = PHASE_CUE[p]
+    if (cue !== undefined) audio.setMusic(cue)
+  }, [p])
+  // 瀏覽器要等玩家第一次點擊或按鍵才准出聲：首頁的主題曲從那一刻開始
+  useEffect(() => {
+    const f = () => void audio.unlock()
+    const o = { once: true, capture: true }
+    window.addEventListener('pointerdown', f, o)
+    window.addEventListener('keydown', f, o)
+    return () => {
+      window.removeEventListener('pointerdown', f, o)
+      window.removeEventListener('keydown', f, o)
+    }
+  }, [])
   const qaStage = qa ? new URLSearchParams(window.location.search).get('stage') : null
   const key = WORKSTATION_PHASES.includes(p) ? 'workstation' : p === 'HUB_ARRIVE' || p === 'HUB_EPILOGUE' ? p : p
   let view
