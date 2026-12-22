@@ -173,7 +173,7 @@
     {
       "id": "CH3_018", "scene": "SC3-02_RULES", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": "il_sp3_01_main_hall",
-      "zh": "新牌的時候押哪一格都划不來，押一百平均要輸四塊三。",
+      "zh": "新牌的時候押哪一格都划不來，押一百平均至少要輸四塊三。",
       "en_draft": "My turn. Thirty-six cards, four of each rank one to nine. On a fresh shoe every single box is negative: bet a hundred, lose four dollars thirty on average.",
       "en_final": "My turn. Thirty-six cards, four each from one to nine. On a fresh shoe every bet is negative: put down a hundred, lose four thirty on average.",
       "voice_direction": "Clear, matter-of-fact analyst tone"
