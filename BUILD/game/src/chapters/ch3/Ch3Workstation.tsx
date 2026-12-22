@@ -1223,7 +1223,7 @@ export function Ch3Workstation({ act }: { act: Act }) {
                 ? '藍廳收桌'
                 : '藍廳對潮：讓夫人贏，而且不能被看穿')
 
-  const tableName = eng.gs.ch3.table === 'B' ? '一號桌' : '五號桌'
+  const tableName = eng.gs.ch3.table === 'B' ? '一號桌' : eng.gs.ch3.table ? '五號桌' : ''
   // 看桌：主賭廳與藍廳（含洗手間）同一個骨架。鏡頭放大、下注列貼在鏡頭正下方、右邊一塊放狀態、牌格、她的程式
   const tableView = !showR && (act === 'main' || act === 'blue')
   const sideOn = tableView && !wash

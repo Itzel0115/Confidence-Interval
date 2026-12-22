@@ -322,7 +322,7 @@ function LiveCam({ v, tableName, overlay }: { v: TrackerView; tableName: string;
       <div className="pointer-events-none absolute inset-0" style={{ boxShadow: 'inset 0 0 90px 20px rgba(8,12,10,0.6)' }} />
       <div className="absolute left-2.5 top-2 flex items-center gap-1.5 bg-[#0D141A]/80 px-2 py-0.5 text-[12px] tracking-[0.18em] text-[#D6CEBE]">
         <motion.span className="inline-block h-1.5 w-1.5 rounded-full bg-[#9B3430]" animate={{ opacity: [1, 0.25, 1] }} transition={{ repeat: Infinity, duration: 1.4 }} />
-        袖扣攝影機・{tableName}
+        袖扣攝影機{tableName && `・${tableName}`}
       </div>
       {(v.felt ? v.felt.camOff : v.blocked) && <Tweed className="z-10" dings={v.dings} />}
       {overlay}
@@ -341,7 +341,7 @@ function LiveView({ v, tableName, overlay }: { v: TrackerView; tableName: string
       {overlay}
       <div className="absolute left-2.5 top-2 flex items-center gap-1.5 bg-[#0D141A]/75 px-2 py-0.5 text-[11px] tracking-[0.18em] text-[#D6CEBE]">
         <motion.span className="inline-block h-1.5 w-1.5 rounded-full bg-[#9B3430]" animate={{ opacity: [1, 0.25, 1] }} transition={{ repeat: Infinity, duration: 1.4 }} />
-        袖扣攝影機・{tableName}
+        袖扣攝影機{tableName && `・${tableName}`}
       </div>
       <div className="relative z-[1] mt-auto flex flex-col gap-1.5 p-2.5">
         <div className="flex items-end justify-center gap-4 self-center bg-[#0D141A]/78 px-4 py-2">
