@@ -402,7 +402,7 @@ export function taskR5(): RTask {
       },
     ],
     freeStart: '# 目標：p_dry、p_rain ＝ 晴天／雨天模型下這一段跑超過 t_limit 分鐘的機率\n# 可用：m_dry、s_dry、M_rain、S_rain、t_limit、z_e1a、z_e2a\n',
-    concept: '開車的時間不會是負的，塞起來又可能拖很久，慢的那一邊拖得比較長，所以用對數常態。前兩段都比晴天的估法慢了快三個標準差，是晴天的估法不適用今晚，不是我們運氣差。',
+    concept: '開車的時間不會是負的，塞起來又可能拖很久，慢的那一邊拖得比較長，所以用對數常態。前兩段比晴天的估法慢了 2.8 和 3.5 個標準差，是晴天的估法不適用今晚，不是我們運氣差。',
     syntax: 'plnorm(q, meanlog = , sdlog = , lower.tail = FALSE) 給「超過 q」的機率。',
     check: (it) => {
       const d = one(get(it, 'p_dry'))
