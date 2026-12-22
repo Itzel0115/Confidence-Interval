@@ -63,7 +63,7 @@ function bandpass(x: Float32Array, hz: number, q: number) {
   return x
 }
 
-/** 尾端淡出到 0，並把整段平均值扣掉，避免結尾喀聲與直流偏移。 */
+/** 尾端淡出到 0（避免結尾喀聲），再把峰值調到指定大小。 */
 function finish(x: Float32Array, peak: number) {
   const nf = Math.min(x.length, Math.floor(0.08 * VOICE_SR))
   for (let i = 0; i < nf; i++) x[x.length - 1 - i] *= i / nf
