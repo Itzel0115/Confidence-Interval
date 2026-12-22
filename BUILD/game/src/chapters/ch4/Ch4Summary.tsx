@@ -202,7 +202,7 @@ export function Ch4Summary() {
           <div className="bg-[#111A22] px-3 py-2">
             <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">撤離餘裕與夜車模型</div>
             <div className="mt-0.5 font-mono text-[20px] text-[#E4DFD4]">
-              餘裕 {margin} ・ 收尾 {a.wrap?.slice(0, 5) ?? '－'}
+              餘裕 {margin}／2 ・ 離席 {(a.depart ?? a.wrap)?.slice(0, 5) ?? '－'}
             </div>
             <div className="text-[11px] text-[#8FA1AB]">
               倫德趨勢估 21:{String(lundTrend % 60).padStart(2, '0')} 到站 ・ 實際 21:47
