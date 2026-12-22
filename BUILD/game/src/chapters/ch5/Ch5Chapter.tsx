@@ -4,6 +4,8 @@
    中途存檔：工作站每一幕開始寫 ci_ch5_checkpoint；再進本章時先問要不要接續。開發跳轉：?qa&stage=WS_MAIN&act=2|3|4（可加 demo=1|2|3）。 */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { clickedByMouse } from '../../components/clickedButton'
+import { audio } from '../../audio/AudioManager'
+import { STAGE_CUE } from '../../audio/music/cues'
 import { DialogueLog } from '../../components/Comms'
 import { EngineProvider, useEngine } from '../../engine'
 import { useRLab } from '../../rlab/RLab'
@@ -111,6 +113,7 @@ function Ch5Inner({ onExitArchive, onContinueCh6, startAt = 'OPENING', timeMode,
   const [start, setStart] = useState<Ch5Start | undefined>(() => (qaAct ? { act: qaAct, run: qaRun(qaAct, replay, !inputs.reached20k), tell: qaAct >= 3 ? 'armed' : 'hidden' } : undefined))
   const [run, setRun] = useState<Ch5Run | null>(null)
   const booted = useRef(false)
+  useEffect(() => audio.setMusic(STAGE_CUE[`ch5:${stage}`]), [stage])
 
   useEffect(() => {
     if (booted.current) return

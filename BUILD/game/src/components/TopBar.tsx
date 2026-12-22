@@ -109,6 +109,8 @@ export function TopBar({ extra, rightExtra, floating = false, center, title, sub
   const [muted, setMuted] = useState(audio.muted)
   const [vol, setVol] = useState(audio.volume)
   const [ambOn, setAmbOn] = useAmbientSetting()
+  const [bgm, setBgm] = useState(audio.musicMode)
+  const [bgmVol, setBgmVol] = useState(audio.musicVolume)
   const [open, setOpen] = useState(false)
   const [rain, setRain] = useRainOverlay()
   const boxRef = useRef<HTMLDivElement>(null)
@@ -236,6 +238,33 @@ export function TopBar({ extra, rightExtra, floating = false, center, title, sub
                 <Seg value={gs.timeMode} disabled={gs.phase === 'REMEDY_RT'} opts={TIME_MODES.map((m) => [m.id, m.label])} onChange={(v) => patch({ timeMode: v as TimeMode })} />
               </Row>
               <div className="mb-1.5 mt-3 font-serif-tc text-[11px] tracking-[0.28em] text-[#8FA1AB]">音量</div>
+              <Row label="配樂" hint="原版：只有環境音，片尾放原本那首；關：連片尾也不放音樂">
+                <Seg
+                  value={bgm}
+                  opts={[['off', '關'], ['classic', '原版'], ['new', '新版']]}
+                  onChange={(v) => {
+                    setBgm(v as typeof bgm)
+                    audio.setMusicMode(v as typeof bgm)
+                  }}
+                  testid="bgm-mode"
+                />
+              </Row>
+              <Row label="配樂音量">
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.05}
+                  value={bgmVol}
+                  disabled={bgm !== 'new'}
+                  aria-label="配樂音量"
+                  className="w-[118px] accent-[#A33632] disabled:opacity-40"
+                  onChange={(e) => {
+                    setBgmVol(Number(e.target.value))
+                    audio.setMusicVolume(Number(e.target.value))
+                  }}
+                />
+              </Row>
               <Row label="環境底音" hint="深夜雨聲與空間共鳴（不影響互動音效與片尾音樂）">
                 <Seg value={ambOn ? 'on' : 'off'} opts={[['off', '關'], ['on', '開']]} onChange={(v) => setAmbOn(v === 'on')} testid="ambient-toggle" />
               </Row>

@@ -540,6 +540,7 @@ function MinimalTitleSettings({ onClose }: { onClose: () => void }) {
     ['untimed', '不計時', '行動節拍：只有請求線索會推進時鐘'],
   ]
   const rModes: RMode[] = ['blocks', 'cloze', 'free']
+  const [bgm, setBgm] = useState(audio.musicMode)
   return (
     <motion.div
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#070B10]/78 backdrop-blur-[4px]"
@@ -600,6 +601,28 @@ function MinimalTitleSettings({ onClose }: { onClose: () => void }) {
                 >
                   {MODE_LABEL[m]}
                   <span className="ml-0.5 text-[11px] opacity-65">{MODE_SUB[m]}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="font-serif-tc text-[13px] tracking-[0.25em] text-[#A8B2B8]">配樂</div>
+            <div className="mt-2.5 flex gap-5" role="radiogroup" aria-label="配樂" data-testid="title-bgm">
+              {([['new', '新版'], ['classic', '原版'], ['off', '關']] as const).map(([id, label]) => (
+                <button
+                  key={id}
+                  role="radio"
+                  aria-checked={bgm === id}
+                  onClick={() => {
+                    setBgm(id)
+                    audio.setMusicMode(id)
+                  }}
+                  className={`pb-1 font-serif-tc text-[15px] tracking-[0.2em] transition-colors ${
+                    bgm === id ? 'text-[#F5EFE3] underline decoration-[#9B3430] decoration-2 underline-offset-8' : 'text-[#8FA1AB] hover:text-[#D6CEBE]'
+                  }`}
+                >
+                  {label}
                 </button>
               ))}
             </div>

@@ -133,6 +133,7 @@ export function Act6C({ t, run, setRun, next }: ActProps) {
       await s.say('CH6_018D')
       await gate.wait(s)
       setPhase('race')
+      audio.setMusic(['duty', 2])
       await s.say('CH6L_6C_START')
       // 兩條時間軸
       let lockSaid = false
@@ -172,6 +173,7 @@ export function Act6C({ t, run, setRun, next }: ActProps) {
       const fin = raceAll(q, order, d0, X, S, A, stallsRef.current)
       raceOver.current = true
       setPhase('done')
+      audio.setMusic(['duty', 1])
       setTop('radio')
       setClock('22:02')
       eng.stopDialogue()
