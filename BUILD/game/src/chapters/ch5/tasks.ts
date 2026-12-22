@@ -303,6 +303,7 @@ export function taskR5b(): RTask {
     logTitle: 'R 實作 5（續）｜標準答案的來源：label_src × GV-7',
     oneClick: true,
     runLabel: '打開 label_src',
+    brief: { title: '標準答案的來源 ・ R 實作 5（續）', lines: ['val＝海爾的 600 列驗證表。label＝1 是情報員；label_src＝標準答案的來源；gv7_n＝用過幾筆 GV-7。'] },
     template:
       '# 情報員的標準答案來源（C＝公開確認、P＝專屬來源）× 有沒有用過 GV-7\npos_src <- val$label_src[val$label == 1]\ntab_src <- table(pos_src, val$gv7_n[val$label == 1] > 0)\ntab_src',
     blanks: [],
