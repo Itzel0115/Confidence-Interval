@@ -458,6 +458,8 @@ export function taskR6(r4: boolean): RTask {
       const p = get(it, 'p_star')
       if (!p || !vecClose(p, mm.p_star)) {
         if (p && vecClose(p, mm.a.map((x) => x / mm.a.reduce((s, y) => s + y, 0)))) return 'p_star 和 a 成正比了：越容易被攔的門反而給越多面。要跟 0.8 − r 成反比。'
+        const sa = mm.a.reduce((s, y) => s + y, 0)
+        if (p && vecClose(p, mm.a.map((x) => 1 / x / sa))) return 'p_star 加起來不是 1：分子是 1 / a，除的卻是 a 的總和。要除以 1 / a 的總和。'
         return 'p_star 跟排得最好的比例對不上：(1 / a) / sum(1 / a)。'
       }
       const v = one(get(it, 'v_star'))
