@@ -43,9 +43,9 @@ export const PANEL_INFO: Record<string, { id: string; title: string; desc: strin
   il_sp3_06_deck_night: { id: 'A43', title: '子午線號夜色甲板', desc: '奧斯卡傳來的甲板照片：欄杆、霧裡的碼頭燈' },
   il_sp4_01_library: { id: 'A47', title: '子午線號七層圖書室', desc: '投影光柱裡的薩賓娜、皮椅與書牆' },
   il_sp4_02_night_train: { id: 'A48', title: '雨夜 N37 過倫德鐵橋', desc: '暴雨裡衝過鐵橋的夜車車窗燈' },
-  il_sp4_03_aalto_gangway: { id: 'A49', title: '兩位阿爾托博士', desc: '雨中舷梯上扶眼鏡的真博士' },
+  il_sp4_03_aalto_gangway: { id: 'A49', title: '兩位阿爾托博士', desc: '雨中登船口扶眼鏡的真博士' },
   il_sp4_04_service_corridor: { id: 'A50', title: '第二條走廊', desc: '船員巷子、不鏽鋼檯面與防火門' },
-  il_sp4_05_gangway_guards: { id: 'A51', title: '舷梯口不動的人', desc: '雨中舷梯口靜止的剪影' },
+  il_sp4_05_gangway_guards: { id: 'A51', title: '登船口不動的人', desc: '雨中登船口靜止的剪影' },
   il_sp4_06_drawbridge: { id: 'A52', title: '鹽倉開合橋', desc: '柵欄橫桿擦過老轎車後車廂' },
   il_sp4_07_funicular_doors: { id: 'A53', title: '末班纜車', desc: '車門合上，玻璃外的手' },
 }
