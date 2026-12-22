@@ -412,7 +412,7 @@ export function FullscreenComicStage() {
             </div>
           </div>
           <div className="absolute right-4 top-3 z-10 flex items-center gap-2 text-[11px] tracking-[0.2em] text-[#8FA1AB]/80">
-            <span className="font-mono">{LIVE_SCENES.includes(comic.id) ? `LIVE ・ ${sceneTag(comic)}` : sceneTag(comic)}</span>
+            <span className="font-mono">{LIVE_SCENES.includes(comic.id) ? `LIVE ・ ${sceneTag(comic)}` : comic.id === 'cafe' ? `${eng.gs.arrival ?? '22:14'} 咖啡館` : sceneTag(comic)}</span>
             <button
               className="btn btn-ghost !px-1.5 !py-0 !text-[11px]"
               onClick={(e) => {
