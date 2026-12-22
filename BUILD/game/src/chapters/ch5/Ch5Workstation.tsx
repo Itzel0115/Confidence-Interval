@@ -737,7 +737,7 @@ export function Ch5Workstation({ inputs, replay, start, onDone, onExitArchive }:
     cue(() => audio.phoneRing(), '電話響了：提奧多・醫院病房')
     await s.wait(1400)
     await s.say('CH5_046', 'CH5_047', 'CH5_048')
-    await s.say(inputs.sp2Tie === 'SELF' ? 'CH5_049_SELF' : 'CH5_049_PICKED')
+    await s.say(inputs.sp2Tie !== 'NAVY' ? 'CH5_049_SELF' : 'CH5_049_PICKED')
     cue(() => audio.phoneHangup(), '提奧多掛了電話')
     setGoal('把提奧多說的寫成一張便條，收進二十面骰旁的抽屜')
     const n = await s.ask(
