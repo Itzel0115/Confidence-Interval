@@ -386,12 +386,12 @@ export function Act6A({ t, run, setRun, next }: ActProps) {
     mode === 'plan' && gate.waiting && !R.writing ? (
       <ActionCard title="下一步">
         <button className={`choice ${r1Done ? '' : 'choice-accent'} text-left`} onClick={() => gate.fire('r1')} data-testid="btn-r1">
-          <div className="font-serif-tc text-[14px]">用 R 算這一排</div>
+          <div className="font-serif-tc text-[14px]">用 R 算一種排法</div>
           <div className="text-[12px] text-[#8E9BA3]">至少兩個人被認錯的機會</div>
         </button>
         <button className={`choice ${r1Done ? 'choice-accent' : ''} text-left`} disabled={used === 0} onClick={trySend} data-testid="btn-send">
           <div className="font-serif-tc text-[14px]">{warnOne ? '照這樣送出' : '交給芬克簽名'}</div>
-          <div className="text-[12px] text-[#8E9BA3]">{r1Done ? allocLabel(alloc) : '先用 R 算這一排'}</div>
+          <div className="text-[12px] text-[#8E9BA3]">{r1Done ? allocLabel(alloc) : '先用 R 算一次'}</div>
         </button>
         <button className="btn btn-ghost !justify-start !px-2 !py-1 !text-[12px]" disabled={used === 0} onClick={clearAll} data-testid="btn-clear">
           存根全部收回
