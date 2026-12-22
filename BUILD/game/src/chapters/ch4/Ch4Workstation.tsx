@@ -1192,9 +1192,15 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
     return out
   }
   const evT = (r: HarborResult, name: string) => r.events.find(([n]) => n === name)?.[1] ?? 13
+  /** 右上角的時鐘跟地圖同一個時刻：路線不同，到每個路口的時間就不同，不能寫死 */
+  const harborClock = useRef('')
   const syncHarbor = (node: string, extra: Partial<HarborView> = {}) => {
     const r = runHarbor()
     const nodeEv = node === 'X' ? 'gate' : node === 'L' ? 'board' : node
+    if (node !== 'G') {
+      harborClock.current = `22:${String(Math.floor(evT(r, nodeEv))).padStart(2, '0')}`
+      setClock(harborClock.current)
+    }
     setHv((prev) => ({
       at: node,
       t: node === 'G' ? 13 : evT(r, nodeEv),
@@ -1238,8 +1244,10 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
   }
   /** 右下角的港區攝影機小窗：卸貨巷 A118、電車廣場 A119，跟著台詞開關 */
   const setInset = (k: HarborView['inset']) => setHv((v) => (v ? { ...v, inset: k } : v))
-  const harborDecide = async (s: Seq, key: string, prompt: string, options: HarborReq['options'], micro?: number) => {
+  const harborDecide = async (s: Seq, key: string, title: string, options: HarborReq['options'], micro?: number) => {
     const truth = sp4().harbor.conditional[key]
+    // 題目開頭的時刻換成這一局真的到這裡的時刻
+    const prompt = harborClock.current ? title.replace(/^22:\d\d/, harborClock.current) : title
     setHarborReq({ key, prompt, options, mc: !!truth })
     let picked = ''
     let timer: number | undefined
@@ -1331,7 +1339,6 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
       }
       harborBeat.current = 'D2'
       syncHarbor(pol.current.d1 === 'quay' ? 'Y' : "Y'", { title: '貨櫃場' })
-      setClock('22:17')
       if (pol.current.d1 === 'quay') await s.say('CH4_102')
       else {
         // 跑了幾分鐘在路段卡上
@@ -1355,7 +1362,6 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
       } else await s.say('CH4_103_GO')
       harborBeat.current = 'B10'
       syncHarbor('S', { title: '鹽倉街口' })
-      setClock('22:25')
       await s.say('CH4_104', 'CH4_104A')
       // R5 與 D3
       await s.say('CH4_105_R5')
@@ -1380,7 +1386,6 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
       setCh4({ d3: pol.current.d3, preWaits: pol.current.pre_waits ?? 0 })
       const r3 = runHarbor()
       audio.gateBell()
-      setClock('22:29')
       // 開合橋的漫畫格（A52）只在被柵欄敲到時播；順利通過和繞路由地圖自己演（製作人 2026-12-19）
       if (pol.current.d3 === 'cross' && r3.bridge === 'scrape') {
         await s.comic('ch4_drawbridge')
@@ -1399,7 +1404,6 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
           await s.say('CH4_106_DETOUR')
         }
       }
-      setClock('22:31')
       // D4（同時提供雨天模型二次調整）。CH4_107 講的是魚市街的魚貨車：只有到魚市那一側才播；電車廣場那一側播 107_T（A119）
       if (r3.side === 'F') await s.say('CH4_107')
       else {
@@ -1435,7 +1439,6 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
         } else await s.say('CH4_107_PUBLIC')
       } else await s.say(pol.current.d4 === 'staff' ? 'CH4_107_DEPOT' : 'CH4_107_CROSSING')
       // D5
-      setClock('22:34')
       await s.say('CH4_108', 'CH4_108_TURN')
       const d5 = await harborDecide(
         s,
@@ -1452,7 +1455,6 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
       syncHarbor('O', { title: '舊城口' })
       if (pol.current.d5 === 'bell') await s.say('CH4_108_BELL')
       // D6
-      setClock('22:36')
       await s.say('CH4_109', 'CH4_109A')
       const d6 = await harborDecide(s, 'D6', '22:36 煞車像海綿：', [
         { id: 'canal', label: '運河堤', sub: '快，但是濕石板陡坡' },
@@ -1467,7 +1469,6 @@ export function Ch4Workstation({ act, onDone }: { act: Ch4Act; onDone?: () => vo
         if (fin.events.some(([n]) => n === 'skid')) await s.say('CH4_109_SKID')
         else await s.say('CH4_109_SLIDE')
       } else await s.say('CH4_109_UPHILL')
-      setClock('22:38')
       // 末班纜車：照 harborRun 的結果分兩種寫法，地圖上 L 站演的是同一個結果（模擬、判定、存檔都不動）
       await s.comic('ch4_funicular')
       // 先到月台的是哪台車、追兵發車前還是發車後到：見 scene7Lines.ts
