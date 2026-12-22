@@ -127,7 +127,8 @@ export function SummaryCard() {
             : '月台與出站兩段補救都觸發',
     judgment: {
       ok: '指定機率最高者且 ≥ 85%',
-      top_weak: '選了最高者，但後驗 < 85%（時間花在相依的卡上）',
+      // 只有兩條都查了才說時間花在相依的卡上；只查一條的是線索不夠
+      top_weak: `選了最高者，但後驗 < 85%（${gs.designatedAcq?.includes('E2') && gs.designatedAcq?.includes('E3') ? '時間花在相依的卡上' : '線索還不夠'}）`,
       not_top: '指定的不是當下機率最高者（不論結果）',
       timeout: '截止前沒有指定',
     }[result.platformItem] + (result.exitOk ? '；出站選擇與機率條一致' : '；出站選擇與機率條／50% 門檻不一致或交給他'),
