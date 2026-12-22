@@ -880,7 +880,7 @@ function ResultBody({ r, failed, hasTask, tryView }: { r: RunReport | null; fail
             {r.card.cells.map((c) => (
               <div key={c.label} className="min-w-0">
                 <div className="font-serif-tc text-[10.5px] tracking-[0.14em] text-[#7F9388]">{c.label}</div>
-                <div className="truncate font-mono text-[16px] leading-snug tabular text-[#F2ECE0]" title={c.value}>
+                <div className="break-words font-mono text-[16px] leading-snug tabular text-[#F2ECE0]" title={c.value}>
                   {c.value}
                 </div>
               </div>
