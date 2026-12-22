@@ -307,13 +307,16 @@ function CalibWorkstation({ act }: { act: 'kestrel' | 'calib' }) {
     [act],
   )
 
-  // 鍵盤：選項或任務卡一出現就接焦點；方向鍵在選項之間換，Enter 或空白鍵說出口（Tab 留給提奧多的便條）
+  // 鍵盤：任務卡一出現就接焦點；選項不自動接（連按空白鍵推對話會直接選掉第一個），按方向鍵才走進選項，Enter 說出口（Tab 留給提奧多的便條）
   const choiceKey = eng.choice ? eng.choice.options.map((o) => o.id).join('|') + (eng.choice.prompt ?? '') : ''
   const missionOpen = mission === 'open'
   useEffect(() => {
     if (act !== 'calib' || (!choiceKey && !missionOpen)) return
     const sel = '[data-choice]:not(:disabled), [data-testid=mission-ack]'
-    const t = window.setTimeout(() => document.querySelector<HTMLElement>(sel)?.focus(), 60)
+    const t = window.setTimeout(() => {
+      if (choiceKey) (document.activeElement as HTMLElement | null)?.blur()
+      else document.querySelector<HTMLElement>(sel)?.focus()
+    }, 60)
     const h = (ev: KeyboardEvent) => {
       if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(ev.key)) return
       const items = [...document.querySelectorAll<HTMLElement>(sel)].filter((x) => x.offsetParent !== null)
