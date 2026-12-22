@@ -194,6 +194,9 @@ export function taskR3(demo: DemoState, d0: number): RTask {
   const firstBits = fl[bits.indexOf(Math.max(...bits))]
   const order = auditOrder(fl).filter((g) => g !== 'V')
   const nFirst = order.length ? herQueue([order[0]], demo.k).length : 0
+  // 羅許本人也被認錯：她先翻老闆的，不照多不該出現的順序；空格照樣考「誰最不該出現」，存在 most_odd
+  const boss = fl.includes('R')
+  const firstWho = boss ? 'R' : firstBits
   const meanT = 10 + 60 * nFirst + 30 * (nFirst >= 2 ? 1 : 0)
   const varT = nFirst * 16 * 3.75 ** 2
   const meanO = d0 + 70
@@ -215,7 +218,7 @@ export function taskR3(demo: DemoState, d0: number): RTask {
       `d0 <- ${d0}   # 她開始翻的秒數`,
     ].join('\n'),
     template:
-      '# 多不該出現：以 2 為底\nbits <- -log(audit_tbl$s0, base = ⟦b⟧)\nfirst_open <- audit_tbl$id[⟦fn⟧(bits)]\n# 第一個期限：米洛撤完她第一個翻的人 T，對上她翻到的時刻 O（拖住她兩次）\nmean_T <- 10 + 60 * n_first + 30 * (n_first >= 2)\nvar_T <- n_first * 16 * 3.75^2\nmean_O <- d0 + 2 * 35\nvar_O <- 2 * 20^2 / 12\np_safe_k <- pnorm((mean_O - mean_T) / sqrt(var_T + var_O))\nround(bits, 2)\nfirst_open\nround(p_safe_k, 4)',
+      '# 多不該出現：以 2 為底\nbits <- -log(audit_tbl$s0, base = ⟦b⟧)\n@@OPEN@@# 第一個期限：米洛撤完她第一個翻的人 T，對上她翻到的時刻 O（拖住她兩次）\nmean_T <- 10 + 60 * n_first + 30 * (n_first >= 2)\nvar_T <- n_first * 16 * 3.75^2\nmean_O <- d0 + 2 * 35\nvar_O <- 2 * 20^2 / 12\np_safe_k <- pnorm((mean_O - mean_T) / sqrt(var_T + var_O))\nround(bits, 2)\nfirst_open\nround(p_safe_k, 4)'.replace('@@OPEN@@', boss ? 'most_odd <- audit_tbl$id[⟦fn⟧(bits)]\n# 例外：老闆也被認錯，她一定先翻他的\nfirst_open <- "羅許"\n' : 'first_open <- audit_tbl$id[⟦fn⟧(bits)]\n'),
     blanks: [
       {
         id: 'b',
@@ -247,7 +250,10 @@ export function taskR3(demo: DemoState, d0: number): RTask {
         return 'bits 跟表對不上：多不該出現是 −log(s0, base = 2)。'
       }
       const f = chr(it, 'first_open')
-      if (f !== GUEST_SHORT[firstBits]) return f ? `first_open 是 ${f}：那是最該出現的人。她先翻最不該出現的。` : '請保留 first_open 那一行。'
+      const odd = chr(it, 'most_odd')
+      if (boss && odd && odd !== GUEST_SHORT[firstBits]) return `most_odd 是 ${odd}：那是最該出現的人。最不該出現的是 bits 最大的那一位。`
+      if (boss && f && f !== GUEST_SHORT.R) return `first_open 是 ${f}：這一局羅許本人也被認錯，她一定先翻老闆的。`
+      if (f !== GUEST_SHORT[firstWho]) return f ? `first_open 是 ${f}：那是最該出現的人。她先翻最不該出現的。` : '請保留 first_open 那一行。'
       const p = one(get(it, 'p_safe_k'))
       if (p === null || !close(p, pSafe)) return '請保留 p_safe_k 那一行。'
       return true
