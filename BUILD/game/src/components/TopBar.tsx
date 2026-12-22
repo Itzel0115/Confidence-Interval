@@ -119,7 +119,7 @@ export function TopBar({ extra, rightExtra, floating = false, center, title, sub
   return (
     <div
       className={`relative flex shrink-0 items-center justify-between px-5 text-[13px] ${
-        floating ? 'absolute inset-x-0 top-0 z-30 h-12 items-start pt-3' : 'h-10'
+        floating ? `absolute inset-x-0 top-0 ${open ? 'z-[50]' : 'z-30'} h-12 items-start pt-3` : 'h-10'
       }`}
       style={floating ? { background: 'linear-gradient(180deg, rgba(11,17,23,0.82) 0%, rgba(11,17,23,0.32) 60%, transparent 100%)' } : undefined}
     >
