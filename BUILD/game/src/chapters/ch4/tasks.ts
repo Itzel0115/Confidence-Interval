@@ -505,6 +505,6 @@ export function taskR6(rows: number): RTask {
       if (close(g, gap, 1e-9)) return true
       return `max_gap 算出 ${fmt(g)}：要先把相鄰兩個分數相減，再取絕對值的最大值。`
     },
-    after: `hist(kestrel_cap$kestrel_score, breaks = seq(0, 1, by = 0.1), col = "#B87333", border = "#1D252D", main = "${cliff ? '紅隼分數十區間：中間沒有人' : `紅隼分數十區間：只抓到前 ${n} 列`}", xlab = "紅隼分數", ylab = "人數")`,
+    after: `hist(kestrel_cap$kestrel_score, breaks = seq(0, 1, by = 0.1), right = FALSE, col = "#B87333", border = "#1D252D", main = "${cliff ? '紅隼分數十區間：中間沒有人' : `紅隼分數十區間：只抓到前 ${n} 列`}", xlab = "紅隼分數", ylab = "人數")`,
   }
 }
