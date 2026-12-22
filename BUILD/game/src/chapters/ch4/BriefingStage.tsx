@@ -519,7 +519,7 @@ function RawMirror({ capture, inset, side }: { capture: CaptureView | null; inse
             <div className="mb-1 font-serif-tc text-[10.5px] tracking-[0.18em] text-[#B59E78]">欄位對照</div>
             <div className="grid grid-cols-[4.2em_1fr] gap-y-0.5">
               <span className="font-mono text-[#DCD4C4]">gv7_n</span>
-              <span className="font-serif-tc">政府七號往返次數</span>
+              <span className="font-serif-tc">訂票紀錄裡標著 GV-7 的筆數</span>
               <span className="font-mono text-[#DCD4C4]">趟數</span>
               <span className="font-serif-tc">近一年訂票總趟數</span>
               <span className="font-mono text-[#DCD4C4]">退票</span>
