@@ -407,6 +407,32 @@ function scalarNum(x: RVal, what: string): number {
   return v[0]
 }
 
+/** C 的 "%.nf"（R 的 sprintf 與列印都用它）：二進位剛好落在正中間時取偶數位；JS 的 toFixed 一律進位（0.3125 → 0.313，R 是 0.312）。 */
+export function fixedR(x: number, d: number): string {
+  const s = x.toFixed(d)
+  if (!Number.isFinite(x) || Math.abs(x) >= 1e15 || d > 60) return s
+  const long = x.toFixed(Math.min(100, d + 40))
+  const cut = long.includes('.') ? long.indexOf('.') + 1 + d : long.length
+  if (!/^50*$/.test(long.slice(cut))) return s // 不是剛好一半
+  const lo = long.slice(0, cut).replace(/\.$/, '')
+  return Number(lo[lo.length - 1]) % 2 === 0 ? lo : s
+}
+/** R 4 的 round(x, digits)：在上下兩個候選值裡取比較近的，一樣近就取偶數。 */
+export function roundR4(x: number, k: number): number {
+  if (!Number.isFinite(x) || x === 0) return x
+  if (k + Math.log10(Math.abs(x)) > 15) return x
+  const a = Math.abs(x)
+  const p = 10 ** Math.abs(k)
+  const up = (i: number) => (k >= 0 ? i / p : i * p)
+  const t = k >= 0 ? a * p : a / p
+  const i = Math.floor(t)
+  const lo = up(i)
+  const hi = up(Math.ceil(t))
+  const dLo = a - lo
+  const dHi = hi - a
+  return Math.sign(x) * (dLo < dHi || (dLo === dHi && i % 2 === 0) ? lo : hi)
+}
+
 // ----------------------------------------------------------------- 數字格式（比照 R print，digits = 7）
 function decimalsFor(x: number, digits = 7): number {
   if (!Number.isFinite(x) || x === 0) return 0
@@ -1325,7 +1351,7 @@ function sprintfOne(fmt: string, vals: RVal[], i: number): string {
         s = String(x)
       } else if (type === 'e') s = x.toExponential(prec ? Number(prec) : 6)
       else if (type === 'g') s = formatNums([x], prec ? Number(prec) : 6)[0]
-      else s = x.toFixed(prec ? Number(prec) : 6)
+      else s = fixedR(x, prec ? Number(prec) : 6)
     }
     if (width) s = spec.startsWith('-') ? padR(s, Number(width)) : padL(s, Number(width))
     return s
@@ -2311,7 +2337,7 @@ const BUILTINS: Record<string, Builtin> = {
     const x = args[0].val
     const d = argOf(args, 'digits', 1)
     const k = d ? scalarNum(d, 'digits') : 0
-    const f = (v: number) => Math.round(v * 10 ** k + (v >= 0 ? 1e-9 : -1e-9)) / 10 ** k
+    const f = (v: number) => roundR4(v, Math.floor(k + 0.5))
     if (x.t === 'mat') return { ...x, v: x.v.map(f) }
     return num(asNum(x).map(f), names(x))
   },

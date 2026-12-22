@@ -3,7 +3,7 @@
 // v2.3：去術語牆——變數改用一看就懂的 prob／score／clue_*／risk（統計學名退居註解）；
 //       積木模式只顯示「當前那一格」的 2–3 個帶中文白話副標的選項；出站只親手寫 1 次與 R2 同款的向量 R。
 import type { Cand, Ev, Truth } from '../data/types'
-import { Interp, approxEq, dataFrame, numValue } from './rmini'
+import { Interp, approxEq, dataFrame, numValue, roundR4 } from './rmini'
 import type { RVal } from './rmini'
 import { needText } from '../logic/tram'
 import type { TramQuery } from '../logic/tram'
@@ -739,7 +739,7 @@ export function exitUpdateCode(truth: Truth, title: string, classes: ('N' | 'R')
 const ENV_PRIORITY = ['risk', 'path', 'prob', 'base', 'clue_both', 'clue_chip', 'clue_shoes', 'clue_gate', 'need_min', 'days', 'share', 'tram_log']
 export function describeEnv(env: Map<string, RVal>): string[] {
   const out: string[] = []
-  const pct = (v: number) => `${Math.round(v * 1000) / 10}%`
+  const pct = (v: number) => `${roundR4(v * 100, 1)}%`
   const short = (v: number) => (Number.isInteger(v) ? String(v) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2))
   for (const k of ENV_PRIORITY) {
     const v = env.get(k)

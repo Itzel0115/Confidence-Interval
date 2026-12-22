@@ -1,6 +1,7 @@
 // SP1 純函式邏輯：所有機率只「查表」sp1_truth.json（由 Python Fraction 精確產出、R 交叉驗證）。
 // 規則與 BUILD/stats_py/sp1_model.py 一一對應（grade / remedy ledger / speak_prob）。
 import type { Cand, Ev, ExitClass, ProbMap, Truth } from '../data/types'
+import { fixedR } from '../rlab/rmini'
 
 export const CANDS: Cand[] = ['A', 'B', 'C']
 export const EVS: Ev[] = ['E1', 'E2', 'E3', 'E4']
@@ -64,7 +65,7 @@ export function speakProb(p: number): string {
 
 export function pct(p: number | undefined, digits = 0): string {
   if (p === undefined) return '—'
-  return `${(p * 100).toFixed(digits)}%`
+  return `${fixedR(p * 100, digits)}%`
 }
 
 export function followSequence(truth: Truth, route: 'arcade' | 'harbor', seg1: 'R' | 'S'): number[] {

@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom'
 import { IconGrid } from '../components/Analysis'
 import type { Cand } from '../data/types'
 import type { PlotSpec } from './rmini'
-import { PAPER, formatNums, pretty } from './rmini'
+import { PAPER, fixedR, formatNums, pretty } from './rmini'
 import { useRLab } from './RLab'
 
 export interface GridData {
@@ -326,7 +326,7 @@ function Chart({ p, tagsFor }: { p: PlotSpec; tagsFor?: (label: string) => strin
             {line && l.x.length <= 12 && isProb(l.y) &&
               pts.map(([cx, cy], j) => (
                 <text key={`t${j}`} x={cx} y={cy - 9} fontSize="10.5" textAnchor="middle" fill={ink}>
-                  {(l.y[j] * 100).toFixed(1)}%
+                  {fixedR(l.y[j] * 100, 1)}%
                 </text>
               ))}
           </g>
@@ -441,7 +441,7 @@ function Bars({ l, sy, y0, tagsFor }: { l: Extract<PlotSpec['layers'][number], {
                     transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   />
                   <text x={x + barW / 2} y={Math.max(M.t + 10, Math.min(y, base) - 5)} fontSize={series > 1 ? 9.5 : 11.5} textAnchor="middle" fill={PAPER.ink}>
-                    {prob ? `${(h * 100).toFixed(1)}%` : numLabel(h)}
+                    {prob ? `${fixedR(h * 100, 1)}%` : numLabel(h)}
                   </text>
                 </g>
               )
