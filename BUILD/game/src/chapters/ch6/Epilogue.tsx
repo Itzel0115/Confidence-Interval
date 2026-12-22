@@ -470,7 +470,7 @@ export function Ch6Epilogue({
                     </div>
                   ) : (
                     <div className="mt-3.5 flex flex-col gap-2">
-                      <button className="choice choice-accent !py-1.5 text-left font-serif-tc text-[13px]" onClick={() => send('WEIGHTED', m.reply)} data-testid="reply-weighted" autoFocus>
+                      <button className="choice choice-accent !py-1.5 text-left font-serif-tc text-[13px]" onClick={() => send('WEIGHTED', m.reply)} data-testid="reply-weighted">
                         送出「{m.reply}」
                       </button>
                       <div className="flex w-full items-stretch gap-1.5">
