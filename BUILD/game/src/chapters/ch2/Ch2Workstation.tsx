@@ -455,14 +455,14 @@ function CalibWorkstation({ act }: { act: 'kestrel' | 'calib' }) {
         <motion.div layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="paper-sheet px-3 py-2 text-[#262E36] shadow-[0_10px_22px_rgba(0,0,0,0.55)]" data-testid="mission-card" data-state={mission}>
           <div className="flex items-baseline justify-between">
             <span className="font-serif-tc text-[12.5px] font-bold tracking-[0.2em]">今晚・一句話</span>
-            <span className="font-mono text-[10.5px] text-[#7A2926]">21:10・9 號碼頭</span>
+            <span className="font-mono text-[10.5px] text-[#7A2926]">21:10・九號碼頭</span>
           </div>
           {mission === 'open' && (
             <>
               <ol className="mt-1 space-y-0.5 font-serif-tc text-[12px] leading-snug">
                 <li>一、進藍廳，設法拿到週日船長晚宴的邀請卡</li>
                 <li>二、接近北海承保人協會的范德堡夫人</li>
-                <li>三、21:10，9 號碼頭登船</li>
+                <li>三、21:10，九號碼頭登船</li>
               </ol>
               <div className="mt-1.5 text-right">
                 <button

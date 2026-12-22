@@ -47,7 +47,7 @@ function ch2Memo(gs: GS): string {
   if (c.reply) out.push('給處長：「' + (c.reply === 'B' ? '十個裡抓得到九個' : '每週十四個名字，一半是我們的人') + '」')
   out.push('今晚')
   if (c.wall) {
-    out.push('　子午線號・9 號碼頭（羅許的船）')
+    out.push('　子午線號・九號碼頭（羅許的船）')
     out.push('　週日船長晚宴＝？（米洛）')
   } else out.push('　處長在簡報桌等一句話')
   if (c.partnerCard) {
