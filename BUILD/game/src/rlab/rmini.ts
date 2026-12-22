@@ -311,6 +311,8 @@ class Parser {
       }
       let value: Node | null = null
       if (!(this.isOp(',') || this.isOp(close))) value = this.assignment()
+      // 函式呼叫多打一個逗號：真 R 報 argument is empty；x[1, ] 這種索引照舊可以留空
+      else if (close === ')' && name === undefined) throw new RError(`argument ${out.length + 1} is empty`)
       out.push({ name, value })
       this.skipNl()
       if (this.isOp(',')) {

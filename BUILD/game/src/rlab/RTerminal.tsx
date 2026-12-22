@@ -531,7 +531,7 @@ function ScriptEditor({
               </div>
               <textarea
                 value={free ?? ''}
-                onChange={(e) => setFree(e.target.value)}
+                onChange={(e) => setFree(e.target.value.replace(/\u00a0/g, ' '))}
                 spellCheck={false}
                 wrap="off"
                 rows={Math.max(4, freeLines + 1)}
