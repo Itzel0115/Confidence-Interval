@@ -101,7 +101,7 @@ export function Act6A({ t, run, setRun, next }: ActProps) {
         }
         if (act === 'r1' || !r1DoneRef.current) {
           setClock('18:40')
-          await R.run(s, taskR1())
+          await R.run(s, taskR1(allocRef.current))
           r1DoneRef.current = true
           setR1Done(true)
           R.setHold(false)

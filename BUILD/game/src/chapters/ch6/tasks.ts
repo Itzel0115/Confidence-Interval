@@ -5,8 +5,8 @@ import { CHECK_TOL, numValue } from '../../rlab/rmini'
 import type { Interp, RDf, RVal } from '../../rlab/rmini'
 import type { LogChunk, RMode, RTask } from '../../rlab/tasks'
 import { MODE_LABEL } from '../../rlab/tasks'
-import type { DemoState, GuestId, Habit, PlanGuest, Sp6Truth } from './core'
-import { GUEST_SHORT, PLAN_GUESTS, ROUND_ATTR, THR_LOW, WEIGHT, auditOrder, demoFlags, herQueue, kestrelScore, minimax, roundRank, scoreOf, thetaOf, ZONE_R1 } from './core'
+import type { Alloc, DemoState, GuestId, Habit, PlanGuest, Sp6Truth } from './core'
+import { GUEST_SHORT, PLAN_GUESTS, ROUND_ATTR, THR_LOW, WEIGHT, allocKey, allocLabel, allocTotal, auditOrder, demoFlags, emptyAlloc, herQueue, kestrelScore, minimax, REF_ALLOC, roundRank, scoreOf, thetaOf, ZONE_R1 } from './core'
 
 const get = (it: Interp, name: string) => numValue(it.env.get(name))
 const tol = () => Math.max(1e-6, CHECK_TOL.v)
@@ -40,7 +40,23 @@ export function describeCh6(env: Map<string, RVal>): string[] {
 }
 
 // ----------------------------------------------------------------- R1：存根趕不趕得上與至少兩個人被認錯（6A）
-export function taskR1(): RTask {
+/** alloc＝按下 R 的時候座位圖上的排法。要填的兩格與判題固定是克3＋達1＋佩1；程式後半段用同一套算法算玩家自己排的那一種 */
+export function taskR1(alloc: Alloc = emptyAlloc()): RTask {
+  const mine = allocTotal(alloc) > 0 && allocKey(alloc) !== allocKey(REF_ALLOC) ? allocLabel(alloc) : null
+  const mineCode = mine
+    ? '\n' +
+      [
+        `# 妳現在排的 ${mine}（順序：克、達、佩、范、羅、侍）`,
+        `n_mine <- ${rv(PLAN_GUESTS.map((g) => alloc[g]))}`,
+        'p_mine <- 1 - pbinom(guests$need - 1, n_mine, 0.9)',
+        '# 扣掉沒有人、只有一個人，還有羅許配一個人（失控值不到 5）',
+        'odds <- p_mine / (1 - p_mine)',
+        'short <- 1 + sum(odds) + odds[5] * sum(odds[2:4])',
+        'crash_mine <- 1 - prod(1 - p_mine) * short',
+        'dmg_mine <- sum(guests$w * p_mine)',
+        'round(c(拍賣垮掉 = crash_mine, 平均失控值 = dmg_mine), 4)',
+      ].join('\n')
+    : ''
   const pk = [3, 4, 5].map((n) => 1 - [0, 1, 2].reduce((s, k) => s + binom(k, n), 0))
   const pc = 0.81 + pk[0] * 0.18
   const ed = 5 * pk[0] + 3 * 0.9 + 2 * 0.9
@@ -50,7 +66,7 @@ export function taskR1(): RTask {
     logTitle: 'R 實作 1｜訂位存根：至少兩個人被認錯的機會',
     brief: {
       title: '每一張趕不趕得上 ・ R 實作 1',
-      lines: ['每一張存根各有九成趕上八點抓訂位。克羅爾要 3 張都趕上才過 0.80，達斯克和佩爾 1 張就夠。', '拍賣會垮要兩件事：至少兩個人被認錯，且現場失控值達 5 以上。', '這一題先算克3＋達1＋佩1 這一種排法。算完以後，座位圖右下角會照妳排的即時算出來。'],
+      lines: ['每一張存根各有九成趕上八點抓訂位。克羅爾要 3 張都趕上才過 0.80，達斯克和佩爾 1 張就夠。', '拍賣會垮要兩件事：至少兩個人被認錯，且現場失控值達 5 以上。', mine ? `這一題先算克3＋達1＋佩1 這一種排法，程式後半段再算妳現在排的${mine}。算完以後，座位圖右下角會照妳排的即時算出來。` : '這一題先算克3＋達1＋佩1 這一種排法。算完以後，座位圖右下角會照妳排的即時算出來。'],
       note: '想先看資料？切到「自由試跑」打 guests 或 dbinom(0:3, 3, 0.9)；試跑不計分。',
     },
     setup: [
@@ -60,7 +76,7 @@ export function taskR1(): RTask {
       `                     s0 = ${rv(PLAN_GUESTS.map((g) => Number(kestrelScore(g, 0).toFixed(3))))})`,
     ].join('\n'),
     template:
-      '# 至少 3 張趕上 ＝ 1 減掉「最多幾張趕上」的機會（放 3、4、5 張）\np_k <- 1 - pbinom(⟦q⟧, c(3, 4, 5), 0.9)\npK <- p_k[1]\npD <- 0.9\npP <- 0.9\n# 克3＋達1＋佩1：三個人裡至少兩個被認錯，拍賣就垮了\np_collapse <- pD * pP + pK * (2 * 0.9 * 0.1)\n# 平均失控值：每個人的失控值乘上他被認錯的機會\nexp_dmg <- ⟦dmg⟧\nround(c(p_k, p_collapse, exp_dmg), 4)',
+      '# 至少 3 張趕上 ＝ 1 減掉「最多幾張趕上」的機會（放 3、4、5 張）\np_k <- 1 - pbinom(⟦q⟧, c(3, 4, 5), 0.9)\npK <- p_k[1]\npD <- 0.9\npP <- 0.9\n# 克3＋達1＋佩1：三個人裡至少兩個被認錯，拍賣就垮了\np_collapse <- pD * pP + pK * (2 * 0.9 * 0.1)\n# 平均失控值：每個人的失控值乘上他被認錯的機會\nexp_dmg <- ⟦dmg⟧\nround(c(p_k, p_collapse, exp_dmg), 4)' + mineCode,
     blanks: [
       {
         id: 'q',
@@ -81,7 +97,7 @@ export function taskR1(): RTask {
         ],
       },
     ],
-    freeStart: '# 目標：p_k ＝ 克羅爾放 3、4、5 張時至少 3 張趕上的機會；p_collapse ＝ 克3＋達1＋佩1 至少兩個人被認錯的機會；exp_dmg ＝ 平均失控值\n# 可用：guests、pbinom(q, size, prob)\n',
+    freeStart: '# 目標：p_k ＝ 克羅爾放 3、4、5 張時至少 3 張趕上的機會；p_collapse ＝ 克3＋達1＋佩1 至少兩個人被認錯的機會；exp_dmg ＝ 平均失控值\n# 可用：guests、pbinom(q, size, prob)\n' + (mine ? '\n' + mineCode : ''),
     concept: '「至少三張」等於一減掉「最多兩張」。五張都給克羅爾雖然一定過 0.80，可是只有他一個人被認錯，拍賣不會垮。',
     syntax: 'pbinom(q, n, p) 是「最多 q 張趕上」的機會；c(3, 4, 5) 可以一次算三種放法。',
     check: (it) => {
