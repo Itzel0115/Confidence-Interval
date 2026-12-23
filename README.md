@@ -8,7 +8,7 @@
 
 [**▶ 線上遊玩**](https://itzel0115.github.io/Confidence-Interval/)　 · 　[25 秒實機畫面預覽](docs/game/preview.mp4)　 · 　[開發文件](docs/development/AI_WORKFLOW.md)　 · 　[版本紀錄](CHANGELOG.md)
 
-![v1.1.0](https://img.shields.io/badge/version-1.1.0-8b3531?style=flat-square) ![Web](https://img.shields.io/badge/Web-繁體中文-263c4b?style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-React-315d73?style=flat-square) ![Statistics](https://img.shields.io/badge/Python-Base_R-386557?style=flat-square)
+![v1.1.1](https://img.shields.io/badge/version-1.1.1-8b3531?style=flat-square) ![Web](https://img.shields.io/badge/Web-繁體中文-263c4b?style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-React-315d73?style=flat-square) ![Statistics](https://img.shields.io/badge/Python-Base_R-386557?style=flat-square)
 
 [遊戲玩法](#gameplay)　·　[人物](#cast)　·　[章節](#chapters)　·　[統計分析](#statistics)　·　[驗證](#verification)　·　[AI 協作](#production)　·　[美術](#art)　·　[本機執行](#start)
 
@@ -170,9 +170,9 @@ round(100 * c(dry = p_dry, rain = p_rain), 2)
 
 遊戲使用合成資料。瀏覽器裡的 [R 直譯器](BUILD/game/src/rlab/rmini.ts)以 TypeScript 實作，支援任務所需的語法。章末可匯出本局的 `.R` 腳本，在完整的 Base R 環境重跑。
 
-| v1.1.0 驗證紀錄 | 結果 | 範圍 |
+| v1.1.1 驗證紀錄 | 結果 | 範圍 |
 |---|---:|---|
-| [遊戲檢查](docs/verification/game-checks.txt) | 172 項通過 | 任務、對話分支、評價與互動規則 |
+| [遊戲檢查](docs/verification/game-checks.txt) | 175 項通過 | 任務、對話分支、評價與互動規則 |
 | [Python 單元測試](BUILD/stats_py) | 255 項通過 | 六章統計模型與情境 |
 | [Python 與 Base R 交叉比對](docs/verification/statistics.txt) | 5,454 列通過 | 固定輸入下，最大絕對誤差為 4.547 × 10⁻¹³ |
 

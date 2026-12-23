@@ -1,4 +1,4 @@
-name: Build game and publish v1.1.0
+name: Build game and publish v1.1.1
 on:
   push:
     branches: [main]
@@ -28,9 +28,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh release view v1.1.0 >/dev/null 2>&1; then
+          if ! gh release view v1.1.1 >/dev/null 2>&1; then
             (cd BUILD/game/dist && zip -qr "$RUNNER_TEMP/Confidence-Interval-web.zip" .)
-            gh release create v1.1.0 "$RUNNER_TEMP/Confidence-Interval-web.zip" docs/game/preview.mp4 --target "$GITHUB_SHA" --title "信賴區間 · Confidence Interval v1.1.0" --notes-file CHANGELOG.md
+            gh release create v1.1.1 "$RUNNER_TEMP/Confidence-Interval-web.zip" docs/game/preview.mp4 --target "$GITHUB_SHA" --title "信賴區間 · Confidence Interval v1.1.1" --notes-file CHANGELOG.md
           fi
       - name: Stage static files on gh-pages
         run: |

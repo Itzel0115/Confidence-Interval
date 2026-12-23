@@ -1,7 +1,7 @@
 {
   "name": "confidence-interval-meridian",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "module",
   "scripts": {
     "scan-media": "node scripts/scan-media.mjs",
