@@ -249,6 +249,8 @@ export interface GS {
   excluded: Cand[]
   remedyBy: 'player' | 'oscar' | null
   wrongFirst: boolean
+  /** 第一章翻過灰風衣的口袋（小費）：第二章 CH2_065 的條件 */
+  greyPocket: boolean
   plaque: boolean
   exitP: number | null
   exitHist: number[]
@@ -291,6 +293,7 @@ export const initialGS = (timeMode: TimeMode = 'standard'): GS => ({
   excluded: [],
   remedyBy: null,
   wrongFirst: false,
+  greyPocket: false,
   plaque: false,
   exitP: null,
   exitHist: [],

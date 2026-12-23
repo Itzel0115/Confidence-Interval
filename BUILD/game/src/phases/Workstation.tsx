@@ -56,6 +56,8 @@ const OBS_TAG: Record<Ev, [string, string]> = {
   E3: ['硬底皮鞋', '久站軟底鞋'],
   E4: ['沒看籌碼', '看了籌碼'],
 }
+/** 說出口的叫法：讀起來要像一個人（圖表和 R 裡仍是「帽子／綠圍巾／灰風衣」） */
+const CAND_WHO: Record<Cand, string> = { A: '戴帽子的', B: '圍綠圍巾的', C: '穿灰風衣的' }
 const LABEL_TO_CAND: Record<string, Cand> = { 帽子: 'A', 綠圍巾: 'B', 灰風衣: 'C' }
 
 interface EscapeCard {
@@ -79,8 +81,9 @@ function designationReason(c: Cand, acq: Ev[], isTop: boolean): string {
     if (acq.includes('E2')) r.push('又是港區進站')
     else if (acq.includes('E3')) r.push('又穿軟底鞋')
   }
-  if (r.length === 0) return isTop ? '數字站在他那邊' : '我有我的理由'
-  return r.slice(0, 2).join('，')
+  if (r.length === 0) return isTop ? '算出來他最有可能' : '我有我的理由'
+  // 兩個理由連成一句：第二個不再重複「他」
+  return r.slice(0, 2).map((x, i) => (i ? x.replace(/^他/, '又') : x)).join('，')
 }
 
 export function Workstation() {
@@ -287,15 +290,16 @@ export function Workstation() {
           setExitStage(null)
           const p = g().exitP ?? truth.exit.p0
           const n = speakProb(p)
+          const routeSay = { arcade: `現在是${n}，你走飯店後門吧。`, harbor: `現在是${n}，照原來的路走，快一點。`, oscar: `現在是${n}，你自己決定吧。` }
           const r = (await s.ask(
             [
-              { id: 'arcade', label: '［繞道：舊城閘口 — 拱廊（多 3 分鐘）］', sub: `「${n}。走你的後門。」` },
-              { id: 'harbor', label: '［照原路：港區閘口 — 海關路］', sub: `「${n}。照原路，快。」` },
-              { id: 'oscar', label: '［交給奧斯卡決定］', sub: `「${n}。你決定。」` },
+              { id: 'arcade', label: '［繞道：舊城閘口 — 拱廊（多 3 分鐘）］', sub: `「${routeSay.arcade}」` },
+              { id: 'harbor', label: '［照原路：港區閘口 — 海關路］', sub: `「${routeSay.harbor}」` },
+              { id: 'oscar', label: '［交給奧斯卡決定］', sub: `「${routeSay.oscar}」` },
             ],
             `被跟機率 ${pct(p, 1)}（警戒線 50%）。也可以直接點左邊路網`,
           )) as 'arcade' | 'harbor' | 'oscar'
-          flashToast(`艾達：「${n}。${r === 'arcade' ? '走你的後門' : r === 'harbor' ? '照原路，快' : '你決定'}。」`)
+          flashToast(`艾達：「${routeSay[r]}」`)
           const route = r === 'arcade' ? 'arcade' : 'harbor'
           patch({ routeChoice: r })
           const cautious = r === 'arcade' && p < truth.exit.threshold
@@ -327,7 +331,7 @@ export function Workstation() {
           await s.say('CH1_070', 'CH1_070b', 'CH1_070c')
           patch({ pinStep: 4, arrival: '22:14', panel: 'il_sp1_04_plaque_reveal' })
           audio.setRain('indoor')
-          await s.say('CH1_071', cautious ? 'CH1_072b' : 'CH1_072', 'CH1_073', 'CH1_074')
+          await s.say('CH1_071', cautious ? 'CH1_072b' : 'CH1_072', 'CH1_073')
           go('CAFE_REVEAL')
           return
         }
@@ -344,13 +348,15 @@ export function Workstation() {
           await escapeStep(s, { title: '回報：海關路口，同一個大個子', classes: ['R'], points: [seq[1]], tag: '計畫外' })
           patch({ offPlan: true })
           await s.say('CH1_076', 'CH1_077')
-          await s.ask([{ id: 'go', label: '［緊急指令：搭 11 號車，20 秒後下車］', accent: true }], '前面路口，十一號車。')
+          await s.ask([{ id: 'go', label: '［緊急指令：搭 11 號車，20 秒後下車］', accent: true }], '前面路口有 11 號電車。')
           patch({ pinStep: 3 })
           audio.tramArrive()
           await s.say('CH1_078')
-          await s.ask([{ id: 'now', label: '［現在！］', accent: true }], '他一腳在車上。等車門要關的那一刻。')
+          await s.ask([{ id: 'now', label: '［現在！］', accent: true }], '他上車了，車門快關了，按「現在！」喊他下車。')
           audio.doorBeeps()
-          await s.say('CH1_079', 'CH1_080')
+          // 079 自動接 080：玩家按了「現在！」就往下走，不用再點一次對話
+          await s.sayAuto('CH1_079')
+          await s.say('CH1_080')
           setActiveCams([])
           await escapeStep(s, { title: '回報：沒有人跟下車', classes: ['N'], points: [seq[2]] })
           patch({ pinStep: 5, panel: 'il_sp1_03_arcade_escape' })
@@ -716,7 +722,8 @@ export function Workstation() {
     const n = speakProb(post[c] ?? 0)
     const reason = designationReason(c, g.shownAcq, c === top)
     const name = CAND_SPOKEN[c]
-    const phrases = { A: `${name}。${n}。`, B: `${name}。${reason}。`, C: `${name}${n}。你的手。` }
+    const who = CAND_WHO[c]
+    const phrases = { A: `${who}，我${(post[c] ?? 0) < 0.5 ? '只' : ''}有${n}把握。`, B: `${who}，${reason}。`, C: `${who}，我${(post[c] ?? 0) < 0.5 ? '只' : ''}有${n}把握，你自己決定。` }
     audio.uiTick()
     setPickConfirm({
       c,
@@ -1072,7 +1079,7 @@ export function Workstation() {
 
   return (
     <WorkstationShell
-      title={isExit ? '鐘樓站・出站撤離' : phase === 'CAFE_REVEAL' ? '打烊咖啡館' : '鐘樓站・三號月台'}
+      title={isExit ? '鐘樓站・出站撤離' : phase === 'CAFE_REVEAL' ? '打烊咖啡館' : '鐘樓站・3 號月台'}
       subtitle="十一月十九日"
       topCenter={eng.qa ? <QAPanel /> : undefined}
       onDeskClick={() => {
@@ -1451,7 +1458,7 @@ function useRemedy(active: boolean) {
       <div className="text-[13px] text-[#D0837B]">{statusText}</div>
       {!hasE4 && (
         <button className="choice choice-accent" data-remedy="chip" disabled={!canAct} onClick={chip}>
-          <div>「籌碼。車門口。」［車門口丟籌碼］</div>
+          <div>「在車門口丟籌碼！」</div>
           <div className="text-[11px] text-[#8FA1AB]">耗時 6 秒；剩 &lt; 12 秒停用</div>
         </button>
       )}

@@ -34,7 +34,7 @@ const CHAPTERS: ChapterMeta[] = [
     num: '壹',
     roman: 'I',
     title: '換座',
-    place: '鐘樓站・三號月台',
+    place: '鐘樓站・3 號月台',
     status: 'playable',
     stamp: '已啟封',
     rTopic: '基本統計量 summary / sum / mean ・ 向量加權評分 ・ 相依陷阱 ・ 出站風險折線',

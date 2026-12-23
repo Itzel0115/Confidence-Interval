@@ -328,7 +328,7 @@ export function Ch2Summary() {
             disabled={busy}
             onClick={async () => {
               setBusy(true)
-              if (!(await startCh2(gs.ch1Known ? { wrongFirst: gs.wrongFirst, tookCoat: gs.tookCoat } : undefined))) setBusy(false)
+              if (!(await startCh2(gs.ch1Known ? { wrongFirst: gs.wrongFirst, tookCoat: gs.tookCoat, greyPocket: gs.greyPocket } : undefined))) setBusy(false)
             }}
             data-testid="ch2-replay"
           >

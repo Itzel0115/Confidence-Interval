@@ -319,7 +319,7 @@ def test_speak_prob(p, word):
 def test_grade_reference_run_all_A():
     g = m.grade(m.RunState(frozenset({"E1", "E2", "E4"}), "B", None, "R", "arcade"))
     assert (g["outcome"], g["judgment"], g["analysis"], g["overall"]) == ("A", "A", "A", "A")
-    assert g["summary_line"] == "櫃檯，提奧多會嫉妒。" and g["luck"] is None
+    assert g["summary_line"] == "柯倫小姐，提奧多要是知道妳今晚這麼準，一定會嫉妒。" and g["luck"] is None
 
 
 def test_grade_trap_run():

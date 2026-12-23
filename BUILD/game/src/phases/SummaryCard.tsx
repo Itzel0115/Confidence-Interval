@@ -73,8 +73,8 @@ export function SummaryCard() {
   }, [])
   // CH2 繼承旗標：之後從檔案室直接進第二章也讀得回來（外套、灰風衣小費彩蛋）
   useEffect(() => {
-    saveCh1Flags({ wrongFirst: gs.wrongFirst, tookCoat: gs.tookCoat })
-  }, [gs.wrongFirst, gs.tookCoat])
+    saveCh1Flags({ wrongFirst: gs.wrongFirst, tookCoat: gs.tookCoat, greyPocket: gs.excluded.includes('C') })
+  }, [gs.wrongFirst, gs.tookCoat, gs.excluded])
   // 走到結算就不再需要月台的中途存檔
   useEffect(() => clearCh1Checkpoint(), [])
   const arrival = gs.leavePlan ? arrivalFor(gs.leavePlan) : null
@@ -284,7 +284,7 @@ export function SummaryCard() {
             disabled={nextBusy}
             onClick={async () => {
               setNextBusy(true)
-              if (!(await startCh2({ wrongFirst: gs.wrongFirst, tookCoat: gs.tookCoat }))) setNextBusy(false)
+              if (!(await startCh2({ wrongFirst: gs.wrongFirst, tookCoat: gs.tookCoat, greyPocket: gs.excluded.includes('C') }))) setNextBusy(false)
             }}
             data-testid="next-chapter"
           >

@@ -253,7 +253,7 @@ function CalibWorkstation({ act }: { act: 'kestrel' | 'calib' }) {
         await runTask(s, taskR5())
         setStep(3)
         await s.say(...CL.check)
-        if (engRef.current.gsRef.current.wrongFirst) await s.say(CL.wrongFirst)
+        if (engRef.current.gsRef.current.greyPocket) await s.say(CL.wrongFirst)
         await s.say(CL.ci)
         await runTask(s, taskR6())
         setGridData(gridFor(null))

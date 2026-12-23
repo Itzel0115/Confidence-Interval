@@ -71,7 +71,7 @@ export function MotionPanel({ panel, className = '' }: { panel: string | null; c
 
 /** 開機至 CH1_018：雨夜月台空鏡 CCTV（取代 NO FEED）。 */
 export function CctvIdle() {
-  return <CctvFeed src={PLAT} crop={{ x: 0.66, y: 0.36, w: 0.34, h: 0.46 }} label="三號月台・待機" sub="鐘樓站" baseTime="21:59" className="h-full w-full !border-0" />
+  return <CctvFeed src={PLAT} crop={{ x: 0.66, y: 0.36, w: 0.34, h: 0.46 }} label="3 號月台・待機" sub="鐘樓站" baseTime="21:59" className="h-full w-full !border-0" />
 }
 
 // ---------------------------------------------------------------- 月台實景監視器（目標框＋機率柱＋望遠微距＋就地確認）
@@ -188,7 +188,7 @@ export function PlatformLive({ post, excluded, onPick, disabled, pickLabel = '�
         className="pointer-events-none absolute left-3.5 top-2.5 px-2.5 py-0.5 font-serif-tc text-[11.5px] tracking-[0.2em] text-[#222930] shadow-md"
         style={{ background: '#DFD5C0', transform: 'rotate(-1.1deg)' }}
       >
-        三號月台・實景{onPick && !disabled ? `（點人物${pickLabel}）` : ''}
+        3 號月台・實景{onPick && !disabled ? `（點人物${pickLabel}）` : ''}
       </div>
     </div>
   )
@@ -469,6 +469,8 @@ export const ROUTE_STEPS: Record<'arcade' | 'harbor', string[]> = {
   arcade: ['station', 'oldGate', 'arcade', 'ambra', 'cafe'],
   harbor: ['station', 'harborGate', 'customs', 'tram11', 'alley', 'arcade', 'ambra', 'cafe'],
 }
+/** 11 號電車的時刻：CH1_077 艾達說「30 秒後進站，只停 20 秒」的來源 */
+const TRAM11_NEXT = '下一班 22:08・停 20 秒'
 const LABEL: Record<string, string> = {
   station: '鐘樓站',
   oldGate: '舊城閘口',
@@ -529,6 +531,11 @@ export function RouteMap({ lit, step, activeCams, onRoute }: {
             <text x={x} y={y - 8} fontSize="8.5" fill="#E4DFD4" textAnchor="middle">
               {LABEL[k]}
             </text>
+            {k === 'tram11' && (
+              <text x={x} y={y + 19} fontSize="7" fill="#C8A679" textAnchor="middle" data-testid="tram11-next">
+                {TRAM11_NEXT}
+              </text>
+            )}
             <text x={x + 6} y={y + 9} fontSize="5.5" fill={INK} opacity="0.6" fontFamily="IBM Plex Mono, monospace">
               {String(i + 1).padStart(2, '0')}
             </text>
@@ -659,7 +666,7 @@ export function PlatformPlanView({ mode, walked = 0, showSpot = true, stamp, cap
         }}
       />
       <div className="pointer-events-none absolute left-3.5 top-2.5 px-2.5 py-0.5 font-serif-tc text-[11.5px] tracking-[0.2em] text-[#222930] shadow-md" style={{ background: '#DFD5C0', transform: 'rotate(-1.1deg)' }}>
-        三號月台・實景
+        3 號月台・實景
       </div>
       {stamp && (
         <div className="pointer-events-none absolute right-3 top-2.5 bg-[#0D141A]/80 px-2 py-0.5 font-mono text-[13px] tracking-[0.12em] text-[#F0E9DC]" data-testid="plan-stamp">
