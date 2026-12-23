@@ -678,6 +678,11 @@ export interface HarborResult {
   legs: [string, number][]
 }
 
+/** 末班表定 22:41:00 發車（on_time、clean 都用這個時刻判） */
+export const LAST_CAR = 41.0
+/** 車門真正合上的時刻：表定 22:41:00；奧斯卡晚幾秒才到的局，班諾等他上車才關門。結算卡與地圖都讀這裡 */
+export const doorClosesAt = (h: Pick<HarborResult, 'board'>) => Math.max(LAST_CAR, h.board)
+
 /** 與 sp4_model.harbor_run（FixedProvider）逐行一致。時間為 22:00 起算分鐘。 */
 export function harborRun(g0: number, policy: Partial<HarborPolicy> = {}): HarborResult {
   const pol: HarborPolicy = { ...DEFAULT_POLICY, ...policy }

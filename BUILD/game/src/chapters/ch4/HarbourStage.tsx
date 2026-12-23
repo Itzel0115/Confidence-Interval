@@ -5,7 +5,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { pct } from './BridgeStrip'
-import { SEGS, SEG_ZH, clock22, tramWait } from './core'
+import { SEGS, SEG_ZH, clock22, doorClosesAt, tramWait } from './core'
 import type { HarborPolicy } from './core'
 import { sp4 } from './data'
 import {
@@ -506,7 +506,7 @@ export function HarbourStage(props: StageProps) {
         {bridgeAlarm && <BridgeLights still={reduced} />}
         {hit && <HitFlash x={osc.x} y={osc.y} a={osc.a} why={hit.why} />}
         <Locator x={osc.x} y={osc.y} a={osc.a} s={view.s} />
-        <MapLabels t={t} intro={intro} s={view.s} pieces={litPieces} choiceKey={choice?.key ?? null} at={at} hoverOption={hoverOption} />
+        <MapLabels t={t} departAt={doorClosesAt(tr.res)} intro={intro} s={view.s} pieces={litPieces} choiceKey={choice?.key ?? null} at={at} hoverOption={hoverOption} />
         {greyKnown && <TagLabel x={greyKnown.x} y={greyKnown.y - 34} s={view.s} text="灰車" tone="#C9CFD2" />}
       </div>
       <AnimatePresence>
@@ -944,6 +944,7 @@ function riskNoteFor(choiceKey: string | null, at: string, optId: string): { tex
 type LitPiece = { key: string; optId: string; pts: Pt[] }
 function MapLabels({
   t,
+  departAt,
   intro,
   s,
   pieces,
@@ -952,6 +953,7 @@ function MapLabels({
   hoverOption,
 }: {
   t: number
+  departAt: number
   intro: boolean
   s: number
   pieces: LitPiece[]
@@ -967,7 +969,7 @@ function MapLabels({
   return (
     <>
       <TagLabel x={gx + 44} y={gy + 64} s={s} text="九號碼頭閘門" />
-      <TagLabel x={lx - 34} y={ly - 38} s={s} text={t >= 41 ? '纜車下站・22:41 已發車' : '纜車下站・末班 22:41'} tone="#88A49E" />
+      <TagLabel x={lx - 34} y={ly - 38} s={s} text={t >= departAt ? '纜車下站・22:41 已發車' : '纜車下站・末班 22:41'} tone="#88A49E" />
       {(intro || (t > 24 && t < 37)) && !pieces.length && <TagLabel x={xx + 20} y={xy - 80} s={s} text="鹽倉開合橋・22:30 開橋" tone="#BF7A76" border="#9E4F4C" />}
       {pieces.map(({ key: k, optId, pts }) => {
         const pl = polyOf(pts)

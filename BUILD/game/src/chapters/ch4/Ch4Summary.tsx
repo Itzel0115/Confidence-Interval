@@ -6,7 +6,7 @@ import { audio } from '../../audio/AudioManager'
 import { Icon } from '../../components/TopBar'
 import { useEngine, useSequence } from '../../engine'
 import { useRLab } from '../../rlab/RLab'
-import { ROUTES, beliefP3, clock22, gradeSp4a, habitOf, harborRun, overallOf, routeRisk, sp4aRun, upGrade } from './core'
+import { ROUTES, beliefP3, clock22, doorClosesAt, gradeSp4a, habitOf, harborRun, overallOf, routeRisk, sp4aRun, upGrade } from './core'
 import type { Grade, HarborResult, Sp4aResult } from './core'
 import { buildSp4Script, sp4 } from './data'
 import { R6_CLIFF_ROWS } from './tasks'
@@ -211,7 +211,7 @@ export function Ch4Summary() {
           <div className="bg-[#111A22] px-3 py-2">
             <div className="text-[11px] tracking-[0.15em] text-[#8FA1AB]">末班纜車</div>
             <div className="mt-0.5 font-mono text-[20px] text-[#E4DFD4]">上車 {clock22(h.board)}</div>
-            <div className="text-[11px] text-[#8FA1AB]">艾米爾的車 車損 {h.damage} 處 ・ 車門 22:41:00 合上</div>
+            <div className="text-[11px] text-[#8FA1AB]">艾米爾的車 車損 {h.damage} 處 ・ 車門{h.on_time ? ` ${clock22(doorClosesAt(h))} 合上` : `等他到 ${clock22(doorClosesAt(h))} 才合上`}</div>
           </div>
         </div>
         <div className="mt-2.5 font-serif-tc text-[13px] leading-relaxed text-[#C9C2B3]">
