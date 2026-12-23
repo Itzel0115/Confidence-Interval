@@ -309,7 +309,7 @@ export async function createOfficeScene(canvas: HTMLCanvasElement, o: SceneOptio
     },
     setMood(m) {
       calm = m.calm
-      uGain.value = m.dim ? 1.6 : 1
+      uGain.value = m.dim ? 1.2 : 1
       clearDecals()
       for (const d of m.decals) {
         const geo = d.round ? new THREE.CircleGeometry(0.5, 20) : new THREE.PlaneGeometry(1, 1)
