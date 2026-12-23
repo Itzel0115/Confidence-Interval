@@ -7,6 +7,7 @@ import { useEngine } from '../engine'
 import type { Speaker } from '../data/types'
 import { clockLabel } from '../logic/sp1'
 import { subtitleText } from '../logic/subtitle'
+import { FadeSwap } from './FadeSwap'
 import { ASSET, MediaImage, Placeholder } from './Media'
 
 export const SPEAKER_ZH: Record<Speaker, string> = {
@@ -211,41 +212,40 @@ export function Subtitles({ variant = 'panel', idleText }: { variant?: 'panel' |
         aria-live="polite"
         data-testid="subtitle-box"
       >
-        <AnimatePresence mode="wait">
-          {line && active ? (
-            <motion.div
-              key={line.id}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="flex w-full max-w-[min(960px,calc(100%-330px))] flex-col items-center text-center"
-              data-fit={fit.key}
-            >
-              {!fit.inline && (
-                <div className="font-serif-tc text-[11.5px] leading-[1.25] tracking-[0.36em] text-[#C8A679]">
-                  {SPEAKER_ZH[line.speaker]}
-                  {line.radio && FX_LABEL[line.audio_fx] && <span className="ml-2 tracking-[0.18em] text-[#8E9BA3]">・{FX_LABEL[line.audio_fx]}</span>}
-                </div>
-              )}
-              <div className={`font-serif-tc sub-balance tracking-[0.04em] text-[#F5EFE3] ${fit.zh}`} data-testid="subtitle">
-                {fit.inline && <span className="mr-2.5 align-[1px] text-[11px] tracking-[0.3em] text-[#C8A679]">{SPEAKER_ZH[line.speaker]}</span>}
-                {subtitleText(line.zh)}
-              </div>
-              {subEn && <div className="sub-balance line-clamp-2 max-w-full text-[10.5px] italic leading-[1.25] text-[#8FA1AB]">{line.en_final ?? line.en_draft}</div>}
-            </motion.div>
-          ) : (
-            <motion.div
-              key="idle"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.45 }}
-              exit={{ opacity: 0 }}
-              className="font-serif-tc text-[12px] tracking-[0.28em] text-[#8E9BA3]"
-            >
-              {idleText ?? '桌燈微亮 ・ 等待下一個指令'}
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <FadeSwap
+          item={
+            line && active
+              ? {
+                  id: line.id,
+                  from: { opacity: 0, y: 4 },
+                  show: { opacity: 1, y: 0 },
+                  transition: { duration: 0.2 },
+                  className: 'flex w-full max-w-[min(960px,calc(100%-330px))] flex-col items-center text-center',
+                  fit: fit.key,
+                  node: (
+                    <>
+                      {!fit.inline && (
+                        <div className="font-serif-tc text-[11.5px] leading-[1.25] tracking-[0.36em] text-[#C8A679]">
+                          {SPEAKER_ZH[line.speaker]}
+                          {line.radio && FX_LABEL[line.audio_fx] && <span className="ml-2 tracking-[0.18em] text-[#8E9BA3]">・{FX_LABEL[line.audio_fx]}</span>}
+                        </div>
+                      )}
+                      <div className={`font-serif-tc sub-balance tracking-[0.04em] text-[#F5EFE3] ${fit.zh}`} data-testid="subtitle">
+                        {fit.inline && <span className="mr-2.5 align-[1px] text-[11px] tracking-[0.3em] text-[#C8A679]">{SPEAKER_ZH[line.speaker]}</span>}
+                        {subtitleText(line.zh)}
+                      </div>
+                      {subEn && <div className="sub-balance line-clamp-2 max-w-full text-[10.5px] italic leading-[1.25] text-[#8FA1AB]">{line.en_final ?? line.en_draft}</div>}
+                    </>
+                  ),
+                }
+              : {
+                  id: 'idle',
+                  show: { opacity: 0.45 },
+                  className: 'font-serif-tc text-[12px] tracking-[0.28em] text-[#8E9BA3]',
+                  node: idleText ?? '桌燈微亮 ・ 等待下一個指令',
+                }
+          }
+        />
         {line && awaiting && (
           <div className="hint-pulse pointer-events-none absolute bottom-2 right-5 font-serif-tc text-[11px] tracking-[0.16em] text-[#C8A679]/85" data-testid="advance-hint">
             點擊或按 Space 繼續 ▸
