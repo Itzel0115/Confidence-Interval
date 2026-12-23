@@ -125,7 +125,7 @@ export function taskR2(k: number[]): RTask {
   const n50 = ids.filter((_, i) => score[i] >= 0.5 && absurd[i] === 1).length - m80
   return {
     id: 'ch6_r2',
-    goal: '回條進來了：九點半紅隼會認錯幾個人、現場失控值有多少？門檻改回 0.50 會多認錯誰？',
+    goal: '回條進來了：九點半紅隼會認錯幾個人、現場失控值有多少？門檻改成 0.50 會多認錯誰？',
     logTitle: 'R 實作 2｜回條：九點半會認錯誰',
     brief: {
       title: '挑出符合條件的人 ・ R 實作 2',
@@ -139,14 +139,14 @@ export function taskR2(k: number[]): RTask {
       `                       w = ${rv(w)}, absurd = ${rv(absurd)})`,
     ].join('\n'),
     template:
-      '# 今晚的門檻是多少？過門檻而且離譜的人才算被認錯\nthr <- ⟦thr⟧\nflag80 <- demo_tbl$score >= thr & demo_tbl$absurd == 1\nm80 <- ⟦cnt⟧(flag80)\nD80 <- sum(demo_tbl$w[flag80])\n# 門檻改回簡報上的 0.50，會多認錯幾個人？\nnew50 <- sum(demo_tbl$score >= 0.50 & demo_tbl$absurd == 1) - m80\nc(m80 = m80, D80 = D80, new50 = new50)',
+      '# 今晚的門檻是多少？過門檻而且離譜的人才算被認錯\nthr <- ⟦thr⟧\nflag80 <- demo_tbl$score >= thr & demo_tbl$absurd == 1\nm80 <- ⟦cnt⟧(flag80)\nD80 <- sum(demo_tbl$w[flag80])\n# 門檻改成簡報上 93% 用的 0.50，會多認錯幾個人？\nnew50 <- sum(demo_tbl$score >= 0.50 & demo_tbl$absurd == 1) - m80\nc(m80 = m80, D80 = D80, new50 = new50)',
     blanks: [
       {
         id: 'thr',
         answer: '0.80',
         chips: [
           { v: '0.80', zh: '今晚示範用的門檻' },
-          { v: '0.50', zh: '簡報上寫的門檻' },
+          { v: '0.50', zh: '簡報上 93% 用的門檻' },
           { v: '0.978', zh: '奧斯卡的分數' },
         ],
       },
@@ -165,7 +165,7 @@ export function taskR2(k: number[]): RTask {
     syntax: '兩個條件同時成立用 &；logical 向量可以直接拿來挑 w 裡對應的數字。',
     check: (it) => {
       const th = one(get(it, 'thr'))
-      if (th !== null && close(th, 0.5)) return 'thr 用了 0.50：那是簡報上寫的門檻。羅許今晚示範用的是 0.80。'
+      if (th !== null && close(th, 0.5)) return 'thr 用了 0.50：那是簡報上 93% 用的門檻。羅許今晚示範用的是 0.80。'
       if (th !== null && !close(th, 0.8)) return `thr 是 ${f3(th)}：今晚示範用的門檻是 0.80。`
       const m = one(get(it, 'm80'))
       const D = one(get(it, 'D80'))

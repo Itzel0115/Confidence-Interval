@@ -248,7 +248,7 @@ export function Act6B({ t, run, setRun, next }: ActProps) {
                 </motion.div>
               )}
             </AnimatePresence>
-            {extra.length > 0 && <div className="absolute bottom-3 right-3 bg-[#0B1116]/85 px-2 py-1 font-serif-tc text-[12px] text-[#E2D6BF]">門檻改回 0.50：{extra.map((g) => STRIP_NAME[g]).join('、')}</div>}
+            {extra.length > 0 && <div className="absolute bottom-3 right-3 bg-[#0B1116]/85 px-2 py-1 font-serif-tc text-[12px] text-[#E2D6BF]">門檻改成 0.50：{extra.map((g) => STRIP_NAME[g]).join('、')}</div>}
           </div>
         </div>
       )}
@@ -272,7 +272,7 @@ export function Act6B({ t, run, setRun, next }: ActProps) {
       <ActionCard title={crashNow ? '拍賣已經垮了，不用再說了' : '奧斯卡可以做的事'}>
         {card('I1', '替被認錯的人說一句', '現場失控值 +1；要等有人被認錯', shown.m === 0 || i1Asked || demo.i1)}
         {phase === 'remedy' && card('I2', '請羅許重新抓一次訂位', '沒趕上的那幾筆再試一次；海爾會提早回去查', demo.usedI2)}
-        {phase === 'remedy' && card('I3', '問羅許為什麼改成 0.80', '門檻改回 0.50：多認錯人會拉高現場失控值，沒有反而幫羅許解圍', demo.usedI3)}
+        {phase === 'remedy' && card('I3', '問羅許為什麼用 0.80', '門檻改成 0.50：多認錯人會拉高現場失控值，沒有反而幫羅許解圍', demo.usedI3)}
         {phase === 'remedy' && (
           <button className="choice choice-accent text-left" onClick={() => gate.fire('end')} data-testid="remedy-end">
             <div className="font-serif-tc text-[14px]">讓示範結束</div>
@@ -350,7 +350,7 @@ function DeskSeating({ k, alloc, circles, narrow, lines }: { k: number[]; alloc:
           {circles && (
             <div className="bg-[#0B1116]/85 px-2 py-1.5 font-serif-tc text-[12px] leading-relaxed text-[#D8CDB8]">
               <div>實線：九點半會被認錯</div>
-              <div>虛線：門檻改回 0.50 才會被認錯</div>
+              <div>虛線：門檻改成 0.50 才會被認錯</div>
             </div>
           )}
           <Receipt lines={lines} shown={lines.length} printing={false} />
