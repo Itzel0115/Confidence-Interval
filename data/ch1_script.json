@@ -35,7 +35,7 @@
       "audio_fx": "pa",
       "expression": null,
       "panel": null,
-      "zh": "往港區的 7 號電車，預計 22:04 進站。雨天月台濕滑，請旅客退至黃線後方。",
+      "zh": "往港區的七號電車，預計 22 點 04 分進站。雨天月台濕滑，請旅客退至黃線後方。",
       "en_draft": "The number seven tram for the harbour is due at 22:04. Platforms are wet tonight; please stand well back from the edge.",
       "en_final": "The number seven tram for the harbour is due in at 22:04. The platform is slippery in this rain; please stand behind the yellow line.",
       "voice_direction": "Distant echoing late-night underground station announcement over steady rain"
@@ -63,7 +63,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": null,
-      "zh": "老兄，我已經在 3 號月台站定位置了。人都在眼前。",
+      "zh": "老兄，我已經到 3 號月台了，三個人都在我前面。",
       "en_draft": "Old friend, I'm already in position on platform three. All of them are right in front of me.",
       "en_final": "Old friend, I'm in position on platform three. I've got all three of them in sight.",
       "voice_direction": "Gentle warmth mixed with rising unease over rain and static"
@@ -91,7 +91,7 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "艾達！太好了妳還沒走，提奧多剛剛盲腸破了，痛到直接倒在桌子旁邊，救護車五分鐘前才把人抬走！",
+      "zh": "艾達，太好了妳還沒走！提奧多剛剛突然肚子痛，整個人倒在桌子旁邊，救護車五分鐘前才把他載走。",
       "en_draft": "Ada! Thank god you're still here. Teodor's appendix just burst. He collapsed right beside the desk; the ambulance only took him five minutes ago!",
       "en_final": "Ada! Thank God you're still here. Teodor's appendix burst and he collapsed beside the desk. The ambulance took him away barely five minutes ago!",
       "voice_direction": "Out of breath, genuinely shaken, rushing down the office steps"
@@ -105,7 +105,7 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "他還好嗎？送市立醫院了？……米洛，我只是回來拿我忘在椅背上的外套。",
+      "zh": "他還好嗎？知道是怎麼了嗎？",
       "en_draft": "Is he going to be all right? Did they take him to City General? ...Milo, I only came back up for the coat I left on the chair.",
       "en_final": "Is he all right? Did they take him to City General? ...Milo, I only came back for the coat I left over the back of my chair.",
       "voice_direction": "First genuinely concerned for Teodor, then trying to stay grounded"
@@ -119,7 +119,7 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "醫護說送得算快，應該沒大礙。可是艾達，今晚整層樓只剩我們兩個！妳先坐上那個位置，拜託！",
+      "zh": "救護員說應該是盲腸炎，送得算快，沒什麼大礙。可是今晚整層樓只剩我們兩個，妳先坐他的位子好不好，拜託！",
       "en_draft": "The paramedics said we caught it in time, he should pull through, but Ada, there's nobody else on this floor tonight! Please, just take the chair!",
       "en_final": "The paramedics said we got him there in time. He should be all right, but Ada, we're the only two on this entire floor tonight. Please, just take his place. I'm begging you.",
       "voice_direction": "Urgent, almost pleading, holding headset and notepad"
@@ -133,7 +133,7 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "米洛，我白天只做資料模型，從沒接過前線的活頻道……",
+      "zh": "可是我只是回來拿外套的，而且我平常都在做資料模型，從來沒有跟外面的情報員通過話……",
       "en_draft": "Milo, I build models on the day shift. I've never run a live channel for field ops...",
       "en_final": "Milo, I build data models on the day shift. I've never handled a live field channel...",
       "voice_direction": "Real human hesitation, feeling the sudden weight of responsibility"
@@ -147,7 +147,7 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "耳機還開著，外勤叫奧斯卡，已經在冷雨裡呼叫了一整分鐘。他連提奧多送醫院都還不知道！",
+      "zh": "他的耳機還開著，外面那個情報員叫奧斯卡，已經在雨裡叫了整整 1 分鐘，他還不知道提奧多送醫院了！",
       "en_draft": "The headset's still live. Our man out there is Oscar; he's been calling in the pouring rain for over a minute, and he doesn't even know Teodor's in an ambulance!",
       "en_final": "The headset's still live. Our man in the field is Oscar. He's been calling through the rain for a full minute, and he doesn't even know Teodor's been taken to hospital!",
       "voice_direction": "Pressing the headset into her hand, voice tight with worry"
@@ -161,10 +161,24 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "今晚要從一名賭場交貨人身上攔截試用品。提奧多倒下前寫的便條都在桌上，妳平常慣用的 R 分析介面我也開好了，妳先走上台坐下，跟他說句話吧。",
+      "zh": "今晚有一個賭場的人要在月台交貨，奧斯卡得把他帶的東西拿走。提奧多只說那是「試用品」，沒人知道到底是什麼。",
       "en_draft": "Tonight we're lifting a sample off a casino courier. Teodor's handwritten notes are right on the desk, and I pulled up your R console on the middle screen. Just get up to the chair and talk to him.",
       "en_final": "We're supposed to intercept a prototype from a casino courier tonight. Teodor's notes are on the desk, everything he wrote before he went down. I've brought up your usual R analysis console, too. Just come up to the station, take the chair, and speak to him.",
       "voice_direction": "Steadier now, trusting Ada completely"
+    },
+    {
+      "id": "CH1_009c",
+      "scene": "SC1-02_HUB_ARRIVE",
+      "branch": "main",
+      "speaker": "MILO",
+      "radio": false,
+      "audio_fx": "room",
+      "expression": null,
+      "panel": null,
+      "zh": "提奧多倒下前寫的便條在桌上，妳平常用的 R 我也開好了，妳先坐下來跟奧斯卡說句話吧。",
+      "en_draft": "",
+      "en_final": null,
+      "voice_direction": "Split from CH1_009b (producer 2026-12-23); EN blank, not recorded yet"
     },
     {
       "id": "CH1_010",
@@ -175,7 +189,7 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "艾達，先別管那邊了，他還在月台上等著，快上台坐到工作站前面吧。",
+      "zh": "艾達，奧斯卡還在月台上等妳，快來工作站這邊坐下吧。",
       "en_draft": "Ada, leave that for later, he's still waiting on the platform. Get up to the workstation chair.",
       "en_final": "Ada, leave that for now. He's still out there waiting on the platform. Come on, take the chair at the workstation.",
       "voice_direction": "Anxious nudge if player wanders"
@@ -189,7 +203,7 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "好，三面螢幕全開了：左邊看月台現場，中間是妳的分析終端，右邊直接通他耳機。我就在後面幫妳調監視器。",
+      "zh": "三個螢幕都開了！左邊是月台的畫面，中間是妳寫 R 的地方，右邊直接通奧斯卡的耳機，我在後面幫妳調監視器。",
       "en_draft": "All right, all three screens are live: left is the platform feed, middle is your analysis console, right goes straight to his ear. I'll be right behind you on the cameras.",
       "en_final": "Right, all three screens are up. The left is the live platform feed, the middle is your analysis terminal, and the right-hand screen goes straight to his earpiece. I'll stay behind you and handle the cameras.",
       "voice_direction": "Reassuring, standing right behind Ada as the three monitors glow to life"
@@ -231,7 +245,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": null,
-      "zh": "……聽得很清楚，小姐。不過總部怎麼換人接線了，提奧多呢？",
+      "zh": "聽得很清楚，不過小姐，總部怎麼換人了，提奧多呢？",
       "en_draft": "...Loud and clear, miss. Wait, someone else is on the line. Where's Teodor?",
       "en_final": "...Loud and clear, miss. Wait, who's on the line? Where's Teodor?",
       "voice_direction": "Momentary surprise at a woman's voice, politely correcting callsign while immediately noticing his old partner is missing"
@@ -245,7 +259,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": null,
-      "zh": "提奧多今晚不在。現在由我接你的線，專心看月台，別管這邊。",
+      "zh": "提奧多今晚不在，由我來接，你先專心看月台。",
       "en_draft": "Teodor isn't here tonight. I'm taking your line; keep your eyes on the platform, not on this room.",
       "en_final": "Teodor isn't here tonight. I'm taking your line. Keep your eyes on the platform, not on this room.",
       "voice_direction": "Steady, deliberately holding back the hospital news so he stays sharp on the platform"
@@ -273,7 +287,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "……好。拿報紙的有三個。我躲在這根柱子後頭，正好看得見他們的手。偏偏要上七號車，得去販賣機那頭。",
+      "zh": "好，拿報紙的有三個人。我站在柱子後面，剛好看得到他們的手，可是要上七號電車，得走到販賣機那邊。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
@@ -287,7 +301,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": "il_sp1_01_platform",
-      "zh": "貼著牆走過去，整整一分鐘。我得趕在車門開的時候站好。等人一湧出來，連誰跟著誰都看不清。",
+      "zh": "貼著牆走過去要一分鐘，我得在車門打開以前站好，不然人一湧出來，我就看不清楚誰是誰了。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
@@ -301,7 +315,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "表定十點零四分，開門四十秒。你還想在柱子後面待多久？",
+      "zh": "電車的時間我看到了，你想在柱子後面待到什麼時候？",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
@@ -315,7 +329,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_01_platform",
-      "zh": "提奧多每次都叫我零三分整走。我今晚想多看半分鐘。妳幫我翻翻紀錄，看它平常肯不肯等我？",
+      "zh": "提奧多本來叫我 22 點 03 分整就走，可是我想多看半分鐘，妳幫我查一下紀錄，這班電車平常會不會晚到？",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
@@ -371,7 +385,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "零三分整就走。車要是準點，你跟它剛好一起到。",
+      "zh": "你 22 點 03 分整就走，電車要是準點，你剛好跟它一起到。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
@@ -385,7 +399,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_01_platform",
-      "zh": "零三分整。妳跟提奧多倒是合得來。",
+      "zh": "好，妳選的時間跟提奧多一樣，你們兩個一定很合得來。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
@@ -399,7 +413,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "留到零三分三十。要是車先到，你可得自己擠進去了。",
+      "zh": "那你留到 22 點 03 分 30 秒再走，要是電車先到，你就得自己擠進去了。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
@@ -413,7 +427,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_01_platform",
-      "zh": "多半分鐘。那就看這班車今晚給不給面子了。",
+      "zh": "謝謝妳多給我半分鐘，那就看這班電車今晚給不給我面子了。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
@@ -441,7 +455,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_01_platform",
-      "zh": "三份《信使報》，全摺成三折。戴帽子的靠著柱子，綠圍巾坐長椅，灰風衣在販賣機前面。妳要我跟誰？",
+      "zh": "三個人都拿著摺成三折的《信使報》，戴帽子的靠著柱子，圍綠圍巾的坐在長椅上，穿灰風衣的站在販賣機前面，妳要我跟哪一個？",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
@@ -455,7 +469,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_01_platform",
-      "zh": "依我這幾年看客人的經驗，那個灰風衣很不對勁。從我下樓梯到現在，他的手已經忍不住摸了四次外套內袋，整個人緊繃得很，我先盯緊他。",
+      "zh": "那個穿灰風衣的很不對勁，從我下樓梯到現在，他已經摸了四次外套的內袋。他很緊張，我先盯著他。",
       "en_draft": "If you ask an old concierge, Grey Coat looks awfully suspicious. He's felt his inside pocket four times since I came down the stairs. Tense as a wire. I'll keep my eyes on him.",
       "en_final": "In my years of looking after guests, the one in the grey coat has set my instincts on edge. Since I came down the stairs, he's reached into his inside pocket four times. He's wound tight. I'll keep him in view.",
       "voice_direction": "Affable seasoned instinct—the classic human intuition trap"
@@ -483,7 +497,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "先別跟。提奧多的便條上寫著，交貨的是賭場的人，可能是發牌員。摸口袋可看不出他在哪兒上班。趁你還在柱子那兒，再查一樣。",
+      "zh": "你先別跟，提奧多的便條上寫交貨的是賭場的人，可能是發牌員，光看他摸口袋，看不出他在哪裡上班。趁你還在柱子那裡，我們再查一樣東西。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
@@ -497,7 +511,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "米洛，幫我調港區閘口的進站監視器，從 21:50 看到現在。",
+      "zh": "米洛，幫我調港區閘口的監視器，從 21 點 50 分看到現在。",
       "en_draft": "Milo, pull the Harbour Gate turnstile cameras for me, from 21:50 onwards.",
       "en_final": "Milo, pull the entry cameras at Harbour Gate. From 21:50 up to now.",
       "voice_direction": "Focused, turning slightly toward Milo"
@@ -511,7 +525,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "好，馬上拉。市政線路我今晚只有三格額度，先用掉一格。看到了！綠圍巾跟灰風衣都是從賭場港區那頭進站的，戴帽子的從舊城那邊過來。",
+      "zh": "看到了！圍綠圍巾的跟穿灰風衣的都是從賭場港區那邊進站的，戴帽子的是從舊城那邊來的。",
       "en_draft": "On it. I only have three municipal camera pulls tonight, burning one now. Got them! Green Scarf and Grey Coat both came in from the casino harbour side; Hat came through Old Town.",
       "en_final": "On it. I've only got three pulls from the municipal network tonight, so that's one spent. Got them. Green Scarf and Grey Coat both came in from the casino end of the harbour; Hat came in from the Old Town.",
       "voice_direction": "Fast keyboard clacks, eager to help"
@@ -525,7 +539,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "咦……結果跟奧斯卡剛剛看鞋子看到的一模一樣欸。兩個港區員工側，一個舊城。",
+      "zh": "咦，怎麼跟奧斯卡剛才看鞋子的結果一模一樣，圍綠圍巾的跟穿灰風衣的又是同一邊。",
       "en_draft": "Huh... that's the exact same split Oscar just got from their shoes. Two from the harbour side, one Old Town.",
       "en_final": "Wait... that's exactly what Oscar got from looking at their shoes. Two from the harbour side, one from the Old Town.",
       "voice_direction": "Realizing they just checked the same trait twice"
@@ -553,7 +567,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_01_platform",
-      "zh": "看鞋可是我的老本行，樂意之至。",
+      "zh": "沒問題，看鞋子是我的老本行。",
       "en_draft": "Reading shoes is an old habit of mine. With pleasure.",
       "en_final": "Shoes are rather my speciality. Gladly.",
       "voice_direction": "Charmed, light concierge pride"
@@ -567,7 +581,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "戴帽子那位穿的是擦得發亮的硬底銀行皮鞋；至於綠圍巾跟灰風衣，兩個穿的都是軟底黑鞋，那種得在賭廳或吧台站一整晚、站到腳跟發酸的鞋。我也穿過六年，後來才升上禮賓。",
+      "zh": "戴帽子的穿硬底皮鞋，擦得很亮，像在銀行上班的。圍綠圍巾的跟穿灰風衣的都穿軟底黑鞋，在賭場或酒吧要站一整晚的人才會穿，我也穿過三年，後來才當上禮賓。",
       "en_draft": "Hat is wearing hard-soled banker's oxfords, freshly polished. Green Scarf and Grey Coat both have soft-soled black shoes, the kind you stand in all night until your heels ache. I wore those myself for six years before they promoted me.",
       "en_final": "Hat's wearing a pair of hard-soled banker's Oxfords, polished to a mirror shine. Green Scarf and Grey Coat have both got soft-soled black shoes, the sort you need when you're on your feet all night in a casino or behind a bar, until your heels are fit to split. I wore them myself for six years before they made me a concierge.",
       "voice_direction": "Observant, a warm fleeting nostalgia in his voice"
@@ -581,7 +595,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "聽起來跟妳剛才監視器看到的結果完全重疊了。",
+      "zh": "妳那邊的監視器，是不是也把他們兩個分在同一邊？",
       "en_draft": "Sounds like your camera and my eyes are telling the exact same story.",
       "en_final": "That sounds like the very same distinction your cameras just picked up.",
       "voice_direction": "Gentle wry hint that the two clues overlap"
@@ -595,7 +609,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "便條說你口袋裡還留著一枚賭場籌碼。走過去，假裝不小心掉在他們三個中間，丟完再撿回來。",
+      "zh": "提奧多的便條說你口袋裡有一枚賭場的籌碼，你走過去，假裝不小心掉在他們三個人中間，再撿回來。",
       "en_draft": "Teodor's note says you still keep a casino chip in your pocket. Walk past and let it drop between the three of them, then pick it back up.",
       "en_final": "Teodor's note says you still carry a casino chip. Walk past the three of them and let it fall between them, as if by accident. Then pick it up again.",
       "voice_direction": "Clever, calm tactical suggestion"
@@ -609,7 +623,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_01_platform",
-      "zh": "哈哈，那可是老客人的一番心意，我當然會撿回來。看好囉。",
+      "zh": "哈哈，那是老客人送我的，我當然會撿回來，妳看好囉。",
       "en_draft": "Ah, a regular guest's keepsake. Of course I'm picking it back up. Watch closely.",
       "en_final": "Ha! That was a gift from a very old guest. I wouldn't dream of leaving it behind. Watch closely.",
       "voice_direction": "Genuine warm amusement, quietly enjoying how sharp Ada is"
@@ -623,7 +637,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "……有反應了！只有綠圍巾看了，他頭都還沒轉過來，眼神就先本能地落到地磚上。戴帽子的完全沒理，灰風衣還在顧他自己的口袋。",
+      "zh": "只有圍綠圍巾的看了，他頭都還沒轉過來，眼睛就先往地上看。戴帽子的完全沒反應，穿灰風衣的還在摸他的口袋。",
       "en_draft": "...Got a reaction! Only Green Scarf looked. His eyes snapped to the tiles before his head even turned. Hat didn't blink, and Grey Coat's still fussing over his own pocket.",
       "en_final": "...There! We've got a reaction. Only Green Scarf looked down. His eyes went straight to the tiles before he even turned his head. Hat didn't so much as glance over, and Grey Coat's still fussing with his own pocket.",
       "voice_direction": "Hushed excitement right after the crisp chip-drop sound"
@@ -651,7 +665,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_01_platform",
-      "zh": "籌碼撿回來了。我也回柱子這兒了。",
+      "zh": "籌碼撿回來了，我也回到柱子這裡了。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 continuity line (zh trial read, approved by creative director 2026-12-14); EN blank, old take not to be reused"
@@ -665,7 +679,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "……不對。我等於把「是不是賭場員工」這個問題，換個方式問了兩遍。",
+      "zh": "不對，這樣我等於問了兩次他們是不是在賭場上班。",
       "en_draft": "...Wait. I just asked the same question twice, whether they work at the casino, only in two different ways.",
       "en_final": "...Wait. I just asked the same question twice, whether they work at the casino, only in two different ways.",
       "voice_direction": "Quiet self-reproach, catching her own statistical overlap before running the numbers"
@@ -693,7 +707,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "分析師，我得準備挪地方了。妳看準了就叫我。",
+      "zh": "我差不多要走了，妳決定好要跟誰就跟我說。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
@@ -707,7 +721,7 @@
       "audio_fx": "pa",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "往港區的 7 號電車即將進站，請旅客準備上車。",
+      "zh": "往港區的七號電車即將進站，請旅客準備上車。",
       "en_draft": "The number seven tram to the harbour is now approaching.",
       "en_final": "The number seven tram for the harbour is now approaching. Please stand ready to board.",
       "voice_direction": "Distant echoing chime"
@@ -735,7 +749,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": "il_sp1_01_platform",
-      "zh": "零三分整。……好，這回我自己挑。灰風衣。",
+      "zh": "22 點 03 分了，我得走了，那我自己選，我去跟那個穿灰風衣的。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
@@ -749,7 +763,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": "il_sp1_01_platform",
-      "zh": "零三分半了，得走了。我去跟灰風衣。",
+      "zh": "22 點 03 分半了，我不能再等了，我去跟那個穿灰風衣的。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 continuity line (zh trial read, approved by creative director 2026-12-14); EN blank, old take not to be reused"
@@ -763,7 +777,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "確定是綠圍巾？灰風衣剛才可是一直在摸口袋。",
+      "zh": "妳確定是圍綠圍巾的嗎？穿灰風衣的剛才一直在摸口袋耶。",
       "en_draft": "You're sure about Green Scarf? Grey Coat hasn't stopped checking his pocket.",
       "en_final": "You're certain it's Green Scarf? Grey Coat's been at that pocket all evening.",
       "voice_direction": "Honest partner double-check before committing"
@@ -777,7 +791,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "怕掉錢包的人都會摸口袋。但聽到籌碼落地會本能回頭的，只有發牌員。",
+      "zh": "怕掉錢包的人都會摸口袋，可是籌碼掉在地上的時候，只有圍綠圍巾的先往地上看。",
       "en_draft": "Anyone worried about their wallet pats a pocket. Only a dealer turns their eyes for a falling chip.",
       "en_final": "Anyone afraid of losing their wallet will check a pocket. A dealer is the one who instinctively looks towards a falling chip.",
       "voice_direction": "Clear, calm conviction"
@@ -791,7 +805,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_01_platform",
-      "zh": "說得有道理，就找綠圍巾。……不過稍微確認一下，月台長椅上其實有兩條綠圍巾。",
+      "zh": "好，那就找圍綠圍巾的，不過我要確認一下，長椅上其實有兩條綠圍巾。",
       "en_draft": "Fair enough, Green Scarf it is. Though just to be clear, there are actually two green scarves on that bench.",
       "en_final": "Fair point. Green Scarf it is. ...Though, just so we're clear, there are two green scarves on that bench.",
       "voice_direction": "Conceding gracefully, then dry comic pause noticing the forgotten scarf"
@@ -805,7 +819,7 @@
       "audio_fx": "room",
       "expression": "calm",
       "panel": "il_sp1_01_platform",
-      "zh": "找有穿在人身上的那一條。",
+      "zh": "你找有人圍著的那一條。",
       "en_draft": "Go for the one with a man inside it.",
       "en_final": "The one with a man wearing it.",
       "voice_direction": "Deadpan warmth—their first real spark as partners"
@@ -819,7 +833,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "把握只有兩成，妳也要賭綠圍巾？……好吧，在飯店裡客人永遠是對的。",
+      "zh": "妳要我跟圍綠圍巾的？可是一直在摸口袋的是穿灰風衣的耶。好吧，在飯店裡，客人說的永遠是對的。",
       "en_draft": "Only one chance in five and you still want Green Scarf? ...Very well. In my line of work, the guest is always right.",
       "en_final": "Only a twenty per cent chance, and you still want Green Scarf? ...Very well. In my business, the guest is always right.",
       "voice_direction": "Wry eyebrow raise, loyal professionalism"
@@ -833,7 +847,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_01_platform",
-      "zh": "灰風衣？看來我們英雄所見略同，我這就靠過去。",
+      "zh": "穿灰風衣的？那我們想的一樣，我現在就過去。",
       "en_draft": "Grey Coat? Great minds think alike. Moving in now.",
       "en_final": "Grey Coat, then. Great minds, it seems. I'm moving in.",
       "voice_direction": "Relaxes just a fraction too easily"
@@ -847,7 +861,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "灰風衣？他剛才可沒看籌碼。……既然妳這麼肯定，樂意之至。",
+      "zh": "穿灰風衣的？他剛才沒有看籌碼喔。好吧，妳說了算，我現在就過去。",
       "en_draft": "Grey Coat? He didn't even glance at the chip. ...Still, if you're certain, with pleasure.",
       "en_final": "Grey Coat? He never even looked at the chip. ...But if you're quite sure, miss, I'll do it.",
       "voice_direction": "Politely flags the contradiction without arguing"
@@ -861,7 +875,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": "il_sp1_01_platform",
-      "zh": "戴帽子的那位？容我再確認一次，妳真的要找他？好吧，樂意之至。",
+      "zh": "戴帽子的？我再確認一次，妳真的要我去找他嗎？好吧，我這就過去。",
       "en_draft": "The gentleman in the hat? Forgive me, just to be quite certain, him? Very well, with pleasure.",
       "en_final": "The man in the hat? Forgive me for asking once more, but you do mean him? Very well. With pleasure.",
       "voice_direction": "Polite disbelief"
@@ -875,7 +889,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_01_platform",
-      "zh": "車來了。我在販賣機旁邊，三個人都看得見。",
+      "zh": "電車來了，我在販賣機旁邊，三個人我都看得到。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
@@ -889,7 +903,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": "il_sp1_01_platform",
-      "zh": "車先到了。我剛過長椅。……借過，勞駕。",
+      "zh": "電車先到了，我才剛走過長椅。不好意思，借過一下。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 zh trial read (approved by creative director 2026-12-14); EN blank, not recorded yet"
@@ -903,7 +917,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": "il_sp1_02_tram_lift",
-      "zh": "先生，不好意思借過一下，您的圍巾差點掃到門了。啊，真抱歉，祝您晚安。",
+      "zh": "先生，不好意思借過一下，您的圍巾差點被車門夾到。啊，真抱歉，祝您晚安。",
       "en_draft": "Pardon me, sir, mind your scarf by the door. Oh, terribly sorry. Do have a pleasant evening.",
       "en_final": "Pardon me, sir. Your scarf was about to catch in the doors. Oh, terribly sorry. Have a pleasant evening.",
       "voice_direction": "Effortless silky social camouflage amid boarding commuters"
@@ -917,7 +931,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_02_tram_lift",
-      "zh": "到手了。是一枚大額賭場籌碼牌，份量沉得很，比平常的重多了。",
+      "zh": "拿到了，是一枚大額的賭場籌碼牌，比一般的重很多。",
       "en_draft": "Got it. A high-value gaming plaque, surprisingly heavy, far heavier than usual.",
       "en_final": "Got it. A high-value casino plaque. It's got a real weight to it, considerably heavier than the usual ones.",
       "voice_direction": "Quiet exhale of triumph as the tram rumbles out"
@@ -931,7 +945,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_02_tram_lift",
-      "zh": "第一次配合就這麼準，幹得漂亮，分析師。",
+      "zh": "我們第一次合作妳就說對了，真厲害。",
       "en_draft": "Dead on the first try. Nicely done, Analyst.",
       "en_final": "First time working together, and you get it exactly right. Nicely done, Analyst.",
       "voice_direction": "Genuine warmth and respect"
@@ -973,7 +987,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": "il_sp1_02_tram_lift",
-      "zh": "灰風衣口袋裡是酒保的小費。還真不少。……塞回去了。快，換誰？",
+      "zh": "穿灰風衣的口袋裡是小費，還真不少，他應該是酒保。我塞回去了，快，下一個找誰？",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 continuity line (zh trial read, approved by creative director 2026-12-14); EN blank, old take not to be reused"
@@ -1001,7 +1015,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": "il_sp1_02_tram_lift",
-      "zh": "一支鋼筆，一張沙拉收據。……都放回去了。下一個找誰？",
+      "zh": "戴帽子的口袋裡只有一支鋼筆跟一張沙拉的收據，我都放回去了，下一個找誰？",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2.1 continuity line (zh trial read, approved by creative director 2026-12-14); EN blank, old take not to be reused"
@@ -1015,7 +1029,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": "il_sp1_02_tram_lift",
-      "zh": "別盲猜，就在車門口把籌碼掉下去！",
+      "zh": "你口袋裡不是有一枚籌碼嗎，丟在車門口，看誰會低頭！",
       "en_draft": "Don't guess, drop the chip right by the tram door!",
       "en_final": "No guessing. Drop the chip by the tram doors!",
       "voice_direction": "Sharp, quick-thinking"
@@ -1029,7 +1043,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": "il_sp1_02_tram_lift",
-      "zh": "綠圍巾低頭看了！另一位只在看錶！",
+      "zh": "圍綠圍巾的低頭看了，另一位只顧著看錶！",
       "en_draft": "Green Scarf looked down! The other man only checked his watch!",
       "en_final": "Green Scarf looked down! The other one only checked his watch!",
       "voice_direction": "Fast report right over crowd noise"
@@ -1043,7 +1057,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": "il_sp1_02_tram_lift",
-      "zh": "又是支銀行鋼筆，這位先生的口袋真是清白得很。沒時間了，剩下的容我自己來！",
+      "zh": "他口袋裡只有一支鋼筆跟一張沙拉的收據，沒時間了，剩下那個我自己來！",
       "en_draft": "A bank pen. This gentleman's pockets are spotless. Out of time, allow me!",
       "en_final": "Another banker's pen. This gentleman's pockets are quite respectable. No time left, I'll take it from here!",
       "voice_direction": "Brisk takeover"
@@ -1057,7 +1071,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": "il_sp1_02_tram_lift",
-      "zh": "又是酒保的小費！今晚這月台大家都很會賺小費。沒時間了，容我自己來！",
+      "zh": "他口袋裡是小費，應該是個酒保，沒時間了，剩下那個我自己來！",
       "en_draft": "More tips! Everyone on this platform earns well tonight. Out of time, allow me!",
       "en_final": "More bar tips! Everyone on this platform seems to be doing rather well for themselves tonight. No time, I'll take it from here!",
       "voice_direction": "Dry urgency"
@@ -1071,7 +1085,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": "il_sp1_02_tram_lift",
-      "zh": "警示音響了，來不及再等，容我自己來！",
+      "zh": "車門在響了，來不及了，我自己來！",
       "en_draft": "Door chime's going, no more time. Allow me!",
       "en_final": "The warning chime's gone. There's no time to wait, I'll take it from here!",
       "voice_direction": "Stepping in cleanly at 10 seconds remaining"
@@ -1099,7 +1113,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": "il_sp1_02_tram_lift",
-      "zh": "呼……拿到了，一枚很沉的籌碼牌。分析師，下次要是能早個 40 秒，我這把老骨頭會很感激妳。",
+      "zh": "呼，拿到了，是一枚很重的籌碼牌。下次要是能早 40 秒，我這把老骨頭會很感激妳。",
       "en_draft": "Phew... got it, a heavy gaming plaque. Analyst, my heart would be deeply grateful for forty seconds' notice next time.",
       "en_final": "There... got it. One very heavy casino plaque. Analyst, next time, if you could give an old man forty seconds' warning, my old bones would be most grateful.",
       "voice_direction": "Catching his breath, gently teasing with affection"
@@ -1113,7 +1127,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": "il_sp1_02_tram_lift",
-      "zh": "好險，在關門前摸到了籌碼牌。分析師，下次咱們一開始就丟籌碼，行嗎？",
+      "zh": "好險，車門關起來以前拿到了，這枚籌碼牌還真重。下次早一點告訴我找誰，好嗎？",
       "en_draft": "Close call, but I got the plaque before the doors shut. Next time, Analyst, shall we try the chip first?",
       "en_final": "That was close. I got the plaque just before the doors shut. Analyst, next time, shall we start with the chip?",
       "voice_direction": "Good-natured, steady after close call"
@@ -1141,7 +1155,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": null,
-      "zh": "別掉以輕心。剛才交接現場有對方的人，照慣例先估計你有兩成五的機率已經被盯上。",
+      "zh": "先別放鬆，提奧多的便條寫，交貨那天四次有一次會被跟，我先用 25% 來算。",
       "en_draft": "Stay sharp. Their people were on that platform. By protocol we start at a twenty-five per cent chance someone's already on you.",
       "en_final": "Don't let your guard down. They had someone at the hand-off. Protocol says we start by assuming a twenty-five per cent chance you're already being watched.",
       "voice_direction": "Focused, caring through precision"
@@ -1155,7 +1169,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": null,
-      "zh": "兩成五？對一個剛偷完東西走在樓梯上的人來說，這算好消息還是壞消息？",
+      "zh": "25%？我才剛偷完東西，妳說這算好消息還是壞消息？",
       "en_draft": "One in four? For a man walking upstairs with stolen goods, is that good news or bad news?",
       "en_final": "Twenty-five per cent. For a man walking up the stairs with stolen goods on him, would you call that good news or bad?",
       "voice_direction": "Dry humour keeping nerves calm"
@@ -1169,7 +1183,7 @@
       "audio_fx": "room",
       "expression": "calm",
       "panel": null,
-      "zh": "這只是起點。等米洛切監視器，我們再看數字往哪裡走。",
+      "zh": "我還不知道，等米洛把監視器調出來，我才能告訴你。",
       "en_draft": "It's just our starting point. Let's see what Milo's cameras say.",
       "en_final": "It's only our starting point. Once Milo's pulled the camera footage, we'll see which way the numbers move.",
       "voice_direction": "Quietly steadying him"
@@ -1183,7 +1197,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": null,
-      "zh": "對了，我順手把長椅上那條多出來的綠圍巾交給站務員了。萬一失主回來找，至少不用淋雨白跑一趟。",
+      "zh": "對了，長椅上那條沒人要的綠圍巾，我交給站務員了，失主回來找就不用白跑一趟。",
       "en_draft": "By the way, I handed that stray green scarf from the bench to the station attendant. If the owner comes back for it, at least it'll be dry.",
       "en_final": "By the way, I handed that stray green scarf from the bench to the station attendant. If the owner comes back for it, at least it'll be dry.",
       "voice_direction": "Unapologetically courteous concierge habit mid-extraction"
@@ -1197,7 +1211,7 @@
       "audio_fx": "room",
       "expression": "calm",
       "panel": null,
-      "zh": "……你現在手裡還捏著剛摸來的東西，結果停下來做失物招領？快走。",
+      "zh": "……你手上還拿著剛偷來的東西，居然停下來幫人送失物，快走吧。",
       "en_draft": "...You've got a lifted casino plaque in your pocket and you stopped to visit the lost-and-found? Keep moving.",
       "en_final": "...You've got a lifted casino plaque in your pocket and you stopped to visit the lost-and-found? Keep moving.",
       "voice_direction": "Half-exasperated, half-amused warmth"
@@ -1211,7 +1225,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": null,
-      "zh": "放心，我有在走。真要跑起來的時候，我會提前跟總部報備一聲的。",
+      "zh": "放心，我有在走，真的要跑的時候我會先跟妳說一聲。",
       "en_draft": "Easy now, I am walking. If I ever have to run, Headquarters will be the first to know.",
       "en_final": "Easy now, I am walking. If I ever have to run, Headquarters will be the first to know.",
       "voice_direction": "Dry, affectionate poise"
@@ -1225,7 +1239,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": null,
-      "zh": "等等，艾達！我看見有人跟出來了！月台樓梯一支鏡頭、站內通道又一支，拍到的是同一個人：高大灰大衣、帽簷壓得很低、肩膀超寬，走起路來沉甸甸的像在數地磚。",
+      "zh": "等一下，有人跟著奧斯卡！月台樓梯跟站內通道的鏡頭拍到同一個人，個子很高，肩膀很寬，穿灰大衣，帽子壓得很低，走路很重，好像在數地磚。",
       "en_draft": "Wait, Ada! Someone followed him out! Platform stairs camera, then the concourse, same man. Big build, grey coat, hat pulled low, broad shoulders, heavy stride like he's counting floor tiles.",
       "en_final": "Wait, Ada! Someone's come out after him. The camera on the platform stairs caught him, then the one in the concourse. Same man in both: tall, grey overcoat, hat pulled low, shoulders like a wardrobe. Heavy-footed, as if he were counting every paving stone.",
       "voice_direction": "Tense alert, clicking rapidly between camera windows"
@@ -1239,7 +1253,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": null,
-      "zh": "……像個夜班保全。沒什麼，只是聽你形容他走路的樣子，有點眼熟。",
+      "zh": "……聽起來像個夜班保全，你形容他走路的樣子，我好像在哪裡見過。",
       "en_draft": "...Sounds like a night watchman. Nothing, just the way you described his walk rang a bell.",
       "en_final": "...A night watchman, by the sound of him. Nothing. It's just... the way you describe his walk. I know it from somewhere.",
       "voice_direction": "Quiet chill of recognition, quickly tucked back behind politeness"
@@ -1253,7 +1267,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": null,
-      "zh": "提奧多的便條寫「被跟的機率過五成就繞路」。我先判讀這次鏡頭算重複目擊還是單純巧合，馬上算給你看。",
+      "zh": "提奧多的便條寫，被跟蹤的機率超過五成就繞路。我先判斷這算重複目擊還是單次可疑，算完馬上告訴你。",
       "en_draft": "Teodor's rule is simple: above fifty per cent, you take the detour. Let me weigh this sighting and run the odds right now.",
       "en_final": "Teodor's note says to take the detour if the chance of a tail is above fifty per cent. Let me work out whether these are two sightings of the same man or just coincidence. I'll have the odds in a moment.",
       "voice_direction": "Calm resolve, bridging naturally into R3"
@@ -1267,7 +1281,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": null,
-      "zh": "前面就是分岔口。走港區閘口出海關路，十分鐘就到洗衣店安全屋；或者走舊城閘口繞進聖艾琳拱廊，從安布拉飯店後門穿過去，洗衣房那扇鎖壞了十年，我最熟，只是得多走三分鐘。",
+      "zh": "前面有兩條路，走港區閘口，沿著海關路 10 分鐘就能回到我們的安全屋，白鴿洗衣店。走舊城閘口要多三分鐘，從聖艾琳拱廊繞到安布拉飯店後門，我以前在那裡工作，洗衣房那扇門的鎖壞了 10 年都沒修。",
       "en_draft": "The split's just ahead. Harbour Gate down Customs Road gets me to the laundry safe house in ten minutes. Or Old Town Gate through St Irene's Arcade and the Ambra's back door. The laundry lock's been broken for ten years, I know every turn, though it adds three minutes.",
       "en_final": "The fork's just ahead. Harbour Gate and down Customs Road gets me to the laundry safe house in ten minutes. Or I can take Old Town Gate, cut through St Irene's Arcade and out through the Ambra Hotel's back entrance. The laundry's lock has been broken for ten years, and I know that place inside out, though it's three minutes longer.",
       "voice_direction": "Composed tactical briefing on the move"
@@ -1281,7 +1295,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": null,
-      "zh": "說實話，這雨下得鞋裡都進水了，我私心比較想走水邊那條近路。",
+      "zh": "說真的，我鞋子都進水了，我比較想走港區那條近的。",
       "en_draft": "Truth be told, my shoes are soaked through. I'd rather take the shorter road along the water.",
       "en_final": "To be honest, this rain's soaked right through my shoes. If it were up to me, I'd take the shorter route by the water.",
       "voice_direction": "Human tiredness showing slightly"
@@ -1295,7 +1309,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": "il_sp1_03_arcade_escape",
-      "zh": "過五成了？好，聽妳的，走飯店後門。多出來的三分鐘，我腳步快點補回來。",
+      "zh": "超過五成了？好，聽妳的，我走飯店後門，多出來的三分鐘我走快一點就好。",
       "en_draft": "Over fifty per cent? Right, your call, the hotel back door it is. I'll make up the three minutes.",
       "en_final": "Over fifty per cent? All right, I'll take your word for it, the hotel back entrance. I'll make up those three minutes on foot.",
       "voice_direction": "Trusts her judgment cleanly"
@@ -1309,7 +1323,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": "il_sp1_03_arcade_escape",
-      "zh": "雖然還沒過五成，但保險起見繞一下也好。走飯店後門吧，多三分鐘而已。",
+      "zh": "還沒過五成也要繞路？好吧，小心一點也好，我走飯店後門，才多三分鐘。",
       "en_draft": "Not quite fifty per cent, yet better safe than sorry. The hotel back door it is, only three extra minutes.",
       "en_final": "Not quite fifty per cent, but a little caution won't hurt. The hotel back entrance, then. It's only three extra minutes.",
       "voice_direction": "Appreciating her caution when S-classification gave 31.3%"
@@ -1323,7 +1337,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": null,
-      "zh": "樂意之至，那我就走港區閘口沿水邊回去。",
+      "zh": "好，那我走港區閘口，沿著海關路回去。",
       "en_draft": "With pleasure. Harbour Gate along the water it is.",
       "en_final": "With pleasure. I'll take Harbour Gate and follow the waterfront back.",
       "voice_direction": "Brisk, relieved to take the shorter road"
@@ -1337,7 +1351,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": null,
-      "zh": "交給我選？那就走水邊吧。",
+      "zh": "交給我選的話，那就走港區那條近的吧。",
       "en_draft": "Up to me? The waterfront, then.",
       "en_final": "You want me to choose? Then I'll take the waterfront.",
       "voice_direction": "Answered almost reflexively—first subtle foreshadowing of his habit"
@@ -1351,7 +1365,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": "il_sp1_03_arcade_escape",
-      "zh": "聖艾琳拱廊是私人產權，市政攝影機只拍到入口。進去以後我們就看不見了，全靠他自己注意身後。",
+      "zh": "聖艾琳拱廊是私人的地方，市政府的監視器只拍得到入口，他進去以後我們就看不到了，後面有沒有人要靠他自己注意。",
       "en_draft": "St Irene's Arcade is private property; city cameras stop at the archway. Once he's inside we're blind; it's all on his own eyes.",
       "en_final": "St Irene's Arcade is privately owned. The municipal cameras only cover the entrance. Once he goes inside, we lose sight of him. He'll have to watch his own back.",
       "voice_direction": "Quiet tension"
@@ -1365,7 +1379,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": "il_sp1_03_arcade_escape",
-      "zh": "進拱廊了。雨打在玻璃頂上聲音真響，整條長廊只有一個掃地的清潔工，這個鐘點倒少見。回頭看過了，身後沒人。",
+      "zh": "我進拱廊了，整條走廊只有一個清潔工在掃地。我回頭看過，後面沒有人。",
       "en_draft": "Inside the arcade. Rain's loud on the glass roof. Just a lone cleaner sweeping up, odd at this hour. Checked behind me; completely clear.",
       "en_final": "I'm in the arcade. The rain's deafening on the glass roof. There's only one cleaner sweeping the whole passage, an unusual sight at this hour. I've checked behind me. No one there.",
       "voice_direction": "Atmospheric calm under vaulted glass echoes"
@@ -1379,7 +1393,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": "il_sp1_03_arcade_escape",
-      "zh": "……居然還是同一條酒紅地毯。我離開三年了，連角落那塊磨薄的地方都沒換。放心，後面沒有人跟進來。",
+      "zh": "我到飯店裡面了，離開八年，地毯居然還是同一條，連角落磨薄的地方都沒換。放心，沒有人跟進來。",
       "en_draft": "...Still the same burgundy carpet. Three years since I left, and even the worn patch by the corner hasn't changed. Don't worry, nobody followed me in.",
       "en_final": "...The same burgundy carpet. Three years gone, and they haven't even replaced the worn patch in the corner. Don't worry. No one's come in after me.",
       "voice_direction": "Softened footsteps on carpet; a sudden tender ache of memory before snapping back to duty"
@@ -1393,7 +1407,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_03_arcade_escape",
-      "zh": "拱廊另一頭有間打烊的咖啡館，老闆以前是我常照應的老客人，備用鑰匙就藏在第三個花盆底下。我先進去避避雨、看看拿到什麼。",
+      "zh": "拱廊另一頭有一間咖啡館，已經打烊了，老闆是我以前的老客人，備用鑰匙藏在第三個花盆底下。我先進去躲雨，順便看看拿到了什麼。",
       "en_draft": "There's a shut café at the far end. The owner's an old client of mine, keeps a spare key under the third flowerpot. I'll duck inside out of the rain and see what we've got.",
       "en_final": "There's a café at the far end of the arcade. It's closed now; the owner used to be one of my regular guests. He keeps a spare key under the third flowerpot. I'll slip inside, get out of the rain, and see what we've found.",
       "voice_direction": "Warm, unhurried professionalism"
@@ -1407,7 +1421,7 @@
       "audio_fx": "room",
       "expression": "calm",
       "panel": "il_sp1_03_arcade_escape",
-      "zh": "老闆知道你曉得他把鑰匙藏在哪裡嗎？",
+      "zh": "老闆知道你知道鑰匙藏在哪裡嗎？",
       "en_draft": "Does the owner know you know where his spare key is?",
       "en_final": "Does the owner know you know where his spare key is?",
       "voice_direction": "Dryly amused curiosity"
@@ -1421,7 +1435,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_03_arcade_escape",
-      "zh": "這座城裡的老闆不知道的事可多了，小姐。這正是禮賓這份工作迷人的地方。",
+      "zh": "他不知道的事可多了，所以我才喜歡當禮賓。",
       "en_draft": "There's a great deal the owners in this city don't know, miss. That's half the charm of being a concierge.",
       "en_final": "There's a great deal the owners in this city don't know, miss. That's half the charm of being a concierge.",
       "voice_direction": "Light, suave wryness before the lock turns"
@@ -1435,7 +1449,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "門鎖好了。說起來，分析師，剛才這趟繞路多花了我三分鐘呢。",
+      "zh": "門鎖好了，剛才繞那一趟，多花了我三分鐘呢。",
       "en_draft": "Door's locked. You know, Analyst, that little detour cost me three whole minutes.",
       "en_final": "Door's locked. You know, Analyst, that detour of yours has cost me a full three minutes.",
       "voice_direction": "Gentle playful banter now that the immediate danger passed"
@@ -1449,7 +1463,7 @@
       "audio_fx": "room",
       "expression": "calm",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "三分鐘，把你被盯上的機率從過半壓到兩成七。",
+      "zh": "你兩次回頭都沒看到人，被跟蹤的機率本來超過一半，現在降到 27% 了。",
       "en_draft": "Three minutes brought your odds of being tailed down from over half to twenty-seven per cent.",
       "en_final": "Three minutes took the chance of you being tailed from above fifty per cent down to twenty-seven.",
       "voice_direction": "Warm subtle smile in her voice"
@@ -1463,7 +1477,7 @@
       "audio_fx": "room",
       "expression": "calm",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "三分鐘，把你被盯上的機率一路壓到只剩一成三。",
+      "zh": "你兩次回頭都沒看到人，被跟蹤的機率已經降到 13% 了。",
       "en_draft": "Three minutes brought your odds of being tailed all the way down to thirteen per cent.",
       "en_final": "Three minutes brought the chance of you being tailed all the way down to thirteen per cent.",
       "voice_direction": "Warm subtle smile in her voice (for S-branch final 12.9%)"
@@ -1477,7 +1491,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "聽起來像是筆挺划算的買賣？",
+      "zh": "那這三分鐘花得很划算。",
       "en_draft": "Sounds like we got a fair bargain, then?",
       "en_final": "Sounds like a rather good bargain, then?",
       "voice_direction": "Wry affection"
@@ -1485,7 +1499,7 @@
     {
       "id": "CH1_074",
       "scene": "SC1-07A_ARCADE",
-      "branch": "exit_arcade",
+      "branch": "retired_round2",
       "speaker": "VERA",
       "radio": false,
       "audio_fx": "room",
@@ -1505,7 +1519,7 @@
       "audio_fx": "room",
       "expression": "weary",
       "panel": null,
-      "zh": "不妙！海關路口攝影機拍到那個大個子又出現了！就在你身後不到 40 公尺，正快步追上來！",
+      "zh": "海關路口的監視器又拍到那個大個子了！他在奧斯卡後面不到 40 公尺，走得很快！",
       "en_draft": "Bad news! Customs Road camera caught the big man again! Less than forty metres behind you, closing fast!",
       "en_final": "Oh, that's not good. Customs Road camera shows the big fellow is back! Less than forty metres behind you, and he's gaining!",
       "voice_direction": "Sharp alarm"
@@ -1519,7 +1533,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": null,
-      "zh": "這條街光是這一段路燈就壞了三盞……市政府難道沒人管事嗎？太不像話了。",
+      "zh": "這條街的路燈壞了三盞，市政府都沒有人管嗎？",
       "en_draft": "Three street lamps out on this stretch alone... surely someone at the council is supposed to look after this. Dreadful service.",
       "en_final": "Three street lamps out on this stretch alone... Does no one at the council take responsibility for these things? Absolutely disgraceful.",
       "voice_direction": "Masking real fear by critiquing civic maintenance—classic Oscar"
@@ -1533,7 +1547,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": null,
-      "zh": "別回頭，聽我說：前面路口，11 號電車 30 秒後進站，只停 20 秒。你先跳上車，等我喊「現在」再立刻下車！",
+      "zh": "你別回頭，前面路口的 11 號電車 30 秒後進站，只停 20 秒，你先上車，我喊「現在」你就下車。",
       "en_draft": "Don't look back, listen to me. Number eleven tram hits the next corner in thirty seconds, stops for twenty. Jump on, and step back off the instant I say 'now'!",
       "en_final": "Don't look back. Listen to me. The number eleven tram will reach the junction in thirty seconds and stop for twenty. Get on first. Wait for me to say 'now', then get straight off!",
       "voice_direction": "Adrenaline-sharp, protective tactical command"
@@ -1547,7 +1561,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": null,
-      "zh": "妳對這座城市電車時刻的掌握，真是令人佩服得五體投地。我踩上踏板了！",
+      "zh": "妳連 11 號電車幾點來都知道？好，我上車了！",
       "en_draft": "Your grasp of this city's tram timetable is genuinely awe-inspiring. I'm on the step!",
       "en_final": "I must say, your command of this city's tram timetable is quite extraordinary. I'm on the step!",
       "voice_direction": "Quickening footsteps, breathless courtesy"
@@ -1575,7 +1589,7 @@
       "audio_fx": "room",
       "expression": "listening",
       "panel": null,
-      "zh": "甩掉了！他沒趕上車，停在路口打電話……現在轉身走出畫面了！",
+      "zh": "甩掉了！那個大個子也跟上車，車門一關就把他載走了！",
       "en_draft": "You shook him! He didn't make the doors. He's on the phone at the corner... just walked out of frame!",
       "en_final": "You've lost him! He missed the tram. He's stopped at the junction, making a call... and now he's turned and walked out of frame!",
       "voice_direction": "Huge exhale of relief"
@@ -1589,7 +1603,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": "il_sp1_03_arcade_escape",
-      "zh": "沒有人跟我下車。我從舊城巷子繞進聖艾琳拱廊、穿過安布拉後門……連那條舊酒紅地毯都還在。身後徹底乾淨了。",
+      "zh": "沒有人跟我下車，我繞舊城的巷子進了聖艾琳拱廊，又從安布拉飯店後門穿過去，後面都沒有人。",
       "en_draft": "Nobody got off with me. Cut through the Old Town lanes into St Irene's Arcade and the Ambra's back hall... even the old burgundy carpet's still here. Completely clear behind me.",
       "en_final": "No one got off with me. I cut through the Old Town lanes into St Irene's Arcade, then through the Ambra's back entrance... even the old burgundy carpet is still there. I'm quite clear now.",
       "voice_direction": "Catching his breath, a brief tender hush on the carpet"
@@ -1603,7 +1617,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "我進拱廊盡頭那間打烊咖啡館了。說來慚愧，分析師，我活到這把年紀，今晚居然搭了一班沒付車資的電車。",
+      "zh": "我進了拱廊盡頭的一間咖啡館，已經打烊了，老闆是我以前的老客人，我知道備用鑰匙放在哪裡。說來慚愧，我活到這把年紀，今晚第一次搭電車沒付錢。",
       "en_draft": "I'm inside the closed café at the end of the arcade. Rather embarrassing, Analyst: at my age, I've gone and ridden a tram without paying my fare.",
       "en_final": "I'm in the closed café at the far end of the arcade. I must confess, Analyst, I never thought I'd live to see the day I rode a tram without paying my fare.",
       "voice_direction": "Wryly scandalized gentlemanly charm"
@@ -1617,7 +1631,7 @@
       "audio_fx": "room",
       "expression": "calm",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "只搭了 20 秒，算公家請客，不用補票。",
+      "zh": "你只搭了 20 秒，就當作局裡請你的。",
       "en_draft": "Twenty seconds doesn't count. Put it on the agency tab.",
       "en_final": "It was only twenty seconds. Call it a public service. No need to pay.",
       "voice_direction": "Dry, warm amusement"
@@ -1631,7 +1645,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "那我可得記下來。",
+      "zh": "那下次我要坐久一點。",
       "en_draft": "I'll be sure to keep a note of that.",
       "en_final": "I'll be sure to make a note of that.",
       "voice_direction": "Gentle chuckle"
@@ -1645,7 +1659,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "好在最後還是摸對了口袋。",
+      "zh": "還好最後有摸對口袋。",
       "en_draft": "Thank goodness we got the right pocket in the end.",
       "en_final": "At least we got into the right pocket in the end.",
       "voice_direction": "Quietly spoken after the plaque clicks open under the bar lamp"
@@ -1659,7 +1673,7 @@
       "audio_fx": "radio",
       "expression": "listening",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "撬開了，夾層裡藏著一張很小的記憶卡。等我把背蓋翻過來看看……",
+      "zh": "撬開了，裡面有一張很小的記憶卡。等一下，背面好像刻了東西。",
       "en_draft": "Got it open. There's a tiny memory card sealed inside. Let me turn the lid over...",
       "en_final": "I've got it open. There's a tiny memory card sealed in the compartment. Let me turn the backplate over...",
       "voice_direction": "Intimate, close to mic in the quiet rain-lit café"
@@ -1673,7 +1687,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "……這徽記是一條經線穿過郵輪。子午線號。……是羅許的船。",
+      "zh": "……是一條線穿過一艘船，這是子午線號的船徽，羅許家的賭場郵輪。",
       "en_draft": "...A meridian line through an ocean liner. The Meridian. ...That's Roche's ship.",
       "en_final": "...The emblem is a meridian line running through an ocean liner. The Meridian. ...That's Roche's ship.",
       "voice_direction": "Two seconds of heavy rain silence first; his polished warmth drops into quiet gravity"
@@ -1687,7 +1701,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "對了，今晚忙到現在……還不知道妳叫什麼名字？",
+      "zh": "對了，忙到現在，我還不知道妳叫什麼名字。",
       "en_draft": "You know, after all this tonight... I still don't know your name.",
       "en_final": "By the way, after all that tonight... I don't believe I've asked your name.",
       "voice_direction": "Dropping all formality, quiet human warmth"
@@ -1701,7 +1715,7 @@
       "audio_fx": "room",
       "expression": "calm",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "艾達·柯倫。",
+      "zh": "我叫艾達・柯倫。",
       "en_draft": "Ada Coren.",
       "en_final": "Ada Coren.",
       "voice_direction": "Soft, sincere"
@@ -1715,7 +1729,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "謝謝妳，柯倫小姐。……那現在任務結束了，可以告訴我提奧多究竟怎麼了嗎？",
+      "zh": "謝謝妳，柯倫小姐，現在可以告訴我提奧多怎麼了嗎？",
       "en_draft": "Thank you, Miss Coren. ...Now that the job is done, will you tell me what really happened to Teodor?",
       "en_final": "Thank you, Miss Coren. ...Now that the job's done, will you tell me what happened to Teodor? The truth, if you please.",
       "voice_direction": "Tender, finally letting himself ask the question he held back all night"
@@ -1729,7 +1743,7 @@
       "audio_fx": "room",
       "expression": "weary",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "急性盲腸炎，救護車送得很快，醫生說不會有事。",
+      "zh": "他得了盲腸炎，救護車來得很快，救護員說應該沒什麼大礙。",
       "en_draft": "Burst appendix. The ambulance got him there fast; they said he'll be fine.",
       "en_final": "Acute appendicitis. The ambulance got him there quickly, and the doctors say he'll be all right.",
       "voice_direction": "Gentle, reassuring"
@@ -1743,7 +1757,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": "il_sp1_04_plaque_reveal",
-      "zh": "……那就好。這老傢伙，總是挑最刺激的時候嚇人。晚安，柯倫小姐。",
+      "zh": "……那就好，這老傢伙真會挑時間嚇人。晚安，柯倫小姐。",
       "en_draft": "...Thank heavens. The old fool always picks the worst nights to give me a fright. Goodnight, Miss Coren.",
       "en_final": "...Thank heavens. That old fool always chooses the most dramatic moment to give me a fright. Goodnight, Miss Coren.",
       "voice_direction": "Deep, genuine exhale of relief right before the Title Card fades in"
@@ -1757,7 +1771,7 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "這個是提奧多的安布拉馬克杯，他平常最寶貝，不給別人碰。不過今晚他一定不會介意，我先幫妳換個新杯子，明天寫上妳的名字。",
+      "zh": "艾達，這個馬克杯是提奧多的，他平常都不給別人碰。我先幫妳換一個新的，明天再幫妳寫上名字。",
       "en_draft": "That's Teodor's old Ambra mug; he's fiercely protective of it. Still, I don't think he'd mind tonight. Let me swap in a fresh one; I'll put your name on it tomorrow.",
       "en_final": "That's Teodor's Ambra mug. He's terribly protective of it; no one else is allowed to touch it. But I don't think he'll mind tonight. Let me get you a clean one. I'll put your name on it tomorrow.",
       "voice_direction": "Soft after-hours warmth, quiet gratitude"
@@ -1771,7 +1785,7 @@
       "audio_fx": "phone",
       "expression": null,
       "panel": null,
-      "zh": "艾達，剛才的經過米洛都跟我報備了。明天 7 點，2304 室簡報。",
+      "zh": "艾達，剛才的事米洛都跟我說了，明天七點在 2304 室開會。",
       "en_draft": "Ada. Milo briefed me on tonight. Tomorrow at seven, Room 2304.",
       "en_final": "Ada. Milo's given me the account of what happened tonight. Briefing tomorrow at seven. Room 2304.",
       "voice_direction": "Gruff, steady division chief over desk phone"
@@ -1799,7 +1813,7 @@
       "audio_fx": "phone",
       "expression": null,
       "panel": null,
-      "zh": "晚上。我們行動在晚上，簡報就在晚上。本來想叫妳今晚先別走，把記憶卡看一看……算了，妳今晚做得很好，回家休息吧。",
+      "zh": "是晚上七點，我們晚上行動，開會也在晚上。本來想叫妳先看完記憶卡再走，算了，妳今晚做得很好，先回去睡覺吧。",
       "en_draft": "Evening. Operations run at night, briefings run at night. I was going to ask you to stay on for the card... never mind. You handled tonight well. Go home and get some sleep.",
       "en_final": "In the evening. We conduct our operations at night; naturally, we hold our briefings at night. I was going to ask you to stay and deal with the memory card... No, never mind. You did good work tonight. Go home and get some rest.",
       "voice_direction": "Starts brusque, pauses, lets out a rare word of genuine approval before hanging up"
@@ -1813,7 +1827,7 @@
       "audio_fx": "room",
       "expression": null,
       "panel": null,
-      "zh": "欸艾達！妳回來要拿的外套還掛在椅背上呢！",
+      "zh": "欸艾達，妳不是回來拿外套的嗎，它還掛在椅背上耶！",
       "en_draft": "Hey, Ada! The coat you came back for is still on the chair!",
       "en_final": "Ada! The coat you came back for is still hanging over the chair!",
       "voice_direction": "Calling out with a grin just as the elevator doors shut"
@@ -1841,7 +1855,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": null,
-      "zh": "艾達，妳這手精準度，提奧多醒來可要嫉妒了。",
+      "zh": "柯倫小姐，提奧多要是知道妳今晚這麼準，一定會嫉妒。",
       "en_draft": "Ada, with precision like that, Teodor's going to be terribly jealous when he wakes up.",
       "en_final": "Ada, with precision like that, Teodor will be green with envy when he wakes up.",
       "voice_direction": "Warm, proud admiration (Grade A)"
@@ -1855,7 +1869,7 @@
       "audio_fx": "radio",
       "expression": "calm",
       "panel": null,
-      "zh": "下次咱們一開始就丟籌碼，其餘的配合無可挑剔。",
+      "zh": "柯倫小姐，我們第一次合作就平安收工，已經很好了。",
       "en_draft": "Next time we lead with the chip; everything else was impeccable.",
       "en_final": "Next time, let's start with the chip. Everything else was first-rate.",
       "voice_direction": "Courteous, encouraging partner warmth (Grade B)"
@@ -1869,7 +1883,7 @@
       "audio_fx": "radio",
       "expression": "weary",
       "panel": null,
-      "zh": "我平安回來了，籌碼牌也到手了。至於酒保的小費嘛，我們改天再聊。",
+      "zh": "籌碼牌拿到了，我也平安回來了，其他的下次再一起檢討吧。",
       "en_draft": "I'm back in one piece, and we have the plaque. As for the bartender's tips, we can laugh about those another time.",
       "en_final": "I'm back in one piece, and the plaque is safe. As for the bartender's tips... perhaps we can leave that story for another evening.",
       "voice_direction": "Affectionate, wry resilience (Grade C)"

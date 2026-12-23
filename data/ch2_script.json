@@ -24,7 +24,7 @@
     {
       "id": "CH2_001b", "scene": "SC2-00_OPENING", "branch": "main", "speaker": "VERA",
       "radio": false, "audio_fx": "room", "expression": null, "panel": "il_sp2_01_meridian_ship",
-      "zh": "那艘郵輪叫「子午線號」，目前正停在 9 號碼頭。昨晚賴納處長看過記憶卡後，連夜打電話要我們今晚 7 點在 2304 室開緊急簡報。",
+      "zh": "那艘郵輪叫「子午線號」，現在停在九號碼頭。賴納處長昨晚打電話來，要我們今晚七點在 2304 室開會。",
       "en_draft": "The ship is called The Meridian, currently moored at Pier 9. After checking the memory card last night, Director Rainer called and set an emergency briefing for 7 this evening in Room 2304.",
       "en_final": "The liner is called The Meridian, moored right now at Pier Nine. After checking the card last night, Director Rainer called an emergency briefing for seven tonight in Room 2304.",
       "voice_direction": "Steady, clear plot hook carrying directly from CH1's epilogue call"
@@ -200,7 +200,7 @@
     {
       "id": "CH2_B010", "scene": "SC2-02_CALL", "branch": "call_roche", "speaker": "OSCAR",
       "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
-      "zh": "認識，我以前在安布拉大飯店當禮賓，每天早上都要送報紙到他房間，送了 11 年。",
+      "zh": "認識，我以前在安布拉飯店當禮賓，每天早上都要送報紙到他房間，送了 11 年。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2 3.0-E zh from CH2_30E_Claude.md (creative director); EN blank; not recorded"
@@ -264,7 +264,7 @@
     {
       "id": "CH2_B015", "scene": "SC2-02_CALL", "branch": "desk_call", "speaker": "OSCAR",
       "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
-      "zh": "哈……我是在燙我的襯衫",
+      "zh": "哈……我是在燙我的襯衫。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
@@ -312,7 +312,7 @@
     {
       "id": "CH2_B021", "scene": "SC2-02_CALL", "branch": "desk_note", "speaker": "RAINER",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
-      "zh": "星期天派人去安布拉，等得到他嗎？",
+      "zh": "星期天派人去安布拉飯店，等得到他嗎？",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2 3.0-D zh trial read from CH2_Hands_Desk.html (creative director); EN blank, not recorded yet"
@@ -520,7 +520,7 @@
     {
       "id": "CH2_B039e", "scene": "SC2-04_WALL", "branch": "wall_invite", "speaker": "OSCAR",
       "radio": true, "audio_fx": "phone", "expression": "calm", "panel": null,
-      "zh": "我得先贏到藍廳去，跟能帶我進晚宴的人坐同一桌。",
+      "zh": "船上有一間藍廳，在大賭廳贏夠了錢才進得去，我得先贏到那裡，跟能帶我進晚宴的人坐同一桌。",
       "en_draft": "",
       "en_final": null,
       "voice_direction": "Round 2 3.0-E.1 continuity fix from AGENTS.md (creative director); EN blank; not recorded"
@@ -1200,7 +1200,7 @@
     {
       "id": "CH2_067", "scene": "SC2-06_R6_DONE", "branch": "main", "speaker": "MILO",
       "radio": false, "audio_fx": "room", "expression": "calm", "panel": null,
-      "zh": "畫出來了，只有「他在說謊」那一條整條都在紅線右邊耶。",
+      "zh": "畫出來了，只有「他在說謊」那一條整條都在紅線右邊耶！",
       "en_draft": "That chart makes it crystal clear! Only \"he's lying\" sits cleanly to the right of 1, while both \"nervous\" and \"gut\" cross the red line.",
       "en_final": "The chart makes it crystal clear. Only \"he's lying\" stays cleanly to the right of one, while both \"nervous\" and \"gut\" cross the red line.",
       "voice_direction": "Genuine excitement admiring the warm paper forest plot"
@@ -1440,7 +1440,7 @@
     {
       "id": "CH2_072", "scene": "SC2-07_DIE", "branch": "main", "speaker": "OSCAR",
       "radio": true, "audio_fx": "phone", "expression": "calm", "panel": "il_sp2_03_drawer_dice",
-      "zh": "我會順便接近北海承保人協會的范德堡夫人，她可能也是買家，在藍廳連續打了三個星期的牌，沒有一個晚上輸超過一次。",
+      "zh": "我會順便接近北海承保人協會的范德堡夫人，我以前的同事說她可能也是買家，在藍廳連續打了三個星期的牌，沒有一個晚上輸超過一次。",
       "en_draft": "And get close to Madame Vanderborg of the North Sea Underwriters. Three weeks in the Blue Room, never lost more than once a night. A very bored prospective buyer looking for amusement.",
       "en_final": "And get close to Madame Vanderborg of the North Sea Underwriters. Three weeks in the Blue Room, never lost more than once a night. A very bored buyer looking for something interesting.",
       "voice_direction": "Smooth briefing"
