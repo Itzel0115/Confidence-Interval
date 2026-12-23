@@ -195,7 +195,7 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
   const [stageW, setStageW] = useState(1280)
   const stageCtl = useAnimationControls()
   const stageRef = useRef<HTMLDivElement>(null)
-  const o3 = useOffice3D(mode === 'arrive')
+  const o3 = useOffice3D()
   const lockRef = useRef(false)
   const phoneAnsweredRef = useRef<(() => void) | null>(null)
   // 便條、對話紀錄或收尾文件彈窗開著時鎖定 WASD／E／點地面
@@ -506,7 +506,7 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
           {/* L1 室內實繪底圖（三扇拱窗具真透明 Alpha） */}
           <MediaImage path={ASSET.officeRoom} alt="2304 室" className="absolute inset-0 h-full w-full object-cover" fallback={<RoomPlaceholder lit={lit} />} />
           {/* 2.5D 畫面層：蓋在平面底圖上，畫房間、窗外、艾達與米洛；退回平面時整層不在 */}
-          <Office3DLayer view={o3} pos={vera} walking={walking} frame={frame} facing={facing} />
+          <Office3DLayer view={o3} pos={vera} walking={walking} frame={frame} facing={facing} look={nearest} />
           {lit && <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(55% 45% at 78% 62%, rgba(214,206,190,0.05), transparent 70%)' }} />}
           {/* L2 透視行走層：菱形熱點 */}
           {hotspots.map((h) => {

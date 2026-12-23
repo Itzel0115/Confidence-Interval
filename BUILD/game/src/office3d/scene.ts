@@ -28,6 +28,8 @@ export interface Pose {
   walking: boolean
   /** 走路格數（和平面版同一個計數，腳步聲跟得上） */
   frame: number
+  /** 停下來時面向哪裡（最近的熱點，原畫 px）；沒有就維持走過來的方向 */
+  look?: [number, number] | null
 }
 export interface SceneOptions {
   urls: Record<'room' | 'city' | 'ada' | 'adaN' | 'milo' | 'miloN', string>
@@ -233,6 +235,7 @@ export async function createOfficeScene(canvas: HTMLCanvasElement, o: SceneOptio
   let flash = 0
   let flashIn = 6 + Math.random() * 6
   let last: { sx: number; sy: number } | null = null
+  let idle = 0
   let sector = o.facing === 1 ? 2 : -2
   let stand = standAt(0, 0)
   let pull = 0
@@ -252,6 +255,8 @@ export async function createOfficeScene(canvas: HTMLCanvasElement, o: SceneOptio
         last = { sx: p.sx, sy: p.sy }
       }
     } else last = { sx: p.sx, sy: p.sy }
+    idle = p.walking ? 0 : idle + dt
+    if (idle > 0.12 && p.look) sector = sectorOf(headingOf(p.look[0] - p.sx, p.look[1] - p.sy), sector)
     if (held?.sector !== undefined) sector = held.sector
     stand = standAt(p.sx, p.sy)
     pull = pullAt(stand)

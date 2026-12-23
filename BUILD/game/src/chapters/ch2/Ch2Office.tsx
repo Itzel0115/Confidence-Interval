@@ -13,6 +13,8 @@ import { ABORT, Seq, useEngine, useSequence } from '../../engine'
 import type { Ch2State } from '../../engine'
 import { CitySkyline, H, RainCanvas, RoomPlaceholder, VeraSprite, W, Y_BOTTOM, Y_TOP, dist, nearestWalkable, planPath, walkable } from '../../phases/Office25D'
 import type { P } from '../../phases/Office25D'
+import { Office3DLayer, useOffice3D } from '../../office3d/OfficeLayer'
+import type { Decal } from '../../office3d/scene'
 import { BriefDesk } from './BriefDesk'
 import { HarbourBoard } from './HarbourBoard'
 import { DeskHud, preloadDeskArt } from './DeskStage'
@@ -33,6 +35,12 @@ interface Hotspot {
 }
 
 type Modal = null
+/** 情報牆的三顆圖釘在 2.5D 場景裡的位置（原畫 px，和下面 wall-pins 那一層同一處） */
+const PINS: Decal[] = [
+  [840, 0],
+  [926, -3],
+  [1012, 1.5],
+].map(([x, dy]) => ({ x, y: 526 + dy, w: 10, h: 10, color: '#7A2926', opacity: 0.85, round: true }))
 /** 第一段的第一人稱畫面（room＝2.5D 辦公室；Review＝做完之後回來重看） */
 type Stage = 'room' | 'desk' | 'wall' | 'deskReview' | 'wallReview'
 const GREET = ['CH2_002b', 'CH2_002c', 'CH2_002d']
@@ -59,6 +67,7 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
   const pendingRef = useRef<string | null>(null)
   const keys = useRef(new Set<string>())
   const stageRef = useRef<HTMLDivElement>(null)
+  const o3 = useOffice3D()
   const stageCtl = useAnimationControls()
   const lockRef = useRef(false)
   const busyRef = useRef(false)
@@ -463,12 +472,13 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
           <div className="absolute inset-0" style={{ transform: `translateX(${parallax}px)` }}>
             <MediaImage path={ASSET.officeCity} alt="窗外雨夜城市" className="absolute -left-[2%] top-0 h-[24%] w-[104%] object-cover" fallback={<CitySkyline />} />
           </div>
-          <RainCanvas />
+          {!o3.live && <RainCanvas />}
           <MediaImage path={ASSET.officeRoom} alt="2304 室" className="absolute inset-0 h-full w-full object-cover" fallback={<RoomPlaceholder lit />} />
+          <Office3DLayer view={o3} pos={vera} walking={walking} frame={frame} facing={facing} look={nearest} decals={mode === 'brief' && ch2.desk.pinned ? PINS : undefined} paused={!roomHud} />
           <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(40% 32% at 49% 78%, rgba(214,190,150,0.07), transparent 70%)' }} />
           {/* 情報牆已釘上的照片：只留低調的小圖釘，不在牆面畫突兀的白矩形 */}
           {mode === 'brief' && ch2.desk.pinned && (
-            <div className="pointer-events-none absolute flex justify-between" style={{ left: '43.5%', top: '48.2%', width: '9.5%', zIndex: 300 }} data-testid="wall-pins">
+            <div className="pointer-events-none absolute flex justify-between" style={{ left: '43.5%', top: '48.2%', width: '9.5%', zIndex: 300, opacity: o3.live ? 0 : undefined }} data-testid="wall-pins">
               {[0, 1, 2].map((i) => (
                 <span
                   key={i}
@@ -513,8 +523,8 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
               </div>
             )
           })}
-          {mode === 'brief' && <OfficeNpc kind="rainer" stageW={stageW} glow={nextId === 'desk'} onTalk={() => walkTo(NPC_SPOT.rainer.approach, 'desk')} />}
-          <OfficeNpc kind="milo" stageW={stageW} onTalk={() => walkTo(NPC_SPOT.milo.approach, 'milo')} />
+          {mode === 'brief' && <OfficeNpc kind="rainer" stageW={stageW} in3d={o3.live} glow={nextId === 'desk'} onTalk={() => walkTo(NPC_SPOT.rainer.approach, 'desk')} />}
+          <OfficeNpc kind="milo" stageW={stageW} in3d={o3.live} onTalk={() => walkTo(NPC_SPOT.milo.approach, 'milo')} />
           <div
             className="absolute"
             style={{
@@ -523,6 +533,7 @@ export function Ch2Office({ mode }: { mode: 'brief' | 'notebook' }) {
               transform: `translate(-50%, -94%) scale(${scale})`,
               transformOrigin: '50% 94%',
               zIndex: Math.round(vera.y),
+              opacity: o3.live ? 0 : undefined,
             }}
             data-testid="vera"
           >

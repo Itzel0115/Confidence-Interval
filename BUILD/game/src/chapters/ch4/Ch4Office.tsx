@@ -15,6 +15,7 @@ import { ABORT, Seq, useEngine } from '../../engine'
 import type { Ch4State } from '../../engine'
 import { CitySkyline, H, RainCanvas, RoomPlaceholder, VeraSprite, W, Y_BOTTOM, Y_TOP, dist, nearestWalkable, planPath, walkable } from '../../phases/Office25D'
 import type { P } from '../../phases/Office25D'
+import { Office3DLayer, useOffice3D } from '../../office3d/OfficeLayer'
 import { AaltoFile, DOC15, FILE_SRC, PAPER } from './AaltoFile'
 import { Ch4BriefDesk, DeskSubtitles } from './Ch4BriefDesk'
 import { deskBeats, deskGoal } from './briefFlow'
@@ -50,6 +51,7 @@ export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
   const pendingRef = useRef<string | null>(null)
   const keys = useRef(new Set<string>())
   const stageRef = useRef<HTMLDivElement>(null)
+  const o3 = useOffice3D()
   const lockRef = useRef(false)
   const busyRef = useRef(false)
   const [info, setInfo] = useState<string | null>(null)
@@ -318,8 +320,9 @@ export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
           <div className="absolute inset-0" style={{ transform: `translateX(${parallax}px)` }}>
             <MediaImage path={ASSET.officeCity} alt="窗外雨夜城市" className="absolute -left-[2%] top-0 h-[24%] w-[104%] object-cover" fallback={<CitySkyline />} />
           </div>
-          <RainCanvas />
+          {!o3.live && <RainCanvas />}
           <MediaImage path={ASSET.officeRoom} alt="2304 室" className="absolute inset-0 h-full w-full object-cover" fallback={<RoomPlaceholder lit={!dim} />} />
+          <Office3DLayer view={o3} pos={vera} walking={walking} frame={frame} facing={facing} look={nearest} dim={dim} paused={desk.open} />
           {dim && (
             <div
               className="pointer-events-none absolute inset-0"
@@ -349,11 +352,11 @@ export function Ch4Office({ mode }: { mode: 'brief' | 'epilogue' }) {
           })}
           <div style={{ opacity: dim ? 0.8 : 1 }}>
             {/* 進門那一段米洛不能點（只有簡報桌可以點）；23:10 之後照舊 */}
-            <OfficeNpc kind="milo" stageW={stageW} onTalk={() => mode === 'epilogue' && walkTo(NPC_SPOT.milo.approach, 'milo')} />
+            <OfficeNpc kind="milo" stageW={stageW} in3d={o3.live} onTalk={() => mode === 'epilogue' && walkTo(NPC_SPOT.milo.approach, 'milo')} />
           </div>
           <div
             className="absolute"
-            style={{ left: `${(vera.x / W) * 100}%`, top: `${(vera.y / H) * 100}%`, transform: `translate(-50%, -94%) scale(${scale})`, transformOrigin: '50% 94%', zIndex: Math.round(vera.y) }}
+            style={{ left: `${(vera.x / W) * 100}%`, top: `${(vera.y / H) * 100}%`, transform: `translate(-50%, -94%) scale(${scale})`, transformOrigin: '50% 94%', zIndex: Math.round(vera.y), opacity: o3.live ? 0 : undefined }}
             data-testid="vera"
           >
             <div className="pointer-events-none absolute left-1/2 h-[8px] w-[46%] -translate-x-1/2 rounded-[50%] bg-[#0B1117]/70 blur-[3px]" style={{ top: 'calc(94% - 4px)' }} />

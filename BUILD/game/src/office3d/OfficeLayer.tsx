@@ -32,11 +32,11 @@ const SAMPLE = 45
 const HOPELESS_MS = 120
 const QUICK = 12
 
-export function Office3DLayer({ view, pos, walking, frame, facing, dim = false, decals = NONE, paused = false }: { view: Office3D; pos: { x: number; y: number }; walking: boolean; frame: number; facing: 1 | -1; dim?: boolean; decals?: Decal[]; paused?: boolean }) {
+export function Office3DLayer({ view, pos, walking, frame, facing, look = null, dim = false, decals = NONE, paused = false }: { view: Office3D; pos: { x: number; y: number }; walking: boolean; frame: number; facing: 1 | -1; look?: { id: string; at: { x: number; y: number } } | null; dim?: boolean; decals?: Decal[]; paused?: boolean }) {
   const { want, forced, live, setLive } = view
   const boxRef = useRef<HTMLDivElement>(null)
-  const now = useRef({ pos, walking, frame, paused, facing })
-  now.current = { pos, walking, frame, paused, facing }
+  const now = useRef({ pos, walking, frame, paused, facing, look })
+  now.current = { pos, walking, frame, paused, facing, look }
   const urls = useMemo(() => Object.entries(URLS), [])
   const [scene, setScene] = useState<OfficeScene | null>(null)
 
@@ -99,6 +99,7 @@ export function Office3DLayer({ view, pos, walking, frame, facing, dim = false, 
 
       let last = performance.now()
       let first = true
+      let drawn: { x: number; y: number } | null = null
       let times: number[] = []
       const loop = () => {
         raf = 0
@@ -107,10 +108,14 @@ export function Office3DLayer({ view, pos, walking, frame, facing, dim = false, 
         const ms = t - last
         last = t
         const c = now.current
-        if (!c.paused || first) {
+        // 暫停時至少把最後的位置畫完，免得停在走到一半的那一格
+        if (!c.paused || c.pos !== drawn) {
+          drawn = c.pos
           const [sx, sy] = toScreen(c.pos)
           try {
-            s.render(Math.min(0.1, ms / 1000), { sx, sy, walking: c.walking, frame: c.frame })
+            // 停在熱點旁就面向它；米洛的標記在頭頂，改看他站的地方
+            const at = c.look && (c.look.id === 'milo' ? NPC_SPOT.milo.at : c.look.at)
+            s.render(Math.min(0.1, ms / 1000), { sx, sy, walking: c.walking, frame: c.frame, look: at && toScreen(at) })
           } catch (e) {
             fail(e instanceof Error ? e.message : 'render')
             return

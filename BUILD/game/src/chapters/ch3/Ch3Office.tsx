@@ -12,6 +12,8 @@ import { ABORT, Seq, useEngine } from '../../engine'
 import type { Ch3State } from '../../engine'
 import { CitySkyline, H, RainCanvas, RoomPlaceholder, VeraSprite, W, Y_BOTTOM, Y_TOP, dist, nearestWalkable, planPath, walkable } from '../../phases/Office25D'
 import type { P } from '../../phases/Office25D'
+import { Office3DLayer, useOffice3D } from '../../office3d/OfficeLayer'
+import type { Decal } from '../../office3d/scene'
 
 interface Hotspot {
   id: 'milo' | 'wall' | 'screen' | 'coffee' | 'elevator'
@@ -21,6 +23,9 @@ interface Hotspot {
   locked?: boolean
   urgent?: boolean
 }
+
+/** 情報牆上的邀請卡在 2.5D 場景裡的位置（原畫 px，和下面 wall-invite 那一層同一處） */
+const INVITE: Decal[] = [{ x: 933, y: 546.5, w: 46, h: 34.5, rot: -4, color: '#E8E0CF', opacity: 0.8 }]
 
 export function Ch3Office() {
   const eng = useEngine()
@@ -41,6 +46,7 @@ export function Ch3Office() {
   const pendingRef = useRef<string | null>(null)
   const keys = useRef(new Set<string>())
   const stageRef = useRef<HTMLDivElement>(null)
+  const o3 = useOffice3D()
   const lockRef = useRef(false)
   const busyRef = useRef(false)
   const [info, setInfo] = useState<string | null>(null)
@@ -301,15 +307,16 @@ export function Ch3Office() {
           <div className="absolute inset-0" style={{ transform: `translateX(${parallax}px)` }}>
             <MediaImage path={ASSET.officeCity} alt="窗外雨夜城市" className="absolute -left-[2%] top-0 h-[24%] w-[104%] object-cover" fallback={<CitySkyline />} />
           </div>
-          <RainCanvas />
+          {!o3.live && <RainCanvas />}
           <MediaImage path={ASSET.officeRoom} alt="2304 室" className="absolute inset-0 h-full w-full object-cover" fallback={<RoomPlaceholder lit={false} />} />
+          <Office3DLayer view={o3} pos={vera} walking={walking} frame={frame} facing={facing} look={nearest} decals={INVITE} dim />
           {/* 燈光壓暗一半：只留工作站與技術台的檯燈 */}
           <div
             className="pointer-events-none absolute inset-0"
             style={{ background: 'radial-gradient(18% 16% at 51% 30%, rgba(214,190,150,0.10), transparent 70%), radial-gradient(14% 14% at 82% 50%, rgba(214,190,150,0.08), transparent 70%), rgba(6,10,14,0.5)', zIndex: 2 }}
           />
           {/* 情報牆新釘的卡片 */}
-          <div className="pointer-events-none absolute" style={{ left: '47.4%', top: '49%', width: '2.4%', height: '3.2%', background: '#E8E0CF', opacity: 0.8, transform: 'rotate(-4deg)', zIndex: 300 }} data-testid="wall-invite" />
+          <div className="pointer-events-none absolute" style={{ left: '47.4%', top: '49%', width: '2.4%', height: '3.2%', background: '#E8E0CF', opacity: o3.live ? 0 : 0.8, transform: 'rotate(-4deg)', zIndex: 300 }} data-testid="wall-invite" />
           {hotspots.map((h) => {
             const near = nearest?.id === h.id
             return (
@@ -332,7 +339,7 @@ export function Ch3Office() {
             )
           })}
           <div style={{ opacity: 0.78 }}>
-            <OfficeNpc kind="milo" stageW={stageW} onTalk={() => walkTo(NPC_SPOT.milo.approach, 'milo')} />
+            <OfficeNpc kind="milo" stageW={stageW} in3d={o3.live} onTalk={() => walkTo(NPC_SPOT.milo.approach, 'milo')} />
           </div>
           {/* 米洛打盹：慢慢浮起的 z */}
           {!milo && (
@@ -347,7 +354,7 @@ export function Ch3Office() {
           )}
           <div
             className="absolute"
-            style={{ left: `${(vera.x / W) * 100}%`, top: `${(vera.y / H) * 100}%`, transform: `translate(-50%, -94%) scale(${scale})`, transformOrigin: '50% 94%', zIndex: Math.round(vera.y) }}
+            style={{ left: `${(vera.x / W) * 100}%`, top: `${(vera.y / H) * 100}%`, transform: `translate(-50%, -94%) scale(${scale})`, transformOrigin: '50% 94%', zIndex: Math.round(vera.y), opacity: o3.live ? 0 : undefined }}
             data-testid="vera"
           >
             <div className="pointer-events-none absolute left-1/2 h-[8px] w-[46%] -translate-x-1/2 rounded-[50%] bg-[#0B1117]/70 blur-[3px]" style={{ top: 'calc(94% - 4px)' }} />
