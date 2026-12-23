@@ -3,7 +3,7 @@
 驗的是玩家在畫面上看到、算出、匯出的數字，補 `verify.py`（驗模型）沒蓋到的部分。只讀遊戲原始碼，不改遊戲。需要 Node、`BUILD/game/node_modules`（用裡面的 esbuild）、R、Python 3。輸出資料夾請放 repo 外。
 
 ```bash
-cd BUILD/qa/night_verify; export LC_ALL=C.utf8; O=/tmp/night
+cd BUILD/qa/frontend_verify; export LC_ALL=C.utf8; O=/tmp/fv
 bash run_t1.sh $O/t1                                   # 工作 1：89 個題目變體、全部積木組合，rmini 對真 R
 node bundle.mjs t1_probe.ts $O/probe && Rscript --vanilla r_exec.R $O/probe/programs.txt $O/probe/pre $O/probe/r_out.txt && python3 compare.py $O/probe   # rmini 語意探針（probes.txt）
 Rscript --vanilla t1_story.R ../../stats_r              # 台詞裡寫死的數字

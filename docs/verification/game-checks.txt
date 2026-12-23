@@ -1,5 +1,5 @@
 
-> confidence-interval-meridian@1.0.0 check
+> confidence-interval-meridian@1.1.0 check
 > node scripts/run-checks.mjs
 
   ok    ch1 換位：兩道指令對同一班車，位置不同
@@ -157,7 +157,7 @@
   ok    ch6 全章 6：場六骰子真的隨機，200 局三個門與五種下船方式都出現；?ch6r3= 照用；前門、補給門被攔就是夫人的小艇  (三個門、五種下船方式都走得到)
   ok    ch6 全章 7：畫面上的字和台詞不再出現停用的字（CH6_021D 的「薩賓娜・海爾」是台詞，例外）；本章字不小於 12px  (18 個檔、190 句台詞)
   ok    ch6 全章 8：ci_ch6_flags 欄位不變；沒有前面章節的存檔、或只有舊存檔，都能直接開始  (12 個欄位不變)
-  ok    ch6 修正 1-9：portraits/ 不得有 bust_{oscar,teodor,fink}_calm.png；第 5 節八張新圖都在且登錄於 media_manifest.json  (8 張新圖到位，3 個禁用檔名均不存在)
+  ok    ch6 修正 1-9：portraits/ 不得有 bust_{oscar,teodor,fink}_calm（png、webp 都算）；第 5 節八張新圖都在且登錄於 media_manifest.json  (8 張新圖到位，3 個禁用檔名均不存在)
   ok    ch6 修正 1-10：Act6E.tsx 沒有程式畫的六邊形骰子，改用立體二十面骰與 A159 空手  (無六邊形骰子，已接 Die3D＋A159＋直接互動)
   ok    ch6 精修 2-11：A162–A168 七張晨光與片尾新圖到位、正式 Logo 與製作名單接線、晨光無雨夜濾鏡、總結算橫幅與重看片尾  (7 張新圖、晨光尾聲、電影式片尾、正式 Logo、製作名單與總結算全數到位)
   ok    ch6 精修 3-12：第三輪 11 項回饋與全六章音效核心驗證（失控值、簽名頁、傾斜幕、R3 參考卡、海爾正臉、02:14 船景、七天後、筆記本、首頁）  (第三輪 11 項回饋＋14 項沉浸音效核心檢查全數通過)

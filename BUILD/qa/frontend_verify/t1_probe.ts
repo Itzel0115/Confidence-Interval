@@ -5,7 +5,7 @@ import { Interp } from '@game/rlab/rmini'
 import { runEchoed } from '@game/rlab/judge'
 import { flat } from './common'
 export async function main(ctx: any) {
-  const L = ctx.read('qa/night_verify/probes.txt').split('\n').filter((l: string) => l.trim())
+  const L = ctx.read('qa/frontend_verify/probes.txt').split('\n').filter((l: string) => l.trim())
   mkdirSync(join(ctx.out, 'pre'), { recursive: true })
   writeFileSync(join(ctx.out, 'pre', 'p0.R'), 'z0 <- 0\n')
   const js: any[] = [], prog: string[] = []

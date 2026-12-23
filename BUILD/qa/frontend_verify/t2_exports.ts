@@ -26,7 +26,7 @@ import * as c6 from '@game/chapters/ch6/tasks'
 import * as core6 from '@game/chapters/ch6/core'
 import { loadTruths } from './common'
 
-const META = { mode: 'blocks' as const, when: '（夜間驗證，AI 產生）' }
+const META = { mode: 'blocks' as const, when: '（補充驗證，AI 產生）' }
 export async function main(ctx: any) {
   loadTruths(ctx)
   mkdirSync(ctx.out, { recursive: true })
@@ -152,7 +152,7 @@ export async function main(ctx: any) {
     const f = inv.blueFacts(rp.data.blue)
     const cs = inv.evidenceCards(sp5(), f.strength, true, origin === 'demo-fallback')
     for (const t of [c5.taskR1(rows), c5.taskR2(rows), c5.taskR3(), c5.taskR4(rp as any), c5.taskR5(inv.tableOutcome(cs[cards[0]], cs[cards[1]])), c5.taskR5b(), c5.taskR6()]) s.task(t)
-    save(name, buildSp5Script(s.log, { ...META, overall: 'A', blueNote: '（夜間驗證：示範喊注）' }), s, note)
+    save(name, buildSp5Script(s.log, { ...META, overall: 'A', blueNote: '（補充驗證：示範喊注）' }), s, note)
   }
   ch5('ch5_a_全表_來源不同.R', '600 列；藍廳＋改名單兩張來源不同', 600, DEMO_SEQS[0], 'player', [0, 2])
   ch5('ch5_b_133列_同來源_無紀錄.R', '133 列（題目改用前 200 列）；沒有第三章紀錄（訓練牌局）；同來源兩張', 133, DEMO_SEQS[0], 'demo-fallback', [1, 3])

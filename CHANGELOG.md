@@ -9,8 +9,8 @@
   - 英文字幕尚未對過新版中文，設定裡的開關先收起。
 - 186 張圖片改用 WebP，像素尺寸不變，遊戲素材由 283 MB 降到 43 MB。
 - 加入六首配樂，由程式即時合成，沒有使用外部音檔。設定裡可切回原版或關閉。
-- 補充驗算腳本：第三、四章的[模擬驗證](docs/verification/simulations.md)，以及[前端題目與匯出腳本的比對](BUILD/qa/night_verify/README.md)。遊戲檢查增為 {{CHECK_COUNT}} 項。
-- 第一、二章台詞精修（由 night/dialogue 併入後補數字）。
+- 補充驗算腳本：第三、四章的[模擬驗證](docs/verification/simulations.md)，以及[前端題目與匯出腳本的比對](BUILD/qa/frontend_verify/README.md)。遊戲檢查增為 172 項。
+- 第一、二章台詞精修：照製作人逐句批改的定稿，第一章改 110 句（含新增 1 句、停播 1 句），第二章改 6 句，選項、便條、路線圖與結算引言同步更新。
 - 公開台詞修稿的 [skill](docs/development/skill/confidence-interval-dialogue/SKILL.md)，更新第二、三章統計說明與 Linux 重現步驟。
 
 ## v1.0.0 · 2026-12-20
