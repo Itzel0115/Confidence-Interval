@@ -54,7 +54,8 @@ export function taskR1(alloc: Alloc = emptyAlloc()): RTask {
         'short <- 1 + sum(odds) + odds[5] * sum(odds[2:4])',
         'crash_mine <- 1 - prod(1 - p_mine) * short',
         'dmg_mine <- sum(guests$w * p_mine)',
-        'round(c(拍賣垮掉 = crash_mine, 平均失控值 = dmg_mine), 4)',
+        '# 依序是：拍賣垮掉的機會、平均失控值',
+        'round(c(crash_mine, dmg_mine), 4)',
       ].join('\n')
     : ''
   const pk = [3, 4, 5].map((n) => 1 - [0, 1, 2].reduce((s, k) => s + binom(k, n), 0))
@@ -378,7 +379,7 @@ export function taskR5(h: Habit): RTask {
       `${lk} <- ${rv(lik)}   # 聽到「去 ${zone} 區」：那條路走到底在 ${zone} 區，才會聽到這句`,
     ].join('\n'),
     template:
-      `# 加一平滑：次數很少時，別讓 5/6 直接變成「每一次」\ntheta <- (habit_k + ⟦a⟧) / (habit_n + 2)\nscore_1A <- theta[1] * theta[2] * theta[3]\nscore_1B <- theta[1] * (1 - theta[2]) * (1 - theta[3])\nscore_1C <- (1 - theta[1]) * (1 - theta[2]) * (1 - theta[3])\n# 聽到她派人去的那一區以後：事前乘上「會聽到這句」的機會，再除以總和\npost_r1 <- (prior_r1 * ${lk}) / ⟦z⟧\nround(theta, 3)\nround(c(score_1A, score_1B, score_1C), 3)\nround(post_r1, 3)`,
+      `# 加一平滑：次數很少時，別讓 5/5 直接變成「每一次」\ntheta <- (habit_k + ⟦a⟧) / (habit_n + 2)\nscore_1A <- theta[1] * theta[2] * theta[3]\nscore_1B <- theta[1] * (1 - theta[2]) * (1 - theta[3])\nscore_1C <- (1 - theta[1]) * (1 - theta[2]) * (1 - theta[3])\n# 聽到她派人去的那一區以後：事前乘上「會聽到這句」的機會，再除以總和\npost_r1 <- (prior_r1 * ${lk}) / ⟦z⟧\nround(theta, 3)\nround(c(score_1A, score_1B, score_1C), 3)\nround(post_r1, 3)`,
     blanks: [
       {
         id: 'a',

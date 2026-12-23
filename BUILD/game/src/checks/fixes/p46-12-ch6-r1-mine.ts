@@ -22,6 +22,9 @@ export default [
         const it = new Interp(new Map(ch6Env()))
         it.run(t.setup ?? '')
         it.run(fillTemplate(t.template, answers(t)))
+        // 匯出的 .R 在非 UTF-8 語系也要能跑：中文只能出現在註解與字串裡
+        const bare = fillTemplate(t.template, answers(t)).split('\n').map((l) => l.replace(/"[^"]*"|'[^']*'/g, '').replace(/#.*$/, '')).join('\n')
+        must(!/[^\x00-\x7F]/.test(bare), `程式本體有非 ASCII 字元：${JSON.stringify(a)}`)
         const got = numValue(it.env.get('crash_mine'))
         if (left === TOKENS || JSON.stringify(a) === JSON.stringify(REF_ALLOC)) {
           same(got, null, '沒排或跟題目同一種就不另外算')
