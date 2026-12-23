@@ -1,4 +1,4 @@
-# 前端數值驗證（夜間，AI 執行）
+# 前端數值驗證（AI 執行）
 
 驗的是玩家在畫面上看到、算出、匯出的數字，補 `verify.py`（驗模型）沒蓋到的部分。只讀遊戲原始碼，不改遊戲。需要 Node、`BUILD/game/node_modules`（用裡面的 esbuild）、R、Python 3。輸出資料夾請放 repo 外。
 

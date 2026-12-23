@@ -8,7 +8,7 @@
 | 場景 | [第一章](../../BUILD/game/src/phases) · [後續章節](../../BUILD/game/src/chapters) | 管理任務、選擇、通訊與結算 |
 | 共用介面 | [工作站](../../BUILD/game/src/components/WorkstationShell.tsx) · [人物筆記](../../BUILD/game/src/components/AdaNotebook.tsx) | 管理面板配置與依章節解鎖的資料 |
 | 終端 | [直譯器](../../BUILD/game/src/rlab/rmini.ts) · [作答檢查](../../BUILD/game/src/rlab/judge.ts) | 在瀏覽器內執行支援的 R 語法與檢查結果 |
-| 音效 | [AudioManager](../../BUILD/game/src/audio/AudioManager.ts) | 環境聲、操作聲與片尾音樂 |
+| 音效 | [AudioManager](../../BUILD/game/src/audio/AudioManager.ts) · [配樂](../../BUILD/game/src/audio/music) | 環境聲、操作聲、各場景配樂與片尾音樂 |
 | 數據 | [data](../../BUILD/game/public/data) | 隨靜態站發佈的劇本、章節輸入與參考值 |
 
 ## 跨章資料

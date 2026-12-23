@@ -8,7 +8,7 @@
 
 [**▶ 線上遊玩**](https://itzel0115.github.io/Confidence-Interval/)　 · 　[25 秒實機畫面預覽](docs/game/preview.mp4)　 · 　[開發文件](docs/development/AI_WORKFLOW.md)　 · 　[版本紀錄](CHANGELOG.md)
 
-![v1.0.0](https://img.shields.io/badge/version-1.0.0-8b3531?style=flat-square) ![Web](https://img.shields.io/badge/Web-繁體中文-263c4b?style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-React-315d73?style=flat-square) ![Statistics](https://img.shields.io/badge/Python-Base_R-386557?style=flat-square)
+![v1.1.0](https://img.shields.io/badge/version-1.1.0-8b3531?style=flat-square) ![Web](https://img.shields.io/badge/Web-繁體中文-263c4b?style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-React-315d73?style=flat-square) ![Statistics](https://img.shields.io/badge/Python-Base_R-386557?style=flat-square)
 
 [遊戲玩法](#gameplay)　·　[人物](#cast)　·　[章節](#chapters)　·　[統計分析](#statistics)　·　[驗證](#verification)　·　[AI 協作](#production)　·　[美術](#art)　·　[本機執行](#start)
 
@@ -170,13 +170,15 @@ round(100 * c(dry = p_dry, rain = p_rain), 2)
 
 遊戲使用合成資料。瀏覽器裡的 [R 直譯器](BUILD/game/src/rlab/rmini.ts)以 TypeScript 實作，支援任務所需的語法。章末可匯出本局的 `.R` 腳本，在完整的 Base R 環境重跑。
 
-| v1.0.0 驗證紀錄 | 結果 | 範圍 |
+| v1.1.0 驗證紀錄 | 結果 | 範圍 |
 |---|---:|---|
-| [遊戲檢查](docs/verification/game-checks.txt) | 172 項通過 | 任務、對話分支、評價與互動規則 |
+| [遊戲檢查](docs/verification/game-checks.txt) | {{CHECK_COUNT}} 項通過 | 任務、對話分支、評價與互動規則 |
 | [Python 單元測試](BUILD/stats_py) | 255 項通過 | 六章統計模型與情境 |
 | [Python 與 Base R 交叉比對](docs/verification/statistics.txt) | 5,454 列通過 | 固定輸入下，最大絕對誤差為 4.547 × 10⁻¹³ |
 
-第三、五章有些題目會隨每局牌面改變，尚未全部納入逐列比對。兩套程式算出相同的數值，也要另外檢查模型假設。例如第一章若把同源線索算兩次，兩套程式可能一起高估證據。
+第三、五章有些題目會隨每局牌面改變，不在上面的逐列比對裡。2026-12-22 另用隨機牌局比對遊戲與獨立算法，這兩章的題目每題至少 1,000 個狀態，結果一致。
+
+兩套程式算出相同的數值，也要另外檢查模型假設。第一章的舊稿把兩條相依線索當成獨立，將 A 的機率寫成 0.004。這個錯是製作人在統計審查的討論中抓到的，再請 AI 改用聯合機率，修正後約 0.042。
 
 **第一章試玩**　3 位不同科系的學生都完成了第一章，耗時 18 至 30 分鐘。其中 2 人看不出出站倍率從哪裡來。[第一章筆記](docs/statistics/ch1.md)因此補上倍率與機率的換算。這次觀察只用來找出操作和理解上的困難，尚無法推論學習成效。
 
@@ -198,7 +200,7 @@ round(100 * c(dry = p_dry, rain = p_rain), 2)
 
 ## 技術架構
 
-React 與 TypeScript 管理遊戲狀態，Web Audio 處理環境音與互動音效，Vite 將遊戲打包成靜態網站。生成式 AI 用於開發，遊戲執行時由章節資料與程式決定結果。
+React 與 TypeScript 管理遊戲狀態，Web Audio 即時合成配樂、環境音與互動音效，Vite 將遊戲打包成靜態網站。生成式 AI 用於開發，遊戲執行時由章節資料與程式決定結果。
 
 [系統架構與資料流](docs/development/ARCHITECTURE.md)
 
