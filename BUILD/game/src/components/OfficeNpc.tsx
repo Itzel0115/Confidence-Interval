@@ -18,12 +18,18 @@ export const NPC_SPOT: Record<NpcKind, { at: P; approach: P; heightK: number; se
   milo: { at: { x: 822, y: 362 }, approach: { x: 775, y: 368 }, heightK: 0.144, seated: false, name: '米洛' },
 }
 
-export function OfficeNpc({ kind, stageW, onTalk }: { kind: NpcKind; stageW: number; onTalk: () => void; glow?: boolean }) {
+/** 2.5D 場景裡的人照原畫的比例畫（艾達 176 px、門 217 px），比平面版小；還留在 DOM 的賴納跟著縮，兩人才會一樣大 */
+const IN_3D = 0.74
+
+/** in3d：2.5D 場景開著。米洛由場景畫，這裡只留透明的點擊範圍；賴納沒有 2.5D 的圖，照樣用這一層，縮到同樣比例 */
+export function OfficeNpc({ kind, stageW, onTalk, in3d = false }: { kind: NpcKind; stageW: number; onTalk: () => void; glow?: boolean; in3d?: boolean }) {
   const spot = NPC_SPOT[kind]
+  const ghost = in3d && kind === 'milo'
+  const fit = in3d ? IN_3D : 1
   const scale = 0.72 + (0.28 * (spot.at.y - Y_TOP)) / (Y_BOTTOM - Y_TOP)
-  const h = Math.round(stageW * spot.heightK * scale)
+  const h = Math.round(stageW * spot.heightK * scale * fit)
   const anchorY = spot.clipY ?? spot.at.y
-  const tuck = spot.clipY !== undefined ? Math.max(0, Math.round(((spot.at.y - spot.clipY) / W) * stageW)) : 0
+  const tuck = spot.clipY !== undefined ? Math.max(0, Math.round(((spot.at.y - spot.clipY) / W) * stageW * fit)) : 0
   const boxH = spot.clipY !== undefined ? Math.max(1, h - tuck) : undefined
   const src = ASSET.npc(kind)
   const real = hasMedia(src)
@@ -36,6 +42,7 @@ export function OfficeNpc({ kind, stageW, onTalk }: { kind: NpcKind; stageW: num
         height: boxH,
         transform: 'translate(-50%, -100%)',
         zIndex: Math.round(anchorY) - (spot.clipY !== undefined ? 2 : 0),
+        opacity: ghost ? 0 : undefined,
       }}
       data-testid={`npc-${kind}`}
       data-art={real ? 'png' : 'silhouette'}

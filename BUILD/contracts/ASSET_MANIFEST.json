@@ -2,7 +2,7 @@
   "manifest_version": "2.0",
   "project": "信賴區間（行動代號：子午線） / Confidence Interval: Operation Meridian",
   "scope": "六章遊戲與片尾美術素材索引",
-  "total_assets": 185,
+  "total_assets": 189,
   "style_bible": {
     "style_name": "Angular Painterly Espionage Noir",
     "palette": {
@@ -2437,6 +2437,58 @@
       },
       "aspect_ratio": "16:9",
       "transparent_required": false
+    },
+    {
+      "id": "A169",
+      "wave": "office_25d_layer",
+      "category": "sprite",
+      "filename": "sprite_ada_walk8.webp",
+      "target_path": "BUILD/game/public/assets/office/sprite_ada_walk8.webp",
+      "dimensions": {
+        "width": 1152,
+        "height": 2000
+      },
+      "aspect_ratio": "5 rows (S, SE, E, NE, N) x 4 walk frames, 288x400 each; W/SW/NW are mirrored at runtime",
+      "transparent_required": true
+    },
+    {
+      "id": "A170",
+      "wave": "office_25d_layer",
+      "category": "sprite",
+      "filename": "sprite_ada_walk8_normal.webp",
+      "target_path": "BUILD/game/public/assets/office/sprite_ada_walk8_normal.webp",
+      "dimensions": {
+        "width": 1152,
+        "height": 2000
+      },
+      "aspect_ratio": "normal map of A169, derived from the silhouette",
+      "transparent_required": true
+    },
+    {
+      "id": "A171",
+      "wave": "office_25d_layer",
+      "category": "office_npc",
+      "filename": "sprite_milo_stand.webp",
+      "target_path": "BUILD/game/public/assets/office/sprite_milo_stand.webp",
+      "dimensions": {
+        "width": 167,
+        "height": 525
+      },
+      "aspect_ratio": "single standing figure",
+      "transparent_required": true
+    },
+    {
+      "id": "A172",
+      "wave": "office_25d_layer",
+      "category": "office_npc",
+      "filename": "sprite_milo_stand_normal.webp",
+      "target_path": "BUILD/game/public/assets/office/sprite_milo_stand_normal.webp",
+      "dimensions": {
+        "width": 167,
+        "height": 525
+      },
+      "aspect_ratio": "normal map of A171, derived from the silhouette",
+      "transparent_required": true
     }
   ]
 }

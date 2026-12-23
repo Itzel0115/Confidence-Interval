@@ -10,6 +10,7 @@ import { DialogueStage } from '../components/DialogueStage'
 import { NPC_SPOT, OfficeNpc } from '../components/OfficeNpc'
 import { TopBar } from '../components/TopBar'
 import { useEngine, useSequence } from '../engine'
+import { Office3DLayer, useOffice3D } from '../office3d/OfficeLayer'
 
 export type P = { x: number; y: number }
 type Rect = { x: number; y: number; w: number; h: number }
@@ -194,6 +195,7 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
   const [stageW, setStageW] = useState(1280)
   const stageCtl = useAnimationControls()
   const stageRef = useRef<HTMLDivElement>(null)
+  const o3 = useOffice3D(mode === 'arrive')
   const lockRef = useRef(false)
   const phoneAnsweredRef = useRef<(() => void) | null>(null)
   // 便條、對話紀錄或收尾文件彈窗開著時鎖定 WASD／E／點地面
@@ -500,9 +502,11 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
             <MediaImage path={ASSET.officeCity} alt="窗外雨夜城市" className="absolute -left-[2%] top-0 h-[24%] w-[104%] object-cover" fallback={<CitySkyline />} />
           </div>
           {/* 窗外雨絲：置於 L1 室內底圖後方，透過透明拱窗自然透出，螢幕與石柱 100% 遮擋不淋雨 */}
-          <RainCanvas />
+          {!o3.live && <RainCanvas />}
           {/* L1 室內實繪底圖（三扇拱窗具真透明 Alpha） */}
           <MediaImage path={ASSET.officeRoom} alt="2304 室" className="absolute inset-0 h-full w-full object-cover" fallback={<RoomPlaceholder lit={lit} />} />
+          {/* 2.5D 畫面層：蓋在平面底圖上，畫房間、窗外、艾達與米洛；退回平面時整層不在 */}
+          <Office3DLayer view={o3} pos={vera} walking={walking} frame={frame} facing={facing} />
           {lit && <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(55% 45% at 78% 62%, rgba(214,206,190,0.05), transparent 70%)' }} />}
           {/* L2 透視行走層：菱形熱點 */}
           {hotspots.map((h) => {
@@ -543,7 +547,7 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
             )
           })}
           {/* CH1 開場與收尾：米洛站在東側技術台旁，點他本人就能互動 */}
-          <OfficeNpc kind="milo" stageW={stageW} onTalk={() => walkTo(NPC_SPOT.milo.approach, 'milo')} />
+          <OfficeNpc kind="milo" stageW={stageW} in3d={o3.live} onTalk={() => walkTo(NPC_SPOT.milo.approach, 'milo')} />
           <div
             className="absolute"
             style={{
@@ -552,6 +556,7 @@ export function Office25D({ mode }: { mode: 'arrive' | 'epilogue' }) {
               transform: `translate(-50%, -94%) scale(${scale})`,
               transformOrigin: '50% 94%',
               zIndex: Math.round(vera.y),
+              opacity: o3.live ? 0 : undefined, // 2.5D 開著時由場景畫，這裡只留位置
             }}
             data-testid="vera"
           >

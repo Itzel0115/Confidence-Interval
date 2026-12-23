@@ -7,6 +7,8 @@ import { audio } from '../audio/AudioManager'
 import { SUB_EN_READY, useEngine } from '../engine'
 import type { TimeMode } from '../data/types'
 import { useDismiss } from './useDismiss'
+import { useOfficeView } from '../office3d/pref'
+import type { OfficeView } from '../office3d/pref'
 
 export const TIME_MODES: { id: TimeMode; label: string; hint: string }[] = [
   { id: 'standard', label: '標準', hint: '思考時現場時鐘 1/10 流速・補救 40 秒' },
@@ -113,6 +115,7 @@ export function TopBar({ extra, rightExtra, floating = false, center, title, sub
   const [bgmVol, setBgmVol] = useState(audio.musicVolume)
   const [open, setOpen] = useState(false)
   const [rain, setRain] = useRainOverlay()
+  const office = useOfficeView()
   const boxRef = useRef<HTMLDivElement>(null)
   const fs = useFullscreen()
   const close = useCallback(() => setOpen(false), [])
@@ -233,6 +236,9 @@ export function TopBar({ extra, rightExtra, floating = false, center, title, sub
               </Row>
               <Row label="雨霧特效" hint="動態漫畫格的三景深雨霧">
                 <Seg value={rain ? 'on' : 'off'} opts={[['off', '關'], ['on', '開']]} onChange={(v) => setRain(v === 'on')} />
+              </Row>
+              <Row label="辦公室場景" hint={office.locked ? '這次由網址的 ?office= 指定' : '2.5D：人物會被家具擋住、被燈照到；平面：原本的畫法，較省電。畫不出 2.5D 時自動用平面'}>
+                <Seg value={office.shown} disabled={office.locked} opts={[['flat', '平面'], ['25d', '2.5D']]} onChange={(v) => office.set(v as OfficeView)} testid="office-view" />
               </Row>
               <Row label="時間模式" hint={gs.phase === 'REMEDY_RT' ? '補救倒數進行中，結束後可切換' : TIME_MODES.find((m) => m.id === gs.timeMode)?.hint}>
                 <Seg value={gs.timeMode} disabled={gs.phase === 'REMEDY_RT'} opts={TIME_MODES.map((m) => [m.id, m.label])} onChange={(v) => patch({ timeMode: v as TimeMode })} />

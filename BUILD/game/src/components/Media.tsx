@@ -20,6 +20,11 @@ export const ASSET = {
   officeRoom: 'assets/office/bg_office_room_clean.webp',
   officeCity: 'assets/office/bg_office_city_night.webp',
   veraSprite: 'assets/office/sprite_vera_walk.webp',
+  /** 2.5D 辦公室：艾達八方向走路圖（5 列 × 4 欄）、米洛站姿，各附一張受光用的法線圖 */
+  adaWalk8: 'assets/office/sprite_ada_walk8.webp',
+  adaWalk8Normal: 'assets/office/sprite_ada_walk8_normal.webp',
+  miloStand: 'assets/office/sprite_milo_stand.webp',
+  miloStandNormal: 'assets/office/sprite_milo_stand_normal.webp',
   poster: 'assets/ui/key_art_poster.webp',
   titleScreen: 'assets/ui/bg_title_screen.jpg',
 }
