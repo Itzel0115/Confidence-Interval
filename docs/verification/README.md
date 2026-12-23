@@ -1,6 +1,8 @@
 # 六章統計與遊戲驗證
 
-[遊戲首頁](../../README.md)　·　[逐章公式與程式](../statistics/README.md)　·　[遊戲檢查](game-checks.txt)　·　[驗算摘要](statistics.txt)　·　[資料指紋](data.sha256)
+[遊戲首頁](../../README.md)　·　[逐章公式與程式](../statistics/README.md)　·　[遊戲檢查](game-checks.txt)　·　[模擬驗證](simulations.md)　·　[驗算摘要](statistics.txt)　·　[資料指紋](data.sha256)
+
+目前版本是 v1.1.0，遊戲建置自 `{{FINAL_COMMIT}}`。遊戲檢查 {{CHECK_COUNT}} 項、Python 單元測試 255 項、R 與 Python 比對 5,454 列全部通過。
 
 ## 建立環境
 
@@ -25,7 +27,7 @@ python3.11 -m venv .venv
 .venv/bin/python verify.py --regenerate
 ```
 
-2026-12-22 由 AI 代理（Claude Code）在 Ubuntu 24.04 的全新資料夾重跑 `d63bd55`，環境是 Python 3.11.18、R 4.3.3、Node.js 22.24.0。255 項單元測試、5,454 列比對、遊戲檢查、型別檢查和建置全部通過，`verify.py --regenerate` 約 59 秒。Python、R、Node.js 是事先裝好的。這次由 AI 執行，不算非作者的真人重跑。macOS 沒有測過。
+2026-12-22 由 AI 代理（Claude Code）在 Ubuntu 24.04 的全新資料夾重跑 v1.1.0 之前的 `d63bd55`，環境是 Python 3.11.18、R 4.3.3、Node.js 22.24.0。255 項單元測試、5,454 列比對、遊戲檢查、型別檢查和建置全部通過，`verify.py --regenerate` 約 59 秒。Python、R、Node.js 是事先裝好的。這次由 AI 執行，不算非作者的真人重跑。macOS 沒有測過。
 
 Rscript 請加入 PATH，或指定環境變數 RSCRIPT 為完整路徑。Windows 子程序使用 UTF-8 語系。如果中文 CSV 讀取失敗，優先檢查 R 版本和語系。
 
@@ -46,7 +48,7 @@ R 使用隨附的標準套件，無需安裝第三方套件。根目錄 renv.loc
 
 ## 資料、亂數與成本
 
-2026-12-20 的發行資料由作者設計情境和規則，程式合成，不使用外部旅客個資。原始遊戲快照見 [public/data](../../BUILD/game/public/data)。[資料清單](data.sha256) 記錄 JSON 和驗算 CSV，從根目錄可用 `sha256sum -c docs/verification/data.sha256` 比對未改動的發行版，Windows 可在 Git Bash 執行。用 `--regenerate` 的方式重建出來的檔案，換行字元和浮點數末位會隨系統不同，不能拿來比對指紋。
+發行資料由作者設計情境和規則，程式合成，不使用外部旅客個資。原始遊戲快照見 [public/data](../../BUILD/game/public/data)。[資料清單](data.sha256) 記錄 JSON 和驗算 CSV，從根目錄可用 `sha256sum -c docs/verification/data.sha256` 比對未改動的發行版，Windows 可在 Git Bash 執行。用 `--regenerate` 的方式重建出來的檔案，換行字元和浮點數末位會隨系統不同，不能拿來比對指紋。
 
 第一章電車以 Python Random 固定種子 20261119 產生 90 天。第三章兩個牌盒種子 22773 和 116281。第四章港區兩條參考策略各模擬 200,000 次，NumPy default_rng 種子 20261121。第五章主種子 20261121、輔助 20261123，第六章 20261122。R 端讀取固定輸入，避免依賴跨語言同種子產生同序列。不同玩家的選擇和骰子結果不要求一致。
 
@@ -54,4 +56,10 @@ R 使用隨附的標準套件，無需安裝第三方套件。根目錄 renv.loc
 
 ## 驗證邊界
 
-在隔離副本執行遊戲檢查、型別檢查與 Vite 建置，使用現有鎖檔相同的依賴。Python、R 以本機已安裝環境重跑。這份紀錄未涵蓋全新電腦從零安裝、所有分支的人工通關或學習成效。
+在隔離副本執行遊戲檢查、型別檢查與 Vite 建置，使用現有鎖檔相同的依賴。Python、R 以本機已安裝環境重跑。這份紀錄未涵蓋全新電腦從零安裝、所有分支的人工通關或學習成效。非作者的真人重跑尚未完成。
+
+## 已知限制
+
+- 第四章與第六章沒有中途存檔。玩到一半重新整理頁面，要從該章開頭再來。
+- 內建 R 終端的數值與 Base R 一致，少數顯示不同。很大或很小的數不印成科學記號，雙向 `table()` 少一行維度名。
+- 第三章「最佳注」選凱利比例最大的一邊，不保證期望淨利最高，說明見[第三章](../statistics/ch3.md)。

@@ -6,6 +6,8 @@
 
 2026-12-20　v1.0.0 涵蓋六章與尾聲、章節存檔、R 終端及腳本匯出。遊戲入口見 [README](README.md)，跨章依賴見[系統架構](docs/development/ARCHITECTURE.md)。公開文件只記錄可重現的結果與設計決策。
 
+2026-12-23　v1.1.0 修正數值、時鐘、台詞條件與存檔問題，圖片改用 WebP，加入可切回原版的配樂，並更新第一、二章台詞。變更見[版本紀錄](CHANGELOG.md)，已知限制見[驗證頁](docs/verification/README.md)。下一步是請一位非作者重跑驗算，並為第四、六章補中途存檔。
+
 ## 修改規則
 
 1. 先讀目標章節的台詞、任務資料、前一場的出口及下一場需要的狀態。第一章從 `BUILD/game/src/phases` 與 `src/rlab` 找入口，第二至六章看 `src/chapters/chN`。
