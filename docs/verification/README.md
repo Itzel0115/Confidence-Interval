@@ -2,7 +2,7 @@
 
 [遊戲首頁](../../README.md)　·　[逐章公式與程式](../statistics/README.md)　·　[遊戲檢查](game-checks.txt)　·　[模擬驗證](simulations.md)　·　[驗算摘要](statistics.txt)　·　[資料指紋](data.sha256)
 
-目前版本是 v1.1.0，遊戲建置自 `{{FINAL_COMMIT}}`。遊戲檢查 172 項、Python 單元測試 255 項、R 與 Python 比對 5,454 列全部通過。
+目前版本是 v1.1.0，遊戲建置自 `8aa386e`。遊戲檢查 172 項、Python 單元測試 255 項、R 與 Python 比對 5,454 列全部通過。
 
 ## 建立環境
 
