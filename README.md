@@ -172,7 +172,7 @@ round(100 * c(dry = p_dry, rain = p_rain), 2)
 
 | v1.1.1 驗證紀錄 | 結果 | 範圍 |
 |---|---:|---|
-| [遊戲檢查](docs/verification/game-checks.txt) | 175 項通過 | 任務、對話分支、評價與互動規則 |
+| [遊戲檢查](docs/verification/game-checks.txt) | 180 項通過 | 任務、對話分支、評價與互動規則 |
 | [Python 單元測試](BUILD/stats_py) | 255 項通過 | 六章統計模型與情境 |
 | [Python 與 Base R 交叉比對](docs/verification/statistics.txt) | 5,454 列通過 | 固定輸入下，最大絕對誤差為 4.547 × 10⁻¹³ |
 
@@ -200,7 +200,7 @@ round(100 * c(dry = p_dry, rain = p_rain), 2)
 
 ## 技術架構
 
-React 與 TypeScript 管理遊戲狀態，Web Audio 即時合成配樂、環境音與互動音效，Vite 將遊戲打包成靜態網站。生成式 AI 用於開發，遊戲執行時由章節資料與程式決定結果。
+React 與 TypeScript 管理遊戲狀態，Web Audio 即時合成配樂、環境音與互動音效，three.js 繪製 2304 室的 2.5D 場景，Vite 將遊戲打包成靜態網站。生成式 AI 用於開發，遊戲執行時由章節資料與程式決定結果。
 
 [系統架構與資料流](docs/development/ARCHITECTURE.md)
 

@@ -8,6 +8,23 @@
 
 ![2304 室](../../BUILD/game/public/assets/office/bg_office_room_clean.webp)
 
+## 2304 室的 2.5D 圖層
+
+房間仍是上面那張原畫。程式照畫量出一組簡單的立體形狀，再把畫投影上去，讓人物能走到家具後面、被燈照到。人物用下面四張圖。
+
+| 素材 | 來源 |
+|---|---|
+| [艾達八方向走路圖](../../BUILD/game/public/assets/office/sprite_ada_walk8.webp) | GPT 生成南、東南、東、東北、北五個方向，每個方向四格，再用程式切格、對齊腳底與頭、統一西裝顏色 |
+| [米洛站姿](../../BUILD/game/public/assets/office/sprite_milo_stand.webp) | GPT 生成一張，程式裁切縮放 |
+| [艾達](../../BUILD/game/public/assets/office/sprite_ada_walk8_normal.webp)、[米洛](../../BUILD/game/public/assets/office/sprite_milo_stand_normal.webp)的法線圖 | 程式由人物輪廓推算，供燈光計算使用 |
+
+已知限制：
+
+- 西、西南、西北三個方向用鏡射，文件夾和識別證會換邊。
+- 人物圖的俯角約 20 度，場景是 28 度。照 28 度生成的版本頭大腿短，所以採用這一版。
+- 原畫不是從立體模型算出來的，兩側高牆與樓梯的比例對不起來。燈、盆栽、椅子用簡單形狀代替，人走到後面時邊緣會差幾個像素。
+- 賴納沒有 2.5D 用的圖，沿用原本的坐姿，縮到和場景相同的比例。
+
 ## 色票
 
 | 色彩 | 色碼 | 畫面用途 |
