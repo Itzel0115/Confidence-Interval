@@ -133,7 +133,7 @@ export function Ch3Summary() {
       '判斷品質',
       result.judgment,
       `可操作手跟最佳注 ${result.follow.ok}/${result.follow.total} ・ 藍廳照說明卡喊 ${result.weakCalls} 次`,
-      `第 8 手${result.keys.h8 ? '沒讓「緊張」推著押' : '讓「緊張」推著押了'}；第 20 手${result.keys.h20 ? '押了八上面的漲' : '沒押八上面的漲'}；勝率低於兩成的喊注 ${result.absurd} 次。留不留手不計分`,
+      `第 8 手${result.keys.h8 ? '沒讓「緊張」推著押' : '讓「緊張」推著押了'}；第 20 手${result.keys.h20 ? '押了八上面的漲' : ch3.h20 === 'C' ? '押了八上面的漲，但沒給理由' : '沒押八上面的漲'}；勝率低於兩成的喊注 ${result.absurd} 次。留不留手不計分`,
     ],
     ['分析品質', result.analysis, `${tapNote} ・ 程式${result.toolOk ? '跟得上牌' : ch3.toolHits[1] ? '有幾手跟牌格對不上' : '沒有可比的手'}`, `自己下令的手裡程式對得上 ${ch3.toolHits[0]}/${ch3.toolHits[1]}；R 送出未通過 ${Math.max(ch3.rFails, lab.fails)} 次（只記錄，不扣分）`],
   ]
